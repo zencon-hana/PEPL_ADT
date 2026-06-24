@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Inventory Monitoring System"
+  },
+  "ui5AppDetails": {
+    "appId": "zims"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AE50585837D91C99560FB1D7C4011F2283E08BA7_TM",
+    "semanticObject": "zims",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AE50585837D91C99560FB1D7C4011F2283E08BA7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Inventory Monitoring System"
+      }
+    }
+  ]
+}

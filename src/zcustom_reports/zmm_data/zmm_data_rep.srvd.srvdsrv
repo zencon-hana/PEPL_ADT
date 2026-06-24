@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Binding for ZMM_DATA_REP'
+define service ZMM_DATA_REP {
+  expose ZMM_DATA_REP;
+}

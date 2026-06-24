@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "ASN File Download"
+  },
+  "ui5AppDetails": {
+    "appId": "zasndnld"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8C860D333DAE3C8D12E3FF551172A622E7B9AA31_TM",
+    "semanticObject": "ZASN_DNLD",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8C860D333DAE3C8D12E3FF551172A622E7B9AA31_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "ASN File Download"
+      }
+    }
+  ]
+}

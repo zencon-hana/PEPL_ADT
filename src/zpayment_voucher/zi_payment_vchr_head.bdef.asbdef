@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_payment_vchr_head unique;
+strict ( 2 );
+
+define behavior for ZI_PAYMENT_VCHR_HEAD //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) AccountingDocument, CompanyCode, FiscalYear;
+  action zip result [0..*] zst_payment_voucher;
+  action priview result [1] zst_payment_voucher;
+}

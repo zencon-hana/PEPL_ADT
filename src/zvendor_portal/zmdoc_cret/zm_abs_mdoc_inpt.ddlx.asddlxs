@@ -1,0 +1,9 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_MDOC_INPT
+    with 
+{   
+    @EndUserText.label: 'MDN No'
+    mdnno; 
+    @EndUserText.label: 'Gate Entry No'
+    gatno;
+}

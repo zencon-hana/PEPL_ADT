@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_SLS_EXP'
+@MappingRole: true
+define role ZR_SLS_EXP {
+  grant select on ZR_SLS_EXP
+  where TRUE;
+}

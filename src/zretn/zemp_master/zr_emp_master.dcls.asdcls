@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_EMP_MASTER'
+@MappingRole: true
+define role ZR_EMP_MASTER {
+  grant select on ZR_EMP_MASTER
+  where TRUE;
+}

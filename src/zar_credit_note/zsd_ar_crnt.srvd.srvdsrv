@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Defination for AR Credit Note'
+@ObjectModel.leadingEntity.name: 'ZC_AR_CRNT_HEAD'
+define service ZSD_AR_CRNT {
+  expose ZC_AR_CRNT_HEAD;
+  expose ZC_AR_CRNT_ITEM;
+  expose ZC_AR_CRNT_ITEM_1;
+}

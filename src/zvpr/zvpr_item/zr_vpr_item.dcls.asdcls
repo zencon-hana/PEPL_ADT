@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_VPR_ITEM'
+@MappingRole: true
+define role ZR_VPR_ITEM {
+  grant select on ZR_VPR_ITEM
+  where TRUE;
+}

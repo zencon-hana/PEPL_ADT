@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Stock to Vendor'
+@ObjectModel: {leadingEntity: { name: 'ZI_MBLB_SUBC' }}
+define service ZSD_MBLB_SUBC {
+  expose ZI_MBLB_SUBC;
+}

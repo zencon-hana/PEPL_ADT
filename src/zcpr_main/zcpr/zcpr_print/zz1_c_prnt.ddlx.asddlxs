@@ -1,0 +1,157 @@
+@Metadata.layer: #CORE
+annotate entity ZZ1_C_PRNT
+    with 
+{
+    @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_i_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'POAM NO'
+  @Consumption.filter.selectionType: #SINGLE
+  @UI.lineItem:       [ { position: 20 , label: 'POAM No' } ]
+                        
+  amdno;
+
+  @UI.lineItem:       [ { position: 40 , label: 'POAM Id' } ]//
+  @UI.identification: [ { position: 40 , label: 'Poam Id' } ]
+  amdid;
+
+
+  @UI.lineItem:       [ { position: 50 , label: 'Debit/Credit Note no' } ]
+  @UI.identification: [ { position: 50 , label: 'Debit/Credit Note no' } ]
+  vbeln;
+
+
+
+  @UI.lineItem:       [ { position: 60 , label: 'Debit/Credit Note Date' } ]
+  @UI.identification: [ { position: 60 , label: 'Debit/Credit Note Date' } ]
+  fkdat;
+
+
+  @UI.lineItem:       [ { position: 70 , label: 'Original Inv NO' } ]
+  @UI.identification: [ { position: 70 , label: 'Original Inv NO' } ]
+  vgbel;
+
+
+  @UI.lineItem:       [ { position: 80 , label: 'Original Inv Date' } ]
+  @UI.identification: [ { position: 80 , label: 'Original Inv Date' } ]
+  bill_fkdat;
+
+
+  @UI.lineItem:       [ { position:90, label: 'GRN No' } ]
+  @UI.identification: [ { position: 90 , label: 'GRN NO' } ]
+  grnno;
+
+
+  @UI.lineItem:       [ { position: 100 , label: 'Quantity' } ]
+  @UI.identification: [ { position: 100 , label: 'Quantity' } ]
+  acqty;
+
+
+  @UI.lineItem:       [ { position: 110 , label: 'Rate Diff' } ]
+  @UI.identification: [ { position: 110 , label: 'Rate Diff' } ]
+  ratediff;
+
+
+  @UI.lineItem:       [ { position: 120 , label: 'Basic Amt' } ]
+  @UI.identification: [ { position: 120 , label: 'Basic Amt' } ]
+  basicamt;
+
+ 
+  @UI.lineItem:       [ { position: 130 , label: 'CGST' } ]
+  @UI.identification: [ { position: 130 , label: 'CGST' } ]
+  cgst;
+
+ 
+  @UI.lineItem:       [ { position: 140 , label: 'SGST' } ]
+  @UI.identification: [ { position: 140 , label: 'SGST' } ]
+  Sgst;
+
+
+  @UI.lineItem:       [ { position: 150 , label: 'IGST' } ]
+  @UI.identification: [ { position: 150 , label: 'IGST' } ]
+  Igst;
+
+
+  @UI.lineItem:       [ { position: 160 , label: 'Total Sup Bill' } ]
+  @UI.identification: [ { position: 160 , label: 'Total Sup Bill' } ]
+  total;
+
+
+  @UI.lineItem:       [ { position: 170 , label: 'UACPL Company Name' } ]
+  @UI.identification: [ { position: 170 , label: 'UACPL Company Name' } ]
+  ucname;                                                           
+  
+
+  @UI.lineItem:       [ { position: 180 , label: 'UACPL Address' } ]
+  @UI.identification: [ { position: 180 , label: 'UACPL Address' } ]                                                                             
+  uaddress;                                                        
+
+
+  @UI.lineItem:       [ { position: 190 , label: 'UACPL Pincode' } ]
+  @UI.identification: [ { position: 190 , label: 'UACPL Pincode' } ]                                                                                    
+  upincode;                                                                                                                                    
+  
+
+  @UI.lineItem:       [ { position: 200 , label: 'UACPL city' } ]
+  @UI.identification: [ { position: 200 , label: 'UACPL city' } ]  
+  ucity;                                                           
+    
+
+  @UI.lineItem:       [ { position: 210 , label: 'UACPL Street' } ]
+  @UI.identification: [ { position: 210 , label: 'UACPL Street' } ]                                                                               
+  ustreet;
+  
+
+  @UI.lineItem:       [ { position: 220 , label: 'UACPL GSTN' } ]
+  @UI.identification: [ { position: 220 , label: 'UACPL GSTN' } ]  
+  ugstn;
+    
+
+  @UI.lineItem:       [ { position: 230 , label: 'Customer Name' } ]
+  @UI.identification: [ { position: 230 , label: 'Customer Name' } ]    
+  cname;
+    
+ 
+  @UI.lineItem:       [ { position: 240 , label: 'Customer Street' } ]
+  @UI.identification: [ { position: 240 , label: 'Customer Street' } ]    
+  cstreet;
+    
+
+  @UI.lineItem:       [ { position: 250 , label: 'Customer City' } ]
+  @UI.identification: [ { position: 250 , label: 'Customer City' } ]    
+  city;
+    
+
+  @UI.lineItem:       [ { position: 260 , label: 'Customer Pincode' } ]
+  @UI.identification: [ { position: 260 , label: 'Customer Pincode' } ]    
+  pincode;    
+
+
+  @UI.lineItem:       [ { position: 270 , label: 'Customer GSTN' } ]
+  @UI.identification: [ { position: 270 , label: 'Customer GSTN' } ]    
+  cgstn;  
+  
+  @UI.lineItem:       [ { position: 280 , label: 'Customer PO NO' } ]
+  @UI.identification: [ { position: 280 , label: 'Customer PO NO' } ]    
+  bstnk;  
+  
+  @UI.lineItem:       [ { position: 290 , label: 'Customer PO item' } ]
+  @UI.identification: [ { position: 290 , label: 'Customer PO item' } ]    
+  posex;      
+
+  @UI.lineItem:       [ { position: 300 , label: 'HSN Code' } ]
+  @UI.identification: [ { position: 300 , label: 'HSN Code' } ]    
+  HSNCODE;   
+  
+  @UI.lineItem:       [ { position: 310 , label: 'Customer Code' } ]
+  @UI.identification: [ { position: 310 , label: 'Customer Code' } ]    
+  kunnr;    
+
+  @UI.lineItem:       [ { position: 320 , label: 'Material Code' } ]
+  @UI.identification: [ { position: 320 , label: 'Material Code' } ]    
+  matnr;    
+  
+  @UI.lineItem:       [ { position: 330 , label: 'Material Description' } ]
+  @UI.identification: [ { position: 330 , label: 'Material Description' } ]    
+  txz01;    
+}

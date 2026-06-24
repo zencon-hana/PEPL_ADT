@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bin Trolley Track Process"
+  },
+  "ui5AppDetails": {
+    "appId": "zbintrolley"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0391B3E70646EE4E426919B864B80738C0F7724B_TM",
+    "semanticObject": "zbin_trolley",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0391B3E70646EE4E426919B864B80738C0F7724B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bin Trolley Track Process"
+      }
+    }
+  ]
+}

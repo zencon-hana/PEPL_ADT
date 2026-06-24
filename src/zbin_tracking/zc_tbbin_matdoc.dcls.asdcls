@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_TBBIN_MATDOC'
+@MappingRole: true
+define role ZC_TBBIN_MATDOC {
+  grant select on ZC_TBBIN_MATDOC
+  where INHERITING CONDITIONS FROM ENTITY ZR_TBBIN_MATDOC REPLACING { ROOT WITH _BaseEntity };
+}

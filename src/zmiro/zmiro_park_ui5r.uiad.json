@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Park Vendor Invoices"
+  },
+  "ui5AppDetails": {
+    "appId": "zmiropark"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D29B866EE65550916B9BC2D74DC310BA785E56BE_TM",
+    "semanticObject": "ZMIRO_PARK",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D29B866EE65550916B9BC2D74DC310BA785E56BE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Park Vendor Invoices"
+      }
+    }
+  ]
+}

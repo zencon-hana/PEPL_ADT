@@ -1,0 +1,14 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for ZA_MAN_GATE alias root_enty with control
+{
+    field ( mandatory : execute )purc_doc_no, ven_inv_no, ven_inv_dt;
+//    association _itemabs;
+}
+
+//define behavior for ZA_MAN_GATE_ITEM alias child_enty
+//{
+//    association _parentabs;
+//}

@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type Z1TAX_CODE1",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "Z1TAX_CODE1",
+  "sapObjectType": "Z1TAX_CODE1",
+  "rootNode": true
+}

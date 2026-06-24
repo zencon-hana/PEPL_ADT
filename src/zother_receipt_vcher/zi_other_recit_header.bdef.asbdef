@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_other_recit_header unique;
+strict ( 2 );
+
+define behavior for ZI_OTHER_RECIT_HEADER //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) AccountingDocument, CompanyCode, FiscalYear;
+   action zip result[0..*] zst_othr_receipt ;
+  action priview result[1] zst_othr_receipt;
+}

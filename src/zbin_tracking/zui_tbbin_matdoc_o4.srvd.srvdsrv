@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TBBIN_MATDOC'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TBBIN_MATDOC'
+  }
+}
+define service ZUI_TBBIN_MATDOC_O4 provider contracts odata_v4_ui {
+  expose ZC_TBBIN_MATDOC;
+}

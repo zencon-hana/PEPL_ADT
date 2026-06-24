@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Purchase Voucher'
+@ObjectModel.leadingEntity.name: 'ZC_PURCHASE_VCHER_HEAD'
+define service ZSD_PURCHASE_VCHER {
+  expose ZC_PURCHASE_VCHER_HEAD;
+  expose ZC_PURCHASE_VCHER_ITEM;
+}

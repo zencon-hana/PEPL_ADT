@@ -1,0 +1,7 @@
+define scalar function ZZ1_TAX_AMOUNT
+  with parameters
+    amount : abap.curr(13,2)
+      with reference type [ #CUKY ],
+    tax_per: abap.fltp
+  returns abap.curr(13,2)
+    with reference type #CUKY;

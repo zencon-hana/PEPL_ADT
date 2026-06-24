@@ -1,0 +1,29 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Template for Mass Creation",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZAJC_EXCEL_MASS_PROCESS"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "MD_ARCHIEVE",
+        "value": "X"
+      },
+      {
+        "name": "MD_HDR_UUID",
+        "value": ""
+      }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "MD_CHD_UUID",
+        "valueRanges": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+managed implementation in class zbp_z1_r_cpr_xref unique;
+strict ( 2 );
+
+define behavior for ZZ1_R_CPR_XREF //alias <alias_name>
+persistent table zcpr_xref
+lock master
+authorization master ( instance )
+etag master LastChangedAt
+{
+  field ( mandatory : create )amdno, AmdID, Vgbel;
+
+  field ( readonly : update ) amdno, AmdID, Vgbel;
+
+  create;
+  update;
+  delete;
+
+  mapping for zcpr_xref
+  {
+  amdno         = amdno;
+  AmdID         = amdid;
+  Aubel         = aubel;
+  Aupos         = aupos;
+  Fkimg         = fkimg;
+  Mwskz         = mwskz;
+  Posnr         = posnr;
+  Vbeln         = vbeln;
+  Vgbel         = vgbel;
+  Vgpos         = vgpos;
+  xblnr         = xblnr;
+  fkdat         = fkdat;
+  Zflag         = zflag;
+  LastChangedAt = last_changed_at;
+  LastChangedBy = last_changed_by;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pord - Production Order Utility - Order Creation"
+  },
+  "ui5AppDetails": {
+    "appId": "zpordcret"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_017E700DEB57D8641E01C54A4ACFBE48ABCA2201_TM",
+    "semanticObject": "zpord_cret",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_017E700DEB57D8641E01C54A4ACFBE48ABCA2201_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pord - Production Order Utility - Order Creation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Returnable Table"
+  },
+  "ui5AppDetails": {
+    "appId": "zretntable"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E6EF399DCD93728916732AB67255F708AD315A37_TM",
+    "semanticObject": "zretn_table",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E6EF399DCD93728916732AB67255F708AD315A37_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Returnable Table"
+      }
+    }
+  ]
+}

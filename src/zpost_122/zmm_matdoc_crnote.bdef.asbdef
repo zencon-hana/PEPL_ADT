@@ -1,0 +1,7 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+define behavior for ZMM_MATDOC_CRNOTE  with control //alias <alias_name>
+{
+field(mandatory : execute) menge;
+}

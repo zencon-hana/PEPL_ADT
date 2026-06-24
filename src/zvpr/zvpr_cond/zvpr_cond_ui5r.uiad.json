@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Update Condition Record-VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprcond"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E4F96978CB1AD6239E23DA2A13680B8421FB2B49_TM",
+    "semanticObject": "ZVPR_COND",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E4F96978CB1AD6239E23DA2A13680B8421FB2B49_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Update Condition Record-VPR"
+      }
+    }
+  ]
+}

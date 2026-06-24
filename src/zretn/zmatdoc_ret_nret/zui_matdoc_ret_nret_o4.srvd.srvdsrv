@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_MATDOC_RET_NRET'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_MATDOC_RET_NRET'
+  }
+}
+define service ZUI_MATDOC_RET_NRET_O4
+  provider contracts odata_v4_ui {
+  expose ZC_MATDOC_RET_NRET;
+}

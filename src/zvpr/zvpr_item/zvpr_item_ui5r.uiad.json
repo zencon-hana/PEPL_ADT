@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VPR ITEM TABLE"
+  },
+  "ui5AppDetails": {
+    "appId": "zvpritem"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_B1BF4707810946441F4DAA5213FF0D19AA7CB0D6_TM",
+    "semanticObject": "zvpr_item",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_B1BF4707810946441F4DAA5213FF0D19AA7CB0D6_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VPR ITEM TABLE"
+      }
+    }
+  ]
+}

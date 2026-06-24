@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "GRN Upload",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "GRN Upload App"
+  },
+  "ui5AppDetails": {
+    "appId": "grn_upload"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D8525E8CE99CDBC4F79E28F7DB849DFF65B89D01_TM",
+    "semanticObject": "ZGRN_UPLOAD",
+    "action": "UPLOAD",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D8525E8CE99CDBC4F79E28F7DB849DFF65B89D01_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "GRN Upload App"
+      }
+    }
+  ]
+}

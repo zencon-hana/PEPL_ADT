@@ -1,0 +1,6 @@
+@EndUserText.label: 'Serv Def - VP - GR Creation'
+@ObjectModel: { leadingEntity: { name: 'ZC_MDOC_CRET' } }
+define service ZSD_MDOC_CRET {
+  expose ZC_MDOC_CRET;
+  expose ZC_MDOC_BOM;
+}

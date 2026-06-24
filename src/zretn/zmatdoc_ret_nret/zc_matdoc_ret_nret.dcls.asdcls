@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_MATDOC_RET_NRET'
+@MappingRole: true
+define role ZC_MATDOC_RET_NRET {
+  grant select on ZC_MATDOC_RET_NRET
+  where INHERITING CONDITIONS FROM ENTITY ZR_MATDOC_RET_NRET REPLACING { ROOT WITH _BaseEntity };
+}

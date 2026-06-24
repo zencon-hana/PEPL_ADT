@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_contra_voucher_head unique;
+strict ( 2 );
+
+define behavior for ZI_CONTRA_VOUCHER_HEAD //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create ( authorization : global );
+  //  update;
+  //  delete;
+  field ( readonly ) AccountingDocument, CompanyCode, FiscalYear;
+  action zip result [0..*] zst_contra_vcher;
+  action priview result [1] zst_contra_vcher;
+}

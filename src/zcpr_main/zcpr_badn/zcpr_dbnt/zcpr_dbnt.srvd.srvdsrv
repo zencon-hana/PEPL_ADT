@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZCPR_C_DBNT'
+define service ZCPR_DBNT {
+  expose ZCPR_C_DBNT;
+}

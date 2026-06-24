@@ -1,0 +1,151 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{ typeName: 'Material sub contract',
+                 typeNamePlural: 'Material sub contracts',
+                 title: { type: #STANDARD, value: 'PurchaseOrder' } }
+annotate entity ZC_PP_SUB_CON_PO_P with
+{
+
+  //  @UI.facet: [{ id: 'idHeader',
+  //                      purpose: #STANDARD,
+  //                      type: #IDENTIFICATION_REFERENCE,
+  //                      position: 10,
+  //                      label: 'PO detail' }]
+  //
+  //  @UI: { lineItem: [{ position: 10, importance: #HIGH }],
+  //      identification: [{ position: 10, label: 'Purchase order' }],
+  //      selectionField: [{ position: 10 }] }
+  //  PurchaseOrder;
+  //  @UI: { lineItem: [{ position: 20, importance: #HIGH }],
+  //         identification: [{ position: 20, label: 'Purchase order Item' }] }
+  //  PurchaseOrderItem;
+  //  @UI: { lineItem: [{ position: 30, importance: #HIGH },
+  //                        { type: #FOR_ACTION, position: 20, dataAction: 'CreateDocs', label:'Create sub cons.', invocationGrouping: #CHANGE_SET }],
+  //           identification: [{ position: 30, label: 'Material' }],
+  //         selectionField: [{ position: 20 }] }
+  //  Material;
+  //  @UI: { lineItem: [{ position: 40, importance: #HIGH }] }
+  //  MaterialDescription;
+  //  @UI: { lineItem: [{ position: 50, importance: #HIGH }],
+  //         identification: [{ position: 40, label: 'Material component' }],
+  //       selectionField: [{ position: 30 }] }
+  //  BillOfMaterialComponent;
+  //  @UI: { lineItem: [{ position: 60, importance: #HIGH }] }
+  //  MatCompDescription;
+  //  @UI: { lineItem: [{ position: 61, importance: #HIGH }],
+  //         identification: [{ position: 50, label: 'Material component' }],
+  //       selectionField: [{ position: 40 }] }
+  //  Supplier;
+  //  @UI: { lineItem: [{ position: 62, importance: #HIGH }] }
+  //  SupplierName;
+  //
+  //  @UI: { lineItem: [{ position: 70, importance: #HIGH }],
+  //         identification: [{ position: 60, label: 'Component current stock' }] }
+  //  MaterialCurrentStock;
+  //  @UI: { lineItem: [{ position: 80, importance: #HIGH }],
+  //         identification: [{ position: 70, label: 'Post quantity' }] }
+  //  PostQuantity;
+  //  @UI: { lineItem: [{ position: 90, importance: #HIGH }] }
+  //  //       identification: [{ position: 50, label: 'Material Doc. item text' }] }
+  //  MatdocItemtext;
+  //  @UI: { lineItem: [{ position: 100, importance: #HIGH }],
+  //  identification: [{ position: 80, label: 'Plant' }] }
+  //  Plant;
+  //  @UI: { lineItem: [{ position: 110, importance: #HIGH }],
+  //  identification: [{ position: 90, label: 'Storage location' }] }
+  //  StorageLocation;
+
+
+
+  @UI.facet: [{ id: 'idHeader',
+                      purpose: #STANDARD,
+                      type: #IDENTIFICATION_REFERENCE,
+                      position: 10,
+                      label: 'PO detail' },
+               { id: 'idMaterialComponents',
+                      purpose: #STANDARD,
+                      type: #LINEITEM_REFERENCE,
+                      position: 20,
+                      targetElement: '_MaterialComponents',
+                      label: 'Material components' },
+               { id: 'idMaterialDocs',
+                      purpose: #STANDARD,
+                      type: #LINEITEM_REFERENCE,
+                      position: 30,
+                      targetElement: '_MatDoc',
+                      label: 'Material documents' }]
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }],
+       identification: [{ position: 10, label: 'Purchase order' }],
+       selectionField: [{ position: 10 }] }
+
+  PurchaseOrder;
+  @UI: { lineItem: [{ position: 11, importance: #HIGH }],
+         identification: [{ position: 11, label: 'Creation date' }],
+         selectionField: [{ position: 30 }] }
+  CreationDate;
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }],
+         identification: [{ position: 20, label: 'Supplier' }],
+         selectionField: [{ position: 20 }] }
+  //  PurchaseOrderItem;
+  //  @UI: { lineItem: [{ position: 30, importance: #HIGH }],
+  //         identification: [{ position: 30, label: 'Supplier Id' }],
+  //         selectionField: [{ position: 20 }] }
+  Supplier;
+  @UI: { lineItem: [{ position: 31, importance: #HIGH }] }
+  SupplierName;
+  //    @UI: { lineItem: [{ position: 40, importance: #HIGH }],
+  //           identification: [{ position: 40, label: 'Material' }],
+  //           selectionField: [{ position: 30 }] }
+  //  Material;
+  //  @UI: { lineItem: [{ position: 41, importance: #HIGH }] }
+  //  MaterialDescription;
+  //  @UI: { lineItem: [{ position: 50, importance: #HIGH }],
+  //         identification: [{ position: 50, label: 'Plant' }] }
+  //  Plant;
+  //  @UI: { lineItem: [{ position: 51, importance: #HIGH }],
+  //         identification: [{ position: 51, label: 'Storage location' }] }
+  //  StorageLocation;
+  ////  @UI: { lineItem: [{ position: 60, importance: #HIGH }],
+  ////         identification: [{ position: 60, label: 'Material group' }] }
+  ////  MaterialGroup;
+  ////  @UI: { lineItem: [{ position: 70, importance: #HIGH }] }
+  ////  //         identification: [{ position: 70, label: 'Material type' }] }
+  ////  MaterialType;
+  //  //  @UI: { lineItem: [{ position: 80, importance: #HIGH }],
+  //  //         identification: [{ position: 80, label: 'Order Unit' }] }
+  //  //  PurchaseOrderQuantityUnit;
+  //  @UI: { lineItem: [{ position: 90, importance: #HIGH }] }
+  //  //         identification: [{ position: 90, label: 'Order quantity' }] }
+  //  OrderQuantity;
+  //  @UI: { lineItem: [{ position: 90, importance: #HIGH }] }
+  //  //         identification: [{ position: 90, label: 'Current stock' }] }
+  //  MaterialCurrentStock;
+  //  //  @UI: { lineItem: [{ position: 100, importance: #HIGH }],
+  //  //         identification: [{ position: 100, label: 'Currency' }] }
+  //  //  DocumentCurrency;
+  //  @UI: { lineItem: [{ position: 110, importance: #HIGH }] }
+  //  //         identification: [{ position: 110, label: 'Net amount' }] }
+  //  NetAmount;
+  //  @UI: { lineItem: [{ position: 120, importance: #HIGH }] }
+  //  //         identification: [{ position: 120, label: 'Gross amount' }] }
+  //  GrossAmount;
+  //  @UI: { lineItem: [{ position: 130, importance: #HIGH }] }
+  //  //         identification: [{ position: 130, label: 'CGST rate' }] }
+  //  cgst_rate;
+  //  @UI: { lineItem: [{ position: 140, importance: #HIGH }] }
+  //  //         identification: [{ position: 140, label: 'CGST value' }] }
+  //  cgst_value;
+  //  @UI: { lineItem: [{ position: 150, importance: #HIGH }] }
+  //  //         identification: [{ position: 150, label: 'SGST rate' }] }
+  //  sgst_rate;
+  //  @UI: { lineItem: [{ position: 160, importance: #HIGH }] }
+  //  //         identification: [{ position: 160, label: 'SGST value' }] }
+  //  sgst_value;
+  //  @UI: { lineItem: [{ position: 170, importance: #HIGH }] }
+  //  //         identification: [{ position: 170, label: 'IGST Rate' }] }
+  //  igst_rate;
+  //  @UI: { lineItem: [{ position: 180, importance: #HIGH }] }
+  //  //         identification: [{ position: 180, label: 'IGST value' }] }
+  //  igst_value;
+
+}

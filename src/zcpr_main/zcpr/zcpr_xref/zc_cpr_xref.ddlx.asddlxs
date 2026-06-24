@@ -1,0 +1,254 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Amdno'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Amdno'
+annotate view ZC_CPR_XREF with
+{
+  @EndUserText.label: 'Amdno'
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'Amdno'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    label: 'Amdno'
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  Amdno;
+  
+  @EndUserText.label: 'Amdid'
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Amdid'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'Amdid'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  Amdid;
+  
+  @EndUserText.label: 'Vgbel'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Vgbel'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'Vgbel'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  Vgbel;
+  
+  @EndUserText.label: 'Vgpos'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Vgpos'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'Vgpos'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  Vgpos;
+  
+  @EndUserText.label: 'Aubel'
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'Aubel'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 , 
+    label: 'Aubel'
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  Aubel;
+  
+  @EndUserText.label: 'Aupos'
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Aupos'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 , 
+    label: 'Aupos'
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  Aupos;
+  
+  @EndUserText.label: 'Vbeln'
+  @UI.identification: [ {
+    position: 70 , 
+    label: 'Vbeln'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 , 
+    label: 'Vbeln'
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  Vbeln;
+  
+  @EndUserText.label: 'Posnr'
+  @UI.identification: [ {
+    position: 80 , 
+    label: 'Posnr'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 , 
+    label: 'Posnr'
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  Posnr;
+  
+  @EndUserText.label: 'Xblnr'
+  @UI.identification: [ {
+    position: 90 , 
+    label: 'Xblnr'
+  } ]
+  @UI.lineItem: [ {
+    position: 90 , 
+    label: 'Xblnr'
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  Xblnr;
+  
+  @EndUserText.label: 'Fkdat'
+  @UI.identification: [ {
+    position: 100 , 
+    label: 'Fkdat'
+  } ]
+  @UI.lineItem: [ {
+    position: 100 , 
+    label: 'Fkdat'
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  Fkdat;
+  
+  @EndUserText.label: 'Fkimg'
+  @UI.identification: [ {
+    position: 110 , 
+    label: 'Fkimg'
+  } ]
+  @UI.lineItem: [ {
+    position: 110 , 
+    label: 'Fkimg'
+  } ]
+  @UI.selectionField: [ {
+    position: 110 
+  } ]
+  Fkimg;
+  
+  @EndUserText.label: 'Zflag'
+  @UI.identification: [ {
+    position: 120 , 
+    label: 'Zflag'
+  } ]
+  @UI.lineItem: [ {
+    position: 120 , 
+    label: 'Zflag'
+  } ]
+  @UI.selectionField: [ {
+    position: 120 
+  } ]
+  Zflag;
+  
+  @EndUserText.label: 'Mwskz'
+  @UI.identification: [ {
+    position: 130 , 
+    label: 'Mwskz'
+  } ]
+  @UI.lineItem: [ {
+    position: 130 , 
+    label: 'Mwskz'
+  } ]
+  @UI.selectionField: [ {
+    position: 130 
+  } ]
+  Mwskz;
+  
+  @UI.identification: [ {
+    position: 140 
+  } ]
+  @UI.lineItem: [ {
+    position: 140 
+  } ]
+  @UI.selectionField: [ {
+    position: 140 
+  } ]
+  Creteduser;
+  
+  @UI.identification: [ {
+    position: 150 
+  } ]
+  @UI.lineItem: [ {
+    position: 150 
+  } ]
+  @UI.selectionField: [ {
+    position: 150 
+  } ]
+  LastChangedBy;
+  
+  @UI.identification: [ {
+    position: 160 
+  } ]
+  @UI.lineItem: [ {
+    position: 160 
+  } ]
+  @UI.selectionField: [ {
+    position: 160 
+  } ]
+  LastChangedAt;
+  
+  @UI.identification: [ {
+    position: 170 
+  } ]
+  @UI.lineItem: [ {
+    position: 170 
+  } ]
+  @UI.selectionField: [ {
+    position: 170 
+  } ]
+  LocalLastChangedAt;
+  
+//  @EndUserText.label: '_BaseEntity'
+//  @UI.identification: [ {
+//    position: 180 , 
+//    label: '_BaseEntity'
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 180 , 
+//    label: '_BaseEntity'
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 180 
+//  } ]
+//  _BaseEntity;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Def Vend Cust Acc Stat'
+@ObjectModel.leadingEntity.name: 'ZC_VEND_CUST_ACC_HED'
+define service ZSD_VEND_CUST_ACC {
+  expose ZC_VEND_CUST_ACC_HED;
+  expose ZC_VEND_CUST_ACC_ITM;
+}

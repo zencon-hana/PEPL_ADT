@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_JOBSTOCK_VEND000'
+@MappingRole: true
+define role ZC_JOBSTOCK_VEND000 {
+  grant select on ZC_JOBSTOCK_VEND000
+  where INHERITING CONDITIONS FROM ENTITY ZR_JOBSTOCK_VEND000 REPLACING { ROOT WITH _BaseEntity };
+}

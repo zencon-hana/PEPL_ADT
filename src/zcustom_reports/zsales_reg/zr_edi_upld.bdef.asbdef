@@ -1,0 +1,46 @@
+managed implementation in class ZBP_R_EDI_UPLD unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_EDI_UPLD alias ZrEdiUpld
+persistent table ZEDI_UPLD
+//extensible
+//draft table ZEDI_UPLD_D
+//etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Edino;
+
+  field ( readonly )
+   Createdbyuser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Edino;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZEDI_UPLD //corresponding extensible
+  {
+    Edino = edino;
+    Odnno = odnno;
+    Createdbyuser = createdbyuser;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}

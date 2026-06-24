@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Download Amendment File CPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprfile"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CC557D73D8FF688D2519C9AE2DBB58FDE4C2638D_TM",
+    "semanticObject": "zcpr_file",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CC557D73D8FF688D2519C9AE2DBB58FDE4C2638D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Download Amendment File CPR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Schedule Agmt"
+  },
+  "ui5AppDetails": {
+    "appId": "zschasync"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A9FD6B4B9133DA4CD44CF286ADCE351B1B9FFE32_TM",
+    "semanticObject": "ZSCHA_SYNC",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A9FD6B4B9133DA4CD44CF286ADCE351B1B9FFE32_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Schedule Agmt"
+      }
+    }
+  ]
+}

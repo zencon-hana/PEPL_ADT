@@ -1,0 +1,50 @@
+managed implementation in class zbp_i_pord_user unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_PORD_USER //alias <alias_name>
+persistent table zdt_pord_user
+draft table zdt_pord_udft
+lock master total etag LastChangedAt
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft determine action Prepare;
+  draft action Activate optimized;
+  internal draft action AdditionalSave;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+
+  field ( readonly, numbering : managed ) SapUuid;
+  field ( readonly : update ) CreatedAt, CreatedBy, Firstname, Lastname, LastChangedAt, LastChangedBy,
+  LocalLastChangedAt;
+  field ( mandatory ) Userid;
+
+  mapping for zdt_pord_user
+    {
+      SapUuid            = sap_uuid;
+      Userid             = userid;
+      Fullname           = fullname;
+      Firstname          = firstname;
+      Lastname           = lastname;
+      Normord            = normord;
+//      Nvalord            = nvalord;
+      Rewkord            = rewkord;
+      Dismord            = dismord;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+      Nrmcritic          = nrmcritic;
+      Nvlcritic          = nvlcritic;
+      Rwkcritic          = rwkcritic;
+      Discritic          = discritic;
+
+    }
+}

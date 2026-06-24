@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for tracking'
+define service ZINVOICE_TRACKING_SD {
+  expose ZBILLINGDOCUMENT_TRIP_P;
+  expose ZINVOICE_TRACKING_P;
+}

@@ -1,0 +1,8 @@
+abstract;
+
+define behavior for zabs_return_quan //alias <alias_name>
+{
+
+field ( mandatory ) ReturnQuan ;
+
+}

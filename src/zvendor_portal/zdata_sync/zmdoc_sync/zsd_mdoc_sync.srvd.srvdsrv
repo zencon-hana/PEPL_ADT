@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def - VP - Goods Recpt Sync'
+define service ZSD_MDOC_SYNC {
+  expose ZC_MDOC_SYNC;
+}

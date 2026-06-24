@@ -1,0 +1,13 @@
+managed implementation in class zbp_cpr_cond_records_item unique;
+strict ( 2 );
+
+define behavior for ZCPR_COND_RECORDS_ITEM //alias <alias_name>
+persistent table zcpr_item_db_01
+with additional save
+lock master
+authorization master ( instance )
+{
+action ( precheck, features : instance ) Post result [0..1] $self;
+//action ( precheck, features : instance ) Post2 result [0..1] $self;
+action ( features : instance ) Simulate ;
+}

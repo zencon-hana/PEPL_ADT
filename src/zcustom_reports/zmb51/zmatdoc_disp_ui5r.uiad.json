@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Material Document Display Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zmatdocdisp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E87545B73C9C3473D856735749A7D0D1E87A88C1_TM",
+    "semanticObject": "ZMATDOC_DISP",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E87545B73C9C3473D856735749A7D0D1E87A88C1_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Material Document Display Report"
+      }
+    }
+  ]
+}

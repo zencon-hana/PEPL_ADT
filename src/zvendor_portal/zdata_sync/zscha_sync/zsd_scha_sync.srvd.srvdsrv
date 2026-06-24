@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def - VP - Schd Agmt Sync'
+define service ZSD_SCHA_SYNC {
+  expose ZC_SCHA_SYNC;
+}

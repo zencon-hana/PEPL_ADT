@@ -1,0 +1,23 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Automated Posting for Reservations",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCL_MM_RES_AUTO_POSTING"
+  },
+  "parameters": {
+    "valueRangesParameters": [
+      {
+        "name": "P_AUFNR",
+        "valueRanges": []
+      },
+      {
+        "name": "P_DATE",
+        "valueRanges": []
+      }
+    ]
+  }
+}

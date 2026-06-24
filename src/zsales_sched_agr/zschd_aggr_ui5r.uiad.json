@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Sales Scheduling Agreement"
+  },
+  "ui5AppDetails": {
+    "appId": "zschdaggr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_3F9890ED851BE9E9ABDAA2C8C9DBAC0DE68DC9D7_TM",
+    "semanticObject": "ZSCHD_AGGR",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_3F9890ED851BE9E9ABDAA2C8C9DBAC0DE68DC9D7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Sales Scheduling Agreement",
+        "subtitle": "Print App"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_PACKING_LIST_HEAD with
+{
+  @UI.facet: [{ id: 'Packinghead', purpose: #STANDARD, position:10, importance:#HIGH,label: 'Packing List',type:#IDENTIFICATION_REFERENCE }]
+
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'I_DeliveryDocument', element: 'DeliveryDocument' } }] }
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position:10 , label: 'Delivery Document' }]
+  @UI.lineItem: [{ position: 10, label: 'Delivery Document' }]
+  DeliveryDocument;
+
+  @UI.identification: [{ position: 20, label: 'Packing List No' }]
+  @UI.lineItem: [{ position: 20, label: 'Packing List No' }]
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.valueHelpDefinition: [{
+ entity: {
+   name:    'zvh_pck_list',
+   element: 'packinglistno'
+ }
+ }]
+  packinglistno;
+
+  @UI.identification: [{ position:30 , label: ' Creation Date' }]
+  @UI.lineItem: [{ position: 30, label: ' Creation Date' }]
+  CreationDate;
+
+//  @UI.identification: [{ position: 40, label: 'Delivery Document Item' }]
+//  @UI.lineItem: [{ position: 40, label: 'Delivery Document Item' }]
+//  DeliveryDocumentItem;
+
+
+  @UI.identification: [{ position: 50, label: 'Buyer Order No' }]
+  @UI.lineItem: [{ position: 50, label: 'Buyer Order No' }]
+  buyerno;
+
+  @UI.identification: [{ position: 60, label: 'Buyer Order Date' }]
+  @UI.lineItem: [{ position: 60, label: 'Buyer Order Date' }]
+  buyerdte;
+
+
+  @UI.identification: [{ position: 70, label: 'Buyer Name' }]
+  @UI.lineItem: [{ position: 70, label: 'Buyer Name' }]
+  ConsigneeName;
+
+  @UI.identification: [{ position: 80, label: 'Buyer Street Name' }]
+  @UI.lineItem: [{ position: 80, label: 'Buyer Street Name' }]
+  StreetName;
+
+  @UI.identification: [{ position: 90, label: 'Buyer Postal Code' }]
+  @UI.lineItem: [{ position: 90, label: 'Buyer Postal Code' }]
+  PostalCode;
+
+  @UI.identification: [{ position: 100, label: 'Buyer Region' }]
+  @UI.lineItem: [{ position: 100, label: 'Buyer Region' }]
+  RegionCodeDesc;
+  //@UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 110, label: 'Export Reference' }]
+  @UI.lineItem: [{ position: 110, label: 'Export Reference' }]
+  exportref;
+
+  @UI.identification: [{ position: 120, label: 'Terms of Delivery' }]
+  @UI.lineItem: [{ position: 120, label: 'Terms of Delivery' }]
+  termofdelivery;
+
+  @UI.identification: [{ position: 130, label: 'Terms of Payment' }]
+  @UI.lineItem: [{ position: 130, label: 'Terms of Payment' }]
+  termofpaymet;
+
+  @UI.identification: [{ position: 140, label: 'Delivery Mode' }]
+  @UI.lineItem: [{ position: 140, label: 'Delivery Mode' }]
+  delvmde;
+
+
+  @UI.identification: [{ position: 160, label: 'Product' }]
+  @UI.lineItem: [{ position: 160, label: 'Product' }]
+  Product;
+
+  @UI.identification: [{ position: 170, label: 'Plant' }]
+  @UI.lineItem: [{ position: 170, label: 'Plant' }]
+  Plant;
+
+  @UI.identification: [{ position: 180, label: 'UOM' }]
+  @UI.lineItem: [{ position: 180, label: 'UOM' }]
+  UOM;
+
+  @UI.identification: [{ position: 190, label: 'Actual Delivery Quantity' }]
+  @UI.lineItem: [{ position: 190, label: 'Actual Delivery Quantity' }]
+  ActualDeliveryQuantity;
+
+  @UI.identification: [{ position: 200, label: 'Place of Receipt by Pre-Carrier' }]
+  @UI.lineItem: [{ position: 210, label: 'Place of Receipt by Pre-Carrier' }]
+  placeofrecptbypre;
+
+  @UI.identification: [{ position: 220, label: 'Sold-To Party' }]
+  @UI.lineItem: [{ position: 220, label: 'Sold-To Party' }]
+  soldtoparty;
+
+  @UI.identification: [{ position: 230, label: 'Ship-To Party' }]
+  @UI.lineItem: [{ position: 230, label: 'Ship-To Party' }]
+  shiptoparty;
+
+  @UI.identification: [{ position: 240, label: 'Delivery Document by Supplier' }]
+  @UI.lineItem: [{ position: 240, label: 'Delivery Document by Supplier' }]
+  DeliveryDocumentBySupplier;
+
+  @UI.identification: [{ position: 250, label: 'Consignee Name' }]
+  @UI.lineItem: [{ position: 250, label: 'Consignee Name' }]
+  Byuername;
+
+  @UI.identification: [{ position: 260, label: 'Consignee Street Name' }]
+  @UI.lineItem: [{ position: 260, label: 'Consignee Street Name' }]
+  buystreet;
+
+  @UI.identification: [{ position: 270, label: 'Consignee Postal Code' }]
+  @UI.lineItem: [{ position: 270, label: 'Consignee Postal Code' }]
+  buypostcde;
+
+  @UI.identification: [{ position: 280, label: 'Consignee Region' }]
+  @UI.lineItem: [{ position: 280, label: 'Consignee Region' }]
+  buyRegionCodeDesc;
+
+  @UI.identification: [{ position: 290, label: 'Final Destination Country' }]
+  @UI.lineItem: [{ position: 290, label: 'Final Destination Country' }]
+  FinalDestinationCountry;
+
+  @UI.identification: [{ position: 300, label: 'Final Destination City' }]
+  @UI.lineItem: [{ position: 300, label: 'Final Destination City' }]
+  FinalDestinationCity;
+
+  @UI.identification: [{ position: 310, label: 'Country of Origin' }]
+  @UI.lineItem: [{ position: 310, label: 'Country of Origin' }]
+  CountryOfOrigin;
+
+  @UI.identification: [{ position: 320, label: 'Reference SD Document' }]
+  @UI.lineItem: [{ position: 320, label: 'Reference SD Document' }]
+  ReferenceSDDocument;
+
+  @UI.identification: [{ position: 330, label: 'Incoterms' }]
+  @UI.lineItem: [{ position: 330, label: 'Incoterms' }]
+  Incoterms;
+
+  @UI.identification: [{ position: 340, label: 'Incoterms Name' }]
+  @UI.lineItem: [{ position: 340, label: 'Incoterms Name' }]
+  IncotermsClassificationName;
+  
+//  @UI.identification: [{ position: 350, label: 'Payment Terms' }]
+//  @UI.lineItem: [{ position: 350, label: 'Payment Terms' }]
+//  termofpaymet;
+
+  @UI.identification: [{ position: 360, label: 'Payment Terms Name' }]
+  @UI.lineItem: [{ position: 360, label: 'Payment Terms Name' }]
+  PaymentTermsDescription;
+  //@UI.selectionField: [{ position: 30 }]
+
+
+  @UI.identification: [{ position: 370, label: 'Pre-carriage By' }]
+  @UI.lineItem: [{ position: 370, label: 'Pre-carriage By' }]
+  precarriageby;
+  //
+
+  @UI.identification: [{ position: 380, label: 'Custom Seal No' }]
+  @UI.lineItem: [{ position: 380, label: 'Custom Seal No' }]
+  customsealno;
+  //
+
+  @UI.identification: [{ position: 390, label: 'Port Seal No' }]
+  @UI.lineItem: [{ position: 390, label: 'Port Seal No' }]
+  portsealno;
+
+
+  @UI.identification: [{ position: 400, label: 'Notify To' }]
+  @UI.lineItem: [{ position: 400, label: 'Notify To' }]
+  notifyto;
+  //
+
+  @UI.connectedFields: [{requiresContext: true}]
+  @UI.identification: [{ position: 410, label: 'Port of Loading' }]
+  @UI.lineItem: [{ position: 410, label: 'Port of Loading' }]
+  portofloading;
+
+  @UI.identification: [{ position: 420, label: 'Port of Loading Description' }]
+  @UI.lineItem: [{ position: 420, label: 'Port of Loading Description' }]
+  PortOfLoadingDescription;
+  
+  @UI.identification: [{ position: 430, label: 'Port of Discharge' }]
+  @UI.lineItem: [{ position: 430, label: 'Port of Discharge' }]
+  YY1_PortofDischarge_SDH;
+  
+  @UI.identification: [{ position: 440, label: 'Port of Discharge Description' }]
+  @UI.lineItem: [{ position: 440, label: 'Port of Discharge Description' }]
+  PortOfDischargeDescription;
+  
+  @UI.identification: [{ position: 450, label: 'Net Weight' }]
+  @UI.lineItem: [{ position: 450, label: 'Net Weight' }]
+  ItemNetWeight;
+  
+  @UI.identification: [{ position: 460, label: 'Gross Weight' }]
+  @UI.lineItem: [{ position: 460, label: 'Gross Weight' }]
+  ItemGrossWeight;
+  
+  @UI.identification: [{ position: 470, label: 'Description of Goods' }]
+  @UI.lineItem: [{ position: 470, label: 'Description of Goods' }]
+  ProductName;
+  
+   @UI.identification: [{ position: 480, label: 'Invoice No.' }]
+  @UI.lineItem: [{ position: 480, label: 'Invoice No.' }]
+  BillingDocument;
+     
+   @UI.identification: [{ position: 490, label: 'Invoice Date' }]
+  @UI.lineItem: [{ position: 490, label: 'Invoice Date' }]   
+   invdte;
+   
+   @UI.identification: [{ position: 500, label: 'Remark' }]
+  @UI.lineItem: [{ position: 500, label: 'Remark' }]
+   remark;
+  @UI.lineItem:       [{ position: 510, importance: #HIGH, type: #FOR_ACTION,dataAction: 'SVE', label: 'Create Packing List',invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position: 510, importance: #HIGH, type: #FOR_ACTION,dataAction: 'SVE', label: 'Create Packing List' }]
+  SVE;
+
+  @UI.lineItem:       [{ position: 520, importance: #HIGH, type: #FOR_ACTION,dataAction: 'updateHeaderDetails', label: 'Update Header',invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position: 520, importance: #HIGH, type: #FOR_ACTION,dataAction: 'updateHeaderDetails', label: 'Update Header' }]
+  updateHeaderDetails;
+
+
+}

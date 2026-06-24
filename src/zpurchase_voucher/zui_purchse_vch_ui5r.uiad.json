@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Purchase Voucher"
+  },
+  "ui5AppDetails": {
+    "appId": "purchasevoucher"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_68DC58A95A14E3CAE6C035A0D5C3EAE0C6E8CE93_TM",
+    "semanticObject": "ZPurchaseVoucher",
+    "action": "ZFI_PURCHASE_VOUCHER",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_68DC58A95A14E3CAE6C035A0D5C3EAE0C6E8CE93_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Purchase Voucher"
+      }
+    }
+  ]
+}

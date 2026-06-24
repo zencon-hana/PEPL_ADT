@@ -1,0 +1,11 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_GATE_CNL //alias <alias_name>
+{
+  use update;
+
+  use action cancelgateentry;
+  use action invcrecvd;
+}

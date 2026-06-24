@@ -1,0 +1,48 @@
+managed implementation in class ZBP_R_EMP_MASTER unique;
+strict ( 2 );
+//with draft;
+define behavior for ZR_EMP_MASTER alias ZrEmpMaster
+persistent table ZEMP_MASTER
+//draft table ZEMP_MASTER_D
+etag master  LocalLastChangedAt
+lock master //total etag //LocalLastChangedAt
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   Empid;
+
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Empid;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZEMP_MASTER
+  {
+    Empid = empid;
+    Empnm = empnm;
+    Waers = waers;
+    Vlimit = vlimit;
+    Deptid = deptid;
+    Werks = werks;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

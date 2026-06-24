@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Other Receipt Voucher"
+  },
+  "ui5AppDetails": {
+    "appId": "zotherreceipt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D6A892AF248DB00737EBCF5CD8A09FDF8EC2EB80_TM",
+    "semanticObject": "zother_receipt",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D6A892AF248DB00737EBCF5CD8A09FDF8EC2EB80_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Other Receipt Voucher",
+        "subtitle": "Print App"
+      }
+    }
+  ]
+}

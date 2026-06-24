@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_TRIP_HDR'
+@MappingRole: true
+define role ZC_TRIP_HDR {
+  grant select on ZC_TRIP_HDR
+  where INHERITING CONDITIONS FROM ENTITY ZR_TRIP_HDR REPLACING { ROOT WITH _BaseEntity };
+}

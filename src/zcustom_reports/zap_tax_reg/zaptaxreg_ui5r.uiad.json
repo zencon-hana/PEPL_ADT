@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "AP Tax Register"
+  },
+  "ui5AppDetails": {
+    "appId": "zaptaxreg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CFA8CD94441457B1CCA828ECF7EFF60B74BBF217_TM",
+    "semanticObject": "zaptaxreg",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CFA8CD94441457B1CCA828ECF7EFF60B74BBF217_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "AP Tax Register"
+      }
+    }
+  ]
+}

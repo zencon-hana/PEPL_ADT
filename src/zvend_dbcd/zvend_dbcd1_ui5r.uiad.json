@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Vendor Credit Note Print"
+  },
+  "ui5AppDetails": {
+    "appId": "zvenddbcd1"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AABC68AB52CCA7C025B6388A50F4CFEC383883FE_TM",
+    "semanticObject": "zvend_dbcd1",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AABC68AB52CCA7C025B6388A50F4CFEC383883FE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Vendor Credit Note Print",
+        "subtitle": "Vendor 122"
+      }
+    }
+  ]
+}

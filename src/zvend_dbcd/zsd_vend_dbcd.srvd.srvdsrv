@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Vend 122'
+@ObjectModel.leadingEntity: { name: 'ZC_VEND_DBCD_HEAD' }
+define service ZSD_VEND_DBCD {
+  expose zc_vend_dbcd_head;
+  expose zc_vend_dbcd_ITEM;
+}

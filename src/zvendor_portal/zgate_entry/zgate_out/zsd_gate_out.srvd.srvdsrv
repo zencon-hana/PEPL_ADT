@@ -1,0 +1,6 @@
+@EndUserText.label: 'Serv Def - VP - Gate OUT'
+@ObjectModel: { leadingEntity: {    name: 'ZC_GATE_OUT'    }   }
+define service ZSD_GATE_OUT {
+  expose ZC_GATE_OUT;
+  expose ZI_BDOC_F4;
+}

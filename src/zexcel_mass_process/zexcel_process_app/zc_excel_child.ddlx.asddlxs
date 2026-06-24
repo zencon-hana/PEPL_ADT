@@ -1,0 +1,23 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Message',
+    typeNamePlural: 'Messages'
+  }
+}
+
+@UI.lineItem: [{criticality: 'MessageCriticality'}]
+annotate view ZC_EXCEL_CHILD with
+{
+  @UI: { lineItem: [{ position: 10, hidden : true }], identification: [{ position: 10 , hidden : true}] }
+  ChildId;
+  @EndUserText.label: 'Identification'
+  @UI: { lineItem: [{ position: 20,criticality: 'MessageCriticality' ,criticalityRepresentation: #WITHOUT_ICON }], identification: [{ position: 20 }] }
+  RowNo;
+  @EndUserText.label: 'Message'
+  @UI: { lineItem: [{ position: 30 ,criticality: 'MessageCriticality',criticalityRepresentation: #WITHOUT_ICON}], identification: [{ position: 30 }] }
+  Message;
+  @UI.lineItem: [{ cssDefault.width: '0px' }]
+  MessageCriticality;
+  
+}

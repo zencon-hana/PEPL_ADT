@@ -1,0 +1,95 @@
+managed implementation in class zcl_bp_c_pp_sub_con_po unique;
+strict ( 2 );
+
+define behavior for ZC_PP_SUB_CON_PO //alias <alias_name>
+//persistent table <???>
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create;
+  update;
+  //  delete;
+
+  //  action ( precheck ) CreateDocs parameter zrk_a_sub_con_po result [1] $self { default function GetDefaultsForMaterialComp; }
+
+  field ( readonly ) PurchaseOrder, Supplier, SupplierName, CreationDate;
+  //  field ( readonly ) PurchaseOrder, PurchaseOrderItem, Material, BillOfMaterialComponent, MaterialCurrentStock, PurchaseOrderQuantityUnit,
+  //  Plant,
+  //  StorageLocation,
+  //  Supplier,
+  //  SupplierName;
+
+  //  field ( readonly ) PurchaseOrder, PurchaseOrderItem, Material,
+  //  Plant,
+  //  StorageLocation,
+  //  MaterialGroup,
+  //  MaterialType,
+  //  PurchaseOrderItemCategory,
+  //  TaxCode,
+  //  PurchaseOrderQuantityUnit,
+  //  OrderQuantity,
+  //  MaterialCurrentStock,
+  //  DocumentCurrency,
+  //  NetAmount,
+  //  GrossAmount,
+  //  Supplier,
+  //  cgst_rate,
+  //  cgst_value,
+  //  sgst_rate,
+  //  sgst_value,
+  //  igst_rate,
+  //  igst_value;
+  association _MaterialComponents { create; }
+  association _MatDoc { }
+}
+
+define behavior for zi_pp_sub_con_mat_comp //alias <alias_name>
+//persistent table <???>
+with unmanaged save
+lock dependent by _Core
+authorization dependent by _Core
+//etag master <field_name>
+{
+  update;
+  //  delete;
+  field ( readonly ) PurchaseOrder,
+//  PurchaseOrderItem,
+//  Material, MaterialDescription,
+  BillOfMaterialComponent, MatCompDescription,
+  MaterialCurrentStock, PurchaseOrderQuantityUnit,
+  plant,
+  storagelocation,
+  Supplier,
+  SupplierName,
+  YearnMatDoc,
+  vmenge,
+  vcstock,
+  diff;
+//  field ( readonly : update ) Charg;
+  action ( precheck ) CreateDocs parameter zrk_a_sub_con_po result [1] $self { default function GetDefaultsForMaterialComp; }
+
+  association _Core;
+
+}
+
+define behavior for ZI_PP_SUB_CON_MATDOC
+with unmanaged save
+lock dependent by _Core
+authorization dependent by _Core
+{
+  field ( readonly ) MaterialDocumentYear,
+  MaterialDocument,
+//  MaterialDocumentItem,
+  GoodsMovementType,
+  BOMComponent,
+  QuantityInBaseUnit,
+  MaterialBaseUnit,
+  PurchaseOrder;
+//  PurchaseOrderItem,
+//  Material;
+
+  association _Core;
+
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Bajaj Debit Note Upload File",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bajaj Debit Note Upload File"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprbadnt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_3932D058C5E49F7B04D54FA99FEAE323A5F37BA2_TM",
+    "semanticObject": "CPR",
+    "action": "BADN",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_3932D058C5E49F7B04D54FA99FEAE323A5F37BA2_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bajaj Debit Note Upload File"
+      }
+    }
+  ]
+}

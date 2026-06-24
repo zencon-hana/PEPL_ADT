@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_Z1TAX_CODE1'
+@MappingRole: true
+define role ZR_Z1TAX_CODE1 {
+  grant select on ZR_Z1TAX_CODE1
+  where TRUE;
+}

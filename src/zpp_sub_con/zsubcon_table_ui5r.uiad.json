@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Maintain Rejection Storage location"
+  },
+  "ui5AppDetails": {
+    "appId": "zsubcontable"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_20739FC624E8E35A9EAFCDFC86BBB14A4E9F63D5_TM",
+    "semanticObject": "zsubcon_table",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_20739FC624E8E35A9EAFCDFC86BBB14A4E9F63D5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Maintain Rejection Storage location"
+      }
+    }
+  ]
+}

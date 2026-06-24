@@ -1,0 +1,39 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{ typeName: 'Material documents',
+                 typeNamePlural: 'Material documents',
+                 title: { type: #STANDARD, value: 'BOMComponent' } }
+@UI.presentationVariant: [{ sortOrder: [{ by: 'MaterialDocument', direction: #DESC }] }]
+annotate entity ZI_PP_SUB_CON_MATDOC_P with
+{
+  @UI.facet: [{ id: 'idMaterialDocs',
+                purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE,
+                label: 'Material documents',
+                position: 10  }]
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }],
+         identification: [{ position: 10, label: 'Material document' }],
+         selectionField: [{ position: 10 }] }
+  MaterialDocument;
+//  @UI: { lineItem: [{ position: 20, importance: #HIGH }],
+//         identification: [{ position: 20, label: 'Material doc. item' }] }
+//  MaterialDocumentItem;
+  @UI: { lineItem: [{ position: 30, importance: #HIGH }],
+         identification: [{ position: 30, label: 'Material doc. year' }] }
+  MaterialDocumentYear;
+  @UI: { lineItem: [{ position: 40, importance: #HIGH }],
+         identification: [{ position: 40, label: 'Movement type' }] }
+  GoodsMovementType;
+  @UI: { lineItem: [{ position: 50, importance: #HIGH }],
+         identification: [{ position: 50, label: 'Material' }] }
+  BOMComponent;
+  @UI: { lineItem: [{ position: 60, importance: #HIGH }],
+         identification: [{ position: 60, label: 'Quantity' }] }
+  QuantityInBaseUnit;
+//  @UI: { lineItem: [{ position: 61, importance: #HIGH }],
+//         identification: [{ position: 61, label: 'Billing document' }] }
+//  BillingDocument;
+//  @UI: { lineItem: [{ position: 62, importance: #HIGH }],
+//         identification: [{ position: 62, label: 'Billing document item' }] }
+//  BillingDocumentItem;
+}

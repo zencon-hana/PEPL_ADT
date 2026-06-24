@@ -1,0 +1,27 @@
+unmanaged implementation in class zbp_i_pord_cret unique;
+strict ( 2 );
+
+define behavior for ZI_PORD_CRET //alias <alias_name>
+
+lock master
+authorization master ( instance )
+//etag master Matnr
+{
+  //create ( authorization : global );
+  update ( features : instance );
+  //delete;
+  field ( readonly : update ) Sap_Uuid, Matnr, Maktx, Werks, Pname, Autyp,
+  Aucat, Meins, Prdor, Strlc, Bomno, Altbm, Bmusg,
+  Ernam, criticality, xicon, Message, action, Plnor, Mlver, mlcriticality;
+
+  field ( features : instance ) Costc, Refor, Menge, Prver;
+
+  static save ( finalize )action ( authorization : global, precheck ) getprddata
+    parameter za_pord_cret;
+
+  static save ( finalize )action ( authorization : global, precheck ) getplndata
+    deep parameter za_pord_pln_ord;
+
+  action ( features : instance, precheck ) crtprdord result [1] $self;
+
+}

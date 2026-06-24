@@ -1,0 +1,16 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZI_GATE_RCOD_F4
+    with 
+{
+    @UI.hidden: true
+    @EndUserText: { label: 'Domain Name' }
+    Name;
+    @UI.hidden: true
+    @EndUserText: { label: 'Value Position' }
+    ValuePosition;
+    @EndUserText: { label: 'Reason Code' }
+    ReasonCode;
+    @EndUserText: { label: 'Description' }
+    Description;  
+    
+}

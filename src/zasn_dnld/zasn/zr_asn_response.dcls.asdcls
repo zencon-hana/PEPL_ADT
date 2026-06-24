@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_ASN_RESPONSE'
+@MappingRole: true
+define role ZR_ASN_RESPONSE {
+  grant select on ZR_ASN_RESPONSE
+  where TRUE;
+}

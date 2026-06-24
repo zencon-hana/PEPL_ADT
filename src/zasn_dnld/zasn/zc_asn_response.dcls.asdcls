@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_ASN_RESPONSE'
+@MappingRole: true
+define role ZC_ASN_RESPONSE {
+  grant select on ZC_ASN_RESPONSE
+  where INHERITING CONDITIONS FROM ENTITY ZR_ASN_RESPONSE REPLACING { ROOT WITH _BaseEntity };
+}

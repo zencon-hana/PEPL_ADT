@@ -1,0 +1,25 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_PP_SUB_CON_PO_P //alias <alias_name>
+{
+  use update;
+//  use action CreateDocs;
+  use association _MaterialComponents; //{ create }
+  use association _MatDoc; //{ create }
+}
+
+define behavior for zi_pp_sub_con_mat_comp_p //alias <alias_name>
+{
+  use update;
+
+  use action CreateDocs;
+
+  use association _Core;
+}
+
+define behavior for ZI_PP_SUB_CON_MATDOC_P
+{
+
+  use association _Core;
+}

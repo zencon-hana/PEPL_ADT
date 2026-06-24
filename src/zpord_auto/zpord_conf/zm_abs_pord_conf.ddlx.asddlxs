@@ -1,0 +1,9 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_PORD_CONF
+    with 
+{
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_ORD_F4', element: 'ProductionOrder' },
+                                            useForValidation: true } ] }
+    @EndUserText: { label: 'Enter Production Order', quickInfo: 'Enter Production Order No' }
+    prodorder;
+}

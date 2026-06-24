@@ -1,0 +1,64 @@
+managed implementation in class ZBP_R_MATDOC_RET_NRET unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_MATDOC_RET_NRET alias ZrMatdocRetNret
+persistent table ZMATDOC_RET_NRET
+extensible
+draft table ZMTDC_RET_NRET_D
+etag master LocalLastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Matdoc,
+   Mjahr;
+
+  field ( readonly )
+   UUID,
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt;
+
+  field ( numbering : managed )
+   UUID;
+
+  field ( readonly : update )
+   Matdoc,
+   Mjahr;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZMATDOC_RET_NRET corresponding extensible
+  {
+    UUID = UUID;
+    Matdoc = MATDOC;
+    Mjahr = MJAHR;
+    Mtype = MTYPE;
+    RefMatdoc = REF_MATDOC;
+    Employee = EMPLOYEE;
+    Lifnr = LIFNR;
+    Werks = WERKS;
+    Lgort = LGORT;
+    Kostl = KOSTL;
+    Vehno = VEHNO;
+    Remrk = REMRK;
+    Amount = AMOUNT;
+    Currency = CURRENCY;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

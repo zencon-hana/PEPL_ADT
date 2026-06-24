@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "TCS Report"
+  },
+  "ui5AppDetails": {
+    "appId": "ztcsrep"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F7BB7790AEF124B5F72369CEDDA43B90CC4E7053_TM",
+    "semanticObject": "ztcs_rep",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F7BB7790AEF124B5F72369CEDDA43B90CC4E7053_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "TCS Report"
+      }
+    }
+  ]
+}

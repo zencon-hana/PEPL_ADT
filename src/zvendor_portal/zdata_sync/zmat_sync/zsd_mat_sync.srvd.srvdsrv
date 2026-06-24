@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serv Def - VP - Mat Sync'
+@ObjectModel: { leadingEntity: {    name: 'ZC_MAT_SYNC'     }}
+define service ZSD_MAT_SYNC {
+  expose ZC_MAT_SYNC;
+}

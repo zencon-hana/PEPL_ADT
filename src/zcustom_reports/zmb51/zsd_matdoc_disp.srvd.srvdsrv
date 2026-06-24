@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for MB51 Report'
+@ObjectModel: {leadingEntity.name: 'ZC_MATDOC_DISP'}
+define service ZSD_MATDOC_DISP {
+  expose ZC_MATDOC_DISP;
+}

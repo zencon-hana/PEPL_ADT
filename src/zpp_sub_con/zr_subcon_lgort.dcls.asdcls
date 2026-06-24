@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_SUBCON_LGORT'
+@MappingRole: true
+define role ZR_SUBCON_LGORT {
+  grant select on ZR_SUBCON_LGORT
+  where TRUE;
+}

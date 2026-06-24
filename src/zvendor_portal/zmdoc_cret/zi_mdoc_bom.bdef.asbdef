@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_mdoc_bom unique;
+strict ( 2 );
+
+define behavior for ZI_MDOC_BOM //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) SapUuid, Material, FgUuid, Fgmaterial;
+
+  action recalculateBom parameter za_mdoc_rbom;
+}

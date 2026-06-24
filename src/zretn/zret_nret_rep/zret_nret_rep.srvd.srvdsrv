@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZRET_NRET_REPORT'
+define service ZRET_NRET_REP {
+  expose ZRET_NRET_REP;
+}

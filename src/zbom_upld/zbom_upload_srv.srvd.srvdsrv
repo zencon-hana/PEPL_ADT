@@ -1,0 +1,4 @@
+@EndUserText.label: 'BOM Upload Service Definition'
+define service ZBOM_UPLOAD_SRV {
+  expose ZC_BOM_UPLOAD_ITEM as BomUploadItem;
+}

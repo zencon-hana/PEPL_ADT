@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZVPR_C_AMND'
+define service ZVPR_C_AMND {
+  expose ZVPR_C_AMND as VPR_AMND;
+}

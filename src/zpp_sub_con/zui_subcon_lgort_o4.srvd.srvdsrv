@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_SUBCON_LGORT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_SUBCON_LGORT'
+  }
+}
+define service ZUI_SUBCON_LGORT_O4 provider contracts odata_v4_ui {
+  expose ZC_SUBCON_LGORT;
+}

@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+annotate entity ZTCS_REP with
+{
+  @UI.lineItem: [{ position: 10 , label: 'Accouning Site Code' }]
+  AccSiteCode;
+  @UI.lineItem: [{ position: 20 , label: 'Accounting Site Description' }]
+  AccSiteDesc;
+  @UI.lineItem: [{ position: 30 , label: 'Party Code' }]
+  @UI.selectionField: [{ position: 30 }]
+  PartyCode;
+  @UI.lineItem: [{ position: 40 , label: 'Party Description' }]
+  PartyDesc;
+  @UI.lineItem: [{ position: 50 , label: 'Deductee' }]
+  deducteeCat;
+  @UI.lineItem: [{ position: 60 , label: 'TCS Tax Code' }]
+  TCSTaxCode;
+  @UI.lineItem: [{ position: 70 , label: 'TCS Tax Percentage' }]
+  TCSTaxPer;
+  @UI.lineItem: [{ position: 80 , label: 'Voucher Type' }]
+  VoucherType;
+  @UI.lineItem: [{ position: 90 , label: 'Voucher Number' }]
+  @UI.selectionField: [{ position: 10 }]
+  VoucherNumber;
+  @UI.lineItem: [{ position: 100 , label: 'Voucher Date' }]
+  @UI.selectionField: [{ position: 20 }]
+  VoucherDate;
+  @UI.lineItem: [{ position: 110 , label: 'Ledger Accounting Code' }]
+  LedgerAccCode;
+  @UI.lineItem: [{ position: 120 , label: 'Ledger Accounting Description' }]
+  LedgerAccDesc;
+  @UI.lineItem: [{ position: 130 , label: 'Transacion Amount' }]
+  TransAmt;
+  @UI.lineItem: [{ position: 140 , label: 'Gross Amount' }]
+  GrossAmt;
+  @UI.lineItem: [{ position: 150 , label: 'TCS Amountt' }]
+  TCSAmt;
+  @UI.lineItem: [{ position: 160 , label: 'Narration' }]
+  Narration;
+
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Po Amendement'
+@ObjectModel.leadingEntity.name: 'ZC_PO_AMDEMENT'
+define service ZSD_PO_AMDEMENT {
+  expose ZC_PO_AMDEMENT;
+  expose ZC_PO_AMDEMENT_ITEM;
+}

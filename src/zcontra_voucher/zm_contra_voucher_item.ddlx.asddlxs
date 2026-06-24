@@ -1,0 +1,62 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_CONTRA_VOUCHER_ITEM
+    with 
+{
+   @UI.lineItem: [{ position: 10, label: 'Accounting Document' }]
+@UI.identification: [{ position: 10, label: 'Accounting Document' }]
+ AccountingDocument;
+
+@UI.lineItem: [{ position: 20, label: 'Company Code' }]
+@UI.identification: [{ position: 20, label: 'Company Code' }]
+ CompanyCode;
+
+@UI.lineItem: [{ position: 30, label: 'Fiscal Year' }]
+@UI.identification: [{ position: 30, label: 'Fiscal Year' }]
+ FiscalYear;
+
+@UI.lineItem: [{ position: 40, label: 'Ledger' }]
+@UI.identification: [{ position: 40, label: 'Ledger' }]
+ Ledger;
+
+@UI.lineItem: [{ position: 50, label: 'Ledger GL Line Item' }]
+@UI.identification: [{ position: 50, label: 'Ledger GL Line Item' }]
+ LedgerGLLineItem;
+
+@UI.lineItem: [{ position: 60, label: 'House Bank' }]
+@UI.identification: [{ position: 60, label: 'House Bank' }]
+HouseBank;
+
+@UI.lineItem: [{ position: 70, label: 'House Bank Account' }]
+@UI.identification: [{ position: 70, label: 'House Bank Account' }]
+HouseBankAccount;
+
+@UI.lineItem: [{ position: 80, label: 'GL Account ' }]
+@UI.identification: [{ position: 80, label: 'GL Account' }]
+ledgr;
+
+@UI.lineItem: [{ position: 90, label: 'GL Account Description' }]
+@UI.identification: [{ position: 90, label: 'GL Account Description' }]
+ledgedes;
+
+@UI.lineItem: [{ position: 100, label: 'Reference Document' }]
+@UI.identification: [{ position: 100, label: 'Reference Document' }]
+refdoc;
+
+@UI.lineItem: [{ position: 110, label: 'Company Code Currency' }]
+@UI.identification: [{ position: 110, label: 'Company Code Currency' }]
+CompanyCodeCurrency;
+
+@UI.lineItem: [{ position: 120, label: 'Debit Amount' }]
+@UI.identification: [{ position: 120, label: 'Debit Amount' }]
+amount;
+
+@UI.lineItem: [{ position: 130, label: 'Credit Amount' }]
+@UI.identification: [{ position: 130, label: 'Credit Amount' }]
+credit;
+
+
+@UI.lineItem: [{ position: 140, label: 'Account Number' }]
+@UI.identification: [{ position: 140, label: 'Account Number' }]
+accountno;
+    
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Serv Def - VP - Gate MAN'
+@ObjectModel.leadingEntity.name: 'ZC_MAN_GATE'
+define service ZSD_MAN_GATE {
+  expose ZC_MAN_GATE;
+  expose ZC_MAN_GATE_ITEM;
+}

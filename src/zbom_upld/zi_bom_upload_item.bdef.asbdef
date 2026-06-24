@@ -1,0 +1,74 @@
+managed implementation in class zbp_i_bom_upload_item unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_BOM_UPLOAD_ITEM alias BomUploadItem
+persistent table zbom_upload_item
+draft table zbom_upl_item_d
+lock master total etag LastChangedAt
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+
+  create;
+  update;
+  delete;
+
+   field ( readonly )
+
+    UploadStatus, MsgText,StatusCriticality,
+    CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+
+  field ( numbering : managed, readonly )
+    UploadUUID;
+
+  action ( features : instance ) ExecuteUpload result [1] $self;
+  action ( features : instance ) ResetStatus  result [1] $self;
+
+
+  determination SetDefaults on modify { create; }
+
+
+  validation ValidateMandatory   on save { create; update; }
+  validation ValidateDates       on save { create; update; }
+  validation ValidateQuantities  on save { create; update; }
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation ValidateMandatory;
+    validation ValidateDates;
+    validation ValidateQuantities;
+  }
+
+  mapping for zbom_upload_item corresponding
+  {
+    UploadUUID          = upload_uuid;
+    ItemSeq             = item_seq;
+    Material            = material;
+    Plant               = plant;
+    BomUsage            = bom_usage;
+    AltBom              = alt_bom;
+    BaseQty             = base_qty;
+    BaseUom             = base_uom;
+    ValidFrom           = valid_from;
+    ValidTo             = valid_to;
+    ItemNo              = item_no;
+    ItemCategory        = item_category;
+    Component           = component;
+    CompQty             = comp_qty;
+    CompUom             = comp_uom;
+    SortString          = sort_string;
+    ItemText            = item_text;
+    UploadStatus        = upload_status;
+    MsgText             = msg_text;
+    CreatedBy           = created_by;
+    CreatedAt           = created_at;
+    LastChangedBy       = last_changed_by;
+    LastChangedAt       = last_changed_at;
+    LocalLastChangedAt  = local_last_changed_at;
+  }
+}

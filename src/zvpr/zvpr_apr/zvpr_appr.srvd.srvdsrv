@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZZ1_C_VPR_APPROVE'
+define service ZVPR_APPR {
+  expose ZZ1_C_VPR_APPROVE;
+}

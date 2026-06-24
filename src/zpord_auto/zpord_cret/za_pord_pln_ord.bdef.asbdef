@@ -1,0 +1,8 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for ZA_PORD_PLN_ORD alias root_enty with control
+{
+    field ( mandatory : execute ) plnord;
+}

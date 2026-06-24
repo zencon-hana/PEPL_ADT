@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definaion for ZZ1_C_AMND_REPT'
+define service ZAMND_REPT {
+  expose ZZ1_C_AMND_REPT as amnd_rept;
+}

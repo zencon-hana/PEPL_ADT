@@ -1,0 +1,96 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZMM_MATERIALDOCUMENTITEM_C with
+{
+  @UI.facet: [{
+      id: 'Header',
+      purpose: #STANDARD,
+      position:10 ,
+      label: 'Post GR & Credit Note',
+      type: #IDENTIFICATION_REFERENCE
+  }]
+  @UI.lineItem: [{  position: 10,importance: #HIGH },
+  { dataAction: 'PostCR',label: 'Post Credit Note',position: 10,type: #FOR_ACTION },
+  { dataAction: 'ReturnDelivery',label: 'Return Delivery',position: 20,type: #FOR_ACTION },
+  { dataAction: 'PostEwayBill',label: 'Post EWay Bill',position: 30,type: #FOR_ACTION }
+//  ,{ type: #WITH_INTENT_BASED_NAVIGATION,semanticObject: 'Material',semanticObjectAction: 'postGoodsMovementInWebGUI',value: 'MaterialDocument', requiresContext: true }
+   ]
+  @UI.selectionField: [{  position: 10 }]
+  @UI.identification: [{  position: 10 }]
+  MaterialDocument;
+  @UI.lineItem: [{  position: 20 ,importance: #HIGH}]
+  @UI.identification: [{  position: 20 }]
+  @UI.selectionField: [{  position: 20 }]
+
+  MaterialDocumentYear;
+  @UI.identification: [{  position: 30 }]
+  @UI.lineItem: [{  position: 30,importance: #HIGH }]
+  @UI.selectionField: [{  position: 30 }]
+  MaterialDocumentItem;
+  @UI.lineItem: [{  position: 40,importance: #HIGH }]
+  @UI.identification: [{  position: 40 }]
+  Material;
+  @UI.lineItem: [{  position: 50,importance: #HIGH }]
+  @UI.identification: [{  position: 50 }]
+  Supplier;
+  @UI.lineItem: [{  position: 91,importance: #HIGH }
+//                 ,{ type: #WITH_INTENT_BASED_NAVIGATION,semanticObject: 'SupplierInvoice',semanticObjectAction: 'displayAdvanced',value: 'Invoice', requiresContext: true }
+                 ]
+  @UI.identification: [{  position: 91 }]
+  @EndUserText.label: 'Supplier Invoice'
+  Invoice;
+  @UI.lineItem: [{  position: 92 ,importance: #HIGH}]
+  @UI.identification: [{  position: 92 }]
+  @EndUserText.label: 'Supplier Invoice Year'
+  InvoiceYear;
+  @UI.lineItem: [{  position: 93,importance: #HIGH }]
+  @UI.identification: [{  position: 93 }]
+  @EndUserText.label: 'Supplier Invoice Item'
+  InvoiceItem;
+  @UI.lineItem: [{  position: 100,importance: #HIGH }
+                // ,{ type: #WITH_INTENT_BASED_NAVIGATION,semanticObject: 'SupplierInvoice',semanticObjectAction: 'displayAdvanced',value: 'SupplierInvoice', requiresContext: true }
+                 ]
+  @UI.identification: [{  position: 100 }]
+  @EndUserText.label: 'Credit Note Number'
+  SupplierInvoice;
+  @UI.lineItem: [{  position: 105,importance: #HIGH }]
+  @UI.identification: [{  position: 105 }]
+  @EndUserText.label: 'Credit Note Year'
+  FiscalYear;
+  @UI.lineItem: [{  position: 120,importance: #HIGH }]
+  @UI.identification: [{  position: 120 }]
+  @EndUserText.label: 'Credit Note Quantity'
+  QuantityInPurchaseOrderUnit;
+  @UI.lineItem: [{  position: 130,importance: #HIGH }
+//                 ,{ type: #WITH_INTENT_BASED_NAVIGATION,semanticObject: 'Material',semanticObjectAction: 'postGoodsMovementInWebGUI',value: 'RDMaterialDocument', requiresContext: true }
+                 ]
+  @UI.identification: [{  position: 130 }]
+  @EndUserText.label: 'Return Del. Document'
+  RDMaterialDocument;
+  @UI.lineItem: [{  position: 140,importance: #HIGH }]
+  @UI.identification: [{  position: 140 }]
+  @EndUserText.label: 'Return Del. Year'
+  RDMaterialDocumentYear;
+  @UI.lineItem: [{  position: 150,importance: #HIGH }]
+  @UI.identification: [{  position: 150 }]
+  YY1_vehno_MMI;
+
+  @UI.identification: [{  position: 160 }]
+  @UI.lineItem: [{  position: 160,importance: #HIGH }]
+  @EndUserText.label: 'Return Del. Quantity'
+  RDQuantityInEntryUnit;
+  @UI.lineItem: [{  position: 170,importance: #HIGH }]
+  @EndUserText.label: 'Stock'
+  MatlWrhsStkQtyInMatlBaseUnit;
+  @UI.lineItem: [{  position: 180,importance: #HIGH }]
+  @EndUserText.label: 'Balance Quantity'
+  MaterialDocBalQuant;
+  @UI.lineItem: [{  position: 190,importance: #HIGH }]
+  EwayBillNo;
+  @UI.lineItem: [{  position: 200,importance: #HIGH }]
+  EWayBillgenDat;
+  @UI.lineItem: [{  position: 210,importance: #HIGH,label: 'CN Purchase Order' }
+//                 ,{ type: #WITH_INTENT_BASED_NAVIGATION,semanticObject: 'PurchaseOrder',semanticObjectAction: 'display',value: 'RDPurchaseOrder', requiresContext: true }
+                 ]
+  @Consumption.semanticObject: 'PurchaseOrder'
+  RDPurchaseOrder;
+}

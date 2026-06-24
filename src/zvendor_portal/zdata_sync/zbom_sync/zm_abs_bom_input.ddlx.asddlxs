@@ -1,0 +1,14 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_BOM_INPUT with
+{
+  @EndUserText.label: 'Material'
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_FGMAT_F4', element: 'Product' },
+                                        additionalBinding: [{ element: 'Plant', localElement: 'fgplant' }],
+                                        useForValidation: true }]
+  @Consumption.filter.multipleSelections: true                                    
+  fgmaterial;
+  @EndUserText.label: 'Plant'
+  fgplant;
+  @EndUserText.label: 'Select All Materials'
+  chbox;
+}

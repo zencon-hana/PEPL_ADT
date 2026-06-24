@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Customer Master Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zcustmast"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E1EFFCD0DA3A79DEA1B49DD2B8E04C8319D607F0_TM",
+    "semanticObject": "zcust_mast",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E1EFFCD0DA3A79DEA1B49DD2B8E04C8319D607F0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Customer Master Report"
+      }
+    }
+  ]
+}

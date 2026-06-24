@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service def. of ZC_PP_SUB_CON_PO_P'
+define service ZSERVDEF_C_PP_SUB_CON_PO_P {
+  expose ZC_PP_SUB_CON_PO_P;
+  expose zi_pp_sub_con_mat_comp_p;
+  expose ZI_PP_SUB_CON_MATDOC_P;
+}

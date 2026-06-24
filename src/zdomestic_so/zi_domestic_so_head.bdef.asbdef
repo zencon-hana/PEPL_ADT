@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_domestic_so_head unique;
+strict ( 2 );
+
+define behavior for ZI_DOMESTIC_SO_HEAD //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) SalesOrder;
+    action zip result [1..*] zst_domestic_so;
+  action priview result [1] zst_domestic_so;
+}

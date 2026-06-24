@@ -1,0 +1,71 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZBILLINGDOCUMENT_TRIP_P with
+{
+  @UI.facet: [{
+    id: 'Header',
+    purpose: #STANDARD,
+    position:10 ,
+    label: 'Vehicle Trip Details',
+    type:#IDENTIFICATION_REFERENCE
+  }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+//  @UI.lineItem: [{  position: 10,importance: #HIGH,criticality: 'Criticality' }]
+  Tknum;
+  @UI.lineItem: [{  position: 20 ,importance: #HIGH},{ type:#FOR_ACTION,dataAction: 'GenerateTrip',label:'Generate Trip' ,invocationGrouping: #CHANGE_SET}]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 20 }]
+  BillingDocument;
+  @UI.lineItem: [{  position: 31 }]
+  @UI.identification: [{ position: 30 }]
+  BillingDocumentType;
+  @UI.lineItem: [{  position: 40 ,importance: #HIGH}]
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  BillingDocumentDate;
+  @UI.lineItem: [{  position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  DocumentReferenceID;
+  @UI.lineItem: [{  position: 60 ,importance: #HIGH}]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 60 }]
+  SoldToParty;
+  @UI.lineItem: [{  position: 65,importance: #HIGH }]
+  @UI.identification: [{ position: 65 }]
+  @EndUserText.label: 'Customer Name'
+  SoldToPartyName;
+  @UI.lineItem: [{  position: 67,importance: #HIGH }]
+  @UI.identification: [{ position: 67 }]
+  @EndUserText.label: 'Delivery'
+  DeliveryDocument;
+  @UI.lineItem: [{  position: 70,importance: #HIGH }]
+  @EndUserText.label: 'Acknowledgement Number'
+  @UI.fieldGroup: [{ qualifier: 'MassEdit' }]
+  @UI.identification: [{ position: 70 }]
+  Acknumber;
+  @UI.lineItem: [{  position:80,importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'MassEdit' }]
+  @UI.identification: [{ position: 80 }]
+  vehno;
+  @UI.lineItem: [{  position: 90,importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'MassEdit' }]
+  @UI.identification: [{ position: 90 }]
+  dname;
+  @UI.lineItem: [{  position: 100,importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'MassEdit' }]
+  @UI.identification: [{ position: 100 }]
+  tnam;
+  //@UI.lineItem: [{  position: 110,importance: #HIGH }]
+  //@UI.identification: [{ position: 110 }]
+  //Kunnr;
+  //@UI.lineItem: [{  position: 120,importance: #HIGH }]
+  //@UI.identification: [{ position: 120 }]
+  //Cname;
+  //@UI.lineItem: [{  position: 130,importance: #HIGH }]
+  //@UI.identification: [{ position: 130 }]
+  //Unlod;
+  @UI.lineItem: [{  position: 140,importance: #HIGH }]
+  @UI.identification: [{ position: 140 }]
+  Lrnum;
+
+}

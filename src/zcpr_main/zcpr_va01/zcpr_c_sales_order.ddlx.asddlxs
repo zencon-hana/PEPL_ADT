@@ -1,0 +1,100 @@
+@Metadata.layer: #CORE
+annotate entity zcpr_c_sales_order
+    with 
+{
+    @UI.lineItem:       [ { position: 8 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'ccriticlty' } ]
+  @UI.identification: [ { position: 8 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'ccriticlty' } ]
+  Status;
+  @UI.lineItem:       [ { position: 10 , label: 'POAM ID' } ]
+  amdid;
+  
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_i_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'POAM NO'
+  @Consumption.filter.selectionType: #SINGLE
+  @UI.lineItem:       [ { position: 20 , label: 'POAM No' } ,
+                        {  type  : #FOR_ACTION, dataAction: 'create_so' , label: 'Create SO' }]
+  amdno;
+  
+    @UI.lineItem:       [ { position: 11 , label: 'Sales Document' } ]
+  aubel;
+
+  @UI.lineItem:       [ { position: 12 , label: 'Sales Doc Item' } ]
+  aupos;
+  @UI.lineItem:       [ { position: 40 , label: 'PO Number' } ]
+  bstnk;
+
+  @UI.lineItem:       [ { position: 50 , label: 'PO item' } ]
+  posex;
+
+  @UI.lineItem:       [ { position: 60 , label: 'Cust.material'} ]
+  kdmat;
+
+  @UI.lineItem:       [ { position: 70 , label: 'Short Text'} ]
+  txz01;
+
+  @UI.lineItem:       [ { position: 80 , label: 'Unloading Point' } ]
+  ablad;
+
+  @UI.lineItem:       [ { position: 90 ,label: 'Condition Type' } ]
+  pcond;
+
+  @UI.lineItem:       [ { position: 100 , label: 'Old From' } ]
+  oldfr;
+
+  @UI.lineItem:       [ { position: 110 , label: 'Old Price' } ]
+  oldpr;
+
+  @UI.lineItem:       [ { position: 120 , label: 'New From' } ]
+  newfr;
+
+  @UI.lineItem:       [ { position: 130 , label: 'New Price' } ]
+  newpr;
+
+  @UI.lineItem:       [ { position: 140 , label: 'Currency' } ]
+  waers;
+
+  @UI.lineItem:       [ { position: 150 , label: 'Base Unit' } ]
+  meins;
+
+  @UI.lineItem:       [ { position: 160 , label: 'Sales Org.' } ]
+  vkorg;
+
+  @UI.lineItem:       [ { position: 170 , label: 'Distr. Channel' } ]
+  vtweg;
+
+  @UI.lineItem:       [ { position: 170 , label: 'Division' } ]
+  spart;
+
+  @UI.lineItem:       [ { position: 180 , label: 'Customer' } ]
+  kunnr;
+
+  @UI.lineItem:       [ { position: 190 , label: 'Material' } ]
+  matnr;
+
+  @UI.lineItem:       [ { position: 200 , label: 'Plant' } ]
+  werks;
+
+  @UI.lineItem:       [ { position: 210 , label: 'Stor. Location' } ]
+  lgort;
+
+  @UI.lineItem:       [ { position: 220 , label: 'netpr' } ]
+  netpr;
+
+  @UI.lineItem:       [ { position: 230 , label: 'Kunwe' } ]
+  kunwe;
+
+  @UI.lineItem:       [ { position: 240 , label: 'Sdate' } ]
+  sdate;
+
+  @UI.lineItem:       [ { position: 250  } ]
+  ntrac;
+  
+  @UI.lineItem:       [ { position: 260 , label: 'Xref Quantity' } ]
+  fking;
+  
+  @UI.lineItem:       [ { position: 270 , label: 'Billing Quantity' } ]
+  rfimg;
+    
+}

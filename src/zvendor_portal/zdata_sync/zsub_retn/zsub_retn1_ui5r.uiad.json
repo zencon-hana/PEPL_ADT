@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Stock to Vendor"
+  },
+  "ui5AppDetails": {
+    "appId": "zsubretn1"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_BA77D31B8C72C5A02FE30233E59A67E3C6E79742_TM",
+    "semanticObject": "ZSUB_RETN1",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_BA77D31B8C72C5A02FE30233E59A67E3C6E79742_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Stock to Vendor",
+        "subtitle": "Stock to Vendor Sync"
+      }
+    }
+  ]
+}

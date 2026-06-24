@@ -1,0 +1,13 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_MAN_GATE_ITEM with
+{
+  @EndUserText: { label: 'Purchase Doc No', quickInfo: 'Purchase Doc No' }
+  @UI.lineItem: [{ position : 10 }]
+  purc_doc_no;
+  @EndUserText: { label: 'Item', quickInfo: 'Item' }
+  @UI.lineItem: [{ position : 20 }]
+  purc_doc_it;
+  @EndUserText: { label: 'Supplier', quickInfo: 'Suppler' }
+  @UI.lineItem: [{ position : 30 }]
+  ven_no;
+}

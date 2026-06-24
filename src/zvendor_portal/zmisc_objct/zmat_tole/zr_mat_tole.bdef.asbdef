@@ -1,0 +1,49 @@
+managed implementation in class ZBP_R_MAT_TOLE unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_MAT_TOLE alias ZrMatTole
+persistent table ZMAT_TOLE
+extensible
+draft table ZMAT_TOLE_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Matnr;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Matnr;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZMAT_TOLE corresponding extensible
+  {
+    Matnr = MATNR;
+    MengeKg = MENGE_KG;
+    MengeNos = MENGE_NOS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

@@ -1,0 +1,89 @@
+@Metadata.layer:  #CUSTOMER
+@UI:{headerInfo: { typeName: 'Schd Line Sync',
+                   typeNamePlural: 'Schd Line Sync',
+                   title: { type: #STANDARD, value: 'ebeln' } } }
+annotate entity ZC_SCHL_SYNC
+    with 
+{
+   @UI.facet: [
+    {
+      label: 'Schedule Line Info',
+      id: 'schdlineInfo',
+      type: #COLLECTION,
+      position: 10
+    },
+    {
+      label: 'Document List',
+      id: 'docList',
+      type: #IDENTIFICATION_REFERENCE,
+      purpose: #STANDARD,
+      parentId: 'schdlineInfo',
+      position: 10
+    }
+  ]
+  @UI: { lineItem:       [ { position: 40, importance: #HIGH} ] }
+  @UI: { identification: [{ position: 40, label : 'Order No' }]  }
+  @Consumption.valueHelpDefinition: [{ entity:{ element: 'SchedulingAgreement', name: 'I_SchedgagrmthdrApi01' } }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Order No'
+  ebeln;
+  @UI: { lineItem:       [ { position: 50} ] }
+  @UI: { identification: [{ position: 50, label : 'Item' }]  }
+  @EndUserText.label: 'Item'
+  ebelp;
+  @UI: { lineItem:       [ { position: 60} ] }
+  @UI: { identification: [{ position: 60, label : 'Line No' }]  }
+  @EndUserText.label: 'Line No'
+  etenr;
+  @UI: { lineItem:       [ { position: 70} ] }
+  @UI: { identification: [{ position: 70, label : 'Del Date Cat' }]  }
+  @EndUserText.label: 'Del Date Cat'
+  DelivDateCategory;
+  @UI: { lineItem:       [ { position: 80} ] }
+  @UI: { identification: [{ position: 80, label : 'Del Date' }]  }
+  @EndUserText.label: 'Del Date'
+  ScheduleLineDeliveryDate;
+  @UI: { lineItem:       [ { position: 90} ] }
+  @UI: { identification: [{ position: 90, label : 'Stat Del Date' }]  }
+  @EndUserText.label: 'Stat Del Date'
+  SchedLineStscDeliveryDate;
+  @UI: { lineItem:       [ { position: 100} ] }
+  @UI: { identification: [{ position: 100, label : 'Del Time' }]  }
+  @EndUserText.label: 'Del Time'
+  ScheduleLineDeliveryTime;
+  @UI: { lineItem:       [ { position: 110} ] }
+  @UI: { identification: [{ position: 110, label : 'UoM' }]  }
+  @EndUserText.label: 'UoM'
+  OrderQuantityUnit;
+  @UI: { lineItem:       [ { position: 120} ] }
+  @UI: { identification: [{ position: 120, label : 'Sch Qty' }]  }
+  @EndUserText.label: 'Sch Qty'
+  ScheduleLineOrderQuantity;
+  @UI: { lineItem:       [ { position: 80} ] }
+  @UI: { identification: [{ position: 80, label : 'GR Qty' }]  }
+  @EndUserText.label: 'GR Qty'
+  RoughGoodsReceiptQty;
+  @UI: { lineItem:       [ { position: 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON} ] }
+  @UI: { identification: [{ position: 10, label: 'ID', criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]  }
+  @EndUserText.label: 'ID'
+  xicon;
+  @UI: { lineItem:       [ { position: 20} ] }
+  @UI: { identification: [{ position: 20, label : 'Status' }]  }
+  @EndUserText.label: 'Status'
+  status;
+  @UI: { lineItem:       [ { position: 30} ] }
+  @UI: { identification: [{ position: 30, label : 'Message'}]  }
+  @EndUserText.label: 'Message'
+  message;
+  @UI: { lineItem:       [ { position: 90} ] }
+  @UI: { identification: [{ position: 90, label : 'Criticality' }]  }
+  @EndUserText.label: 'Criticality'
+  @UI.hidden: true
+  criticality;
+  @UI: { lineItem:       [ { position: 100, type: #FOR_ACTION,dataAction: 'post',label:'Sync Data',invocationGrouping: #CHANGE_SET} ] }
+  @UI: { identification: [{ position: 100,label : 'Sync Data', type : #FOR_ACTION, dataAction: 'post', invocationGrouping: #CHANGE_SET }]  }
+  @EndUserText.label: 'Action'
+  @UI.hidden: true
+  action;
+    
+}

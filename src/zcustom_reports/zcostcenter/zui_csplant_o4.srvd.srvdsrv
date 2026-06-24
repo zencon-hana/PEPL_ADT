@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_CSPLANT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CSPLANT'
+  }
+}
+define service ZUI_CSPLANT_O4 provider contracts odata_v4_ui {
+  expose ZC_CSPLANT;
+}

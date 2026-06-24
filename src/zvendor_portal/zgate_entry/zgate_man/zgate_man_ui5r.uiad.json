@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Gate Entry - MAN"
+  },
+  "ui5AppDetails": {
+    "appId": "zgateman"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_73852B1E7A3DCB6DE263860E5A43396C133439CF_TM",
+    "semanticObject": "ZGATE_MAN",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_73852B1E7A3DCB6DE263860E5A43396C133439CF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Gate Entry - MAN",
+        "subtitle": "Gate Entry - MAN"
+      }
+    }
+  ]
+}

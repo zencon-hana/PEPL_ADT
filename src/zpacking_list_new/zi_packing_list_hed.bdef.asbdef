@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_packing_list_hed unique;
+strict ( 2 );
+
+define behavior for ZI_PACKING_LIST_Hed //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  update;
+  //delete;
+  field ( readonly ) DeliveryDocument;
+  action createPackingList result [1] $self  ;
+  action updateHeaderDetails parameter zsupdatehdparameter;
+}

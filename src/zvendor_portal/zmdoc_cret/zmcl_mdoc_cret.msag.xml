@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message class for GR Creation</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Material Document &amp;1-&amp;2 Posted Successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Del Note Qty is greater than Schd Open Qty - Gate Ent  No - &amp;1 - Mat - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Gate Entry &amp;1 is Cancelled</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Goods Receipt &amp;1 is already posted for &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Please select all Items</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Please select at least one Record</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>&amp;1 is already processing &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>For Gate Entry - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>&amp;1 - Gate Entry is of Category B2S2. GR is not Posted for the -  &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Please Check B2S2 Error App for  - &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>BOM is not exploded in &amp;1 - &amp;2. Please re-explode BOM.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Quantity is greater than Schd Open Qty - Gate Ent No - &amp;1 - Mat - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Required BOM Qty - &amp;1 of &amp;2 is not equal to Available BOM Qty - &amp;3 - &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Quantity is greater than Del Note Qty - Gate Ent No - &amp;1 - Mat - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Quantity in Alt Unit cannot be Zero or Blank</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>Allowed Alt UoM Qty of &amp;1 is between &amp;2 - &amp;3.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDOC_CRET</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Tolerance is not maintained for the Material - &amp;1</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

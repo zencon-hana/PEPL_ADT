@@ -1,0 +1,25 @@
+unmanaged implementation in class zbp_i_pord_bom unique;
+strict ( 2 );
+
+
+define behavior for ZI_PORD_BOM //alias <alias_name>
+
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete;
+
+
+  field ( readonly : update ) Sap_Uuid, Matnr, Maktx, Plant, Prver, Fquan, Funit,
+  Compo, Cptxt, Cmpqt, Cmput, Cmclu, Crflg, Upflg, Dlflg, Cmclq, xicon, criticality, Fg_Uuid;
+
+  // static save ( finalize ) action ( authorization : global ) createbom parameter za_pord_bom_add;
+  save ( finalize ) action ( features : instance ) createbom parameter za_pord_bom_add;
+  save ( finalize ) action ( features : instance ) deletebom result [1] $self;
+
+  //  determination set_crt_flg on modify { create; }
+  //  determination set_updt_flg on modify { update; }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZSER_PUR'
+define service ZSER_PUR {
+  expose ZSER_PUR;
+}

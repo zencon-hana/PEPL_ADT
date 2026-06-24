@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def Pck COM'
+define service ZSD_PACKING_LIST_COM {
+  expose ZC_PACKING_LIST_HED;
+}

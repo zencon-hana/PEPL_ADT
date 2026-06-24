@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_z1_r_xref_list2 unique;
+strict ( 2 );
+
+define behavior for ZZ1_R_XREF_LIST
+lock master
+authorization master ( instance )
+etag master ZPRID
+{
+  create;
+  update;
+  delete;
+  action  ( features : instance ) post  result [1] $self ;
+  action  ( features : instance ) postc result [1] $self;
+//  action UpdGlacc parameter zz1_gl_acc_param result [1] $self;
+  field ( readonly ) zprid, belnr, gjahr, buzei, refno,zline;
+}

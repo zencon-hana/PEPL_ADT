@@ -1,0 +1,95 @@
+unmanaged implementation in class zbp_i_man_gate unique;
+strict ( 2 );
+//with draft;
+
+define behavior for ZI_MAN_GATE //alias <alias_name>
+//draft table zdft_man_gate_h
+//late numbering
+lock master // total etag LocalLastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  //internal create;
+  update ( features : instance, precheck );
+  //internal delete;
+
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  field ( readonly ) SapUuid, PurordNo;
+  field ( readonly : update ) CreatedAt, CreatedBy, DirInd, GateNo, VenName, VenNo,
+  action, criticality, message, xicon, LastChangedAt, LastChangedBy,
+  LocalLastChangedAt, VehicleNo, VeninvDt, VeninvNo;
+  association _item { create; }
+
+  static action ( authorization : global, precheck ) getdata deep parameter za_man_gate;
+
+  action ( features : instance, precheck ) crtgateentry result [1] $self;
+
+  mapping for zdt_man_gate_h
+    {
+      SapUuid            = sap_uuid;
+      PurordNo           = purord_no;
+      VenNo              = ven_no;
+      VenName            = ven_name;
+      GateNo             = gate_no;
+      VeninvNo           = veninv_no;
+      VeninvDt           = veninv_dt;
+      DirInd             = dir_ind;
+      VehicleNo          = vehicle_no;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedBy     = last_changed_by;
+    }
+}
+
+define behavior for ZI_MAN_GATE_ITEM //alias <alias_name>
+//draft table zdft_man_gate_i
+//late numbering
+lock dependent by __head
+authorization dependent by __head
+etag master LocalLastChangedAt
+{
+  //internal create;
+  update ( features : instance, precheck );
+  //internal delete;
+  field ( readonly ) SapUuid;
+  field ( readonly ) VendNo, PurordNo, PurordItem, HeadUuid;
+  field ( readonly : update ) CompCode, CreatedAt, CreatedBy, DelNoteUnit, MatText, GateCat,
+  Material, NetAmount, Plant, SchOpenQty, SchOqtyUnit, TotalAmount, StrLoc, VenName;
+
+  side effects { field DelNoteQty affects field TotalAmount; }
+  association __head; //{ with draft; }
+
+  mapping for zdt_man_gate_i
+    {
+      SapUuid            = sap_uuid;
+      VendNo             = vend_no;
+      PurordNo           = purord_no;
+      PurordItem         = purord_item;
+      HeadUuid           = head_uuid;
+      DelNoteQty         = del_note_qty;
+      DelNoteUnit        = del_note_unit;
+      SchOpenQty         = sch_open_qty;
+      SchOqtyUnit        = sch_oqty_unit;
+      NetAmount          = net_amount;
+      TotalAmount        = total_amount;
+      Material           = material;
+      MatText            = mat_text;
+      CompCode           = comp_code;
+      Plant              = plant;
+      StrLoc             = str_loc;
+      VenName            = ven_name;
+      GateCat            = gate_cat;
+      Createdby          = createdby;
+      Createdat          = createdat;
+      Lastchangedat      = lastchangedat;
+      Locallastchangedat = locallastchangedat;
+      Lastchangedby      = lastchangedby;
+    }
+}

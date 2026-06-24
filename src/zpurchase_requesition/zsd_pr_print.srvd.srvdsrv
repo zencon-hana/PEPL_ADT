@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for Purchase Requsition'
+@ObjectModel.leadingEntity.name: 'ZC_PR_HEAD'
+define service ZSD_PR_PRINT {
+  expose ZC_PR_HEAD;
+  expose ZC_PR_ITEM;
+}

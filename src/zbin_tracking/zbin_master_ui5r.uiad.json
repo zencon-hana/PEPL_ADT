@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bin Master"
+  },
+  "ui5AppDetails": {
+    "appId": "zbinmaster"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8BA9B762C8067C4774C049B9F00FBDB029368A42_TM",
+    "semanticObject": "zbin_master",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8BA9B762C8067C4774C049B9F00FBDB029368A42_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bin Master"
+      }
+    }
+  ]
+}

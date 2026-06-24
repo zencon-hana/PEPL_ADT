@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - BOM"
+  },
+  "ui5AppDetails": {
+    "appId": "zbomsync"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_ECC4B7C85CAC9DE6B06D2A8D32C1EA6EC8FEDEF2_TM",
+    "semanticObject": "ZBOM_SYNC",
+    "action": "DISPLAY",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_ECC4B7C85CAC9DE6B06D2A8D32C1EA6EC8FEDEF2_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - BOM"
+      }
+    }
+  ]
+}

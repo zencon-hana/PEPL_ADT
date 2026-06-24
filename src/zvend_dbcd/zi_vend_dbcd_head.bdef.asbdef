@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_vend_dbcd_head unique;
+strict ( 2 );
+
+define behavior for ZI_VEND_DBCD_HEAD //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) SupplierInvoice, FiscalYear,PostingDate,MaterialDocument;
+  action zip result [1..*] zst_vend_db_cd ;
+  action priview result [0..1] zst_vend_db_cd;
+}

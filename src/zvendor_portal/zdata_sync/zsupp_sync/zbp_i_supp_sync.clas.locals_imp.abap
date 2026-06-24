@@ -1,0 +1,150 @@
+CLASS lhc_buffer DEFINITION.
+  PUBLIC SECTION.
+
+    TYPES: ty_buff TYPE zdt_vend_sync.
+
+    TYPES tt_buff TYPE TABLE OF ty_buff WITH DEFAULT KEY.
+
+    CLASS-DATA mt_buff TYPE tt_buff.
+ENDCLASS.
+CLASS lhc_ZI_SUPP_SYNC DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+
+    METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
+      IMPORTING keys REQUEST requested_authorizations FOR zi_supp_sync RESULT result.
+
+    METHODS read FOR READ
+      IMPORTING keys FOR READ zi_supp_sync RESULT result.
+
+    METHODS lock FOR LOCK
+      IMPORTING keys FOR LOCK zi_supp_sync.
+
+    METHODS post FOR MODIFY
+      IMPORTING keys FOR ACTION zi_supp_sync~post RESULT result.
+
+ENDCLASS.
+
+CLASS lhc_ZI_SUPP_SYNC IMPLEMENTATION.
+
+  METHOD get_instance_authorizations.
+  ENDMETHOD.
+
+  METHOD read.
+    DATA(lo_read) = NEW zcl_supp_sync(  ).
+
+    CALL METHOD lo_read->data_read
+      EXPORTING
+        keys     = keys
+      CHANGING
+        result   = result
+        failed   = failed
+        reported = reported.
+  ENDMETHOD.
+
+  METHOD lock.
+  ENDMETHOD.
+
+  METHOD post.
+    DATA : record TYPE STANDARD TABLE OF zdt_vend_sync. "#EC CI_NOWHERE
+
+    DATA(lo_post) = NEW zcl_supp_sync(  ).
+
+    FREE : record.
+
+    IF keys IS NOT INITIAL.
+      CALL METHOD lo_post->data_post
+        EXPORTING
+          keys     = keys
+        IMPORTING
+          record   = record                             "#EC CI_NOWHERE
+        CHANGING
+          result   = result
+          mapped   = mapped
+          failed   = failed
+          reported = reported.
+
+      IF record IS NOT INITIAL.
+        lhc_buffer=>mt_buff = CORRESPONDING #( record ).
+        APPEND VALUE #(
+       %msg = new_message_with_text(
+                severity = if_abap_behv_message=>severity-information  ##NO_TEXT
+                text     = 'Record synced'
+              )
+    ) TO reported-zi_supp_sync.
+      ENDIF.
+    ELSE.
+      APPEND VALUE #(
+             %msg = new_message_with_text(
+                      severity = if_abap_behv_message=>severity-error  ##NO_TEXT
+                      text     = 'No Record has been selected'
+                    )
+          ) TO reported-zi_supp_sync.
+    ENDIF.
+  ENDMETHOD.
+
+ENDCLASS.
+
+CLASS lsc_ZI_SUPP_SYNC DEFINITION INHERITING FROM cl_abap_behavior_saver.
+  PROTECTED SECTION.
+
+    METHODS finalize REDEFINITION.
+
+    METHODS check_before_save REDEFINITION.
+
+    METHODS save REDEFINITION.
+
+    METHODS cleanup REDEFINITION.
+
+    METHODS cleanup_finalize REDEFINITION.
+
+ENDCLASS.
+
+CLASS lsc_ZI_SUPP_SYNC IMPLEMENTATION.
+
+  METHOD finalize.
+  ENDMETHOD.
+
+  METHOD check_before_save.
+  ENDMETHOD.
+
+  METHOD save.
+    DATA : it_tabl TYPE STANDARD TABLE OF zdt_vend_sync,
+           wa_tabl TYPE zdt_vend_sync,
+           exc     TYPE REF TO cx_uuid_error.
+
+    FREE : it_tabl.
+
+    DATA(getvn_uuid) = cl_uuid_factory=>create_system_uuid( ).
+
+    IF lhc_buffer=>mt_buff IS NOT INITIAL.
+      CALL METHOD zcl_clear_table=>clean_supp_sync_dt( ).
+
+      LOOP AT lhc_buffer=>mt_buff INTO DATA(wa_buff).
+        TRY.
+            DATA(uuid_vn)    = getvn_uuid->create_uuid_x16( ).
+          CATCH cx_uuid_error INTO exc .
+            DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( exc )->if_message~get_longtext( ).
+            ##NO_HANDLER
+        ENDTRY.
+        wa_tabl = CORRESPONDING #( wa_buff ).
+        wa_tabl-sap_uuid = uuid_vn.
+
+        APPEND : wa_tabl TO it_tabl.
+        CLEAR : wa_buff, wa_tabl, uuid_vn.
+      ENDLOOP.
+
+      IF it_tabl IS NOT INITIAL.
+        INSERT zdt_vend_sync FROM TABLE @it_tabl.
+      ENDIF.
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD cleanup.
+    FREE : lhc_buffer=>mt_buff.
+  ENDMETHOD.
+
+  METHOD cleanup_finalize.
+    FREE : lhc_buffer=>mt_buff.
+  ENDMETHOD.
+
+ENDCLASS.

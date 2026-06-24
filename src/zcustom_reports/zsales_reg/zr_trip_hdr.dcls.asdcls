@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TRIP_HDR'
+@MappingRole: true
+define role ZR_TRIP_HDR {
+  grant select on ZR_TRIP_HDR
+  where TRUE;
+}

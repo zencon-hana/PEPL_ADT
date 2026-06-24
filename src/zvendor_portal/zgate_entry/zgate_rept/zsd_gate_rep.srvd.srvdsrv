@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Gate Entry Report'
+@ObjectModel: { leadingEntity: {name: 'ZC_GATE_REP'} }
+define service ZSD_GATE_REP {
+  expose ZC_GATE_REP;
+}

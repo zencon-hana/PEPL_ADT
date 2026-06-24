@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+
+define behavior for ZCPR_C_RESULTS alias CprUpdate
+{
+
+  use action PostDocument;
+}

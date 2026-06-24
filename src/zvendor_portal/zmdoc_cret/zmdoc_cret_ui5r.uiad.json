@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Goods Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "zmdoccret"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F69D25BCB6D6703E32EB1943641E5D05A89EB69E_TM",
+    "semanticObject": "ZMDOC_CRET",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F69D25BCB6D6703E32EB1943641E5D05A89EB69E_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Goods Receipt",
+        "subtitle": "With Respect to Gate Entry"
+      }
+    }
+  ]
+}

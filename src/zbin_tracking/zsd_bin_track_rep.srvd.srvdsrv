@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZBIN_TRACK_REP'
+define service ZSD_BIN_TRACK_REP {
+  expose ZBIN_TRACK_REP;
+}

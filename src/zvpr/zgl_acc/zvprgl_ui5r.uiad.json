@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Maintain GL for VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprgl"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_72F6EC16EF443983A318BEE554BA96E0278CD99C_TM",
+    "semanticObject": "zvprgl",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_72F6EC16EF443983A318BEE554BA96E0278CD99C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Maintain GL for VPR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def - VP - Purchase Order Sync'
+define service ZSD_PURC_SYNC {
+  expose ZC_PURC_SYNC;
+}

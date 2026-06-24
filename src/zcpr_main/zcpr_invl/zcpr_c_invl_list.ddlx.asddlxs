@@ -1,0 +1,179 @@
+@Metadata.layer: #CORE
+annotate entity ZCPR_C_INVL_LIST
+    with 
+{
+    @UI.facet: [ { id: 'idIdentification',  type: #IDENTIFICATION_REFERENCE,  label: 'ZC_CPR_ITEM_DB',  position: 10  } ]
+  @UI.lineItem:       [ { position: 2 ,  label: 'Billing Document No.' } ]
+  @UI.identification: [ { position: 2 ,  label: 'Billing Document No.' } ]
+  vbeln;
+
+  @UI.lineItem:       [ { position: 3 ,  label: 'Billing Document Item' } ]
+  @UI.identification: [ { position: 3 ,  label: 'Billing Document Item' } ]
+  posnr;
+
+  @UI.lineItem:       [ { position: 1, label: 'Status', criticalityRepresentation: #ONLY_ICON, criticality: 'postingcriticality' } ]
+  @UI.identification: [ { position: 1, label: 'Status', criticalityRepresentation: #ONLY_ICON, criticality: 'postingcriticality' } ]
+  status;
+  
+  
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_i_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'POAM NO'
+  @Consumption.filter.selectionType: #SINGLE
+  @UI.lineItem:       [ { position: 10 , label: 'POAM No' } ,
+                        {  type  : #FOR_ACTION, dataAction: 'PostDocument' , label: 'Post Document',invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [ { position: 10 , label: 'POAM No' } ]  
+  Amdno;
+
+@UI.selectionField: [{ position: 20 }]
+//  @Consumption.filter.mandatory:  false
+  @EndUserText.label: 'POAM ID'
+  @Consumption.filter.selectionType: #SINGLE
+  @UI.lineItem:       [ { position: 20 , label: 'POAM ID' } ]
+  @UI.identification: [ { position: 20 , label: 'POAM ID' } ]
+  Amdid;
+  
+  @UI.lineItem:       [ { position: 40 , label: 'PO Number' } ]
+  @UI.identification: [ { position: 40 , label: 'PO Number' } ]
+  Bstnk;
+
+  @UI.lineItem:       [ { position: 50 , label: 'PO item' } ]
+  @UI.identification: [ { position: 50 , label: 'PO item' } ]
+  posex;
+
+  @UI.lineItem:       [ { position: 60 , label: 'Cust.material'} ]
+  @UI.identification: [ { position: 60 , label: 'Cust.material' } ]
+  Kdmat;
+
+  @UI.lineItem:       [ { position: 70 , label: 'Short Text'} ]
+  @UI.identification: [ { position: 70 , label: 'Short Text' } ]
+  Txz01;
+
+  @UI.lineItem:       [ { position: 80 , label: 'Unloading Point' } ]
+  @UI.identification: [ { position: 80 , label: 'Unloading Point' } ]
+  Ablad;
+
+  @UI.lineItem:       [ { position: 90 ,label: 'Condition Type' } ]
+  @UI.identification: [ { position: 90 , label: 'Condition Type' } ]
+  Pcond;
+
+  @UI.lineItem:       [ { position: 100 , label: 'Old From' } ]
+  @UI.identification: [ { position: 100 , label: 'Old From' } ]
+  Oldfr;
+
+  @UI.lineItem:       [ { position: 110 , label: 'Old Price' } ]
+  @UI.identification: [ { position: 110 , label: 'Old Price' } ]
+  Oldpr;
+
+  @UI.lineItem:       [ { position: 120 , label: 'New From' } ]
+  @UI.identification: [ { position: 120 , label: 'New From' } ]
+  Newfr;
+
+  @UI.lineItem:       [ { position: 130 , label: 'New Price' } ]
+  @UI.identification: [ { position: 130 , label: 'New Price' } ]
+  Newpr;
+
+  @UI.lineItem:       [ { position: 140 , label: 'Currency' } ]
+  @UI.identification: [ { position: 140 , label: 'Currency' } ]
+  Waers;
+
+  @UI.lineItem:       [ { position: 150 , label: 'Base Unit' } ]
+  @UI.identification: [ { position: 150 , label: 'Base Unit' } ]
+  meins;
+
+  @UI.lineItem:       [ {  position: 220 , label: 'Sales Document'} ]
+  @UI.identification: [ { position: 220 , label: 'Sales Document' } ]
+  Aubel;
+
+  @UI.lineItem:       [ { position: 230 , label: 'Sales Document Item' } ]
+  @UI.identification: [ { position: 230 , label: 'Sales Document Item '} ]
+  Aupos;
+
+  @UI.lineItem:       [ { position: 240 , label: 'Sales Org.' } ]
+  @UI.identification: [ { position: 240 , label: 'Sales Org.' } ]
+  Vkorg;
+
+  @UI.lineItem:       [ { position: 250 , label: 'Distr. Channel' } ]
+  @UI.identification: [ { position: 250 , label: 'Distr. Channel' } ]
+  Vtweg;
+
+  @UI.lineItem:       [ { position: 260 , label: 'Division' } ]
+  @UI.identification: [ { position: 260 , label: 'Division' } ]
+  Spart;
+
+  @UI.lineItem:       [ { position: 270 , label: 'Customer' } ]
+  @UI.identification: [ { position: 270 , label: 'Customer' } ]
+  Kunnr;
+
+  @UI.lineItem:       [ { position: 280 , label: 'Material' } ]
+  @UI.identification: [ { position: 280 , label: 'Material' } ]
+  Matnr;
+
+  @UI.lineItem:       [ { position: 290 , label: 'Plant' } ]
+  @UI.identification: [ { position: 290 , label: 'Plant' } ]
+  Werks;
+
+  @UI.lineItem:       [ { position: 300 , label: 'Stor. Location' } ]
+  @UI.identification: [ { position: 300 , label: 'Stor. Location' } ]
+  Lgort;
+
+
+  @UI.lineItem:       [ { position: 310 , label: 'Billing Date' } ]
+  @UI.identification: [ { position: 310 , label: 'Billing Date' } ]
+  fkdat;
+  
+  @UI.lineItem:       [ { position: 320 , label: 'Reference no.' } ]
+  @UI.identification: [ { position: 320 , label: 'Reference no.' } ]
+  xblnr;
+
+  @UI.lineItem:       [ { position: 330 , label: 'Rate Difference' } ]
+  @UI.identification: [ { position: 330 , label: 'Rate Difference' } ]
+  netpr;
+
+  @UI.lineItem:       [ { position: 340 , label: 'Billing Qty' } ]
+  @UI.identification: [ { position: 340 , label: 'Billing Qty' } ]
+  fkimg;
+  
+  @UI.lineItem:       [ { position: 350 , label: 'Rejected Qty' } ]
+  @UI.identification: [ { position: 350 , label: 'Rejected Qty' } ]
+  rtqty;
+  
+  @UI.lineItem:       [ { position: 360 , label: 'Total Qty' } ]
+  @UI.identification: [ { position: 360 , label: 'Total Qty' } ]
+  tlqty;
+
+  @UI.lineItem:       [ { position: 370 , label: 'Total Amount' } ]
+  @UI.identification: [ { position: 370 , label: 'Total Amount' } ]
+  dmbtr;
+  
+  @UI.lineItem:       [ { position: 380 , label: 'Ship To Party' } ]
+  @UI.identification: [ { position: 380 , label: 'Ship To Party' } ]
+  Kunwe;
+
+  @UI.lineItem:       [ { position: 390 , label: 'End Date' } ]
+  @UI.identification: [ { position: 390 , label: 'End date' } ]
+  Sdate;
+
+  @UI.lineItem:       [ { position: 400 , label: 'GRN NO' } ]
+  @UI.identification: [ { position: 400 , label: 'GRN No' } ]
+  cgrno;
+  
+  @UI.lineItem:       [ { position: 410 , label: 'GRN Date' } ]
+  @UI.identification: [ { position: 410 , label: 'GRN Date' } ]
+  cgrdt;
+  
+  @UI.lineItem:       [ { position: 420 , label: 'Accepted Qty' } ]
+  @UI.identification: [ { position: 420 , label: 'Accepted Qty' } ]
+  Acqty;
+  
+  @UI.lineItem:       [ { position: 430 , label: 'Rejected Qty' } ]
+  @UI.identification: [ { position: 430 , label: 'Rejected Qty' } ]
+  Rjqty;
+  
+  @UI.lineItem:       [ { position: 440 , label: 'Document Type' } ]
+  @UI.identification: [ { position: 440 , label: 'Document Type' } ]
+  fkart;
+    
+    
+}

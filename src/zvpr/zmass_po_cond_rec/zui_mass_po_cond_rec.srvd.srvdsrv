@@ -1,0 +1,5 @@
+@EndUserText.label: 'Mass Creation of PO Records'
+define service ZUI_MASS_PO_COND_REC {
+  expose zz1_C_po_condition_records_H as Header;
+  expose zz1_C_po_condition_records_i as Item;
+}

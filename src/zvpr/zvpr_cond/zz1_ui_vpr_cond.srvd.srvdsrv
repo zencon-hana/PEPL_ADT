@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZZ1_UI_VPR_COND'
+define service ZZ1_UI_VPR_COND {
+  expose ZZ1_C_VPR_COND_REC;
+}

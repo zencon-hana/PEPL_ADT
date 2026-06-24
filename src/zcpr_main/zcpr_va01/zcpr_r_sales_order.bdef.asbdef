@@ -1,0 +1,12 @@
+managed implementation in class zbp_cpr_r_sales_order unique;
+strict ( 2 );
+
+define behavior for zcpr_r_sales_order //alias <alias_name>
+persistent table zcpr_xref
+with additional save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  action ( features : instance ) create_so;
+}

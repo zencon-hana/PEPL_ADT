@@ -1,0 +1,89 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_PO_AMDEMENT_ITEM with
+{
+  @UI.facet: [{ label: 'Vendor  Print', id: 'vendor_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [{ position: 10  }]
+  @UI.selectionField: [{ position: 10  }]
+  zprid;
+
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  @UI.selectionField: [{ position: 20 }]
+  ebeln;
+
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  ebelp;
+
+
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  matnr;
+
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
+  @UI.selectionField: [{ position: 50 }]
+  maktx;
+
+  @UI.lineItem: [ { position: 60 ,  label : 'Unit of measure'} ]
+  @UI.identification: [ { position: 60 } ]
+  meins;
+
+  @UI.lineItem: [ { position: 70 ,  label : 'Plant'} ]
+  @UI.identification: [ { position: 70 } ]
+  plant;
+
+  @UI.lineItem: [ { position: 80 ,  label : 'schdt date'} ]
+  @UI.identification: [ { position: 80 } ]
+  schdt;
+
+  @UI.lineItem: [ { position: 90 ,  label : 'currency'} ]
+  @UI.identification: [ { position: 90 } ]
+  waers;
+
+  @UI.identification: [ { position: 100 } ]
+  @UI.lineItem: [ { position: 100 } ]
+  oldfr;
+
+
+  @UI.identification: [ { position: 110 } ]
+  @UI.lineItem: [ { position: 110 } ]
+  oldpr;
+
+  @UI.lineItem: [ { position: 120 } ]
+  @UI.identification: [ { position: 120 } ]
+  newfr;
+
+  @UI.identification: [ { position: 130 } ]
+  @UI.lineItem: [ { position: 130 } ]
+  newpr;
+
+  @UI.lineItem: [ { position: 140 ,  label : 'Creation Date'} ]
+  @UI.identification: [ { position: 140 } ]
+  erdat;
+
+  @UI.lineItem: [ { position: 150 ,  label : 'Creation Date'} ]
+  @UI.identification: [ { position: 150 } ]
+  del_flg;
+
+  @UI.lineItem: [ { position: 160, label : 'UACPL Company Name' } ]
+  @UI.identification: [ { position: 160 } ]
+  ucname;
+
+  @UI.lineItem: [ { position: 170 , label : 'UACPL Address'} ]
+  @UI.identification: [ { position: 170 } ]
+  uaddress;
+
+  @UI.lineItem: [ { position: 180 , label : 'UACPL City'} ]
+  @UI.identification: [ { position: 180 } ]
+  ucity;
+
+  @UI.lineItem: [ { position: 190 ,  label : 'UACPL Pincode'} ]
+  @UI.identification: [ { position: 190 } ]
+  upostcode;
+
+  @UI.lineItem: [ { position: 200 ,  label : 'UACPL Street'} ]
+  @UI.identification: [ { position: 200 } ]
+  ustreet;
+
+}

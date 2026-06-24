@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Service Purchase Register"
+  },
+  "ui5AppDetails": {
+    "appId": "zserpur"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8318D00BCFDF926C47BCD9B119FFF2BE91DECBD0_TM",
+    "semanticObject": "ZSER_PUR",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8318D00BCFDF926C47BCD9B119FFF2BE91DECBD0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Service Purchase Register"
+      }
+    }
+  ]
+}

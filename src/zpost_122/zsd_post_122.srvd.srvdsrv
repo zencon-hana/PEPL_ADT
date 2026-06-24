@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for 122 post'
+define service ZSD_POST_122 {
+  expose ZMM_GoodsMovementReasonCode_VH;
+  expose ZMM_MATERIALDOCUMENTITEM_C;
+}

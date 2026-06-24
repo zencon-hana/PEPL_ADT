@@ -1,0 +1,56 @@
+managed implementation in class ZBP_R_BIN_TRACKING unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_BIN_TRACKING alias ZrBinTracking
+persistent table ZBIN_TRACKING
+//extensible
+//draft table ZBIN_TRACKING_D
+etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Matnr,
+   BMatnr,
+   lgort;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Matnr;
+
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZBIN_TRACKING //corresponding extensible
+  {
+    Matnr = matnr;
+    BMatnr = b_matnr;
+//    Fkimg = fkimg;
+    BinQuantity = fkimg;
+//    Vrkme = vrkme;
+    BinQuantityUnit = vrkme;
+    Lgort = lgort;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}

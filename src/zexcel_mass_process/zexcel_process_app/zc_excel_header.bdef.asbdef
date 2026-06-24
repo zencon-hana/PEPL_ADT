@@ -1,0 +1,29 @@
+projection implementation in class zbp_c_excel_header unique;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZC_EXCEL_HEADER alias Header
+{
+  use create(augment);
+  use update;
+  //use delete;
+
+  use action Edit;
+  use action Activate ;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action refreh;
+
+  use association _Items {  with draft; }
+}
+
+define behavior for ZC_EXCEL_CHILD alias Item
+{
+//  use update;
+//  use delete;
+
+  use association _Header{with draft; }
+}

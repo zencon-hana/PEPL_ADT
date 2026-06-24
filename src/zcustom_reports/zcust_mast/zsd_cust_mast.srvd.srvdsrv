@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination For Customer Master Rep'
+@ObjectModel.leadingEntity.name: 'ZC_CUST_MAST'
+define service ZSD_CUST_MAST {
+  expose ZC_CUST_MAST;
+}

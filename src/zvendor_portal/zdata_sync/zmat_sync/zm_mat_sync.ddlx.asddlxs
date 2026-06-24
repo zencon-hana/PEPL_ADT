@@ -1,0 +1,58 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Material Sync',
+                   typeNamePlural: 'Materials Sync',
+                   title: { type: #STANDARD, value: 'Product' },
+                   description: { type: #STANDARD, value: 'Description' } } }
+annotate entity ZC_MAT_SYNC with
+{
+
+  @UI.facet: [ { label: 'Material Sync', id: 'GeneralInfo', type: #COLLECTION, position: 10 },
+               { label: 'Info', id: 'mblbinfo', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, parentId: 'GeneralInfo', position: 10 } ]
+
+  @UI: { lineItem: [ { position: 10, criticality: 'Criticality', criticalityRepresentation: #ONLY_ICON } ] }
+  @UI.identification: [{ position : 10, criticality: 'Criticality', criticalityRepresentation: #ONLY_ICON, label :'ID' }]
+  @EndUserText.label: 'ID'
+  xicon;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label : 'Message' }]
+  @EndUserText.label: 'Message'
+  Message;
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label : 'Product' }]
+  @UI.selectionField: [{ position : 10 }]
+  @Consumption.valueHelpDefinition: [{
+      entity: { name: 'ZI_MAT_F4', element: 'Product' },
+      useForValidation: true
+  }]
+  @EndUserText.label: 'Product'
+  Product;
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label : 'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  Description;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label : 'Current Stock' }]
+  @EndUserText.label: 'Current Stock'
+  TotalStock;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label : 'Max Stock Limit' }]
+  @EndUserText.label: 'Max Stock Limit'
+  MaximumStockQuantity;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label : 'UoM' }]
+  @EndUserText.label: 'UoM'
+  BaseUnit;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label : 'Criticality' }]
+  @EndUserText.label: 'Criticality'
+  Criticality;
+  @UI.lineItem: [{ position : 100, type : #FOR_ACTION, dataAction : 'syncdata', label : 'Sync Data', invocationGrouping:#CHANGE_SET}]
+  @UI.identification: [{ position : 100, type : #FOR_ACTION, dataAction : 'syncdata', label : 'Sync Data', invocationGrouping:#CHANGE_SET }]
+  @EndUserText.label: 'action'
+  action;
+}

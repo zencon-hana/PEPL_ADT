@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+annotate entity ZC_ASN_DATA
+    with 
+{
+    @UI.identification: [ { position: 10 } ]
+   
+    Inv_no;
+    @UI.identification: [ { position: 20 } ]
+    posnr;
+    @UI.identification: [ { position: 30 } ]
+    inv_dt;
+    @UI.identification: [ { position: 40 } ]
+    porefr;
+    @UI.identification: [ { position: 50 } ]
+    slno;
+    @UI.identification: [ { position: 60 } ]
+    qty;
+    @UI.identification: [ { position: 70 } ]
+    meins;
+    @UI.identification: [ { position: 80 } ]
+    unitPrice;
+    @UI.identification: [ { position: 90 } ]
+    NetunitPrice;
+    @UI.identification: [ { position: 100 } ]
+    totamt;
+    @UI.identification: [ { position: 110 } ]
+    assamt;
+    @UI.identification: [ { position: 120 } ]
+    SgstVal;
+    @UI.identification: [ { position: 130 } ]
+    CgstVal;
+    @UI.identification: [ { position: 140 } ]
+    igstval;
+    @UI.identification: [ { position: 150 } ]
+    SgstRt;
+    @UI.identification: [ { position: 160 } ]
+    CgstRt;
+    @UI.identification: [ { position: 170 } ]
+    IgstRt;
+    @UI.identification: [ { position: 180 } ]
+    totItemVal;
+    @UI.identification: [ { position: 190 } ]
+    ForCur;
+    @UI.identification: [ { position: 200 } ]
+    Sup_Gstin;
+    @UI.identification: [ { position: 210 } ]
+    Buy_gstin;
+    @UI.identification: [ { position: 220 } ]
+    vehno;
+    @UI.identification: [ { position: 230 } ]
+    part_rev;
+    @UI.identification: [ { position: 240 } ]
+    Irn;
+    
+}

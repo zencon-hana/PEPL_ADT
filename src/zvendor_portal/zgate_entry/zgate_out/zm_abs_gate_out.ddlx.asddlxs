@@ -1,0 +1,11 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_GATE_OUT
+    with 
+{
+    @EndUserText: { label: 'Billing Document No',  quickInfo: 'Billing Document No'   }
+    @Consumption.valueHelpDefinition: [ { entity: { name: 'ZI_BDOC_F4', element: 'BillingDocument' },
+                                          useForValidation: true } ]
+    billdoc;
+    @EndUserText: { label: 'Vehicle No',  quickInfo: 'Vehicle No'   }
+    vehno;
+}

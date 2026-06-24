@@ -1,0 +1,50 @@
+@Metadata.layer: #CUSTOMER
+
+annotate entity ZC_AP_DEBIT_NOTE_ITEM with
+{
+
+  @UI.facet: [{ label: 'AP Debit Note Print', id: 'AP_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [ { position: 10 , label : 'Accounting Document'} ]
+  @UI.identification: [ { position: 10, label : 'Accounting Document' } ]
+  AccountingDocument;
+
+  @UI.lineItem: [ { position: 20 , label : 'Company Code'} ]
+  @UI.identification: [ { position: 20, label : 'Company Code' } ]
+  CompanyCode;
+
+  @UI.lineItem: [ { position : 30, label : 'Fiscal Year' } ]
+  @UI.identification: [ { position : 30 , label : 'Fiscal Year' } ]
+  FiscalYear;
+
+  @UI.lineItem: [ { position : 40, label : 'G/L Account' } ]
+  @UI.identification: [ { position : 40 , label : 'G/L Account' } ]
+  GLAccount;
+
+  @UI.lineItem: [ { position : 50, label : 'Quantity' } ]
+  @UI.identification: [ { position : 50 , label : 'Quantity' } ]
+  Quantity;
+
+//  @UI.lineItem: [ { position : 60, label : 'Amount' } ]
+//  @UI.identification: [ { position : 60 , label : 'Amount' } ]
+//  AmountInTransactionCurrency;
+
+  @UI.lineItem: [ { position : 70, label : 'Transaction Currency' } ]
+  @UI.identification: [ { position : 70 , label : 'Transaction Currency' } ]
+  TransactionCurrency;
+
+  @UI.lineItem: [ { position : 80, label : 'Base Unit' } ]
+  @UI.identification: [ { position : 80 , label : 'Base Unit' } ]
+  BaseUnit;
+
+  @UI.lineItem: [ { position : 90, label : 'G/L Account Name' } ]
+  @UI.identification: [ { position : 90 , label : 'G/L Account Name' } ]
+  GLAccountName;
+  
+  @UI.lineItem: [ { position : 100, label : 'UOM' } ]
+  @UI.identification: [ { position : 100 , label : 'UOM' } ]
+  ReferenceQuantityUnit; 
+  
+  @UI.lineItem: [ { position : 110, label : 'Amount in INR' } ]
+  @UI.identification: [ { position : 110 , label : 'Amount in INR' } ]
+  DebitAmountInCoCodeCrcy;
+}

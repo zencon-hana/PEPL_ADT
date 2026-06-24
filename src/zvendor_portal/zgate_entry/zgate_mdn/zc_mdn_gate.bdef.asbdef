@@ -1,0 +1,12 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_MDN_GATE //alias <alias_name>
+{
+  use update;
+
+  use action getmdn;
+  use action cretgate;
+  use action addinv;
+}

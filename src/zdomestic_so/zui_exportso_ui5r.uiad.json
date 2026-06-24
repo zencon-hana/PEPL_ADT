@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Export Sales Order"
+  },
+  "ui5AppDetails": {
+    "appId": "zexportso"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_57C8B0157F58923A75D14C8C1F07D7A0529CA00F_TM",
+    "semanticObject": "zexportso",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_57C8B0157F58923A75D14C8C1F07D7A0529CA00F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Export Sales Order",
+        "subtitle": "Print App"
+      }
+    }
+  ]
+}

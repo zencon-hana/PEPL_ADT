@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Qlty sync'
+@ObjectModel.leadingEntity.name: 'ZC_QLTY_SYNC'
+define service ZSD_QLTY_SYNC {
+  expose ZC_QLTY_SYNC;
+}

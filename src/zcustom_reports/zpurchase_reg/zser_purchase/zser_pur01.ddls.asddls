@@ -1,0 +1,362 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Service Purchase Register'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ZSER_PUR01
+  as select from    I_OperationalAcctgDocItem                     as a
+    left outer join I_OperationalAcctgDocItem                     as b        on  a.AccountingDocument           = b.AccountingDocument
+                                                                              and a.FiscalYear                   = b.FiscalYear
+                                                                              and a.CompanyCode                  = b.CompanyCode
+                                                                              and (
+                                                                                 b.AccountingDocumentItemType    = 'W'
+                                                                                 or b.CostCenter                 is not initial
+                                                                                 or b.AccountingDocumentItemType = 'M'
+                                                                               )
+
+    left outer join I_Supplier                                    as c        on a.Supplier = c.Supplier
+
+    left outer join I_Product                                     as d        on b.Product = d.Product
+
+    left outer join I_ProductDescription                          as e        on d.Product = e.Product
+
+    left outer join I_ProductPlantBasic                           as f        on  b.Product = f.Product
+                                                                              and b.Plant   = f.Plant
+
+    left outer join I_OperationalAcctgDocItem                     as g        on  a.AccountingDocument           = g.AccountingDocument
+                                                                              and a.FiscalYear                   = g.FiscalYear
+                                                                              and a.CompanyCode                  = g.CompanyCode
+                                                                              and g.TransactionTypeDetermination = 'JIC'
+                                                                              and b.TaxItemGroup                 = g.TaxItemGroup
+
+    left outer join I_OperationalAcctgDocItem                     as H        on  a.AccountingDocument           = H.AccountingDocument
+                                                                              and a.FiscalYear                   = H.FiscalYear
+                                                                              and a.CompanyCode                  = H.CompanyCode
+                                                                              and H.TransactionTypeDetermination = 'JIS'
+                                                                              and b.TaxItemGroup                 = H.TaxItemGroup
+
+    left outer join I_OperationalAcctgDocItem                     as z        on  a.AccountingDocument         = z.AccountingDocument
+                                                                              and a.FiscalYear                 = z.FiscalYear
+                                                                              and a.CompanyCode                = z.CompanyCode
+                                                                              and b.TaxItemGroup               = z.TaxItemGroup
+                                                                              and z.AccountingDocumentItemType = 'W'
+
+    left outer join I_OperationalAcctgDocItem                     as I        on  a.AccountingDocument           = I.AccountingDocument
+                                                                              and a.FiscalYear                   = I.FiscalYear
+                                                                              and a.CompanyCode                  = I.CompanyCode
+                                                                              and I.TransactionTypeDetermination = 'JII'
+                                                                              and b.TaxItemGroup                 = I.TaxItemGroup
+
+    left outer join zz1_tax_code1                                 as k        on b.TaxCode = k.tax_code
+
+    left outer join I_JournalEntry                                as l        on  a.AccountingDocument    = l.AccountingDocument
+                                                                              and l.ReferenceDocumentType = 'RMRP'
+                                                                              and l.FiscalYear            = a.FiscalYear
+
+    left outer join I_JournalEntry                                as r        on  a.AccountingDocument = r.AccountingDocument
+                                                                              and a.FiscalYear         = r.FiscalYear
+                                                                              and a.CompanyCode        = r.CompanyCode
+
+    left outer join I_ProductGroupText_2                          as p        on d.ProductGroup = p.ProductGroup
+
+    left outer join I_AccountingDocumentJournal( P_Language:'E' ) as j        on  a.AccountingDocument = j.AccountingDocument
+                                                                              and j.LedgerGLLineItem   = '000001'
+                                                                              and j.Ledger             = '0L'
+                                                                              and a.FiscalYear         = j.FiscalYear
+                                                                              and a.CompanyCode        = j.CompanyCode
+
+    left outer join I_GLAccountText                               as n        on b.GLAccount = n.GLAccount
+
+    left outer join I_PurchaseOrderAPI01                          as o        on o.PurchaseOrder = b.PurchasingDocument
+
+    left outer join I_OperationalAcctgDocItem                     as zz       on  a.AccountingDocument            = zz.AccountingDocument
+                                                                              and a.FiscalYear                    = zz.FiscalYear
+                                                                              and a.CompanyCode                   = zz.CompanyCode
+    //                                                                        and b.TaxItemGroup                  = z.TaxItemGroup
+                                                                              and zz.TransactionTypeDetermination = 'WIT'
+
+    left outer join I_Plant                                       as _plant   on _plant.Plant = b.Plant
+    left outer join I_BusinessPlace                               as _buplace on _buplace.BusinessPlace = b.Plant
+    left outer join I_PurchaseOrderAPI01                          as _po      on _po.PurchaseOrder = b.PurchasingDocument
+    left outer join I_Withholdingtaxitem                          as _with    on _with.WithholdingTaxCode = b.TaxCode
+
+{
+  key   a.AccountingDocument                                   as DocumentNumber,
+  key   a.CompanyCode                                          as CompanyCode,
+  key   a.FiscalYear                                           as FiscalYear,
+        zz.AccountingDocument                                  as AD1,
+        zz.AccountingDocumentItem                              as ADItem1,
+        a.MasterFixedAsset                                     as AssetCode,
+        o.PurchaseOrderType                                    as PurchaseOrderType,
+        b.AccountingDocument                                   as AD,
+        b.PurchasingDocument                                   as PO,
+        b.PurchasingDocumentItem                               as POitem,
+        cast(l.OriginalReferenceDocument as abap.char( 10 ))   as IRDocNumber,
+        b.Plant                                                as Plant,
+        b.DocumentDate                                         as DocumentDate,
+        a.FiscalPeriod                                         as FiscalPeriod,
+        a.AccountingDocumentType                               as DocumentType,
+        a.PostingDate                                          as PostingDate,
+        a.DebitCreditCode                                      as DCIndictor,
+        b.TaxCode                                              as TaxCode,
+        b.BaseUnit                                             as meins,
+        b.GLAccount                                            as GLAccount1,
+        a.CompanyCodeCurrency                                  as waers,
+        z.AccountingDocumentItem                               as AccountingDocumentItem,
+        cast(b.Quantity as abap.dec(13,2))                     as invoiceQuantity,
+        @Semantics.amount.currencyCode:'waers'
+        b.AmountInFunctionalCurrency                           as TaxAmount,
+        b.IN_HSNOrSACCode                                      as HSNCode,
+        c.Supplier                                             as Vendor,
+        c.SupplierName                                         as VendorName,
+        c.TaxNumber3                                           as VendorGSTIN,
+        c.BPAddrCityName                                       as City,
+        c.Region                                               as Region,
+        c.BusinessPartnerPanNumber                             as PAN,
+        d.ProductGroup                                         as MaterialGroup,
+        d.Product                                              as Poduct1,
+        e.ProductDescription                                   as ProductDescription,
+        @Semantics.amount.currencyCode:'waers'
+        g.AmountInTransactionCurrency                          as CGSTAmount,
+        @Semantics.amount.currencyCode:'waers'
+        H.AmountInTransactionCurrency                          as SGSTAmount,
+        @Semantics.amount.currencyCode:'waers'
+        I.AmountInTransactionCurrency                          as IGSTAmount,
+        k.cgst                                                 as Cgst,
+        cast(k.sgst as abap.fltp(16,2))                        as Sgst,
+        cast(k.igst as abap.fltp(16,2))                        as Igst,
+        r.DocumentReferenceID                                  as Reference,
+        n.GLAccountName                                        as GLDesc1,
+        p.ProductGroupName                                     as Materialgroupdesc,
+        case
+        when b.Quantity = 0 then 0
+        else cast(b.AmountInFunctionalCurrency as abap.dec( 16,2 )) / cast( b.Quantity as abap.dec( 16,2 ))
+        end                                                    as IR,
+
+        @Semantics.amount.currencyCode:'waers'
+        case I.TransactionTypeDetermination
+        when 'JII'
+        then
+        cast((b.AmountInFunctionalCurrency + I.AmountInTransactionCurrency) as abap.curr(16,2))
+        else
+        cast((b.AmountInFunctionalCurrency + g.AmountInTransactionCurrency + H.AmountInTransactionCurrency) as abap.curr(16,2))
+        end                                                    as Total,
+
+        case c.Region
+        when 'AN' then 'ANDAMAN AND NICOBAR ISLANDS'
+        when 'AP' then 'ANDHRA PRADESH'
+        when 'AR' then 'ARUNACHAL PRADESH'
+        when 'AS' then 'ASSAM'
+        when 'BR' then 'BIHAR'
+        when 'CG' then 'CHATTISGARH'
+        when 'CH' then 'CHANDIGARH'
+        when 'DH' then 'DADRA AND NAGAR HAVELI AND DAMAN AND DIU'
+        when 'DL' then 'DELHI'
+        when 'GA' then 'GOA'
+        when 'GJ' then 'GUJRAT'
+        when 'HP' then 'HIMACHAL PRADESH'
+        when 'HR' then 'HARYANA'
+        when 'JH' then 'JHARKHAND'
+        when 'JK' then 'JAMMU AND KASHMIR'
+        when 'KA' then 'KARNATAKA'
+        when 'KL' then 'KERALA'
+        when 'LA' then 'LADAKH'
+        when 'LD' then 'LAKSHADWEEP'
+        when 'MH' then 'MAHARASHTRA'
+        when 'ML' then 'MEGHALAYA'
+        when 'MN' then 'MANIPUR'
+        when 'MP' then 'MADHYA PRADESH'
+        when 'MZ' then 'MIZORAM'
+        when 'NL' then 'NAGALAND'
+        when 'OD' then 'ODISHA'
+        when 'PB' then 'PUNJAB'
+        when 'PY' then 'PUDUCHERRY'
+        when 'RJ' then 'RAJASTHAN'
+        when 'SK' then 'SIKKIM'
+        when 'TN' then 'TAMIL NADU'
+        when 'TR' then 'TRIPURA'
+        when 'TS' then 'TELANGANA'
+        when 'UK' then 'UTTARAKHAND'
+        when 'UP' then 'UTTAR PRADESH'
+        when 'WB' then 'WEST BENGAL'
+        else ''
+        end                                                    as RegionDesc,
+
+        case b.TaxCode
+        when 'A0' then 'Zero Output Tax / Exempted Sale'
+        when 'A1' then 'Output - SGST & CGST 5% Domestic'
+        when 'A2' then 'Output - SGST & CGST 5% Domestic'
+        when 'A3' then 'Output - SGST & CGST 18% Domestic'
+        when 'A4' then 'Output - SGST & CGST 28% Domestic'
+        when 'A5' then 'Output - IGST 5% Domestic'
+        when 'A6' then 'Output - IGST 12% Domestic'
+        when 'A7' then 'Output - IGST 18% Domestic'
+        when 'A8' then 'Output - IGST 28% Domestic'
+        when 'E1' then 'Output - IGST 5% Exports'
+        when 'E2' then 'Output - IGST 12% Exports'
+        when 'E3' then 'Output - IGST 18% Exports'
+        when 'E4' then 'Output - IGST 28% Exports'
+        when 'G4' then 'CGST 9% +SGST 9% - Domestic input GST'
+        when 'R1' then 'RCM Credit - CGST & SGST 5%'
+        when 'R2' then 'RCM Credit - CGST & SGST 12%'
+        when 'R3' then 'RCM Credit - CGST & SGST 18%'
+        when 'R4' then 'RCM Credit - CGST & SGST 28%'
+        when 'R5' then 'RCM Credit - IGST 5%'
+        when 'R6' then 'RCM Credit - IGST 12%'
+        when 'R7' then 'RCM Credit - IGST 18%'
+        when 'R8' then 'RCM Credit - IGST 28%'
+        when 'RA' then 'RCM Non Ded - CGST & SGST 5%'
+        when 'RB' then 'RCM Non Ded - CGST & SGST 12%'
+        when 'RC' then 'RCM Non Ded - CGST & SGST 18%'
+        when 'RD' then 'RCM Non Ded - CGST & SGST 28%'
+        when 'RE' then 'RCM Non Ded - IGST 5%'
+        when 'RF' then 'RCM Non Ded - IGST 12%'
+        when 'RG' then 'RCM Non Ded - IGST 18%'
+        when 'RH' then 'RCM Non Ded - IGST 28%'
+        when 'V0' then 'Zero Input Tax / Exempted Purchase'
+        when 'V1' then 'Input Credit - SGST & CGST 5%'
+        when 'V2' then 'Input Credit - SGST & CGST 12%'
+        when 'V3' then 'Input Credit - SGST & CGST 18%'
+        when 'V4' then 'Input Credit - SGST & CGST 28%'
+        when 'V5' then 'Input Credit - IGST 5%'
+        when 'V6' then 'Input Credit - IGST 12%'
+        when 'V7' then 'Input Credit - IGST 18%'
+        when 'V8' then 'Input Credit - IGST 28%'
+        when 'VA' then 'Input Non Ded - SGST & CGST 5%'
+        when 'VB' then 'Input Non Ded - SGST & CGST 12%'
+        when 'VC' then 'Input Non Ded - SGST & CGST 18%'
+        when 'VD' then 'Input Non Ded - SGST & CGST 28%'
+        when 'VE' then 'Input Non Ded - IGST 5%'
+        when 'VF' then 'Input Non Ded - IGST 12%'
+        when 'VG' then 'Input Non Ded - IGST 18%'
+        when 'VH' then 'Input Non Ded - IGST 28%'
+        else ''
+        end                                                    as TaxCodeDesc,
+
+        case b.TaxCode
+        when 'G0' then 'NO'
+        when 'G1' then 'NO'
+        when 'G2' then 'NO'
+        when 'G4' then 'NO'
+        when 'G5' then 'NO'
+        when 'G7' then 'NO'
+        when 'G8' then 'NO'
+        when 'G9' then 'NO'
+        when 'GA' then 'NO'
+        when 'GB' then 'NO'
+        when 'GC' then 'NO'
+        when 'GF' then 'NO'
+        when 'GH' then 'NO'
+        when 'GJ' then 'NO'
+        when 'GK' then 'NO'
+        when 'GL' then 'NO'
+        when 'GM' then 'NO'
+        when 'GN' then 'NO'
+        when 'GO' then 'NO'
+        when 'GP' then 'NO'
+        when 'GQ' then 'NO'
+        when 'R1' then 'YES'
+        when 'R2' then 'YES'
+        when 'R3' then 'YES'
+        when 'R4' then 'YES'
+        when 'R5' then 'YES'
+        when 'R6' then 'YES'
+        when 'R7' then 'YES'
+        when 'R8' then 'YES'
+        when 'R9' then 'YES'
+        when 'RA' then 'YES'
+        when 'RB' then 'YES'
+        when 'RC' then 'YES'
+        when 'RD' then 'YES'
+        when 'RE' then 'YES'
+        when 'RF' then 'YES'
+        when 'RG' then 'YES'
+        when 'RH' then 'YES'
+        when 'S1' then 'NO'
+        when 'S2' then 'NO'
+        when 'S3' then 'NO'
+        when 'S4' then 'NO'
+        when 'S5' then 'NO'
+        when 'S6' then 'NO'
+        when 'S7' then 'NO'
+        when 'S8' then 'NO'
+        when 'S9' then 'NO'
+        when 'SA' then 'NO'
+        else ''
+        end                                                    as RevercedChargeFlag,
+
+
+        j.IsReversed                                           as ReversedIndicator,
+        j.ReversalReferenceDocument                            as ReversalReferenceDocument,
+
+        case a.AccountingDocumentType
+        when 'RE' then 'INV'
+        when 'KG' then 'CR'
+        when 'KR' then 'INV'
+        else ' '
+        end                                                    as DocumentType1,
+
+        case a.AccountingDocumentType
+        when 'RE' then 'TAX'
+        when 'KG' then 'TAX'
+        when 'KR' then 'INV'
+        else ' '
+        end                                                    as SupplyType,
+
+        case o.PurchaseOrderType
+        when 'ZSER' then 'IS'
+        else ' '
+        end                                                    as Eligibilityindicator1,
+
+        case b.TaxCode
+        when 'GH' then 'No'
+        when 'GJ' then 'No'
+        when 'GK' then 'No'
+        when 'GL' then 'No'
+        when 'GM' then 'No'
+        when 'GN' then 'No'
+        when 'GO' then 'No'
+        when 'GP' then 'No'
+        when 'GR' then 'No'
+        when 'GQ' then 'No'
+        when 'R1' then 'No'
+        when 'R2' then 'No'
+        when 'R3' then 'No'
+        when 'R4' then 'No'
+        when 'R5' then 'No'
+        when 'R6' then 'No'
+        when 'R7' then 'No'
+        when 'R8' then 'No'
+        when 'R9' then 'No'
+        when 'RA' then 'No'
+        when 'RB' then 'No'
+        when 'RC' then 'No'
+        when 'RD' then 'No'
+        when 'RE' then 'No'
+        when 'RF' then 'No'
+        when 'RG' then 'No'
+        when 'RH' then 'No'
+        else ' '
+        end                                                    as Eligibilityindicator2,
+
+        _plant.PlantName,
+        _buplace.IN_GSTIdentificationNumber                    as PlantGSTIN,
+        substring( _buplace.IN_GSTIdentificationNumber, 1, 2 ) as PlantSateCode,
+        substring( c.TaxNumber3, 1, 2 )                        as VendorSateCode,
+        _po.PurchaseOrderDate,
+        a.DocumentItemText,
+        r.CompanyCodeCurrency,
+        r.ExchangeRate,
+        _with.WithholdingTaxPercent                            as TDSRate,
+        b.CostCenter                                           as CostCenter,  //Added by SR on 01.06.2026
+        b.ProfitCenter                                         as ProfitCenter //Added by SR on 01.06.2026
+
+}
+where
+  (
+       a.AccountingDocumentType = 'RE'
+    or a.AccountingDocumentType = 'KG'
+    or a.AccountingDocumentType = 'KR'
+    or a.AccountingDocumentType = 'RR'
+  )
+  and  a.AccountingDocumentItem = '001'
+  and  o.PurchaseOrderType      = 'ZSER'

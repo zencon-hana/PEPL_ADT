@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "List of Billing Document CPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprinvl"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1537A923B331B50185093D44A04E6A4C703CC1DA_TM",
+    "semanticObject": "zcpr_invl",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1537A923B331B50185093D44A04E6A4C703CC1DA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "List of Billing Document CPR"
+      }
+    }
+  ]
+}

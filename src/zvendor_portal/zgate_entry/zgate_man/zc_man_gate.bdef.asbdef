@@ -1,0 +1,27 @@
+projection;
+strict ( 2 );
+//use draft;
+with managed instance filter;
+
+define behavior for ZC_MAN_GATE //alias <alias_name>
+{
+  use update;
+
+//  use action Prepare;
+//  use action Activate;
+//  use action Discard;
+//  use action Edit;
+//  use action Resume;
+
+  use action getdata deep parameter za_man_gate;
+  use action crtgateentry;
+
+  use association _item { create; }
+}
+
+define behavior for ZC_MAN_GATE_ITEM //alias <alias_name>
+{
+  use update;
+
+  use association __head; //{ with draft; }
+}

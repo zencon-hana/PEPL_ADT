@@ -1,0 +1,14 @@
+managed implementation in class zbp_cpr_r_create_billing2 unique;
+strict ( 2 );
+
+define behavior for zcpr_r_create_billing //alias <alias_name>
+persistent table zcpr_item_db_01
+with additional save
+lock master
+authorization master ( instance )
+etag master amdno
+{
+  action ( features : instance ) create_inv  result [1] $self;
+  action  ( features : instance ) create_invs result [1] $self;
+  field ( readonly ) amdid, amdno, aubel, aupos;
+}

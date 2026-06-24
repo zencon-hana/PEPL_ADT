@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_MDOC_BOM //alias <alias_name>
+{
+
+  use action recalculateBom;
+}

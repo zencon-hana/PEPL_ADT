@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Create Supplementary Sales Order CPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprva01"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_21B0DBD268EB932FD1F34AFC1566BDA1F805F352_TM",
+    "semanticObject": "zcpr_va01",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_21B0DBD268EB932FD1F34AFC1566BDA1F805F352_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Create Supplementary Sales Order CPR"
+      }
+    }
+  ]
+}

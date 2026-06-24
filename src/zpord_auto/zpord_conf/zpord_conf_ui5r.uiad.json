@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pord - Production Order Utility - Order Confirmation"
+  },
+  "ui5AppDetails": {
+    "appId": "zpordconf"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_302684786CCF525BA910FE1550582842CB02DACF_TM",
+    "semanticObject": "zpord_conf",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_302684786CCF525BA910FE1550582842CB02DACF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pord - Production Order Utility - Order Confirmation"
+      }
+    }
+  ]
+}

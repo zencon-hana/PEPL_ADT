@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_ap_crnt_head unique;
+strict ( 2 );
+
+define behavior for ZI_AP_CRNT_HEAD //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+ // create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) CompanyCode, FiscalYear, AccountingDocument;
+  action zip result [1..*] zst_ap_crnt ;
+  action priview result [1] zst_ap_crnt;
+}

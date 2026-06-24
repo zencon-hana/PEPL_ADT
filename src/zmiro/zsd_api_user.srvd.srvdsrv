@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for API USER'
+define service ZSD_API_USER {
+  expose ZC_API_USeR;
+}

@@ -1,0 +1,12 @@
+managed implementation in class zbp_cpr_results unique;
+strict ( 2 );
+
+define behavior for ZCPR_RESULTS alias CprUpdate
+persistent table zcpr_item_db_01
+lock master
+authorization master ( instance )
+{
+field (readonly ) amdid , amdno;
+update;
+action ( features : instance ) PostDocument result [1] $self;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "GST PURCHASE REGISTER"
+  },
+  "ui5AppDetails": {
+    "appId": "zpurreg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CFC28774D84C199FF7D27B96A5B97C3C682E3BDA_TM",
+    "semanticObject": "ZPUR_REG",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CFC28774D84C199FF7D27B96A5B97C3C682E3BDA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "GST PURCHASE REGISTER"
+      }
+    }
+  ]
+}

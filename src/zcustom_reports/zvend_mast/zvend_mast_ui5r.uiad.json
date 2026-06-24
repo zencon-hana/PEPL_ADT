@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Vendor Master Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zvendmast"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7D67F80BD7F540C1E6B8ACAE414FB30BAE0632C6_TM",
+    "semanticObject": "zvend_mast",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7D67F80BD7F540C1E6B8ACAE414FB30BAE0632C6_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Vendor Master Report"
+      }
+    }
+  ]
+}

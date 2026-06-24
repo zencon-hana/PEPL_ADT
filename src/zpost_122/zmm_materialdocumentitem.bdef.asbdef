@@ -1,0 +1,15 @@
+unmanaged implementation in class zbp_mm_materialdocumentitem unique;
+strict ( 2 );
+define behavior for ZMM_MaterialDocumentItem
+lock master
+authorization master ( instance )
+{
+
+  field ( readonly ) MaterialDocumentYear, MaterialDocument, MaterialDocumentItem,SupplierInvoice,
+                     SupplierInvoiceItem,RDMaterialDocument,RDMaterialDocumentYear,RDMaterialDocumentItem,
+                     FiscalYear,Invoice,InvoiceItem,InvoiceYear;
+  action ( features : instance ) PostCR deep parameter ZMM_MATDOC_CRNOTE;
+  action ( features : instance ) ReturnDelivery deep parameter ZMM_ReturnDelivery ;
+//  action ( features : instance ) PostEwayBill  ;
+//  action ( features : instance ) DownloadEway result [0..1] ZEWAYPAYLOADDWNLD;
+}

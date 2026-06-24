@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for AP Debit Note'
+@ObjectModel.leadingEntity.name: 'ZC_AP_DEBIT_NOTE_HEAD'
+define service ZSD_AP_DBNT {
+  expose ZC_AP_DEBIT_NOTE_HEAD;
+  expose ZC_AP_DEBIT_NOTE_ITEM;
+}

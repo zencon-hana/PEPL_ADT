@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Inventory status Rep'
+@ObjectModel.leadingEntity.name: 'ZC_IMS'
+define service ZSD_IMS {
+  expose ZC_IMS;
+}

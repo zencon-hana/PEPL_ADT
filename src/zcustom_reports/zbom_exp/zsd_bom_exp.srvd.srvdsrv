@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definaion for ZBOM_EXP'
+define service ZSD_BOM_EXP {
+  expose ZBOM_EXP;
+}

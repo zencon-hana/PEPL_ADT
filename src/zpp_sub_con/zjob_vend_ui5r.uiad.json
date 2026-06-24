@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Job work stock for vendor"
+  },
+  "ui5AppDetails": {
+    "appId": "zjobvend"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_07D8D7D8FA33F30A8164527969582C887FEDA2E0_TM",
+    "semanticObject": "zjob_vend",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_07D8D7D8FA33F30A8164527969582C887FEDA2E0_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Job work stock for vendor"
+      }
+    }
+  ]
+}

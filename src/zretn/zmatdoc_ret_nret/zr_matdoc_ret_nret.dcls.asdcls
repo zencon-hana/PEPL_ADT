@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_MATDOC_RET_NRET'
+@MappingRole: true
+define role ZR_MATDOC_RET_NRET {
+  grant select on ZR_MATDOC_RET_NRET
+  where TRUE;
+}

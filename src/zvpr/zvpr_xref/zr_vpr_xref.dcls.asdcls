@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_VPR_XREF'
+@MappingRole: true
+define role ZR_VPR_XREF {
+  grant select on ZR_VPR_XREF
+  where TRUE;
+}

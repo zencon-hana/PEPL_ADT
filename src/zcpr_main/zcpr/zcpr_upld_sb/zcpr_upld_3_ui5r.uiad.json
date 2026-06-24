@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Upload Amendment File CPR"
+  },
+  "ui5AppDetails": {
+    "appId": "excelupload"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_099B3C7054BE305F572114EB2E2EAE032CED95C4_TM",
+    "semanticObject": "ZCPR_FILE_UPLOAD",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_099B3C7054BE305F572114EB2E2EAE032CED95C4_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Upload Amendment File CPR"
+      }
+    }
+  ]
+}

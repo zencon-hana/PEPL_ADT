@@ -1,0 +1,79 @@
+unmanaged implementation in class zbp_i_pord_conf unique;
+strict ( 2 );
+
+define behavior for ZI_PORD_CONF //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create ( authorization : global );
+  update ( features : instance, precheck );
+  //  delete;
+  association _item;
+
+  field ( readonly : update ) SapUuid, Orderid, Confirmationgroup, Orderoperation, Ordertype,
+                              Orderoperationinternalid, Confirmationtext, Material, Description,
+                              Confirmationunit, Productionunit, Confirmationyieldquantity,
+                              Confirmationscrapquantity, Orderplannedtotalqty, Plant, Workcenter,
+                              Apiconfhasnogoodsmovements, Orderconfirmationrecordtype,
+                              Confirmationentrydate, Confirmationentrytime, Enteredbyuser, action,
+                              xicon, Message, criticality;
+
+  field ( features : instance ) Postingdate, Confirmationreworkquantity, Yy1AttendedByatnbyCfm,
+                                Yy1AttendedByatnprCfm, Yy1ShiftCodeshfcdCfm,
+                                Yy1ShiftCodeshftmCfm, Yy1ShiftCodestrtmCfm, Yy1ShiftCodeendtmCfm,
+                                Yy1DowntimeCodedncd1Cfm, Yy1DowntimeCodewerksCfm, Yy1DowntimeCd2dncd2Cfm,
+                                Yy1DowntimeCd2plnt2Cfm, Yy1DowntimeCd3dncd3Cfm, Yy1DowntimeCd3plnt3Cfm,
+                                Yy1DowntimeCd4dncd4Cfm, Yy1DowntimeCd4plnt4Cfm, Yy1DowntimeCd5dncd5Cfm,
+                                Yy1DowntimeCd5plnt5Cfm, Yy1Downtime1Cfm, Yy1Downtime2Cfm, Yy1Downtime3Cfm,
+                                Yy1Downtime4Cfm, Yy1Downtime5Cfm, Yy1Reworkcode1resonCfm, Yy1Reworkcode1plantCfm,
+                                Yy1Reworkcode2resonCfm, Yy1Reworkcode2plantCfm, Yy1Reworkcode3resonCfm,
+                                Yy1Reworkcode3plantCfm, Yy1Reworkcode4resonCfm, Yy1Reworkcode4plantCfm,
+                                Yy1Reworkcode5resonCfm, Yy1Reworkcode5plantCfm, Yy1Reworkcode6resonCfm,
+                                Yy1Reworkcode6plantCfm, Yy1Reworkcode7resonCfm, Yy1Reworkcode7plantCfm,
+                                Yy1ReworkQuanity1Cfm, Yy1ReworkQuanity1Cfmu, Yy1ReworkQuantity2Cfm,
+                                Yy1ReworkQuantity2Cfmu, Yy1ReworkQuantity3Cfm, Yy1ReworkQuantity3Cfmu,
+                                Yy1ReworkQuantity4Cfm, Yy1ReworkQuantity4Cfmu, Yy1ReworkQuantity5Cfm,
+                                Yy1ReworkQuantity5Cfmu, Yy1ReworkQuantity6Cfm, Yy1ReworkQuantity6Cfmu,
+                                Yy1ReworkQuantity7Cfm, Yy1ReworkQuantity7Cfmu, Yy1Scrapcode1scrapCfm,
+                                Yy1Scrapcode1plantCfm, Yy1Scrapcode2scrapCfm, Yy1Scrapcode2plantCfm,
+                                Yy1Scrapcode3scrapCfm, Yy1Scrapcode3plantCfm, Yy1Scrapcode4scrapCfm,
+                                Yy1Scrapcode4plantCfm, Yy1Scrapcode5scrapCfm, Yy1Scrapcode5plantCfm,
+                                Yy1Scrapcode6scrapCfm, Yy1Scrapcode6plantCfm, Yy1Scrapcode7scrapCfm,
+                                Yy1Scrapcode7plantCfm, Yy1ScrapQty1Cfm, Yy1ScrapQty1Cfmu, Yy1ScrapQty2Cfm,
+                                Yy1ScrapQty2Cfmu, Yy1ScrapQty3Cfm, Yy1ScrapQty3Cfmu, Yy1ScrapQty4Cfm,
+                                Yy1ScrapQty4Cfmu, Yy1ScrapQty5Cfm, Yy1ScrapQty5Cfmu, Yy1ScrapQuantity6Cfm,
+                                Yy1ScrapQuantity6Cfmu, Yy1ScrapQuantity7Cfm, Yy1ScrapQuantity7Cfmu;
+
+  action getf4data;
+
+  static save ( finalize ) action ( authorization : global, precheck ) getprddata parameter za_pord_conf;
+
+  action ( features : instance, precheck ) crtprdordconf result [1] $self;
+}
+
+define behavior for ZI_PORD_CONF_ITEM
+lock dependent by _head
+authorization dependent by _head
+{
+//  create ( authorization : global );
+  update ( features : instance, precheck );
+//  delete;
+  field ( readonly : update ) SapUuid, SrNo, Orderid, Orderitem, Material, Description, Plant,
+                              Entryunit, Reservation, Reservationitem, Batch,
+                              Inventoryvaluationtype, Goodsmovementtype, Goodsmovementreasoncode,
+                              Goodsmovementrefdoctype, Inventoryusabilitycode, Inventoryspecialstocktype,
+                              Salesorder, Salesorderitem, Wbselementexternalid, Supplier, Customer,
+                              Reservationisfinallyissued, Iscompletelydelivered, Shelflifeexpirationdate,
+                              Manufacturedate, Storagetype, Storagebin, Ewmwarehouse, Ewmstoragebin,
+                              Entryunitisocode, Entryunitsapcode, Ordertype, Confirmationgroup,
+                              Manufacturingordercategory, FgUuid, Fgmaterial, xicon, message, criticality,
+                              Qtyunit, Quantityinentryunit, Availableqty , Storagelocation, Userid;
+
+//  field ( features : instance ) Storagelocation;
+
+  action updtquan;
+
+  association _head;
+}

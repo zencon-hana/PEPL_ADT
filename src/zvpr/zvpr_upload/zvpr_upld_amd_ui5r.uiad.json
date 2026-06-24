@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Upload Amendment File - VPR",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Upload Amendment File-VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "vprexcelupload"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_01DE2BF968C6DA47B16D300D67756B7738DE6469_TM",
+    "semanticObject": "VPR",
+    "action": "UPLD",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_01DE2BF968C6DA47B16D300D67756B7738DE6469_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Upload Amendment File-VPR"
+      }
+    }
+  ]
+}

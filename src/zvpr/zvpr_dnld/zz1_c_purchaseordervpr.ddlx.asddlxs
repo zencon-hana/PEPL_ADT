@@ -1,0 +1,70 @@
+@Metadata.layer: #CORE
+annotate entity zz1_c_PurchaseOrderVpr with
+{
+  @UI.lineItem: [{ position : 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  lifnr;
+
+  @UI.lineItem: [{ position : 20 }]
+  SupplierName;
+
+  @UI.lineItem: [{ position : 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  Material;
+
+  @UI.lineItem: [{ position : 40 }]
+  PurchasingDocumentItemText;
+
+  @UI.lineItem: [{ position : 50 }]
+  @UI.selectionField: [{ position: 50 }]
+  Plant;
+
+  @UI.lineItem: [{ position : 60 }]
+  @UI.selectionField: [{ position: 60 }]
+  ebeln;
+
+  @UI.lineItem: [{ position : 70 }]
+  ebelp;
+
+  @UI.lineItem: [{ position : 80 }]
+  ConditionType;
+
+  @UI.lineItem: [{ position : 90 , label: 'Old From' }]
+  ConditionValidityStartDate;
+
+  @UI.lineItem: [{ position : 100 , label : 'Old Price'}]
+  ConditionRateValue;
+
+  @UI.lineItem: [{ position : 110 }]
+  ConditionRateValueUnit;
+
+  @UI.lineItem: [{ position : 120 }]
+  DocumentCurrency;
+
+  //  @UI.lineItem: [{ position : 130 }]
+  @UI.lineItem:       [ { position: 130 , label: 'New From' } ]
+  @UI.identification: [ { position: 130 , label: 'New From' } ]
+  newfr;
+
+  @UI.lineItem: [{ position : 140 }]
+  newpr;
+
+  @UI.lineItem: [{ position : 150 }]
+  ConditionRecord;
+
+  @UI.lineItem: [{ position : 160 }]
+  CreationDate;
+
+  @UI.lineItem: [{ position : 170 }]
+  ConditionValidityEndDate;
+
+  @UI.lineItem: [{ position : 180 }]
+  newcd;
+
+  @UI.lineItem: [{ position : 190 , label: 'New to'}]
+  newto;
+
+  @UI.lineItem: [{ position : 200 }]
+  Curr;
+
+}

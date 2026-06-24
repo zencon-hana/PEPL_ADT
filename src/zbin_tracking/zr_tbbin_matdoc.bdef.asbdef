@@ -1,0 +1,59 @@
+managed implementation in class ZBP_R_TBBIN_MATDOC unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_TBBIN_MATDOC alias ZrTbbinMatdoc
+persistent table ZTB_BIN_MATDOC
+//extensible
+//draft table ZTBBIN_MATDOC_D
+etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Billingdocument,
+   Billingdocumentitem,
+   Materialdocumentyear,
+   Materialdocument;
+
+  field ( readonly )
+   Createdbyuser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Billingdocument,
+   Billingdocumentitem,
+   Materialdocumentyear,
+   Materialdocument;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZTB_BIN_MATDOC //corresponding extensible
+  {
+    Billingdocument = billingdocument;
+    Billingdocumentitem = billingdocumentitem;
+    Materialdocumentyear = materialdocumentyear;
+    Materialdocument = materialdocument;
+    Referencmatdoc = referencmatdoc;
+    Fgmaterial = fgmaterial;
+    Packmaterial = packmaterial;
+    Matdocquan = matdocquan;
+    Matdocquanunit = matdocquanunit;
+    Createdbyuser = createdbyuser;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}

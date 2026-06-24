@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for ZZ1_C_PRNT'
+@ObjectModel.leadingEntity.name: 'ZZ1_C_PRNT'
+define service ZZ1_UI_CPR_PRNT {
+  expose ZZ1_C_PRNT as cpr_prnt;
+}

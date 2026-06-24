@@ -1,0 +1,54 @@
+managed implementation in class ZBP_R_JOBSTOCK_VEND000 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_JOBSTOCK_VEND000 alias ZrJobstockVend000
+persistent table ZJOBSTOCK_VEND
+extensible
+draft table ZJBSTCK_VND000_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Werks,
+   matnr,
+   lifnr;
+
+  field ( readonly )
+   Creteduser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Werks,
+   matnr,
+   lifnr;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZJOBSTOCK_VEND corresponding extensible
+  {
+    Werks = WERKS;
+    Matnr = MATNR;
+    Lifnr = LIFNR;
+    Menge = MENGE;
+    Menge1 = MENGE1;
+    Lgort = LGORT;
+    Creteduser = CRETEDUSER;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

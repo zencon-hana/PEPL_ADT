@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Cost Center/Plant"
+  },
+  "ui5AppDetails": {
+    "appId": "zcostcenter"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1FCF0700FBF20892235E75910A8676CCF0146A00_TM",
+    "semanticObject": "zcostcenter",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1FCF0700FBF20892235E75910A8676CCF0146A00_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Cost Center/Plant"
+      }
+    }
+  ]
+}

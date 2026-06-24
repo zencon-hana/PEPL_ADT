@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def - VP - Subcon chln Sync'
+define service ZSD_CHLN_SYNC {
+  expose ZC_CHLN_SYNC;
+}

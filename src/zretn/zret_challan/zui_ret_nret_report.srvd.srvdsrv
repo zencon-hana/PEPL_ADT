@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for Return/Non-Return Report'
+define service ZUI_RET_NRET_REPORT {
+  expose ZZ1_C_RET_NRET_REPORT as ReturnReport;
+}

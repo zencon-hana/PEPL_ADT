@@ -1,0 +1,33 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_SALES_SCHED_AGR_ITEM
+    with 
+{
+  @UI.facet: [{ label: 'Scheduling Agreement Print', id: 'SCHED_AGR', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [ { position: 10 , label : 'SalesDocument'} ]
+  @UI.identification: [ { position: 10, label : 'Sales Document' } ]
+  salesdocument;
+
+  @UI.lineItem: [ { position: 20 , label : 'Sales Document Item'} ]
+  @UI.identification: [ { position: 20, label : 'Sales Document Item' } ]
+  salesdocumentitem;
+
+  @UI.lineItem: [ { position : 30, label : 'Material' } ]
+  @UI.identification: [ { position : 30 , label : 'Material' } ]
+  Material;
+
+  @UI.lineItem: [ { position : 40, label : 'UOM' } ]
+  @UI.identification: [ { position : 40 , label : 'UOM' } ]
+  RequestedQuantityUnit;
+
+  @UI.lineItem: [ { position : 50, label : 'Material Description' } ]
+  @UI.identification: [ { position : 50 , label : 'Material Description' } ]
+  ProductName;
+
+  @UI.lineItem: [ { position : 60, label : 'HSN Code' } ]
+  @UI.identification: [ { position : 60 , label : 'HSN Code' } ]
+  hsn;
+  
+  @UI.lineItem: [ { position : 70, label : 'Currency' } ]
+  @UI.identification: [{ position: 70 , label: 'Currency' }]
+  currency;
+}

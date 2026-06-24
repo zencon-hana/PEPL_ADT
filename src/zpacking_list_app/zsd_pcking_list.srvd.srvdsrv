@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serivice Defination for Packing List App'
+define service ZSD_PCKING_LIST {
+  expose ZC_PCKING_LIST_HEAD;
+}

@@ -1,0 +1,26 @@
+unmanaged implementation in class zbp_i_mdoc_cret unique;
+strict ( 2 );
+
+define behavior for ZI_MDOC_CRET //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create ( authorization : global );
+  update ( features : instance, precheck );
+  //  delete;
+  field ( readonly ) SapUuid, GateNo;
+  field ( readonly : update ) MdnNo, GateCretAt, CreatedBy, DisplayBy, CreatedAt, VendorNo, Material,
+  PurordNo, PurordItem, CompCode, Plant, StrLoc, SchOpenQty, Quantity, Unit, DelNoteQty, AltUnit, MatGrp,
+  DelNoteUnit, DirInd, MatText, VendInvNo, VendInvDate, VehicleNo, MatdocNo, MatdocYr, CustMatCode, ItemCat,
+  VendName, StatInd, ReasonCode, MatdocItem, Category, ConfId, xicon, action, message, criticality, Batch;
+
+  field ( features : instance ) ActualQty, QtyAltUnit;
+
+  action recalculateBom parameter za_mdoc_rbom;
+
+  static save( finalize ) action ( authorization : global, precheck ) getmdn parameter ZA_MDOC_INPT;
+
+  action ( features : instance , precheck ) postgr result[1] $self;
+}

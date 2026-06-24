@@ -1,0 +1,92 @@
+managed implementation in class zbp_z1_matdoc_details unique;
+strict ( 2 );
+with draft;
+
+define behavior for zz1_matdoc_details //alias <alias_name>
+//persistent table zmatdoc_ret_nret
+with unmanaged save
+draft table zz1ret_nret_d
+etag master CreatedAt
+lock master total etag LocalLastChangedAt
+authorization master ( instance )
+{
+  create(precheck);
+  update ;
+  internal delete;
+  field ( readonly ) Uuid, Matdoc, Mjahr,  CreatedBy,  CreatedAt,  LocalLastChangedBy,  LocalLastChangedAt,Limit,ConsumedLimit,RemainingLimit;
+  field ( readonly : update ) Mtype,Lgort, Lifnr, RefMatdoc ,Remrk, Vehno , Werks , employee,kostl;
+  field ( mandatory : create ) Mtype,Lgort, Remrk, Vehno , Werks , employee,Lifnr;
+
+  determination get_emp_limit on modify { create; update; field Mtype; }
+
+  field ( numbering : managed )
+  Uuid;
+
+  association _Returnmatdoc{ create; with draft; }
+  association _Items  {  create(features : instance); with draft; }
+
+  factory action(features : instance) create_inbound parameter zz1_abs_matdoc_return  [1];
+  determination create_matdoc on save { create; }
+  validation check_amount on save { field Remrk; create; update; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume ;
+  draft determine action Prepare  { validation zz1_matdoc_items~check_quan ;
+                                   validation check_amount; }
+
+
+
+  mapping for zmatdoc_ret_nret
+    {
+      uuid               = uuid;
+      matdoc             = matdoc;
+      mjahr              = mjahr;
+      mtype              = mtype;
+      RefMatdoc          = ref_matdoc;
+      employee           = employee;
+      Lifnr              = lifnr;
+      Werks              = werks;
+      Lgort              = lgort;
+      kostl              = kostl;
+      Vehno              = vehno;
+      Remrk              = remrk;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+
+define behavior for zmatdoc_return_details
+with unmanaged save
+draft table zz1_matdoc_ret_d
+lock dependent by _Refheader
+authorization dependent by _Refheader
+etag master locallastchangedat
+{
+  update;
+  internal delete;
+  field ( readonly ) Uuid, Matdoc, Mjahr, ReturnMatdoc;
+
+  association _Refheader { with draft; }
+}
+
+define behavior for zz1_matdoc_items
+with unmanaged save
+late numbering
+draft table zmatdoc_items
+lock dependent by _header
+authorization dependent by _header
+etag master MaterialDocument
+{
+  update;
+  delete;
+  determination material on modify { create; update; }
+  validation check_quan   on save { field QuantityInBaseUnit; update; create;  }
+  field ( readonly ) Uuid, MaterialDocumentYear, MaterialDocument, MaterialDocumentItem, RemQuantityinbaseunit,ProductName,MaterialBaseUnit  ;
+  field ( readonly : update ) Material;
+  association _header { with draft; }
+}

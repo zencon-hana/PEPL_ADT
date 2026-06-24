@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+
+define behavior for zcpr_c_sales_order //alias <alias_name>
+{
+
+  use action create_so;
+}

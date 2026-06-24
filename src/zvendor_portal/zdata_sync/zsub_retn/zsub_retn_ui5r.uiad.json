@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Subcon Material Return"
+  },
+  "ui5AppDetails": {
+    "appId": "zsubretn"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8105E7CD81F357330AFED4F38831068D09B0362C_TM",
+    "semanticObject": "ZSUB_RETN",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8105E7CD81F357330AFED4F38831068D09B0362C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Subcon Material Return",
+        "subtitle": "Subcon Material Return Sync"
+      }
+    }
+  ]
+}

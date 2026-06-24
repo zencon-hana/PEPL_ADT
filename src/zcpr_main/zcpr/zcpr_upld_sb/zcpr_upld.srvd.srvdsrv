@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for CPR Upload'
+define service ZCPR_UPLD {
+  expose ZC_CPR_ITEM_DB_01 as ZCPR_UPLOAD;
+}

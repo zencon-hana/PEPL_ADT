@@ -1,0 +1,83 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Quality Info Sync',
+                   typeNamePlural: 'Quality Info Sync',
+                   title: { type: #STANDARD, value: 'Material', label: 'Material' }  }  }
+
+//@UI.headerInfo.description: { type: #STANDARD, label: 'Description', value: '' }
+annotate entity ZC_QLTY_SYNC with
+{
+  @UI.facet: [{ label: 'Quality Info', id: 'Qty_no', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+
+  @UI: { lineItem: [ { position: 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON } ] }
+  @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON, label :'ID' }]
+  @EndUserText.label: 'ID'
+  xicon;
+
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label : 'Message' }]
+  @EndUserText.label: 'Message'
+  message;
+
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label : 'Status' }]
+  @EndUserText.label: 'Status'
+  status;
+
+  @UI.lineItem: [{ position : 40 }]
+   @Consumption.valueHelpDefinition: [{ entity:{ element: 'Material', name: 'I_QualityInProcurement' } }]
+  @UI.identification: [{ position : 40, label : 'Material' }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Material'
+  Material;
+  
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  Description;
+
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label : 'Indicator ' }]
+  @EndUserText.label: 'Indicator'
+  QltyInProcmtIntID;
+
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label : ' Supplier' }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Supplier'
+  Supplier;
+
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label : ' Plant  ' }]
+  @EndUserText.label: 'Plant '
+  Plant;
+
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label : ' Material Revision Level ' }]
+  @EndUserText.label: 'Material Revision Level '
+  MaterialRevisionLevel;
+
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label : ' Creation Date ' }]
+  @EndUserText.label: 'Creation Date '
+  CreationDate;
+
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label : 'Valid TO' }]
+  @EndUserText.label: 'Valid TO '
+  QltyInProcmtReleaseValidTo;
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 120, type : #FOR_ACTION, dataAction: 'post', label : 'Sync Data', invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position : 120, label : 'Sync Data', type : #FOR_ACTION, dataAction: 'post', invocationGrouping: #CHANGE_SET  }]
+  @EndUserText.label: 'Action'
+  action;
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label : 'Criticality' }]
+  @EndUserText.label: 'Criticality'
+  criticality;
+  
+
+
+}

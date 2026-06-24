@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_SALES_SCHED_AGR_HEAD //alias <alias_name>
+{
+
+  use action zip;
+  use action priview;
+}

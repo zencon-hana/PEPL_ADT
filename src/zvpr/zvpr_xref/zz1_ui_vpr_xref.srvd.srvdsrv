@@ -1,0 +1,6 @@
+@EndUserText.label: 'Invoice upload to XREF table'
+@ObjectModel: {leadingEntity: {name: 'ZZ1_C_VPR_XREF'}}
+define service ZZ1_UI_VPR_XREF {
+  expose zz1_r_inv_upd  as VendorInvHdr;
+  expose ZZ1_R_VPR_XREF as VendorInvUpd;
+}

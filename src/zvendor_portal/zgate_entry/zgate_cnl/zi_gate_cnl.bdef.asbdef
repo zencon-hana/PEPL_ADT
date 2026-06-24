@@ -1,0 +1,25 @@
+unmanaged implementation in class zbp_i_gate_cnl unique;
+strict ( 2 );
+
+define behavior for ZI_GATE_CNL //alias <alias_name>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  update( features : instance, precheck );
+  //delete;
+  field ( readonly ) SapUuid, GateNo;
+  //field ( mandatory : update ) VendInvNo, VendInvDt;
+  field ( readonly : update )   GateCat, DirInd, StatInd, MdnNo, VendNo, VendName,
+                                PurordNo, PurordItem, CompCode, Plant, StrLoc,
+                                Material, MatText, Quantity, Unit, DelNoteQty,
+                                DelNoteUnit, CustMatCode, MatdocNo, MatdocItem, MatdocYr,
+                                InvRecvd, BilldocNo, BilldocItem, CustNo, CustName,
+                                ConfId, AsnNo, VehicleNo, ReasonCode, CreatedBy, CreatedAt,
+                                LastChangedBy, LocalLastChangedAt,LastChangedAt, Xicon,
+                                Action, Message, Criticality, DisplayBy;
+
+  action ( features : instance, precheck ) cancelgateentry parameter za_gate_rcod result[1] $self;
+  action ( features : instance, precheck ) invcrecvd result[1] $self;
+}

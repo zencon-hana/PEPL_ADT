@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_Z1TAX_CODE1'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_Z1TAX_CODE1'
+  }
+}
+define service ZUI_Z1TAX_CODE1_O4 provider contracts odata_v4_ui {
+  expose ZC_Z1TAX_CODE1;
+}

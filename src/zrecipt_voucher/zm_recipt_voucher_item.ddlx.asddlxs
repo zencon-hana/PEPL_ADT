@@ -1,0 +1,49 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_RECIPT_VOUCHER_ITEM
+    with 
+{
+    @UI.facet: [{ label: 'Recipt Voucher Head', id: 'PV_Head' , purpose: #STANDARD,type:#IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Accounting Document' }]
+  @UI.identification: [{ position: 10, label: 'Accounting Document' }]
+  AccountingDocument;
+
+  @UI.lineItem: [{ position: 20, label: 'Company Code' }]
+  @UI.identification: [{ position: 20, label: 'Company Code' }]
+  CompanyCode;
+
+  @UI.lineItem: [{ position: 30, label: 'Fiscal Year' }]
+  @UI.identification: [{ position: 30, label: 'Fiscal Year' }]
+  FiscalYear;
+
+  @UI.lineItem: [{ position: 40, label: 'Ledger' }]
+  @UI.identification: [{ position: 40, label: 'Ledger' }]
+  Ledger;
+  
+  @UI.lineItem: [{ position: 50, label: 'Invoice Number' }]
+  @UI.identification: [{ position: 50, label: 'Invoice Number' }]
+  invoice;
+  
+  @UI.lineItem: [{ position: 60, label: 'Invoice Date' }]
+  @UI.identification: [{ position: 60, label: 'Invoice Date' }]
+  invdate;
+  
+    @UI.lineItem: [{ position: 70, label: 'Reference Doc' }]
+  @UI.identification: [{ position: 70, label: 'Reference Doc' }]
+  refdoc;
+  
+      @UI.lineItem: [{ position:80, label: 'Reference Date' }]
+  @UI.identification: [{ position: 80, label: 'Reference Date' }]
+  refdte;
+  
+    @UI.lineItem: [{ position: 90, label: 'Netdue Date' }]
+  @UI.identification: [{ position: 90, label: 'Netdue Date' }]
+  duedate;
+  
+   @UI.lineItem: [{ position: 100, label: 'Voucher Amount' }]
+  @UI.identification: [{ position: 100, label: 'Voucher Amount' }]
+  vochamt;
+  
+  @UI.lineItem: [{ position: 100, label: 'Amount in USD' }]
+  @UI.identification: [{ position: 100, label: 'Amount in USD' }]
+  amtusd;
+}

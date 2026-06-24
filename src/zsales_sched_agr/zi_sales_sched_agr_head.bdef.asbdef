@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_sales_sched_agr_head unique;
+strict ( 2 );
+
+define behavior for ZI_SALES_SCHED_AGR_HEAD //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) SalesDocument;
+    action zip result [1..*] zst_sales_sched_agr;
+  action priview result [1] zst_sales_sched_agr;
+}

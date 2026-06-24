@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def - VP - Supp sync'
+define service ZSD_SUPP_SYNC {
+  expose ZC_SUPP_SYNC;
+}

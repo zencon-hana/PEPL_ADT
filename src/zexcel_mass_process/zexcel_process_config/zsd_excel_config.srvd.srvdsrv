@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For Excel Configuration'
+define service ZSD_EXCEL_CONFIG {
+  expose ZC_EXCEL_CONFIG;
+}

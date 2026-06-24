@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Supplier"
+  },
+  "ui5AppDetails": {
+    "appId": "zsuppsync"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2EF4F3DDC688A523B1A12F47AB94E0C8DC5CACFA_TM",
+    "semanticObject": "ZSUPP_SYNC",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2EF4F3DDC688A523B1A12F47AB94E0C8DC5CACFA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Supplier",
+        "subtitle": "Supplier Sync"
+      }
+    }
+  ]
+}

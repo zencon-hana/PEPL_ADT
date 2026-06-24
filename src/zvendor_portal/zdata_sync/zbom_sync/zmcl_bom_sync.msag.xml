@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_BOM_SYNC</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message class for BOM sync</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_BOM_SYNC</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Please select all the components for &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_BOM_SYNC</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>BOM is inactive for &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_BOM_SYNC</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Material  &amp;1 is not relevant to Subcon Procurement.
+</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

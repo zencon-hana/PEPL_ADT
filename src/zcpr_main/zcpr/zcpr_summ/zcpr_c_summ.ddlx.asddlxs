@@ -1,0 +1,71 @@
+@Metadata.layer: #CORE
+annotate entity ZCPR_C_SUMM
+    with 
+{
+    @UI.lineItem: [{ position: 10 , label: 'Vendor' }]
+  lifnr;
+
+  @UI.lineItem: [{ position: 20 , label: 'Posting Date(BY BAL)DD-MM-YYYY' }]
+  budat;
+
+  @UI.lineItem: [{ position: 30 , label: 'Invoice Date' }]
+  fkdat;
+
+  @UI.lineItem: [{ position: 40 , label: 'Reference number' }]
+  xblnr;
+
+  @UI.lineItem: [{ position: 50 , label: 'Amendment no' }]
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_i_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  //  @Consumption.filter.mandatory:  true //Commented by Sukhwinder
+  @EndUserText.label: 'POAM NO'
+  //  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter: { selectionType: #SINGLE, mandatory: true }
+  amdno;
+
+  @UI.lineItem: [{ position: 60 , label: 'Purchasing Document' }]
+  bstnk;
+
+  @UI.lineItem: [{ position: 70 , label: 'PO Line Item' }]
+  posex;
+
+  @UI.lineItem: [{ position: 80 , label: 'Currency' }]
+  waers;
+
+  @UI.lineItem: [{ position: 90 , label: 'Quantity' }]
+  fkimg;
+
+  @UI.lineItem: [{ position: 100 , label: 'Rate Difference' }]
+  netpr;
+
+  @UI.lineItem: [{ position: 110 , label: 'Net Amount' }]
+  netwr;
+
+  @UI.lineItem: [{ position: 120 , label: 'Tax Code' }]
+  mwskz;
+
+  @UI.lineItem: [{ position: 130 , label: 'HSN/SAC Code' }]
+  steuc;
+
+  @UI.lineItem: [{ position: 140 , label: 'Gross Amount' }]
+  total;
+
+  @UI.lineItem: [{ position: 150 , label: 'Original Invoice No.From' }]
+  frominv;
+
+  @UI.lineItem: [{ position: 160 , label: 'Original Invoice No.To' }]
+  toinv;
+
+  @UI.lineItem: [{ position: 170 , label: 'Original Invoice Date From DD-MM-YYYY' }]
+  fromdt;
+
+  @UI.lineItem: [{ position: 180 , label: 'Original Invoice Date To DD-MM-YYYY' }]
+  todate;
+
+  @UI.lineItem: [{ position: 190 , label: 'GRN Date From DD-MM-YYYY' }]
+  fgrdt;
+
+  @UI.lineItem: [{ position: 200 , label: 'GRN Date To DD-MM-YYYY' }]
+  tgrdt;
+
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Payment Voucher Print"
+  },
+  "ui5AppDetails": {
+    "appId": "zpaymentvchr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_483639559D15EFE9439F59233BEE458AFC5B5987_TM",
+    "semanticObject": "ZPAYMENT_VCHR",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_483639559D15EFE9439F59233BEE458AFC5B5987_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Payment Voucher Print",
+        "subtitle": "App"
+      }
+    }
+  ]
+}

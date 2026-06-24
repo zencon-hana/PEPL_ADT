@@ -1,0 +1,17 @@
+unmanaged implementation in class zbp_i_vend_cust_acc_head unique;
+strict ( 2 );
+
+define behavior for ZI_VEND_CUST_ACC_HEAD //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) CompanyCode, FiscalYear, Supplier;
+  action zip result [1..*] zst_vend_acc_stat ;
+  action priview result [1] zst_vend_acc_stat;
+
+}

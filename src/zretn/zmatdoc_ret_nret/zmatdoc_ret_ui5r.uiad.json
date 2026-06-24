@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Returnable/Non-Returnable Process"
+  },
+  "ui5AppDetails": {
+    "appId": "zmatdocret"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_BF69CFF727D29F5F7EA95355ECCEE8A4E899E372_TM",
+    "semanticObject": "ZMATDOC_RET",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_BF69CFF727D29F5F7EA95355ECCEE8A4E899E372_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Returnable/Non-Returnable Process"
+      }
+    }
+  ]
+}

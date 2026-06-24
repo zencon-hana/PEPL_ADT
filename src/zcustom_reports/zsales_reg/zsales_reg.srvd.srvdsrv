@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZSALES_REG'
+define service ZSALES_REG {
+  expose ZSALES_REG;
+}

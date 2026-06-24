@@ -1,0 +1,92 @@
+managed implementation in class ZBP_R_CPR_ITEM_DB_01 unique;
+strict ( 2 );
+define behavior for ZR_CPR_ITEM_DB_01
+persistent table zcpr_item_db_01 late numbering
+//draft table ZCPR_ITEM_DB_0_D
+etag master LocalLastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+//   AmdID,
+   Amdno;
+
+  field ( readonly )
+   amdid,
+   Cputm,
+   Cpudt,
+   Cngtm,
+   Chuser,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+//   AmdID,
+   Amdno;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZCPR_ITEM_DB_01
+  {
+    AmdID = amdid;
+    Amdno = amdno;
+    ID = id;
+    Lifnr = lifnr;
+    Bstnk = bstnk;
+    Posex = posex;
+    Kdmat = kdmat;
+    Txz01 = txz01;
+    Ablad = ablad;
+    Pcond = pcond;
+    Oldfr = oldfr;
+    Oldpr = oldpr;
+    Newfr = newfr;
+    Newpr = newpr;
+    Waers = waers;
+    Meins = meins;
+    Etrac = etrac;
+    Ntrac = ntrac;
+    Newto = newto;
+    Knumh = knumh;
+    Nknumh = nknumh;
+    Refno = refno;
+    Ritem = ritem;
+    Aubel = aubel;
+    Aupos = aupos;
+    Vkorg = vkorg;
+    Vtweg = vtweg;
+    Spart = spart;
+    Kunnr = kunnr;
+    Matnr = matnr;
+    Werks = werks;
+    Lgort = lgort;
+    Vstel = vstel;
+    Kmein = kmein;
+    Kunwe = kunwe;
+    Kpein = kpein;
+    Kschl = kschl;
+    Sdate = sdate;
+    Auart = auart;
+    Usnam = usnam;
+    Cngdt = cngdt;
+    Chusr = chusr;
+    Mwskz = mwskz;
+    Cpudt = cpudt;
+    Cputm = cputm;
+    Chuser = chuser;
+    Cngtm = cngtm;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+    Status = status;
+  }
+}

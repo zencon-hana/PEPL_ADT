@@ -1,0 +1,11 @@
+CLASS zz1_bp_r_vpr_item DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zz1_r_vpr_item.
+** Data Declaration
+CLASS-DATA lt_created TYPE STANDARD TABLE OF zz1_r_vpr_item.
+CLASS-DATA lv_zprid   TYPE zprno.
+
+ENDCLASS.
+
+
+
+CLASS ZZ1_BP_R_VPR_ITEM IMPLEMENTATION.
+ENDCLASS.

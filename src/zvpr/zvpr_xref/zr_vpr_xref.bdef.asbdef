@@ -1,0 +1,78 @@
+managed implementation in class ZBP_R_VPR_XREF unique;
+strict ( 2 );
+//with draft;
+define behavior for ZR_VPR_XREF alias ZrVprXref
+persistent table ZVPR_XREF
+//draft table ZVPR_XREF_D
+etag master LocalLastChangedAt
+lock master //total etag LocalLastChangedAt
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   Zprid,
+   Belnr,
+   Gjahr,
+   Buzei,
+   Refno,
+   Zline;
+
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Zprid,
+   Belnr,
+   Gjahr,
+   Buzei,
+   Refno,
+   Zline;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZVPR_XREF
+  {
+    Zprid = zprid;
+    Belnr = belnr;
+    Gjahr = gjahr;
+    Buzei = buzei;
+    Refno = refno;
+    Zline = zline;
+    Ebeln = ebeln;
+    Ebelp = ebelp;
+    Lifnr = lifnr;
+    Xblnr = xblnr;
+    Bldat = bldat;
+    Refdt = refdt;
+    Oldpr = oldpr;
+    Newpr = newpr;
+    Znetpr = znetpr;
+    Menge = menge;
+    Netwr = netwr;
+    Wrbtr = wrbtr;
+    Inamt = inamt;
+    Zlast = zlast;
+    Vmeng = vmeng;
+    Vrate = vrate;
+    Supiv = supiv;
+    Supyr = supyr;
+    Curr = curr;
+    Quan = quan;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

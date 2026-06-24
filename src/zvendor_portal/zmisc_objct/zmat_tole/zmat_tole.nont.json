@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type ZMAT_TOLE",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZMAT_TOLE",
+  "sapObjectType": "ZMAT_TOLE",
+  "rootNode": true
+}

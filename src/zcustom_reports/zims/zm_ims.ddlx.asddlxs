@@ -1,0 +1,81 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_IMS with
+{
+  @UI.facet: [{ label: 'Inventory Status Report', id: 'ims_pep', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+
+  @UI.lineItem: [{ position : 10, criticality: 'Criticality', criticalityRepresentation: #WITH_ICON }]
+  @EndUserText.label: 'ID'
+  xicon;
+
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'Plant' }]
+  @UI.selectionField: [{ position : 10 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PlantStdVH', element: 'Plant' }}]
+  @EndUserText.label: 'Plant'
+  Plant;
+
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'Material' }]
+  @UI.selectionField: [{ position : 20 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_ProductStdVH', element: 'Product' }}]
+  @EndUserText.label: 'Material'
+  Material;
+
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label :'Material Description' }]
+  @EndUserText.label: 'Material Description'
+  MaterialDescription;
+
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Vendor' }]
+  @EndUserText.label: 'Vendor'
+  Vendor;
+
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Vendor Name' }]
+  @EndUserText.label: 'Vendor Name'
+  Vendorname;
+
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Current Stock' }]
+  @EndUserText.label: 'Current Stock'
+  CurrentStock;
+
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Current Date' }]
+  @UI.selectionField: [{ position : 30 }]
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Current Date'
+  CurrentDate;
+
+  @UI.identification: [{ position : 90, label :'Product Group' }]
+  @UI.selectionField: [{ position : 40 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZPROD_GROUPF4', element: 'ProductGroup' }}]
+  @EndUserText.label: 'Product Group'
+  ProductGroup;
+
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Max stock' }]
+  @EndUserText.label: 'Max stock'
+  Maxstock;
+
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Percentage' }]
+  @EndUserText.label: 'Percentage'
+  Percentage;
+
+  @UI.lineItem: [{ position : 120 }]
+  @UI.selectionField: [{ position : 50 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZSTOCKSTATUS_F4', element: 'StockStaus' }}]
+  @UI.identification: [{ position : 120, label :'Stock Status' }]
+  @EndUserText.label: 'Stock Status'
+  StockStatus;
+  
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Stock Status' }]
+  @EndUserText.label: 'IMS Status'
+  IMSStatus;
+
+  @UI.hidden: true
+  Criticality;
+}

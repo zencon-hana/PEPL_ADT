@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Gate Entry - CRUD"
+  },
+  "ui5AppDetails": {
+    "appId": "zgatecrud"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6A0F085D8A8F55AE6833FC683D252935E55C6F0C_TM",
+    "semanticObject": "ZGATE_CRUD",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6A0F085D8A8F55AE6833FC683D252935E55C6F0C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Gate Entry - CRUD",
+        "subtitle": "Main Gate Entry App"
+      }
+    }
+  ]
+}

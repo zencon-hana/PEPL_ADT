@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZAR_TAX_REG_REP'
+define service ZAR_TAX_REG_REP {
+  expose ZAR_TAX_REG_REP;
+}

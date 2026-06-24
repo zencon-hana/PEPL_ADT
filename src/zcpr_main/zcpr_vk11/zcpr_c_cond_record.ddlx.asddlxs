@@ -1,0 +1,139 @@
+@Metadata.layer: #CORE
+annotate entity ZCPR_C_COND_RECORD
+    with 
+{
+   @UI.lineItem:       [ { position: 8 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'condreccriticlty' } ]
+  @UI.identification: [ { position: 8 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'condreccriticlty' } ]
+  Status;
+   
+  @UI.lineItem:       [ { position: 9 , label: 'New Cond Record' } ]
+  @UI.identification: [ { position: 9 , label: 'New Cond Record' } ]
+  NewCondRec;
+
+  @UI.facet: [ { id: 'idIdentification',  type: #IDENTIFICATION_REFERENCE,  label: 'CPR Item',  position: 10  } ]
+ 
+   @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem:       [ { position: 10 , label: 'AmendmentID' } ]
+  @UI.identification: [ { position: 10 , label: 'AmendmentID' } ]
+  AmendmentID;
+  
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_i_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'POAM NO'
+  @Consumption.filter.selectionType: #SINGLE
+  @UI.lineItem:       [ { position: 20 , label: 'AmendmentNo' } ,
+                        {  type  : #FOR_ACTION, dataAction: 'Post' , label: 'Post' },
+//                        {  type  : #FOR_ACTION, dataAction: 'Post2' , label: 'Post CR/DR' },
+                        {  type  : #FOR_ACTION, dataAction: 'Simulate' , label: 'Simulate' }]
+  @UI.identification: [ { position: 20 , label: 'AmendmentNo' } ]
+  amendmentNo;
+  
+  @UI.lineItem:       [ { position: 30 , label: 'CRecord' } ]
+  @UI.identification: [ { position: 30 , label: 'CRecord' } ]
+  CRecord;
+  
+  @UI.lineItem:       [ { position: 40 , label: 'vendorNo' } ]
+  @UI.identification: [ { position: 40 , label: 'vendorNo' } ]
+  vendorNo;
+  
+  @UI.lineItem:       [ { position: 50 , label: 'PODocument' } ]
+  @UI.identification: [ { position: 50 , label: 'PODocument' } ]
+  PODocument;
+  
+  @UI.lineItem:       [ { position: 60 , label: 'POItem' } ]
+  @UI.identification: [ { position: 60 , label: 'POItem' } ]
+  POItem;
+  
+  @UI.lineItem:       [ { position: 70 , label: 'BALPartNo' } ]
+  @UI.identification: [ { position: 70 , label: 'BALPartNo' } ]
+  BALPartNo;
+  
+  @UI.lineItem:       [ { position: 80 , label: 'PartDescription' } ]
+  @UI.identification: [ { position: 80 , label: 'PartDescription' } ]
+  PartDescription;
+  
+  @UI.lineItem:       [ { position: 90 , label: 'OldCondition' } ]
+  @UI.identification: [ { position: 90 , label: 'OldCondition' } ]
+  OldCondition;
+  
+  @UI.lineItem:       [ { position: 100 , label: 'CreatedDate' } ]
+  @UI.identification: [ { position: 100 , label: 'CreatedDate' } ]
+  CreatedDate;
+  
+  @UI.lineItem:       [ { position: 110 , label: 'ConditionType' } ]
+  @UI.identification: [ { position: 110 , label: 'ConditionType' } ]
+  ConditionType;
+  
+  @UI.lineItem:       [ { position: 120 , label: 'ExFrom' } ]
+  @UI.identification: [ { position: 120 , label: 'ExFrom' } ]
+  ExFrom;
+  
+  @UI.lineItem:       [ { position: 130 , label: 'OldUpto' } ]
+  @UI.identification: [ { position: 130 , label: 'OldUpto' } ]
+  OldUpto;
+  
+  @UI.lineItem:       [ { position: 140 , label: 'ExstRate' } ]
+  @UI.identification: [ { position: 140 , label: 'ExstRate' } ]
+  ExstRate;
+  
+  @UI.lineItem:       [ { position: 150 , label: 'NewRate' } ]
+  @UI.identification: [ { position: 150 , label: 'NewRate' } ]
+  NewRate;
+  
+  @UI.lineItem:       [ { position: 160 , label: 'RateDiff' } ]
+  @UI.identification: [ { position: 160 , label: 'RateDiff' } ]
+  rateDiff;
+  
+  @UI.lineItem:       [ { position: 170 , label: 'Curr' } ]
+  @UI.identification: [ { position: 170 , label: 'Curr' } ]
+  Curr;
+  
+  @UI.lineItem:       [ { position: 180 , label: 'NewFrom' } ]
+  @UI.identification: [ { position: 180 , label: 'NewFrom' } ]
+
+  NewFrom;
+  @UI.lineItem:       [ { position: 190 , label: 'SupUpto' } ]
+  @UI.identification: [ { position: 190 , label: 'SupUpto' } ]
+  SupUpto;
+  
+  @UI.lineItem:       [ { position: 200 , label: 'NewUpto' } ]
+  @UI.identification: [ { position: 200 , label: 'NewUpto' } ]
+  NewUpto;
+  
+  @UI.lineItem:       [ { position: 210 , label: 'SalesOrg' } ]
+  @UI.identification: [ { position: 210 , label: 'SalesOrg' } ]
+  SalesOrg;
+  
+  @UI.lineItem:       [ { position: 220 , label: 'DChaln' } ]
+  @UI.identification: [ { position: 220 , label: 'DChaln' } ]
+  DChaln;
+  
+  @UI.lineItem:       [ { position: 230 , label: 'Division' } ]
+  @UI.identification: [ { position: 230 , label: 'Division' } ]
+  Division;
+  
+  @UI.lineItem:       [ { position: 240 , label: 'SalesDocType' } ]
+  @UI.identification: [ { position: 240 , label: 'SalesDocType' } ]
+  SalesDocType;
+  
+  @UI.lineItem:       [ { position: 250 , label: 'Material' } ]
+  @UI.identification: [ { position: 250 , label: 'Material' } ]
+  Material;
+  
+  @UI.lineItem:       [ { position: 260 , label: 'UnloadLocn' } ]
+  @UI.identification: [ { position: 260 , label: 'UnloadLocn' } ]
+  UnloadLocn;
+  
+  @UI.lineItem:       [ { position: 270 , label: 'Customer' } ]
+  @UI.identification: [ { position: 270 , label: 'Customer' } ]
+  Customer;
+  
+  @UI.lineItem:       [ { position: 280 , label: 'Per' } ]
+  @UI.identification: [ { position: 280 , label: 'Per' } ]
+  Per;
+  
+  @UI.lineItem:       [ { position: 280 , label: 'PerUnit' } ]
+  @UI.identification: [ { position: 280 , label: 'PerUnit' } ]
+  PerUnit;
+}

@@ -1,0 +1,20 @@
+managed implementation in class zbp_c_api_user unique;
+strict ( 2 );
+
+define behavior for ZC_API_USeR //alias <alias_name>
+persistent table zapi_usr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create( authorization : global );
+  update;
+  delete;
+  //  field ( readonly ) ApiUser, Sysid;
+  mapping for zapi_usr
+    {
+      ApiUser  = api_user;
+      Sysid    = sysid;
+      Password = password;
+    }
+}

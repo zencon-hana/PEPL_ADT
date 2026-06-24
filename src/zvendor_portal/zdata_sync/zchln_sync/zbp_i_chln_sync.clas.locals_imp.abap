@@ -1,0 +1,131 @@
+CLASS lhc_buffer DEFINITION.
+  PUBLIC SECTION.
+
+    TYPES: ty_buff TYPE zdt_gr_sync.
+
+    TYPES tt_buff TYPE TABLE OF ty_buff WITH DEFAULT KEY.
+
+    CLASS-DATA mt_buff TYPE tt_buff.
+ENDCLASS.
+CLASS lhc_ZI_CHLN_SYNC DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+
+    METHODS get_global_features FOR GLOBAL FEATURES
+      IMPORTING REQUEST requested_features FOR zi_chln_sync RESULT result.
+
+    METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
+      IMPORTING keys REQUEST requested_authorizations FOR zi_chln_sync RESULT result.
+
+    METHODS read FOR READ
+      IMPORTING keys FOR READ zi_chln_sync RESULT result.
+
+    METHODS lock FOR LOCK
+      IMPORTING keys FOR LOCK zi_chln_sync.
+
+    METHODS post FOR MODIFY
+      IMPORTING keys FOR ACTION zi_chln_sync~post RESULT result.
+
+ENDCLASS.
+
+CLASS lhc_ZI_CHLN_SYNC IMPLEMENTATION.
+
+  METHOD get_global_features.
+  ENDMETHOD.
+
+  METHOD get_instance_authorizations.
+  ENDMETHOD.
+
+  METHOD read.
+    DATA(lo_read) = NEW zcl_chln_sync(  ).
+
+    CALL METHOD lo_read->read
+      EXPORTING
+        keys     = keys
+      CHANGING
+        result   = result
+        failed   = failed
+        reported = reported.
+  ENDMETHOD.
+
+  METHOD lock.
+  ENDMETHOD.
+
+  METHOD post.
+    DATA : record TYPE STANDARD TABLE OF zdt_gr_sync.
+
+    DATA(lo_post) = NEW zcl_chln_sync(  ).
+
+    IF keys IS NOT INITIAL.
+
+      CALL METHOD lo_post->post
+        EXPORTING
+          keys     = keys
+        IMPORTING
+          record   = record
+        CHANGING
+          result   = result
+          mapped   = mapped
+          failed   = failed
+          reported = reported.
+
+      IF record IS NOT INITIAL.
+        lhc_buffer=>mt_buff = CORRESPONDING #( record ).
+      ENDIF.
+    ELSE.
+      APPEND VALUE #(
+             %msg = new_message_with_text(
+                      severity = if_abap_behv_message=>severity-error  ##NO_TEXT
+                      text     = 'No Record has been selected'
+                    )
+          ) TO reported-zi_chln_sync.
+    ENDIF.
+  ENDMETHOD.
+
+ENDCLASS.
+
+CLASS lsc_ZI_CHLN_SYNC DEFINITION INHERITING FROM cl_abap_behavior_saver.
+  PROTECTED SECTION.
+
+    METHODS finalize REDEFINITION.
+
+    METHODS check_before_save REDEFINITION.
+
+    METHODS save REDEFINITION.
+
+    METHODS cleanup REDEFINITION.
+
+    METHODS cleanup_finalize REDEFINITION.
+
+ENDCLASS.
+
+CLASS lsc_ZI_CHLN_SYNC IMPLEMENTATION.
+
+  METHOD finalize.
+  ENDMETHOD.
+
+  METHOD check_before_save.
+  ENDMETHOD.
+
+  METHOD save.
+    DATA : it_tabl TYPE STANDARD TABLE OF zdt_gr_sync.
+
+    FREE : it_tabl.
+    IF lhc_buffer=>mt_buff IS NOT INITIAL.
+      CALL METHOD zcl_clear_table=>clean_gr_sync_dt( ).
+
+      it_tabl = CORRESPONDING #( lhc_buffer=>mt_buff ).
+      IF it_tabl IS NOT INITIAL.
+        INSERT zdt_gr_sync FROM TABLE @it_tabl.
+      ENDIF.
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD cleanup.
+    FREE : lhc_buffer=>mt_buff.
+  ENDMETHOD.
+
+  METHOD cleanup_finalize.
+    FREE : lhc_buffer=>mt_buff.
+  ENDMETHOD.
+
+ENDCLASS.

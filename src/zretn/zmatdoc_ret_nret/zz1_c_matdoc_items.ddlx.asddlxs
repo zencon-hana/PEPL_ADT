@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+annotate entity ZZ1_C_MATDOC_ITEMS with
+{
+  @UI.facet: [ { label: 'General Information', id: 'GeneralInfo', purpose: #STANDARD, position: 10 , type: #IDENTIFICATION_REFERENCE}]
+  @UI.hidden: true
+  Uuid;
+  @UI.hidden: true
+  MaterialDocumentYear;
+  @UI.hidden: true
+  MaterialDocument;
+  @UI.identification: [{ position:10 }]
+  @UI.hidden: true
+  MaterialDocumentItem;
+  @UI.lineItem:       [{ position:20 }]
+  @UI.identification: [{ position:20 }]
+  @Consumption.valueHelpDefinition: [{entity:{ name: 'I_ProductStdVH' ,element: 'Product'}}]
+  @Consumption.valueHelpDefinition: [{useForValidation: true}]
+  Material;
+  @UI.lineItem:       [{ position:21 }]
+  @UI.identification: [{ position:21 }]
+  ProductName;
+  @UI.lineItem:       [{ position:30 }]
+  @UI.identification: [{ position:30 }]
+  QuantityInBaseUnit;
+  @UI.lineItem:       [{ position:40 , cssDefault.width: '0px'}]
+  @UI.identification: [{ hidden: true }]
+  MaterialBaseUnit;
+  @UI.lineItem:       [{ position:50, label : 'Remaining Qty' }]
+  @UI.identification: [{ position:50, label : 'Remaining Qty' }]
+  RemQuantityinbaseunit;
+  @UI.lineItem:       [{ position:60, label : 'Batch' }]
+  @UI.identification: [{ position:60 , label: 'Batch' }]
+//  @Consumption.valueHelpDefinition: [{entity:{ name: 'ZZ1_BATCH_VH' ,element: 'Charg'}}]
+//  @Consumption.valueHelpDefinition: [{useForValidation: true}]
+  
+  @Consumption.valueHelpDefinition: [{
+  entity: { name: 'ZZ1_BATCH_VH', element: 'Charg' },
+  additionalBinding: [
+    { localElement: 'Material', element: 'Material' },
+    { localElement: 'Plant',    element: 'Plant' } ],
+    useForValidation: true   }]  
+  Batch;
+  
+  
+  @UI.hidden: true
+  plant;
+
+}

@@ -1,0 +1,96 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Zprid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Zprid'
+annotate entity ZZ1_C_VPR_COND_REC
+    with 
+{
+    @UI.lineItem:       [ { position: 1 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'NewCdCriticality' } ]
+  status;
+  
+  @UI.lineItem: [ { position: 10 , label : 'POAM Number'},
+                  { type: #FOR_ACTION, dataAction: 'CreateConditionRecord' , label: 'Update Condition',position: 10 } ]
+  @UI.identification: [ { position: 10 } ]
+   @UI.selectionField: [{ position: 10 }]
+    @Consumption.filter.mandatory:  true
+    @Consumption.filter.selectionType: #SINGLE
+   @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'ZVPR_I_AMNDNO_VH'} }]
+  Zprid;
+  
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  Ebeln;
+  
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  Ebelp;
+  
+  @UI.lineItem: [ { position: 31 } ]
+  @UI.identification: [ { position: 31 } ]
+  Kschl;
+  
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  Newfr;
+
+  
+  @UI.identification: [ { position: 50 } ]
+  @UI.lineItem: [ { position: 50 } ]
+  Oldfr;
+  
+  
+  @UI.identification: [ { position: 60 } ]
+  @UI.lineItem: [ { position: 60 } ]
+  Oldpr;
+  
+  
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70 } ]
+  Newpr;
+  
+  @UI.lineItem: [ { position: 80 } ]
+  @UI.identification: [ { position: 80 } ]
+  Sdate;
+  
+  @UI.lineItem: [ { position: 90 } ]
+  @UI.identification: [ { position: 90 } ]
+  newto;
+  
+  @UI.lineItem: [ { position: 100 } ]
+  @UI.identification: [ { position: 100 } ]
+  Aprcd;
+  
+  @UI.lineItem: [ { position: 110 } ]
+  @UI.identification: [ { position: 110 } ]
+  Aprdt;
+  
+  @UI.lineItem: [ { position: 120 } ]
+  @UI.identification: [ { position: 120 } ]
+  Schdt;
+  
+  @UI.lineItem: [ { position: 130 } ]
+  @UI.identification: [ { position: 130 } ]
+  Oldcd;
+  
+  @UI.lineItem: [ { position: 140 } ]
+  @UI.identification: [ { position: 140 } ]
+  Newcd;
+  
+  @UI.lineItem: [ { position: 150 } ]
+  @UI.identification: [ { position: 150 } ]
+  Lifnr;
+  
+  @UI.lineItem: [ { position: 160 } ]
+  LocalCreatedBy;
+  
+  @UI.lineItem: [ { position: 170 } ]
+  LocalCreatedAt;
+  
+  @UI.lineItem: [ { position: 180 } ]
+  LocalLastChangedBy;
+  
+  @UI.lineItem: [ { position: 190 } ]
+  LocalLastChangedAt;
+    
+}

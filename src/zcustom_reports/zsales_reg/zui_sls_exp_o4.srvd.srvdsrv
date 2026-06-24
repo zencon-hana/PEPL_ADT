@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_SLS_EXP'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_SLS_EXP'
+  }
+}
+define service ZUI_SLS_EXP_O4 provider contracts odata_v4_ui {
+  expose ZC_SLS_EXP;
+}

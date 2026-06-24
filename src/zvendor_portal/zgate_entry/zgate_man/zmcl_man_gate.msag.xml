@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_MAN_GATE</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class - Gate MAN</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MAN_GATE</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>User - &amp;1 is already Editing Invoice No - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MAN_GATE</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Purchasing Doc No - &amp;1 is not released.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MAN_GATE</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Gate Entry - &amp;1 already exists for Inv No - &amp;2 of Supplier - &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MAN_GATE</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Delivery Note Qty - &amp;1 is Greater than Open Qty - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MAN_GATE</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Gate Entry - &amp;1 Posted.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MAN_GATE</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>For Purchase Order - &amp;1 Item - &amp;2</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

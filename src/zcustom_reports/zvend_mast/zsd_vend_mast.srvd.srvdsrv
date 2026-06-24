@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination For Vendor Master Report'
+@ObjectModel.leadingEntity.name: 'ZC_VEND_MAST'
+define service ZSD_VEND_MAST {
+  expose ZC_VEND_MAST;
+}

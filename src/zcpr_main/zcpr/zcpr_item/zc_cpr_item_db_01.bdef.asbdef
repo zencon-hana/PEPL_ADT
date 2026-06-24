@@ -1,0 +1,12 @@
+projection;
+strict ( 2 );
+define behavior for ZC_CPR_ITEM_DB_01
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+
+}

@@ -1,0 +1,17 @@
+unmanaged implementation in class zbp_i_bom_sync unique;
+strict ( 2 );
+
+define behavior for ZI_BOM_SYNC //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create ( authorization : global );
+//   update ( features : instance);
+  //  delete;
+  field ( readonly ) Uuid, Fgmat, Plant, Bomno, Compo;
+
+  static save ( finalize ) action ( authorization : global, precheck ) getbom parameter ZA_BOM_INPUT;
+  save ( finalize ) action ( features : instance , precheck ) post result [1] $self;
+}

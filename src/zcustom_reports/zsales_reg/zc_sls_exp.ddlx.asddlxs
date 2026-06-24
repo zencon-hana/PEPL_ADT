@@ -1,0 +1,170 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Belnr'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Belnr'
+annotate view ZC_SLS_EXP with
+{
+  @EndUserText.label: 'Belnr'
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'Belnr'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    label: 'Belnr'
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  Belnr;
+  
+  @EndUserText.label: 'Portcd'
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Portcd'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'Portcd'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  Portcd;
+  
+  @EndUserText.label: 'Shippingbillno'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Shippingbillno'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'Shippingbillno'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  Shippingbillno;
+  
+  @EndUserText.label: 'Shippingbilldate'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Shippingbilldate'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'Shippingbilldate'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  Shippingbilldate;
+  
+  @EndUserText.label: 'Fobvalueofgoods'
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'Fobvalueofgoods'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 , 
+    label: 'Fobvalueofgoods'
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  Fobvalueofgoods;
+  
+  @EndUserText.label: 'Bankrealisatiocertificate'
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Bankrealisatiocertificate'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 , 
+    label: 'Bankrealisatiocertificate'
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  Bankrealisatiocertificate;
+  
+  @EndUserText.label: 'Billofladding'
+  @UI.identification: [ {
+    position: 70 , 
+    label: 'Billofladding'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 , 
+    label: 'Billofladding'
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  Billofladding;
+  
+  @UI.identification: [ {
+    position: 80 
+  } ]
+  @UI.lineItem: [ {
+    position: 80 
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  Creteduser;
+  
+  @UI.identification: [ {
+    position: 90 
+  } ]
+  @UI.lineItem: [ {
+    position: 90 
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  LastChangedBy;
+  
+  @UI.identification: [ {
+    position: 100 
+  } ]
+  @UI.lineItem: [ {
+    position: 100 
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  LastChangedAt;
+  
+  @UI.identification: [ {
+    position: 110 
+  } ]
+  @UI.lineItem: [ {
+    position: 110 
+  } ]
+  @UI.selectionField: [ {
+    position: 110 
+  } ]
+  LocalLastChangedAt;
+  
+  @EndUserText.label: '_BaseEntity'
+  @UI.identification: [ {
+    position: 120 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.lineItem: [ {
+    position: 120 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.selectionField: [ {
+    position: 120 
+  } ]
+  _BaseEntity;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_GRN_UPLD'
+@MappingRole: true
+define role ZR_GRN_UPLD {
+  grant select on ZR_GRN_UPLD
+  where TRUE;
+}

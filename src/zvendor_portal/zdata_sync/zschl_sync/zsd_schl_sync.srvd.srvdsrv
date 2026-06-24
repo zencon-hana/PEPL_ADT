@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def - VP - Schd Line Sync'
+define service ZSD_SCHL_SYNC {
+  expose ZC_SCHL_SYNC;
+}

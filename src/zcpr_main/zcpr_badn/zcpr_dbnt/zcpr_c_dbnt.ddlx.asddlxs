@@ -1,0 +1,38 @@
+@Metadata.layer: #CORE
+annotate entity ZCPR_C_DBNT
+    with 
+{
+   @UI.lineItem: [{ position: 20 , label: 'Amendment no' }]
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_badn_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'POAM NO'
+  @Consumption.filter.selectionType: #SINGLE
+  amdno;
+ 
+  @UI.lineItem: [{ position: 30 , label: 'BAL Debit Note' }]
+  xblnr;
+ 
+  @UI.lineItem: [{ position: 40 , label: 'Vendor Code' }]
+  vendor;
+ 
+  @UI.lineItem: [{ position: 50 , label: 'Vendor Credit Note' }]
+  vendor_crnote;
+  
+  @UI.lineItem: [{ position: 60 , label: 'Vendor Credit Note Date' }]
+  vendor_crnt_date;
+  
+//  @UI.lineItem: [{ position: 70 , label: 'BAL Debit Note' }]
+//  belnr;
+ 
+  @UI.lineItem: [{ position: 80 , label: 'Gross amount crebit note' }]
+  total_amount;
+  
+  @UI.lineItem: [{ position: 90 , label: 'HSN Code' }]
+  HSNCODE;
+  
+  
+  @UI.lineItem: [{ position: 100 , label: 'Tax Code' }]
+  taxcode;  
+    
+}

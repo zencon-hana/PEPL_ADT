@@ -1,0 +1,221 @@
+@Metadata.layer: #CORE
+annotate entity ZZ1_C_XREF_LIST
+    with 
+{
+    @UI.lineItem:       [ { position: 1 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'CrictPost' } ]
+  status;
+  
+  @UI.lineItem: [ { position: 10 , label : 'POAM Number'},
+                  { type: #FOR_ACTION, dataAction: 'post' , label: 'Post Individual Invoice' } ,
+                  { type: #FOR_ACTION, dataAction: 'postc' , label: 'Post collective Invoice',invocationGrouping: #CHANGE_SET }]
+//                  { type: #FOR_ACTION, dataAction: 'Updglacc' , label: 'Update GL Account' } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'ZVPR_I_AMNDNO_VH'} }]
+  
+  zprid;
+  
+  @UI.lineItem: [ { position: 20 , label : 'Suppl.Invoice' } ]
+  @UI.identification: [ { position: 20 } ]
+  supiv; 
+  
+   @UI.lineItem: [ { position: 30 , label : 'Suppl.Year'} ]
+  @UI.identification: [ { position: 30 } ]
+  supyr;
+  
+  @UI.lineItem: [ { position: 40 , label : 'Suppl.Date'} ]
+  @UI.identification: [ { position: 40 } ]
+  supdt;
+  
+  
+  @UI.lineItem: [ { position: 50 , label : 'Vendor Inv no' } ]
+  @UI.identification: [ { position: 50 } ]
+  refno;
+  
+  @UI.lineItem: [ { position: 60 , label : 'Vendor Inv date' } ]
+  @UI.identification: [ { position: 60 } ]
+  refdt;
+  
+  
+  @UI.lineItem: [ { position: 70 , label : 'Old Inv.No' } ]
+  @UI.identification: [ { position: 70 } ]
+  xblnr;
+  
+    @UI.lineItem: [ { position: 80 , label : 'Old Inv.date' } ]
+  @UI.identification: [ { position:80 } ]
+  bldat;
+  
+  
+//  @UI.lineItem: [ { position: 90 , label : 'Posting date' } ] //Commented by Sukhwinder
+//  @UI.identification: [ { position: 90 } ]
+//  budat;
+//  
+  
+    @UI.lineItem: [ { position: 100 , label : 'Vendor' } ]
+  @UI.identification: [ { position: 100 } ]
+  lifnr;
+  
+  @UI.lineItem: [ { position:110 , label : 'Vendor name' } ]
+  @UI.identification: [ { position: 110 } ]
+  name1;
+  
+  @UI.lineItem: [ { position: 120 , label : 'Company Code' } ]
+  @UI.identification: [ { position: 120 } ]
+  bukrs;
+  
+  @UI.lineItem: [ { position: 130 ,label : 'Inv.Doc.No' } ]
+  @UI.identification: [ { position: 130 } ]
+  belnr;
+  
+  @UI.lineItem: [ { position: 140 ,label : 'Year' } ]
+  @UI.identification: [ { position: 140 } ]
+  gjahr;
+   
+  @UI.lineItem: [ { position: 150 ,label : 'Inv Item'} ]
+  @UI.identification: [ { position: 150 } ]
+  buzei;
+  
+  @UI.lineItem: [ { position: 160 } ]
+  @UI.identification: [ { position: 160 } ]
+  ebeln;
+  
+  @UI.lineItem: [ { position: 170 } ]
+  @UI.identification: [ { position: 170 } ]
+  ebelp;
+  
+  @UI.lineItem: [ { position: 180 , label : 'Item Category'} ]
+  @UI.identification: [ { position: 180 } ]
+  pstyp;
+  
+  
+  @UI.lineItem: [ { position: 190 , label : 'Material'} ]
+  @UI.identification: [ { position: 190 } ]
+  matnr;
+  
+      
+  @UI.lineItem: [ { position: 200 , label : 'Quantity'} ]
+  @UI.identification: [ { position: 200 } ]
+  menge;
+  
+  
+  @UI.lineItem: [ { position: 210 , label : 'Unit Of measure'} ]
+  @UI.identification: [ { position: 210 } ]
+  meins;
+  
+  
+  @UI.lineItem: [ { position: 210 , label : 'Tax code'} ]
+  @UI.identification: [ { position: 210 } ]
+  mwskz;
+  
+  @UI.lineItem: [ { position: 220 , label : 'plant'} ]
+  @UI.identification: [ { position: 220 } ]
+  werks;
+  
+  @UI.lineItem: [ { position: 230 , label : 'Business Place'} ]
+  @UI.identification: [ { position: 230 } ]
+  bupla;
+    
+  @UI.lineItem: [ { position: 240 } ]
+  @UI.identification: [ { position: 240 } ]
+  newfr;
+
+
+  @UI.lineItem: [ { position: 250 , label : 'Material Document'} ]
+  @UI.identification: [ { position: 250 } ]
+  ReferenceDocument;
+  
+  @UI.lineItem: [ { position: 260 , label : 'Material Document Year'} ]
+  @UI.identification: [ { position: 260 } ]
+  ReferenceDocumentFiscalYear;
+   
+  @UI.lineItem: [ { position: 270 , label : 'Material Document Item'} ]
+  @UI.identification: [ { position: 270 } ]
+  ReferenceDocumentItem;
+  
+  @UI.lineItem: [ { position: 280 , label : 'Posting Date'} ]
+  @UI.identification: [ { position: 280 } ]
+  PostingDate;
+
+               
+  @UI.identification: [ { position: 290 } ]
+  @UI.lineItem: [ { position: 290 } ]
+  oldfr;
+  
+  
+  @UI.identification: [ { position: 300 } ]
+  @UI.lineItem: [ { position: 300 } ]
+  oldpr;
+  
+  
+  @UI.identification: [ { position: 310 } ]
+  @UI.lineItem: [ { position: 310 } ]
+  newpr;
+    
+ @UI.identification: [ { position: 320,label : 'Vendor Rate' } ]
+  @UI.lineItem: [ { position: 320 ,label : 'Vendor Rate' } ]
+  netpr;  
+  
+  @UI.identification: [ { position: 320,label : 'Old Amount' } ]
+  @UI.lineItem: [ { position: 320 ,label : 'Old Amount' } ]
+  oldwr;  
+  
+    @UI.identification: [ { position: 320,label : 'New Amount' } ]
+  @UI.lineItem: [ { position: 320 ,label : 'New amount' } ]
+  newwr;  
+  
+   
+  @UI.identification: [ { position: 330 , label : 'Net Due Amount' } ]
+  @UI.lineItem: [ { position: 330 , label : 'Net Due Amount' } ]
+  dmbtr;
+  
+  @UI.lineItem: [ { position: 340 ,label : 'CGST Amount'} ]
+  @UI.identification: [ { position: 340 } ]
+  cgst;
+  
+  @UI.lineItem: [ { position: 350 ,label : 'SGST Amount' } ]
+  @UI.identification: [ { position: 350 } ]
+  sgst;
+  
+  @UI.identification: [ { position: 360 ,label : 'IGST Amount'} ]
+  @UI.lineItem: [ { position: 360, label : 'IGST Amount'  } ]
+  igst;  
+  
+   @UI.identification: [ { position: 370 ,label : 'Total Amount'} ]
+  @UI.lineItem: [ { position: 370, label : 'Total Amount'  } ]
+  total;  
+  
+   @UI.identification: [ { position: 380 ,label : 'Subject To With holding'} ]
+  @UI.lineItem: [ { position: 380, label : 'Subject To With holding'  } ]
+  wthsubject; 
+  
+   @UI.identification: [ { position: 390 ,label : 'With Holding Taxcode'} ]
+  @UI.lineItem: [ { position: 390, label : 'With Holding Taxcode'  } ]
+  wtxcode; 
+  
+   @UI.identification: [ { position: 400 ,label : 'With Holding Taxtype'} ]
+  @UI.lineItem: [ { position: 400, label : 'With Holding Taxtype'  } ]
+  wtxtyp;     
+
+   @UI.identification: [ { position: 400 ,label : 'With Holding Tax percentage'} ]
+  @UI.lineItem: [ { position: 400, label : 'With Holding Tax percentage'  } ]
+  txper;     
+
+     
+   @UI.identification: [ { position: 410 ,label : 'With Holding Taxamount'} ]
+  @UI.lineItem: [ { position: 410, label : 'With Holding Taxamount'  } ]
+  wtamt;     
+ 
+//  @UI.identification: [ { position: 410 ,label : 'Valuation class'} ]
+//  @UI.lineItem: [ { position: 410, label : 'Valuation class'  } ]
+//  bklas; 
+  
+    @UI.identification: [ { position: 420 ,label : 'GL Account'} ]
+  @UI.lineItem: [ { position: 410, label : 'GL Account'  } ]
+  hkont;     
+//   @UI.identification: [ { position: 410 ,label : 'Vendor'} ]
+//  @UI.lineItem: [ { position: 410, label : 'Vendor'  } ]
+//  lifnr;       
+    
+}

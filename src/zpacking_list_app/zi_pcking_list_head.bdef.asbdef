@@ -1,0 +1,41 @@
+managed implementation in class zbp_i_pcking_list_head unique;
+strict ( 2 );
+
+define behavior for ZI_PCKING_LIST_HEAD alias PackingList
+
+lock master
+authorization master ( global )
+with unmanaged save
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update) packinglistno;
+  field ( readonly : update ) DeliveryDoc;
+  field ( mandatory ) SalesDocument;
+
+  determination setCreatedInfo on modify { create; }
+  validation validateSalesDoc    on save { create;  }
+  determination UpdateOnCreate on modify { create; }
+  action UpdateHeaderData;
+
+
+//  mapping for zpacking_list corresponding
+//  {
+//    SalesDocument = salesdocument;
+//      BuyOrderNo    = buyorderno;
+//    BuyerDate     = buyerdate;
+//    SoldToParty   = soldtoparty;
+//    shiptoparty   = shiptoparty;
+//    PreCarriageBy = precarriageby;
+//    CustomSealNo  = customsealno;
+//    PortSealNo    = portsealno;
+//    NotifyTo      = notifyto;
+//    packinglistno = packinglistno;
+//    PortOfLoading = portofloading;
+//    CreatedBy     = created_by;
+//    CreatedAt     = created_at;
+//  }
+}

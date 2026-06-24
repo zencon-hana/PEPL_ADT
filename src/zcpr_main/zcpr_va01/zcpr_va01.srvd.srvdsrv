@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZCPR_C_SALES_ORDER'
+define service ZCPR_VA01 {
+  expose zcpr_c_sales_order;
+}

@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Definition for Pord Conf'
+@ObjectModel: { leadingEntity: { name: 'ZC_PORD_CONF' } }
+define service ZSD_PORD_CONF {
+  expose ZC_PORD_CONF;
+  expose ZC_PORD_CONF_ITEM;
+  expose ZC_PORD_CONF_BTCH;
+}

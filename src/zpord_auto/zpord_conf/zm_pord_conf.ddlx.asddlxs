@@ -1,0 +1,477 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Order Input Data',
+                   typeNamePlural: 'Order Input Data',
+                   title: { type: #STANDARD, value: 'Material' , label: 'Material' },
+                   description: { type: #STANDARD, value: 'Description', label: 'Description' } } }
+
+annotate entity ZC_PORD_CONF with
+{
+
+  @UI.facet: [{ label: 'Production Confirmation Data', id: 'pord_conf', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 },
+              { id: 'ColAttnBy', label: 'Attended By Details', purpose: #STANDARD, type: #COLLECTION, position: 20 },
+              { id: 'AttnBy', label: 'Attended By', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'AttendedBy', parentId: 'ColAttnBy', position: 10 },
+              { id: 'ColShft', label: 'Shift Details', purpose: #STANDARD, type: #COLLECTION, position: 30 },
+              { id: 'Shftgroup', label: 'Shift Details', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'Shift', parentId: 'ColShft', position: 10 },
+              { id: 'ColDownTime', label: 'Downtime Details', purpose: #STANDARD, type: #COLLECTION, position: 40 },
+              { id: 'Downcode', label: 'Downtime Code', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'DowntimeCode',parentId: 'ColDownTime', position: 10 },
+              { id: 'Downtime', label: 'Down Time', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'Downtime', parentId: 'ColDownTime', position: 20 },
+              { id: 'ColRework', label: 'Rework Details', purpose: #STANDARD, type: #COLLECTION, position: 50 },
+              { id: 'Rewkcode', label: 'Rework Code', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'ReworkCode', parentId: 'ColRework', position: 10 },
+              { id: 'Rewkqty', label: 'Rework Qty', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'ReworkQty', parentId: 'ColRework', position: 20 },
+              { id: 'ColScrap', label: 'Scrap Details', purpose: #STANDARD, type: #COLLECTION, position: 60 },
+              { id: 'Scrpcode', label: 'Scrap Code', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'ScrapCode', parentId: 'ColScrap', position: 10 },
+              { id: 'Scrpqty', label: 'Scrap Qty', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'ScrapQty', parentId: 'ColScrap', position: 20 },
+              { label: 'Goods Movement Details', id: 'BOM', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 70, targetElement: '_item' }]
+  
+  
+  @UI.lineItem: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]
+  @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON, label :'ID' }]
+  @EndUserText.label: 'ID'                
+  xicon;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'Message' }]
+  @EndUserText.label: 'Message' 
+  Message;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'SapID' }]
+  @EndUserText.label: 'SapID' 
+  SapUuid;
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label :'Confirmation Group' }]
+  @EndUserText.label: 'Confirmation Group' 
+  Confirmationgroup;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Order No' }]
+  @EndUserText.label: 'Order No' 
+  Orderid;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Material' }]
+  @EndUserText.label: 'Material' 
+  Material;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Description' }]
+  @EndUserText.label: 'Description' 
+  Description;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Conf UoM' }]
+  @EndUserText.label: 'Conf UoM' 
+  Confirmationunit;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'UoM' }]
+  @EndUserText.label: 'UoM' 
+  Productionunit;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Created On' }]
+  @EndUserText.label: 'Text' 
+  Confirmationentrydate;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Created at' }]
+  @EndUserText.label: 'Created At'
+  Confirmationentrytime;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Order Qty' }]
+  @EndUserText.label: 'Order Qty'
+  Orderplannedtotalqty;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Conf Qty' }]
+  @EndUserText.label: 'Conf Qty'
+  Confirmationquantity;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'Rework Qty' }]
+  @EndUserText.label: 'Rework Qty'
+  Confirmationreworkquantity;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'I_CalendarDate', element: 'CalendarDate'  } }] }
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'Posting Date' }]
+  @EndUserText.label: 'Posting Date'
+  Postingdate;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'Work Center' }]
+  @EndUserText.label: 'Work Center'
+  Workcenter;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Order Operation' }]
+  @EndUserText.label: 'Order Operation'
+  Orderoperation;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'Order Type' }]
+  @EndUserText.label: 'Order Type'
+  Ordertype;
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Internal ID' }]
+  @EndUserText.label: 'Internal ID'
+  Orderoperationinternalid;
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Text' }]
+  @EndUserText.label: 'Text' 
+  Confirmationtext;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Yield Qty' }]
+  @EndUserText.label: 'Yield Qty'
+  Confirmationyieldquantity;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'Scrap Qty' }]
+  @EndUserText.label: 'Scrap Qty'
+  Confirmationscrapquantity;
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'API' }]
+  @EndUserText.label: 'Rework Qty'
+  Apiconfhasnogoodsmovements;
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'Ord Conf Rec Type' }]
+  @EndUserText.label: 'Ord Conf Rec Type'
+  Orderconfirmationrecordtype;
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'User' }]
+  @EndUserText.label: 'User'
+  Enteredbyuser;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'User' }]
+  @EndUserText.label: 'User'
+  Ernam;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 280, importance: #HIGH, type :#FOR_ACTION, dataAction: 'getprddata',label:'Enter Order Data', invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position : 280, importance: #HIGH, type :#FOR_ACTION, dataAction: 'crtprdordconf',label:'Post Order Confirmation' }]
+  @EndUserText.label: 'action'
+  action;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'criticality' }]
+  @EndUserText.label: 'criticality'
+  criticality;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_ATTENBY_F4', element: 'Attnby' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Attnpr', localElement: 'Yy1AttendedByatnprCfm' }] } ] }
+  @UI.lineItem: [{ position : 300 }]
+  @UI.fieldGroup: [{ qualifier: 'AttendedBy', position: 10, label: 'Attended By' }]
+  Yy1AttendedByatnbyCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_ATTENBY_F4', element: 'Attnpr' } } ] }
+  @UI.lineItem: [{ position : 310 }]
+  @UI.fieldGroup: [{ qualifier: 'AttendedBy', position: 20, label: 'Attended Person' }]
+  Yy1AttendedByatnprCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SHIFT_F4', element: 'Shiftcode' },
+                                          additionalBinding: [{ element: 'Shifttime', localElement: 'Yy1ShiftCodeshftmCfm' },
+                                                              { element: 'Shiftstart', localElement: 'Yy1ShiftCodestrtmCfm' },
+                                                              { element: 'Shiftend', localElement: 'Yy1ShiftCodeendtmCfm' }] } ] }
+  @UI.lineItem: [{ position : 320 }]
+  @UI.fieldGroup: [{ qualifier: 'Shift', position: 10, label: 'Shift Code' }]
+  Yy1ShiftCodeshfcdCfm;
+  @UI.lineItem: [{ position : 330 }]
+  @UI.fieldGroup: [{ qualifier: 'Shift', position: 20, label: 'Shift Time' }]
+  Yy1ShiftCodeshftmCfm;
+  @UI.lineItem: [{ position : 340 }]
+  @UI.fieldGroup: [{ qualifier: 'Shift', position: 30, label: 'Shift Start Time' }]
+  Yy1ShiftCodestrtmCfm;
+  @UI.lineItem: [{ position : 350 }]
+  @UI.fieldGroup: [{ qualifier: 'Shift', position: 40, label: 'Shift End Time' }]
+  Yy1ShiftCodeendtmCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_DOWNTIME_F4', element: 'Downtimecode' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1DowntimeCodewerksCfm' }] } ] }
+  @UI.lineItem: [{ position : 360 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 10, label: 'Downtime Code 1' }]
+  Yy1DowntimeCodedncd1Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 370 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 20, label: 'Downtime Code 1 Plant' }]
+  Yy1DowntimeCodewerksCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_DOWNTIME_F4', element: 'Downtimecode' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1DowntimeCd2plnt2Cfm' }] } ] }
+  @UI.lineItem: [{ position : 380 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 30, label: 'Downtime Code 2' }]
+  Yy1DowntimeCd2dncd2Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 390 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 40, label: 'Downtime Code 2 Plant' }]
+  Yy1DowntimeCd2plnt2Cfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_DOWNTIME_F4', element: 'Downtimecode' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1DowntimeCd3plnt3Cfm' }] } ] }
+  @UI.lineItem: [{ position : 400 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 50, label: 'Downtime Code 3' }]
+  Yy1DowntimeCd3dncd3Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 410 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 60, label: 'Downtime Code 3 Plant' }]
+  Yy1DowntimeCd3plnt3Cfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_DOWNTIME_F4', element: 'Downtimecode' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1DowntimeCd4plnt4Cfm' }] } ] }
+  @UI.lineItem: [{ position : 420 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 70, label: 'Downtime Code 4' }]
+  Yy1DowntimeCd4dncd4Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 430 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 80, label: 'Downtime Code 4 Plant' }]
+  Yy1DowntimeCd4plnt4Cfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_DOWNTIME_F4', element: 'Downtimecode' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1DowntimeCd5plnt5Cfm' }] } ] }
+  @UI.lineItem: [{ position : 440 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 90, label: 'Downtime Code 5' }]
+  Yy1DowntimeCd5dncd5Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 450 }]
+  @UI.fieldGroup: [{ qualifier: 'DowntimeCode', position: 100, label: 'Downtime Code 5 Plant' }]
+  Yy1DowntimeCd5plnt5Cfm;
+  @UI.lineItem: [{ position : 460 }]
+  @UI.fieldGroup: [{ qualifier: 'Downtime', position: 10, label: 'Downtime 1' }]
+  Yy1Downtime1Cfm;
+  @UI.lineItem: [{ position : 470 }]
+  @UI.fieldGroup: [{ qualifier: 'Downtime', position: 20, label: 'Downtime 2' }]
+  Yy1Downtime2Cfm;
+  @UI.lineItem: [{ position : 480 }]
+  @UI.fieldGroup: [{ qualifier: 'Downtime', position: 30, label: 'Downtime 3' }]
+  Yy1Downtime3Cfm;
+  @UI.lineItem: [{ position : 490 }]
+  @UI.fieldGroup: [{ qualifier: 'Downtime', position: 40, label: 'Downtime 4' }]
+  Yy1Downtime4Cfm;
+  @UI.lineItem: [{ position : 500 }]
+  @UI.fieldGroup: [{ qualifier: 'Downtime', position: 50, label: 'Downtime 5' }]
+  Yy1Downtime5Cfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Yy1Reworkcode1plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 510 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 10, label: 'Rework Code 1' }]
+  Yy1Reworkcode1resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 520 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 20, label: 'Rework Code 1 Plant' }]
+  Yy1Reworkcode1plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Reworkcode2plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 530 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 30, label: 'Rework Code 2' }]
+  Yy1Reworkcode2resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 540 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 40, label: 'Rework Code 2 Plant' }]
+  Yy1Reworkcode2plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Reworkcode3plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 550 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 50, label: 'Rework Code 3' }]
+  Yy1Reworkcode3resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 560 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 60, label: 'Rework Code 3 Plant' }]
+  Yy1Reworkcode3plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Reworkcode4plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 570 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 70, label: 'Rework Code 4' }]
+  Yy1Reworkcode4resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 580 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 80, label: 'Rework Code 4 Plant' }]
+  Yy1Reworkcode4plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Reworkcode5plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 590 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 90, label: 'Rework Code 5' }]
+  Yy1Reworkcode5resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 600 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 100, label: 'Rework Code 5 Plant' }]
+  Yy1Reworkcode5plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Reworkcode6plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 610 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 110, label: 'Rework Code 6' }]
+  Yy1Reworkcode6resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 620 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 120, label: 'Rework Code 6 Plant' }]
+  Yy1Reworkcode6plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REWORK_F4', element: 'Reworkreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Reworkcode7plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 630 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 130, label: 'Rework Code 7' }]
+  Yy1Reworkcode7resonCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 640 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkCode', position: 140, label: 'Rework Code 7 Plant' }]
+  Yy1Reworkcode7plantCfm;
+  @UI.lineItem: [{ position : 650 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 10, label: 'Rework Qty 1' }]
+  Yy1ReworkQuanity1Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 660 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 20, label: 'Rework Qty 1 UoM' }]
+  Yy1ReworkQuanity1Cfmu;
+  @UI.lineItem: [{ position : 670 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 30, label: 'Rework Qty 2' }]
+  Yy1ReworkQuantity2Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 680 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 40, label: 'Rework Qty 2 UoM' }]
+  Yy1ReworkQuantity2Cfmu;
+  @UI.lineItem: [{ position : 690 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 50, label: 'Rework Qty 3' }]
+  Yy1ReworkQuantity3Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 700 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 60, label: 'Rework Qty 3 UoM' }]
+  Yy1ReworkQuantity3Cfmu;
+  @UI.lineItem: [{ position : 710 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 70, label: 'Rework Qty 4' }]
+  Yy1ReworkQuantity4Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 720 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 80, label: 'Rework Qty 4 UoM' }]
+  Yy1ReworkQuantity4Cfmu;
+  @UI.lineItem: [{ position : 730 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 90, label: 'Rework Qty 5' }]
+  Yy1ReworkQuantity5Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 740 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 100, label: 'Rework Qty 5 UoM' }]
+  Yy1ReworkQuantity5Cfmu;
+  @UI.lineItem: [{ position : 750 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 110, label: 'Rework Qty 6' }]
+  Yy1ReworkQuantity6Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 760 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 120, label: 'Rework Qty 6 UoM' }]
+  Yy1ReworkQuantity6Cfmu;
+  @UI.lineItem: [{ position : 770 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 130, label: 'Rework Qty 7' }]
+  Yy1ReworkQuantity7Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 780 }]
+  @UI.fieldGroup: [{ qualifier: 'ReworkQty', position: 140, label: 'Rework Qty 7 UoM' }]
+  Yy1ReworkQuantity7Cfmu;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Yy1Scrapcode1plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 790 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 10, label: 'Scrap Code 1' }]
+  Yy1Scrapcode1scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 800 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 20, label: 'Scrap Code 1 Plant' }]
+  Yy1Scrapcode1plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Scrapcode2plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 810 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 30, label: 'Scrap Code 2' }]
+  Yy1Scrapcode2scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 820 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 40, label: 'Scrap Code 2 Plant' }]
+  Yy1Scrapcode2plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Scrapcode3plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 830 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 50, label: 'Scrap Code 3' }]
+  Yy1Scrapcode3scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 840 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 60, label: 'Scrap Code 3 Plant' }]
+  Yy1Scrapcode3plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Scrapcode4plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 850 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 70, label: 'Scrap Code 4' }]
+  Yy1Scrapcode4scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 860 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 80, label: 'Scrap Code 4 Plant' }]
+  Yy1Scrapcode4plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Scrapcode5plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 870 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 90, label: 'Scrap Code 5' }]
+  Yy1Scrapcode5scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 880 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 100, label: 'Scrap Code 5 Plant' }]
+  Yy1Scrapcode5plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Scrapcode6plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 890 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 110, label: 'Scrap Code 6' }]
+  Yy1Scrapcode6scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 900 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 120, label: 'Scrap Code 6 Plant' }]
+  Yy1Scrapcode6plantCfm;
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRAP_F4', element: 'Scrapreason' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Plant' },
+                                                              { element: 'Plant', localElement: 'Yy1Scrapcode7plantCfm' }] } ] }
+  @UI.lineItem: [{ position : 910 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 130, label: 'Scrap Code 7' }]
+  Yy1Scrapcode7scrapCfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 920 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapCode', position: 140, label: 'Scrap Code 7 Plant' }]
+  Yy1Scrapcode7plantCfm;
+  @UI.lineItem: [{ position : 930 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 10, label: 'Scrap Qty 1' }]
+  Yy1ScrapQty1Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 940 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 20, label: 'Scrap Qty 1 UoM' }]
+  Yy1ScrapQty1Cfmu;
+  @UI.lineItem: [{ position : 950 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 30, label: 'Scrap Qty 2' }]
+  Yy1ScrapQty2Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 960 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 40, label: 'Scrap Qty 2 UoM' }]
+  Yy1ScrapQty2Cfmu;
+  @UI.lineItem: [{ position : 970 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 50, label: 'Scrap Qty 3' }]
+  Yy1ScrapQty3Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 980 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 60, label: 'Scrap Qty 3 UoM' }]
+  Yy1ScrapQty3Cfmu;
+  @UI.lineItem: [{ position : 990 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 70, label: 'Scrap Qty 4' }]
+  Yy1ScrapQty4Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 1000 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 80, label: 'Scrap Qty 4 UoM' }]
+  Yy1ScrapQty4Cfmu;
+  @UI.lineItem: [{ position : 1010 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 90, label: 'Scrap Qty 5' }]
+  Yy1ScrapQty5Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 1020 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 100, label: 'Scrap Qty 5 UoM' }]
+  Yy1ScrapQty5Cfmu;
+  @UI.lineItem: [{ position : 1030 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 110, label: 'Scrap Qty 6' }]
+  Yy1ScrapQuantity6Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 1040 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 120, label: 'Scrap Qty 6 UoM' }]
+  Yy1ScrapQuantity6Cfmu;
+  @UI.lineItem: [{ position : 1050 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 130, label: 'Scrap Qty 7' }]
+  Yy1ScrapQuantity7Cfm;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 1060 }]
+  @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 140, label: 'Scrap Qty 7 UoM' }]
+  Yy1ScrapQuantity7Cfmu;
+}

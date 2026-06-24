@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for ZDISP_DATA'
+@ObjectModel.leadingEntity.name: 'ZDISP_DATA'
+define service ZCPR_FILE {
+  expose ZDISP_DATA;
+}

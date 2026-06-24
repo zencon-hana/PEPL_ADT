@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for Header'
+define service ZSD_EXCEL_HEADER {
+  expose ZC_EXCEL_HEADER   as Header;
+  expose ZC_EXCEL_CHILD    as Item;
+  expose ZProcessedType_VH as ProcessedTypeVH;
+}

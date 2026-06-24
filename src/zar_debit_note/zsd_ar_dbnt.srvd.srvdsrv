@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Definition for AR Debit Note'
+@ObjectModel.leadingEntity.name: 'ZC_AR_DBNT_HEAD'
+define service ZSD_AR_DBNT {
+  expose ZC_AR_DBNT_HEAD;
+  expose ZC_AR_DBNT_ITEM;
+  expose ZC_AR_DBNT_ITEM1;
+}

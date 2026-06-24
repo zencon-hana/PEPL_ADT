@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serv Def - VP - Gate MDN'
+@ObjectModel: { leadingEntity: { name: 'ZC_MDN_GATE' } }
+define service ZSD_MDN_GATE {
+  expose ZC_MDN_GATE;
+}

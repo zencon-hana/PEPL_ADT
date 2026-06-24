@@ -1,0 +1,40 @@
+managed implementation in class zbp_invoice_tracking_tp unique;
+strict ( 2 );
+
+define behavior for ZINVOICE_TRACKING_TP alias Tracking
+persistent table ztrip_hdr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( features : global );
+  update;
+  delete ( features : global );
+  field ( readonly ) Dbkey, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+  field ( numbering : managed ) Dbkey;
+  action GenerateTrip result [0..1] $self;
+  validation ValidateBillingNumber on save { create; }
+  determination DetermineBillingDocument on save { create; }
+  mapping for ztrip_hdr
+    {
+      Dbkey         = dbkey;
+      Tknum         = tknum;
+      Vbeln         = vbeln;
+      Acknumber     = acknumber;
+      Vehno         = vehno;
+      Dname         = dname;
+      Tnam          = tnam;
+      Kunnr         = kunnr;
+      Cname         = cname;
+      Unlod         = unlod;
+      Comp          = comp;
+      Lrnum         = lrnum;
+      Reference     = reference;
+      Fileupload    = fileupload;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+      deleted = deleted;
+    }
+}

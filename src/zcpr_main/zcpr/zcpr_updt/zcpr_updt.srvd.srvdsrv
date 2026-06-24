@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZCPR_C_RESULTS'
+define service ZCPR_UPDT {
+  expose ZCPR_C_RESULTS as CPR_UPDATE;
+}

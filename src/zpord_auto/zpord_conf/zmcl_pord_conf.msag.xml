@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_PORD_CONF</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class for Prod Conf</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Please select at least 1 Record</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>User &amp;1 is already processing Order &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Confirmation - &amp;1 is posted</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Production Order - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Stock is not available at &amp;1 of &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Confirmation Qty cannot be Zero or less than Zero</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Required Qty - &amp;1 is greater than Available Qty - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Order ID - &amp;1  Component - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Please enter Storage Location for Component - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Please Enter Shift Details.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Please Enter Posting Date between &amp;1 - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Confirmation Qty is greater than Order Qty</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>No of Comp in Order are not equal to No of Comp in Goods Mvt Proposal</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Please check Configuration for Component - &amp;1 of Order - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Confirmation - &amp;1 is already posted for - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>Use of Storage Location &amp;1 is not allowed</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Batch is not assigned to Component - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Order &amp;1 is already in Process.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

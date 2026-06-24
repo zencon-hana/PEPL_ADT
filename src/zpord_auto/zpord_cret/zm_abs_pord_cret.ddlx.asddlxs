@@ -1,0 +1,32 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_PORD_CRET
+    with 
+{
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_PVER_F4', element: 'Product' },
+                                            additionalBinding: [{ element: 'UoM', localElement: 'qunit' },
+                                                                { element: 'Plant', localElement: 'plant' },
+                                                                { element: 'ProductionVersion', localElement: 'verid'}],
+                                            useForValidation: true }] }
+    @EndUserText.label: 'Material'
+    product;
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_PPLNT_F4', element: 'Plant' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'product' }],
+                                            useForValidation: true }] }
+    @EndUserText.label: 'Production Plant'
+    plant;
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_OTYPE_F4', element: 'OrderType' },
+                                            useForValidation: true }] }
+    @EndUserText.label: 'Order Type'
+    ordtyp;
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_PVER_F4', element: 'ProductionVersion' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'product' }],
+                                            useForValidation: true }] }
+    @EndUserText.label: 'Production Version'
+    verid;
+    @EndUserText.label: 'Quantity'
+    quant;
+    @UI.hidden: true
+    @EndUserText.label: 'Unit'
+    qunit; 
+    
+}

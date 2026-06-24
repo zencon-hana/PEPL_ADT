@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_EMP_MASTER'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_EMP_MASTER'
+  }
+}
+define service ZUI_EMP_MASTER_O4 provider contracts odata_v4_ui {
+  expose ZC_EMP_MASTER;
+}

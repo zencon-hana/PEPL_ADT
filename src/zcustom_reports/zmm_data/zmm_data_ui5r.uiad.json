@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "ZMM_DATA"
+  },
+  "ui5AppDetails": {
+    "appId": "zmmdata"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E6C5B6FCF40515E8822CC11B42A9F9227D7833CE_TM",
+    "semanticObject": "zmm_data",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E6C5B6FCF40515E8822CC11B42A9F9227D7833CE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "ZMM_DATA"
+      }
+    }
+  ]
+}

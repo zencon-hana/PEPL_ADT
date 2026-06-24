@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZTDS_REP'
+define service ZTDS_REP {
+  expose ZTDS_REP;
+}

@@ -1,0 +1,15 @@
+managed implementation in class zbp_cpr_upld1 unique;
+strict ( 2 );
+
+define behavior for zcpr_upld //alias <alias_name>
+persistent table zcpr_item_db_01
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field (readonly : update) amdid , amdno;
+}

@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TRIP_HDR'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TRIP_HDR'
+  }
+}
+define service ZUI_TRIP_HDR_O4 provider contracts odata_v4_ui {
+  expose ZC_TRIP_HDR;
+}

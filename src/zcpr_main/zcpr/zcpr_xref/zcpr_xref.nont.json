@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type ZCPR_XREF",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZCPR_XREF",
+  "sapObjectType": "ZCPR_XREF",
+  "rootNode": true
+}

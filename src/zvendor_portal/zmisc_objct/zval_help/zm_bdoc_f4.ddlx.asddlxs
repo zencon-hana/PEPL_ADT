@@ -1,0 +1,23 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZI_BDOC_F4
+    with 
+{
+    @UI.lineItem: [{ position : 10 }]
+    @EndUserText: { label: 'Bill Doc No', quickInfo: 'Bill Doc No' }
+    BillingDocument;
+    @UI.lineItem: [{ position : 20 }]
+    @EndUserText: { label: 'Doc Type', quickInfo: 'Doc Type' }
+    BillingDocumentType;
+    @UI.lineItem: [{ position : 30 }]
+    @EndUserText: { label: 'Sales Org', quickInfo: 'Sales Org' }
+    SalesOrganization;
+    @UI.lineItem: [{ position : 40 }]
+    @EndUserText: { label: 'Dist. Chnl', quickInfo: 'Dist. Chnl' }
+    DistributionChannel;
+    @UI.lineItem: [{ position : 50 }]
+    @EndUserText: { label: 'Div', quickInfo: 'Div' }
+    Division;
+    @UI.lineItem: [{ position : 60 }]
+    @EndUserText: { label: 'Sold-To Party', quickInfo: 'Sold-To Party' }
+    SoldToParty;   
+}

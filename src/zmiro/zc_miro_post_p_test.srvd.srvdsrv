@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definaion for ZC_MIRO_POST_P'
+define service ZC_MIRO_POST_P_TEST {
+  expose ZC_MIRO_POST_P;
+}

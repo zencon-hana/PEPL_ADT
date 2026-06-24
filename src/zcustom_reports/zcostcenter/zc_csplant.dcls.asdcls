@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_CSPLANT'
+@MappingRole: true
+define role ZC_CSPLANT {
+  grant select on ZC_CSPLANT
+  where INHERITING CONDITIONS FROM ENTITY ZR_CSPLANT REPLACING { ROOT WITH _BaseEntity };
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TBBIN_MATDOC'
+@MappingRole: true
+define role ZR_TBBIN_MATDOC {
+  grant select on ZR_TBBIN_MATDOC
+  where TRUE;
+}

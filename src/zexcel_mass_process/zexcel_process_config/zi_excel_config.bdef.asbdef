@@ -1,0 +1,47 @@
+managed implementation in class zbp_i_excel_config unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_EXCEL_CONFIG //alias <alias_name>
+persistent table zexcel_config
+draft table zexcel_config_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( mandatory : create ) ProcessedType;
+  field ( readonly : update ) ProcessedType;
+
+  field ( readonly )
+  LocalCreatedBy,
+  LocalCreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zexcel_config
+    {
+      ProcessedType               = PROCESSED_TYPE;
+      ProcessedTypet              = PROCESSED_TYPET;
+      DefaultTemplate             = DEFAULT_TEMPLATE;
+      ProcessedTypeExcelStructure = PROCESSED_TYPE_EXCEL_STRUCTURE;
+      ProcessedClass              = PROCESSED_CLASS;
+      Mimetype                    = MIMETYPE;
+      Filename                    = FILENAME;
+      retention_days              = retention_days;
+      LocalCreatedBy              = LOCAL_CREATED_BY;
+      LocalCreatedAt              = LOCAL_CREATED_AT;
+      LocalLastChangedBy          = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt          = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt               = LAST_CHANGED_AT;
+    }
+}

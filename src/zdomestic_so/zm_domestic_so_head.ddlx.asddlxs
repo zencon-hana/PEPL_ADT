@@ -1,0 +1,209 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_DOMESTIC_SO_ITEM with
+{
+  @UI.facet: [{ label: 'Domestic Sales Order Print', id: 'SO_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 },
+           { label: 'Domestic Sales Print', id: 'SOitem', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 20, targetElement: '_item' } ]
+  @UI.lineItem: [ { position: 10 , label : 'Sales Order Number'}]
+  @UI.identification: [ { position: 10 , label : 'Sales Order'} ]
+  
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption :  { valueHelpDefinition: [{ entity: { name: 'ZVH_DOMESTIC_SO', element: 'SalesOrder'}
+                                           } ] } 
+  @Consumption.filter.multipleSelections: true                                         
+  SalesOrder;
+
+  @UI.lineItem: [ { position: 20 , label : 'Creation Date'} ]
+  @UI.identification: [ { position: 20, label : 'Creation Date' } ]
+  CreationDate;
+
+
+  @UI.lineItem: [ { position: 30 , label : 'Sales Order Date'} ]
+  @UI.identification: [ { position: 30, label : 'Sales Order Date' } ]
+  SalesOrderDate;
+
+
+  @UI.lineItem: [ { position: 40 , label : 'Customer Payment Terms'} ]
+  @UI.identification: [ { position: 40, label : 'Customer Payment Terms' } ]
+  CustomerPaymentTerms;
+
+
+  @UI.lineItem: [ { position: 50 , label : 'Payment Terms Description'} ]
+  @UI.identification: [ { position: 50, label : 'Payment Terms Description' } ]
+  PaymentTermsDescription;
+
+
+  @UI.lineItem: [ { position: 60 , label : 'Payment Terms Name'} ]
+  @UI.identification: [ { position: 60, label : 'Payment Terms Name' } ]
+  PaymentTermsName;
+
+
+  @UI.lineItem: [ { position: 70 , label : 'Contact Person'} ]
+  @UI.identification: [ { position: 70, label : 'Contact Person' } ]
+  ContactPerson;
+
+
+  @UI.lineItem: [ { position: 80 , label : 'Delivery Mode'} ]
+  @UI.identification: [ { position: 80, label : 'Delivery Mode' } ]
+  DeliveryMode;
+
+
+  @UI.lineItem: [ { position: 90 , label : 'Delivery Terms'} ]
+  @UI.identification: [ { position: 90, label : 'Delivery Terms' } ]
+  Deliveryterms;
+
+
+  @UI.lineItem: [ { position: 100 , label : 'Incoterms Classification Name'} ]
+  @UI.identification: [ { position: 100, label : 'Incoterms Classification Name' } ]
+  IncotermsClassificationName;
+
+
+  @UI.lineItem: [ { position: 110 , label : 'PO Number'} ]
+  @UI.identification: [ { position: 110, label : 'PO Number' } ]
+  po_no;
+
+
+  @UI.lineItem: [ { position: 120 , label : 'PO Date'} ]
+  @UI.identification: [ { position: 120, label : 'PO Date' } ]
+  po_date;
+
+
+  @UI.lineItem: [ { position: 130 , label : 'Sales Quote'} ]
+  @UI.identification: [ { position: 130, label : 'Sales Quote' } ]
+  sales_quote;
+
+
+  @UI.lineItem: [ { position: 140 , label : 'Partner'} ]
+  @UI.identification: [ { position: 140, label : 'Partner' } ]
+  Partner;
+
+
+  @UI.lineItem: [ { position: 150 , label : 'Port of Loading'} ]
+  @UI.identification: [ { position: 150, label : 'Port of Loading' } ]
+  portofloading;
+
+
+  @UI.lineItem: [ { position: 160 , label : 'Port of Discharge'} ]
+  @UI.identification: [ { position: 160, label : 'Port of Discharge' } ]
+  portofdischarge;
+
+
+  @UI.lineItem: [ { position: 170 , label : 'Billing Company Code'} ]
+  @UI.identification: [ { position: 170, label : 'Billing Company Code' } ]
+  BillingCompanyCode;
+
+
+  @UI.lineItem: [ { position: 180 , label : 'Customer'} ]
+  @UI.identification: [ { position: 180, label : 'Customer' } ]
+  Customer;
+
+
+  @UI.lineItem: [ { position: 190 , label : 'Customer Name'} ]
+  @UI.identification: [ { position: 190, label : 'Customer Name' } ]
+  CustomerName;
+
+
+  @UI.lineItem: [ { position: 200 , label : 'City'} ]
+  @UI.identification: [ { position: 200, label : 'City' } ]
+  CityName;
+
+
+  @UI.lineItem: [ { position: 210 , label : 'Postal Code'} ]
+  @UI.identification: [ { position: 210, label : 'Postal Code' } ]
+  PostalCode;
+
+
+  @UI.lineItem: [ { position: 220 , label : 'Country'} ]
+  @UI.identification: [ { position: 220, label : 'Country' } ]
+  Country;
+
+
+  @UI.lineItem: [ { position: 230 , label : 'Region'} ]
+  @UI.identification: [ { position: 230, label : 'Region' } ]
+  Region;
+
+
+  @UI.lineItem: [ { position: 240 , label : 'Street Name'} ]
+  @UI.identification: [ { position: 240, label : 'Street Name' } ]
+  StreetName;
+
+
+  @UI.lineItem: [ { position: 250 , label : 'Ship-to Customer Name'} ]
+  @UI.identification: [ { position: 250, label : 'Ship-to Customer Name' } ]
+  shipCustomerName;
+
+
+  @UI.lineItem: [ { position: 260 , label : 'Ship-to City'} ]
+  @UI.identification: [ { position: 260, label : 'Ship-to City' } ]
+  shipto_CityName;
+
+
+  @UI.lineItem: [ { position: 270 , label : 'Ship-to Postal Code'} ]
+  @UI.identification: [ { position: 270, label : 'Ship-to Postal Code' } ]
+  shipto_PostalCode;
+
+
+  @UI.lineItem: [ { position: 280 , label : 'Ship-to Country'} ]
+  @UI.identification: [ { position: 280, label : 'Ship-to Country' } ]
+  shipto_Country;
+
+
+  @UI.lineItem: [ { position: 290 , label : 'Ship-to Region'} ]
+  @UI.identification: [ { position: 290, label : 'Ship-to Region' } ]
+  shipto_Region;
+
+
+  @UI.lineItem: [ { position: 300 , label : 'Ship-to Street Name'} ]
+  @UI.identification: [ { position: 300, label : 'Ship-to Street Name' } ]
+  shipto_StreetName;
+
+
+  @UI.lineItem: [ { position: 310 , label : 'Bill-to PAN'} ]
+  @UI.identification: [ { position: 310, label : 'Bill-to PAN' } ]
+  billto_pan;
+
+
+  @UI.lineItem: [ { position: 320 , label : 'Ship-to PAN'} ]
+  @UI.identification: [ { position: 320, label : 'Ship-to PAN' } ]
+  shipto_pan;
+
+
+  @UI.lineItem: [ { position: 330 , label : 'Bill-to GSTIN'} ]
+  @UI.identification: [ { position: 330, label : 'Bill-to GSTIN' } ]
+  billto_gstin;
+
+
+  @UI.lineItem: [ { position: 340 , label : 'Ship-to GSTIN'} ]
+  @UI.identification: [ { position: 340, label : 'Ship-to GSTIN' } ]
+  shipto_gstin;
+
+  @UI.lineItem: [{ position : 350, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview', invocationGrouping: #CHANGE_SET,hidden: true}]
+  //@UI.identification: [{ position : 300, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview' }]
+  @EndUserText.label: 'Priview'
+  priview;
+
+
+  @UI.lineItem: [{ position : 360, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET ,hidden: true }]
+  //@UI.identification: [{ position : 360, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip' }]
+  @EndUserText.label: 'Download ZIP'
+  ZIP;
+
+  
+  @UI.identification: [{ position: 370 , label: 'pdf_url' }]
+  @EndUserText.label: 'pdf_url,'
+  pdf_url;
+
+  @UI.hidden: true
+  @UI.identification: [{ position: 380 , label: 'message' }]
+  @EndUserText.label: 'message'
+  message;
+
+  @UI.hidden: true
+  @UI.identification: [{ position: 390 , label: 'status' }]
+  @EndUserText.label: 'status'
+  status;
+  
+    @UI.lineItem: [ { position: 400 , label : 'Currency'} ]
+  @UI.identification: [ { position: 400, label : 'Currency' } ]
+  TransactionCurrency;
+
+}

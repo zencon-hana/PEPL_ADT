@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Print Supplementary Detail Sheet"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprprint"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_59EA8D4BFEB9FD939DF4D9D5DAECEAD61C24DB16_TM",
+    "semanticObject": "zcpr_print",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_59EA8D4BFEB9FD939DF4D9D5DAECEAD61C24DB16_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Print Supplementary Detail Sheet"
+      }
+    }
+  ]
+}

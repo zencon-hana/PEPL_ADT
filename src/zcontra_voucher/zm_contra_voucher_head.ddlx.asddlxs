@@ -1,0 +1,141 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_CONTRA_VOUCHER_HEAD with
+{
+  @UI.facet: [{ label: 'Purchase Voucher Head', id: 'PV_Head' , purpose: #STANDARD,type:#IDENTIFICATION_REFERENCE, position: 10 },
+            { label: 'Purchase Voucher Item', id: 'PV_Item',purpose: #STANDARD ,type: #LINEITEM_REFERENCE,position: 20, targetElement: '_item' }]
+  @UI.lineItem: [{ position: 10, label: 'Accounting Document' }]
+  @UI.identification: [{ position: 10, label : 'Accounting Document'  }]
+  @Consumption.filter.multipleSelections: true
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'ZVH_CONTRA_VCHER', element: 'AccountingDocument' },
+                                           additionalBinding: [{ element: 'CompanyCode',localElement: 'CompanyCode'  },
+                                                               { element: 'FiscalYear',localElement: 'FiscalYear'  } ]  }] }
+  @UI.selectionField: [{ position: 10 }]
+  AccountingDocument;
+
+  @UI.lineItem: [{ position: 20, label: 'Company Code' }]
+  @UI.identification: [{ position: 20, label : 'Company Code'  }]
+  @UI.selectionField: [{ position: 20 }]
+  CompanyCode;
+
+
+  @UI.lineItem: [{ position: 30, label: 'Fiscal Year' }]
+  @UI.identification: [{ position: 30, label: 'Fiscal Year' }]
+  @UI.selectionField: [{ position: 30 }]
+  FiscalYear;
+
+  @UI.lineItem: [{ position: 40, label: 'Ledger' }]
+  @UI.identification: [{ position: 40, label: 'Ledger' }]
+  Ledger;
+
+  @UI.lineItem: [{ position: 50, label: 'Ledger GL Line Item' }]
+  @UI.identification: [{ position: 50, label: 'Ledger GL Line Item' }]
+  LedgerGLLineItem;
+
+  @UI.lineItem: [{ position: 60, label: 'Voucher Number' }]
+  @UI.identification: [{ position: 60, label: 'Voucher Number' }]
+  vouchenum;
+
+  @UI.lineItem: [{ position: 70, label: 'Voucher Date' }]
+  @UI.identification: [{ position: 70, label: 'Voucher Date' }]
+  Vouchedte;
+
+  @UI.lineItem: [{ position: 80, label: 'Plant' }]
+  @UI.identification: [{ position: 80, label: 'Plant' }]
+  Plant;
+
+  @UI.lineItem: [{ position: 90, label: 'Document Date' }]
+  @UI.identification: [{ position: 90, label: 'Document Date' }]
+  DocumentDate;
+
+  @UI.lineItem: [{ position: 100, label: 'Currency' }]
+  @UI.identification: [{ position: 100, label: 'Currency' }]
+  Currency;
+
+  @UI.lineItem: [{ position: 110, label: 'Transaction Type' }]
+  @UI.identification: [{ position: 110, label: 'Transaction Type' }]
+  Trasctype;
+
+  @UI.lineItem: [{ position: 120, label: 'Period' }]
+  @UI.identification: [{ position: 120, label: 'Period' }]
+  period;
+
+  @UI.lineItem: [{ position: 130, label: 'Exchange Rate' }]
+  @UI.identification: [{ position: 130, label: 'Exchange Rate' }]
+  ExchangeRate;
+
+  @UI.lineItem: [{ position: 140, label: 'Company Code Name' }]
+  @UI.identification: [{ position: 140, label: 'Company Code Name' }]
+  CompanyCodeName;
+
+  @UI.lineItem: [{ position: 150, label: 'GL Account' }]
+  @UI.identification: [{ position: 150, label: 'GL Account' }]
+  GLAccount;
+
+  @UI.lineItem: [{ position: 160, label: 'GL Account Name' }]
+  @UI.identification: [{ position: 160, label: 'GL Account Name' }]
+  GLAccountName;
+
+  @UI.lineItem: [{ position: 170, label: 'Supplier' }]
+  @UI.identification: [{ position: 170, label: 'Supplier' }]
+  Supplier;
+
+  @UI.lineItem: [{ position: 180, label: 'Supplier Name' }]
+  @UI.identification: [{ position: 180, label: 'Supplier Name' }]
+  SupplierName;
+
+  @UI.lineItem: [{ position: 190, label: 'Street Name' }]
+  @UI.identification: [{ position: 190, label: 'Street Name' }]
+  StreetName;
+
+  @UI.lineItem: [{ position: 200, label: 'City Name' }]
+  @UI.identification: [{ position: 200, label: 'City Name' }]
+  CityName;
+
+  @UI.lineItem: [{ position: 210, label: 'Postal Code' }]
+  @UI.identification: [{ position: 210, label: 'Postal Code' }]
+  PostalCode;
+
+  @UI.lineItem: [{ position: 220, label: 'Region' }]
+  @UI.identification: [{ position: 220, label: 'Region' }]
+  Region;
+
+  @UI.lineItem: [{ position: 230, label: 'Tax Number 3' }]
+  @UI.identification: [{ position: 230, label: 'Tax Number 3' }]
+  TaxNumber3;
+
+  @UI.lineItem: [{ position: 240, label: 'Bank Account' }]
+  @UI.identification: [{ position: 240, label: 'Bank Account' }]
+  BankAccount;
+
+  @UI.lineItem: [{ position: 250, label: 'Bank Name' }]
+  @UI.identification: [{ position: 250, label: 'Bank Name' }]
+  BankName;
+
+  @UI.lineItem: [{ position: 260, label: 'BP Tax Number' }]
+  @UI.identification: [{ position: 260, label: 'BP Tax Number' }]
+  BPTaxNumber;
+
+  @UI.lineItem: [{ position :270, importance: #HIGH, type :#FOR_ACTION, dataAction: 'PRIVIEW',label:'Print Priview', invocationGrouping: #CHANGE_SET, hidden : true}]
+  @UI.identification: [{ position :270, importance: #HIGH, type :#FOR_ACTION, dataAction: 'PRIVIEW',label:'Print Priview' }]
+  @EndUserText.label: 'Priview'
+  priview;
+
+  @UI.lineItem: [{ position : 280, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET, hidden : true }]
+  @UI.identification: [{ position : 280, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip' }]
+  @EndUserText.label: 'Download ZIP'
+  ZIP;
+    @UI.hidden: true
+  @UI.lineItem: [{ position: 290, label: 'PDF URL' }]
+  @UI.identification: [{ position: 290, label: 'PDF URL' }]
+  pdf_url;
+
+    @UI.hidden: true
+  @UI.lineItem: [{ position: 300, label: 'Status' }]
+  @UI.identification: [{ position: 300, label: 'Status' }]
+  status;
+
+   @UI.hidden: true
+  @UI.lineItem: [{ position: 310, label: 'Message' }]
+  @UI.identification: [{ position: 310, label: 'Message' }]
+  message;
+}

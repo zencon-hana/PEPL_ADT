@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_EMP_MASTER'
+@MappingRole: true
+define role ZC_EMP_MASTER {
+  grant select on ZC_EMP_MASTER
+  where INHERITING CONDITIONS FROM ENTITY ZR_EMP_MASTER REPLACING { ROOT WITH _BaseEntity };
+}

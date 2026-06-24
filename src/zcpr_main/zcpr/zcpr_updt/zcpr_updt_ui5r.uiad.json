@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Update Customer Amendment CPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprupdt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1F25D27936A94CBC4DEFC4F47C6BF479005DFBC7_TM",
+    "semanticObject": "zcpr_updt",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1F25D27936A94CBC4DEFC4F47C6BF479005DFBC7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Update Customer Amendment CPR"
+      }
+    }
+  ]
+}

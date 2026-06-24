@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Definaion'
+@ObjectModel: { leadingEntity: { name: 'ZZ1_C_MATDOC_DETAILS' } }
+define service ZZ1_UI_MATDOC_DETAILS {
+  expose ZZ1_C_MATDOC_DETAILS as MATDOC_HEADER;
+  expose ZZ1_C_MATDOC_ITEMS   as MATDOC_ITEMS;
+  expose zz1_c_matdoc_return  as MATDOC_RETURN;
+  expose ZZ1_MATDOC_RET_ITEMS as MATDOC_RETURN_ITEMS;
+}

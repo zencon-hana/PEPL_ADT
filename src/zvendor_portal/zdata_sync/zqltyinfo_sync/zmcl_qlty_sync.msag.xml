@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_QLTY_SYNC</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class - Qlty Sync</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_QLTY_SYNC</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Quality Info Record of Material - &amp;1 Cannot be Synced.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_QLTY_SYNC</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Valid From - &amp;1 of Lvl - &amp;2 Overlaps with Valid To - &amp;3 of Lvl - &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_QLTY_SYNC</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Revision Level is not maintained for Material - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_QLTY_SYNC</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Valid from - &amp;1 &gt; Valid To - &amp;2 of Mat - &amp;3 and Relvl - &amp;4</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_SLS_EXP'
+@MappingRole: true
+define role ZC_SLS_EXP {
+  grant select on ZC_SLS_EXP
+  where INHERITING CONDITIONS FROM ENTITY ZR_SLS_EXP REPLACING { ROOT WITH _BaseEntity };
+}

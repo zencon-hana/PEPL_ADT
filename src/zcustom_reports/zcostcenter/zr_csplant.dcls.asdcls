@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_CSPLANT'
+@MappingRole: true
+define role ZR_CSPLANT {
+  grant select on ZR_CSPLANT
+  where TRUE;
+}

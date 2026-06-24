@@ -1,0 +1,37 @@
+@Metadata.layer: #CUSTOMER
+
+annotate entity ZC_JOB_WORK_CONS
+with
+{
+  @UI.lineItem: [{ position: 10 , label: 'Plant' }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'I_MaterialDocumentItem_2', element: 'Plant' } }] }
+  Plant;
+  
+  @UI.lineItem: [{ position: 20 , label: 'Posting Date' }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'I_MaterialDocumentItem_2', element: 'PostingDate' } }] }
+  PostingDate;
+  
+  @UI.lineItem: [{ position: 30 , label: 'Material Document' }]
+  MaterialDocument;
+
+  @UI.lineItem: [{ position: 40 , label: 'Purchase Order' }]
+  PurchaseOrder;
+  
+  @UI.lineItem: [{ position: 50 , label: 'Item No' }]
+  PurchaseOrderItem;
+
+ @UI.lineItem: [{ position: 60 , label: 'Vendor' }]
+  Supplier;
+  
+   @UI.lineItem: [{ position: 70 , label: 'Vendor Name' }]
+  BusinessPartnerName;
+  
+     @UI.lineItem: [{ position: 80 , label: 'Material' }]
+  Material;
+  
+  @UI.lineItem: [{ position: 90 , label: 'Material Description' }]
+  ProductName;
+  
+}

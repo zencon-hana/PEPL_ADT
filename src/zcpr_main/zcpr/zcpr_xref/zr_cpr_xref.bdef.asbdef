@@ -1,0 +1,59 @@
+managed implementation in class ZBP_R_CPR_XREF unique;
+strict ( 2 );
+with draft;
+define behavior for ZR_CPR_XREF alias ZrCprXref
+persistent table ZCPR_XREF
+draft table ZCPR_XREF_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   amdno,
+   Amdid,
+   Vgbel;
+
+  field ( readonly )
+   Creteduser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   amdno,
+   Amdid,
+   Vgbel;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCPR_XREF
+  {
+    amdno = amdno;
+    Amdid = amdid;
+    Vgbel = vgbel;
+    Vgpos = vgpos;
+    Aubel = aubel;
+    Aupos = aupos;
+    Vbeln = vbeln;
+    Posnr = posnr;
+    Xblnr = xblnr;
+    Fkdat = fkdat;
+    Fkimg = fkimg;
+    Zflag = zflag;
+    Mwskz = mwskz;
+    Creteduser = creteduser;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_SUBCON_LGORT'
+@MappingRole: true
+define role ZC_SUBCON_LGORT {
+  grant select on ZC_SUBCON_LGORT
+  where INHERITING CONDITIONS FROM ENTITY ZR_SUBCON_LGORT REPLACING { ROOT WITH _BaseEntity };
+}

@@ -1,0 +1,49 @@
+@Metadata.layer: #CORE
+annotate entity ZBIN_TRACK_REP
+    with 
+{
+    @UI.lineItem: [{ position: 10 , label: '621 Material Document' }]
+  @UI.selectionField: [{ position: 10 }]
+  materialdocument;
+  @UI.lineItem: [{ position: 20 , label: 'Invoice Number' }]
+  DocumentReferenceID;
+  @UI.lineItem: [{ position: 30 , label: 'Material' }]
+  Material;
+  @UI.lineItem: [{ position: 40 , label: 'Material Description' }]
+  ProductDescription;
+  @UI.lineItem: [{ position: 50 , label: 'Posting Date' }]
+  @UI.selectionField: [{ position: 30 }]
+//  @Consumption.filter.mandatory: true
+  PostingDate;
+  @UI.lineItem: [{ position: 60 , label: 'Billed Quantity' }]
+  BillingQuantity;
+  @UI.lineItem: [{ position: 70 , label: 'Packing Material' }]
+  packmaterial;
+  @UI.lineItem: [{ position: 80 , label: 'Packing Material Description' }]
+  packdesc;
+  @UI.lineItem: [{ position: 90 , label: 'Packing Material Send Quantity' }]
+  matdocquan;
+  @UI.lineItem: [{ position: 100 , label: 'Customer Number' }]
+  @UI.selectionField: [{ position: 20 }]
+  ShipToParty;
+  @UI.lineItem: [{ position: 110 , label: 'Customer Name' }]
+  CustomerName;
+  @UI.lineItem: [{ position: 120 , label: 'Transporter Name' }]
+  YY1_TransporterName_DLH;
+//  @UI.lineItem: [{ position: 130 , label: 'Vehicle Number' }]
+//  yy1_vehicle_number_dlh;
+  @UI.lineItem: [{ position: 140 , label: 'Packing Details' }]
+  YY1_PackingDetails_DLH;
+  @UI.lineItem: [{ position: 150 , label: 'Plant' }]
+  Plant;
+  @UI.lineItem: [{ position: 160 , label: 'Reference Material Document' }]
+  referencmatdoc;
+  @UI.lineItem: [{ position: 170 , label: 'Quantity Received' }]
+  Received;
+  @UI.lineItem: [{ position: 180 , label: 'Total Received Quantity' }]
+  ReceivedQty;
+  @UI.lineItem: [{ position: 190 , label: 'Remaning Quantity' }]
+  @UI.selectionField: [{ position: 40 }]
+  RemaningQty;
+    
+}

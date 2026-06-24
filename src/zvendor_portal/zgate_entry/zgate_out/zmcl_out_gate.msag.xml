@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_OUT_GATE</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class - Gate OUT</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_OUT_GATE</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Please select atleast one record</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_OUT_GATE</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Gate Entry - &amp;1 is Already Posted for - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_OUT_GATE</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Billing Document - &amp;1 is Cancelled.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_OUT_GATE</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Gate Entry - &amp;1 Posted</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_OUT_GATE</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>For Billing Document - &amp;1 Item - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_OUT_GATE</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Please select all the lines for the Gate Entry</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

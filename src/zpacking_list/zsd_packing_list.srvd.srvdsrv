@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serivice Defination for Packing List'
+@ObjectModel.leadingEntity.name: 'ZC_PACKING_LIST_HEAD'
+define service ZSD_PACKING_LIST {
+  expose ZC_PACKING_LIST_HEAD;
+}

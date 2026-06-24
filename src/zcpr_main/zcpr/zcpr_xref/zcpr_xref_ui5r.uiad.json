@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "ZCPR_XREF TABLE"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprxref"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_510DF472FF7D305799FF9EF81929ADBE6625034A_TM",
+    "semanticObject": "zcpr_xref",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_510DF472FF7D305799FF9EF81929ADBE6625034A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "ZCPR_XREF TABLE"
+      }
+    }
+  ]
+}

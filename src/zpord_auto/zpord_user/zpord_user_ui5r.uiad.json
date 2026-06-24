@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Pord - Production Order Utility - User Authorization"
+  },
+  "ui5AppDetails": {
+    "appId": "zporduser"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_032160D67940BBFC5E449AF28712CDD395F68850_TM",
+    "semanticObject": "zpord_user",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_032160D67940BBFC5E449AF28712CDD395F68850_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Pord - Production Order Utility - User Authorization"
+      }
+    }
+  ]
+}

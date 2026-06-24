@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Packing List App"
+  },
+  "ui5AppDetails": {
+    "appId": "zpackingcomb"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9B1A9ADA212232929FDB2FD3306F07BF4BC5001B_TM",
+    "semanticObject": "zpack_comb",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9B1A9ADA212232929FDB2FD3306F07BF4BC5001B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Packing List App",
+        "subtitle": "SD"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+managed implementation in class ZBP_R_SLS_EXP unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_SLS_EXP alias ZrSlsExp
+persistent table ZSLS_EXP
+//extensible
+//draft table ZSLS_EXP_D
+//etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Belnr;
+
+  field ( readonly )
+   Creteduser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Belnr;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZSLS_EXP //corresponding extensible
+  {
+    Belnr = belnr;
+    Portcd = portcd;
+    Shippingbillno = shippingbillno;
+    Shippingbilldate = shippingbilldate;
+    Currency = currency;
+    Fobvalueofgoods = fobvalueofgoods;
+    Bankrealisatiocertificate = bankrealisatiocertificate;
+    Billofladding = billofladding;
+    Creteduser = creteduser;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}

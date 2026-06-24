@@ -1,0 +1,119 @@
+@Metadata.layer: #CORE
+annotate entity zcpr_c_create_billing
+    with 
+{
+    @UI.lineItem:       [ { position: 8 , label: 'Status' , criticalityRepresentation: #ONLY_ICON, criticality: 'ccriticlty' } ]
+  Status;
+  @UI.lineItem: [{ position: 10 , label: 'Amendment id' }]
+   @UI.selectionField: [{ position: 10 }]
+  Amdid;
+  @UI.lineItem: [{ position: 20 , label: 'Amendment no' },
+                 { type    : #FOR_ACTION, dataAction: 'create_inv' , label: 'Collective', invocationGrouping: #CHANGE_SET },
+                 { type    : #FOR_ACTION, dataAction: 'create_invs' , label: 'Single' }]
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'zcpr_i_amdnovh'}  }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'POAM NO'
+  @Consumption.filter.selectionType: #SINGLE
+  Amdno;
+  @UI.lineItem: [{ position: 30 , label: 'Sales order' }]
+  Aubel;
+  @UI.lineItem: [{ position: 40 , label: 'sales item' }]
+  Aupos;
+  @UI.lineItem: [{ position: 50 , label: 'Billing Document' }]
+  Vbeln;
+  @UI.lineItem: [{ position: 60 , label: 'item' }]
+  Posnr;
+  @UI.lineItem: [{ position: 70 , label: 'Reference number' }]
+  xblnr;
+  @UI.lineItem: [{ position: 80 , label: 'Billing Date' }]
+  fkdat;
+  @UI.lineItem: [{ position: 90 , label: 'Original Billing doc' }]
+  vgbel;
+  @UI.lineItem: [{ position: 100 , label: 'item    ' }]
+  vgpos;
+  @UI.lineItem: [{ position: 110 , label: 'Reference number' }]
+  vgref;
+  @UI.lineItem: [{ position: 120 , label: 'Billing Date' }]
+  vgdat;
+  @UI.lineItem: [{ position: 130 , label: 'Vendor' }]
+  Lifnr;
+  @UI.lineItem: [{ position: 140 , label: 'Customer PO' }]
+  Bstnk;
+  @UI.lineItem: [{ position: 150 , label: 'Customer  PO Item' }]
+  Posex;
+  @UI.lineItem: [{ position: 160 , label: 'Customer Material' }]
+  Kdmat;
+  @UI.lineItem: [{ position: 170 , label: 'Description' }]
+  Txz01;
+  @UI.lineItem: [{ position: 180 , label: 'Material    ' }]
+  Matnr;
+  @UI.lineItem: [{ position: 190 , label: 'Description' }]
+  maktx;
+  @UI.lineItem: [{ position: 200 , label: 'unloading Point' }]
+  Ablad;
+  @UI.lineItem: [{ position: 210 , label: 'Old from' }]
+  Oldfr;
+  @UI.lineItem: [{ position: 230 , label: 'Old Price' }]
+  Oldpr;
+  @UI.lineItem: [{ position: 240 , label: 'New From' }]
+  Newfr;
+  @UI.lineItem: [{ position: 250 , label: 'TO Date' }]
+  tdate;
+  @UI.lineItem: [{ position: 260 , label: 'New Price' }]
+  Newpr;
+  @UI.lineItem: [{ position: 270 , label: 'Rate Difference' }]
+  srate;
+  @UI.lineItem: [{ position: 280 , label: 'Currency' }]
+  Waers;
+  @UI.lineItem: [{ position: 290 , label: 'CGST Rate' }]
+  rcgst;
+  @UI.lineItem: [{ position: 300 , label: 'SGST Rate' }]
+  rsgst;
+  @UI.lineItem: [{ position: 310 , label: 'IGST Rate' }]
+  rigst;
+  @UI.lineItem: [{ position: 320 , label: 'Billing QTY' }]
+  fkimg;
+  @UI.lineItem: [{ position: 330 , label: 'Unit' }]
+  Meins;
+  @UI.lineItem: [{ position: 340 , label: 'Taxable Amount' }]
+  netwr;
+  @UI.lineItem: [{ position: 350 , label: 'CGST Amount' }]
+  acgst;
+  @UI.lineItem: [{ position: 360 , label: 'SGST Amount' }]
+  asgst;
+  @UI.lineItem: [{ position: 370 , label: 'IGST Amount' }]
+  aigst;
+  @UI.lineItem: [{ position: 380 , label: 'Total Amount' }]
+  total;
+  @UI.lineItem: [{ position: 390 , label: 'Ship TO Party' }]
+  Kunwe;
+  @UI.lineItem: [{ position: 400 , label: 'Customer PO Date' }]
+  bstdk;
+  @UI.lineItem: [{ position: 410 , label: 'Customer Number' }]
+  Kunnr;
+  @UI.lineItem: [{ position: 420 , label: 'Storage Location' }]
+  Lgort;
+  @UI.lineItem: [{ position: 430 , label: 'Division' }]
+  Spart;
+  @UI.lineItem: [{ position: 440 , label: 'End Date' }]
+  Sdate;
+  @UI.lineItem: [{ position: 450 , label: 'Plant' }]
+  Werks;
+  @UI.lineItem: [{ position: 460 , label: 'Sales Org' }]
+  Vkorg;
+  @UI.lineItem: [{ position: 470 , label: 'Distribution Channel' }]
+  Vtweg;
+  @UI.lineItem: [{ position: 480 , label: 'GRN Number' }]
+  cgrno;
+  @UI.lineItem: [{ position: 490 , label: 'GRN Date' }]
+  cgrdt;
+  @UI.lineItem: [{ position: 500 , label: 'Accepted qty' }]
+  acqty;
+  @UI.lineItem: [{ position: 510 , label: 'rejected qty' }]
+  rjqty;
+  @UI.lineItem: [{ position: 520 , label: 'Tax code' }]
+  Mwskz;
+
+    
+}

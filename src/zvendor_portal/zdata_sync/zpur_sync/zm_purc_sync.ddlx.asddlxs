@@ -1,0 +1,101 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Purchase Order',
+                   typeNamePlural: 'Purchase Order Sync',
+                   title: { type: #STANDARD, value: 'matnr' },
+                   description: { type: #STANDARD, value: 'txz01' } } }
+annotate entity ZC_PURC_SYNC with
+{
+  @UI.facet: [ { label: 'PO list', id: 'POList', type: #IDENTIFICATION_REFERENCE, purpose: #STANDARD, position: 10 } ]
+
+  @UI: { lineItem:       [ { position: 40, importance : #HIGH } ] }
+  @UI.identification: [{ position : 40, label : 'Pur Ord No' }]
+  @Consumption.valueHelpDefinition: [{ entity:{ element: 'PurchaseOrder', name: 'I_PurchaseOrderAPI01' } }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Pur Ord No'
+  ebeln;
+  @UI: { lineItem:       [ { position: 50 } ] }
+  @UI.identification: [{ position : 50, label : 'Item' }]
+  @EndUserText.label: 'Item'
+  ebelp;
+  @UI: { lineItem:       [ { position: 60 } ] }
+  @UI.identification: [{ position : 60, label : 'Comp Code' }]
+  @EndUserText.label: 'Comp Code'
+  bukrs;
+  @UI: { lineItem:       [ { position: 70} ] }
+  @UI.identification: [{ position : 70, label : 'Created By' }]
+  @EndUserText.label: 'Created By'
+  ernam;
+  @UI: { lineItem:       [ { position: 80} ] }
+  @UI.identification: [{ position : 80, label : 'Created on' }]
+  @UI.selectionField: [{ position: 20 }]
+  @Consumption.filter.selectionType: #RANGE
+  @Consumption.derivation.lookupEntity: 'ZI_PURC_SYNC'
+  @Consumption.derivation.resultElement: 'erdat'
+  @Consumption.derivation.binding: [{ targetElement: 'erdat', type:#ELEMENT, value:''}]
+  @EndUserText.label: 'Created on'
+  erdat;
+  @UI: { lineItem:       [ { position: 90} ] }
+  @UI.identification: [{ position : 90, label : 'Str Loc' }]
+  @EndUserText.label: 'Str Loc'
+  lgort;
+  @UI: { lineItem:       [ { position: 100} ] }
+  @UI.identification: [{ position : 100, label : 'Plant' }]
+  @EndUserText.label: 'Plant'
+  werks;
+  @UI: { lineItem:       [ { position: 110} ] }
+  @UI.identification: [{ position : 110, label : 'Material' }]
+  @Consumption.valueHelpDefinition: [{ entity:{ element: 'Product', name: 'I_ProductDescription_2' } }]
+  @Consumption.filter:{ mandatory: false }
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Material'
+  matnr;
+  @UI: { lineItem:       [ { position: 120} ] }
+  @UI.identification: [{ position : 110, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  txz01;
+  @UI: { lineItem:       [ { position: 130} ] }
+  @UI.identification: [{ position : 110, label : 'UoM' }]
+  @EndUserText.label: 'UoM'
+  meins;
+  @UI: { lineItem:       [ { position: 140} ] }
+  @UI.identification: [{ position : 140, label : 'Vend Mat' }]
+  @EndUserText.label: 'Vend Mat'
+  ematn;
+  @UI: { lineItem:       [ { position: 150} ] }
+  @UI.identification: [{ position : 150, label : 'Doc Type' }]
+  @EndUserText.label: 'Doc Type'
+  bsart;
+  @UI: { lineItem:       [ { position: 160} ] }
+  @UI.identification: [{ position : 160, label : 'Vendor Code' }]
+  @Consumption.valueHelpDefinition: [{ entity:{ element: 'Supplier', name: 'I_Supplier' } }]
+  @Consumption.filter:{ mandatory: false }
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Vend Code'
+  lifnr;
+  @UI: { lineItem:       [ { position: 170} ] }
+  @UI.identification: [{ position : 170, label : 'Name' }]
+  @EndUserText.label: 'Name'
+  lifnr_n;
+  @UI: { lineItem:       [ { position: 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON} ] }
+  @UI: { identification: [{ position: 10, label: 'ID', criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]  }
+  @EndUserText.label: 'ID'
+  xicon;
+  @UI: { lineItem:       [ { position: 20 } ] }
+  @UI.identification: [{ position : 20, label : 'Status' }]
+  @EndUserText.label: 'Status'
+  status;
+  @UI: { lineItem:       [ { position: 180} ] }
+  @UI.hidden: true
+  @EndUserText.label: 'Criticality'
+  criticality;
+  @UI: { lineItem:       [ { position: 30} ] }
+  @UI.identification: [{ position : 30, label : 'Message' }]
+  @EndUserText.label: 'Message'
+  message;
+  @UI: { lineItem:       [ { position: 190, type: #FOR_ACTION,dataAction: 'post',label:'Sync Data',invocationGrouping: #CHANGE_SET} ] }
+  @UI.identification: [{ position : 190, label : 'Sync Data', type : #FOR_ACTION, dataAction: 'post', invocationGrouping: #CHANGE_SET  }]
+  @UI.hidden: true
+  @EndUserText.label: 'Action'
+  action;
+
+}

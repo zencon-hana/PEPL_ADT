@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "ZUI_AP_CRNT",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Customer Credit Note"
+  },
+  "ui5AppDetails": {
+    "appId": "zapcrnt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_EB8D240A4879A68AFED2CFA73AB1E353313FB2F5_TM",
+    "semanticObject": "zap_crnt",
+    "action": "AP_credit_Note",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_EB8D240A4879A68AFED2CFA73AB1E353313FB2F5_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Customer Credit Note"
+      }
+    }
+  ]
+}

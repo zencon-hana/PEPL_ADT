@@ -1,0 +1,58 @@
+managed implementation in class zbp_z1_r_vpr_item_singleton unique;
+strict ( 2 );
+
+define behavior for zz1_R_vpr_item_singleton //alias <alias_name>
+//persistent table zvpr_item
+with unmanaged save
+lock master
+authorization master ( instance )
+etag master singleton
+{
+  create;
+  update;
+  delete;
+  field ( readonly :update ) singleton;
+  association _child { create; }
+}
+
+define behavior for ZZ1_R_VPR_ITEM_SIG //alias <alias_name>
+persistent table zvpr_item_new
+lock dependent by _parent
+late numbering
+authorization dependent by _parent
+etag master singleton
+{
+  update;
+  delete;
+  field ( readonly :update ) singleton, Zprid, Ebeln, Ebelp, Kschl, Newfr, Del_flg;
+  association _parent;
+
+
+  validation check_records on save { create; update; }
+//mapping for ZVPR_ITEM
+//  {
+//    Zprid = zprid;
+//    Ebeln = ebeln;
+//    Ebelp = ebelp;
+//    Kschl = kschl;
+//    Newfr = newfr;
+//    Oldfr = oldfr;
+//    Oldpr = oldpr;
+//    Newpr = newpr;
+//    Curr = curr;
+//    Sdate = sdate;
+//    Newto = newto;
+//    Aprcd = aprcd;
+//    Aprdt = aprdt;
+//    Schdt = schdt;
+//    Oldcd = oldcd;
+//    Newcd = newcd;
+//    Lifnr = lifnr;
+//    plant = plant;
+//    Del_flg = del_flg;
+//    LocalCreatedBy = local_created_by;
+//    LocalCreatedAt = local_created_at;
+//    LocalLastChangedBy = local_last_changed_by;
+//    LocalLastChangedAt = local_last_changed_at;
+//  }
+}

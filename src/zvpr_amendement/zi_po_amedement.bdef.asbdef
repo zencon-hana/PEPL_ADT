@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_po_amedement unique;
+strict ( 2 );
+
+define behavior for zi_po_amedement //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) zprid, lifnr, ebeln, ebelp, kschl, newfr;
+  action zip result [1..*] zst_vpr_print ;
+  action priview result [1] zst_vpr_print;
+}

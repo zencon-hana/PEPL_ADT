@@ -1,0 +1,159 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { typeName: 'Subcon Challan' ,
+                  typeNamePlural: 'Subcon Challans',
+                  title: { type: #STANDARD, value: 'MaterialDocument'}
+                }
+annotate entity ZC_CHLN_SYNC
+    with 
+{
+    @UI.facet: [
+     {
+       id: 'SUBC',
+       purpose: #HEADER,
+       type: #DATAPOINT_REFERENCE,
+       position: 10,
+       targetQualifier: 'SUBC'
+     },
+     {
+       label: 'Subcon Chalan Info',
+       id: 'subInfo',
+       type: #COLLECTION,
+       position: 10
+     },
+     {
+       label: 'Subcon Chalan',
+       id: 'subChln',
+       type: #IDENTIFICATION_REFERENCE,
+       purpose: #STANDARD,
+       parentId: 'subInfo',
+       position: 10
+     }
+  ]
+  @UI: { lineItem: [ { position: 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON } ] }
+  @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON, label :'ID' }]
+  @EndUserText.label: 'ID'
+  xicon;
+  @UI: {      lineItem:       [ { position: 20} ]}
+  @UI.identification: [{ position : 20, label : 'Status' }]
+  @EndUserText.label: 'Status'
+  status;
+  @UI: { lineItem:    [ { position: 30} ] }
+  @UI.identification: [{ position : 30}]
+  @EndUserText.label: 'Message'
+  message;
+  @UI: {lineItem:       [ { position: 40 } ]}
+  @UI.identification: [{ position : 40, label : 'Material Doc' }]
+  @Consumption.filter.multipleSelections: true
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_SUBC_F4', element: 'MaterialDocument'} }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Material Doc'
+  MaterialDocument;
+  @UI: {     lineItem:   [ { position: 50 } ]}
+  @UI.identification: [{ position : 50, label : 'Year' }]
+  @EndUserText.label: 'Year'
+  MaterialDocumentYear;
+  @UI: {     lineItem:       [ { position: 60 } ]}
+  @UI.identification: [{ position : 60, label : 'Item' }]
+  @EndUserText.label: 'Item'
+  MaterialDocumentItem;
+  @UI: {      lineItem:       [ { position: 70 } ]}
+  @UI.identification: [{ position : 70, label : 'Created By' }]
+  @EndUserText.label: 'Created by'
+  CreatedByUser;
+  @UI: {      lineItem:       [ { position: 80 } ]}
+  @UI.identification: [{ position : 80, label : 'Creation Date' }]
+  @UI.selectionField: [{ position: 20 }]
+  @Consumption.filter.selectionType: #RANGE
+  @Consumption.derivation.lookupEntity: 'ZI_CHLN_SYNC'
+  @Consumption.derivation.resultElement: 'PostingDate'
+  @Consumption.derivation.binding: [{ targetElement: 'PostingDate', type:#ELEMENT, value:' '}]
+  @EndUserText.label: 'Creation date'
+  CreationDate;
+  @UI: {      lineItem:       [ { position: 90 } ]}
+  @UI.identification: [{ position : 90, label : 'Creation Time' }]
+  @EndUserText.label: 'Creation Time'
+  CreationTime;
+  @UI: {      lineItem:       [ { position: 100 } ]}
+  @UI.identification: [{ position : 100, label : 'MvtTyp' }]
+  @EndUserText.label: 'MvtTyp'
+  GoodsMovementType;
+  @UI: {      lineItem:       [ { position: 110 } ]}
+  @UI.identification: [{ position : 110, label : 'Material' }]
+  @EndUserText.label: 'Material'
+  Material;
+  @UI: {      lineItem:       [ { position: 120 } ]}
+  @UI.identification: [{ position : 120, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  ProductName;
+//  MaterialDocumentItemText;
+  @UI: {      lineItem:       [ { position: 130 } ]}
+  @UI.identification: [{ position : 130, label : 'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI: {      lineItem:       [ { position: 140 } ]}
+  @UI.identification: [{ position : 140, label : 'StrLoc' }]
+  @EndUserText.label: 'StrLoc'
+  StorageLocation;
+  @UI: {      lineItem:       [ { position: 150 } ]}
+  @UI.dataPoint: { qualifier: 'SUBC', title: 'Challan No' }
+  @UI.identification: [{ position : 150, label : 'Challan No' }]
+  @EndUserText.label: 'Challan No'
+  BillingDocument;
+  @UI: {      lineItem:       [ { position: 160 } ]}
+  @UI.identification: [{ position : 160, label : 'Item' }]
+  @EndUserText.label: 'Item'
+  BillingDocumentItem;
+  @UI: {      lineItem:       [ { position: 170 } ]}
+  @UI.identification: [{ position : 170, label : 'Spl Stk Ind' }]
+  @EndUserText.label: 'Spl Stk Ind'
+  InventorySpecialStockType;
+  @UI: {      lineItem:       [ { position: 180 } ]}
+  @UI.identification: [{ position : 180, label : 'Vendor' }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Supplier', element: 'Supplier'} }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Vendor'
+  Supplier;
+  @UI: {      lineItem:       [ { position: 190 } ]}
+  @UI.identification: [{ position : 190, label : 'UoM' }]
+  @EndUserText.label: 'UoM'
+  MaterialBaseUnit;
+  @UI: {      lineItem:       [ { position: 200 } ]}
+  @UI.identification: [{ position : 200, label : 'Quantity' }]
+  @EndUserText.label: 'Quantity'
+  QuantityInBaseUnit;
+  @UI: {      lineItem:       [ { position: 210 } ]}
+  @UI.identification: [{ position : 210, label : 'Purchase Order' }]
+  @EndUserText.label: 'Purchase Order'
+  PurchaseOrder;
+  @UI: {      lineItem:       [ { position: 220 } ]}
+  @UI.identification: [{ position : 220, label : 'Creation Time' }]
+  @EndUserText.label: 'Item'
+  PurchaseOrderItem;
+  @UI: {      lineItem:       [ { position: 230 } ]}
+  @UI.identification: [{ position : 230, label : 'Reference Doc' }]
+  @EndUserText.label: 'Reference Doc'
+  ReferenceDocument;
+  @UI: {      lineItem:       [ { position: 240 } ]}
+  @UI.identification: [{ position : 240, label : 'Document Date' }]
+  @EndUserText.label: 'Document Date'
+  DocumentDate;
+  @UI: {      lineItem:       [ { position: 250 } ]}
+  @UI.identification: [{ position : 250, label : 'Posting Date' }]
+  @EndUserText.label: 'Posting Date'
+  PostingDate;
+  @UI: {      lineItem:       [ { position: 260 } ]}
+  @UI.identification: [{ position : 260, label : 'D/C' }]
+  @EndUserText.label: 'D/C'
+  DebitCreditCode;
+  @UI: {      lineItem:       [ { position: 270 } ]}
+  @UI.identification: [{ position : 270, label : 'Criticality' }]
+  @UI.hidden: true
+  @EndUserText.label: 'Criticality'
+  criticality;
+  
+  @UI: { lineItem:       [ { position: 280, type: #FOR_ACTION, dataAction: 'post', label:'Sync Data', invocationGrouping: #CHANGE_SET } ]}
+  @UI.identification: [{ position : 280, label : 'Sync Data', type : #FOR_ACTION, dataAction: 'post', invocationGrouping: #CHANGE_SET  }]
+  @UI.hidden: true
+  @EndUserText.label: 'Action'
+  action;
+}

@@ -1,0 +1,173 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_BILLING_DATA
+    with 
+{
+    @UI.lineItem: [{ position : 10 , label: 'Billing Document' }]
+    @UI.selectionField: [{ position : 10  }]
+    @Consumption.filter.selectionType: #RANGE
+    @Consumption.filter.multipleSelections: true
+    BillingDocument;
+    @UI.lineItem: [{ position : 20 , label: 'Billing Item' }]
+    BillingDocumentItem;
+    @UI.lineItem: [{ position : 30 , label: 'Billing Type' }]
+    BillingDocumentType;
+    @UI.lineItem: [{ position : 40 , label: 'Customer PO' }]
+    PurchaseOrderByCustomer;
+    @UI.lineItem: [{ position : 50 , label: 'Material' }]
+    material;
+    @UI.lineItem: [{ position : 60 , label: 'Customer Material' }]
+    MaterialByCustomer;
+    @UI.lineItem: [{ position : 70 , label: 'ASN QTY' }]    
+    ASNQuantity;
+    @UI.lineItem: [{ position : 80 , label: 'Unit' }]    
+    BillingQuantityUnit;
+    @UI.lineItem: [{ position : 90 , label: 'Ref Doc No' }]
+    ReferenceDocNo;
+    @UI.lineItem: [{ position : 100 , label: 'Billing Date' }]
+    @UI.selectionField: [{ position : 100 }]
+    BillingDocumentDate;
+    @UI.lineItem: [{ position : 110 , label: 'Invoice Amount' }]    
+    netamt;
+    @UI.lineItem: [{ position : 111 , label: 'GST Amount' }]    
+    gstamt;    
+    @UI.lineItem: [{ position : 120 , label: 'Currency' }]    
+    TransactionCurrency;
+    @UI.lineItem: [{ position : 130 , label: 'LR Num' }]
+    lrnum;
+    @UI.lineItem: [{ position : 140 , label: 'LR Date' }]    
+    lrdate;
+    @UI.lineItem: [{ position : 150 , label: 'Vehicle No' }]    
+    vehno;
+    @UI.lineItem: [{ position : 160 , label: 'Base Price' }]    
+    baseprice;
+    @UI.lineItem: [{ position : 170 , label: 'PO Number' }]    
+    Customerpo;
+    @UI.lineItem: [{ position : 180 , label: 'Item No' }]    
+    billingitemno;
+    @UI.lineItem: [{ position : 190 , label: 'Quantity' }]    
+    BilledQuantity;
+    @UI.lineItem: [{ position : 200 , label: 'Vendor Challan NO' }]    
+    BillingDocumentno;
+    @UI.lineItem: [{ position : 210 , label: 'Challan Date' }]
+    BillingDate;
+    @UI.lineItem: [{ position : 220 , label: 'Assessable value' }]    
+    ConditionAmount_1;
+    @UI.lineItem: [{ position : 230 , label: 'ECS Value' }]
+    ecsvalue;
+    @UI.lineItem: [{ position : 240 , label: 'HE CESS Value' }]
+    HEcessValue;
+    @UI.lineItem: [{ position : 250 , label: 'HE CESS Rate' }]    
+    HEcessrate;
+    @UI.lineItem: [{ position : 260 , label: 'ECS Rate' }] 
+    ECSRate;
+    @UI.lineItem: [{ position : 270 , label: 'BED %' }]     
+    BED;
+    @UI.lineItem: [{ position : 280 , label: 'AED %' }]     
+    AED;
+    @UI.lineItem: [{ position : 290 , label: 'SED %' }] 
+    SED;
+    @UI.lineItem: [{ position : 300 , label: 'Sales Tax %' }] 
+    Salestax;
+    @UI.lineItem: [{ position : 310 , label: 'Invocie No' }] 
+    invoicenumber;
+    @UI.lineItem: [{ position : 320 , label: 'Invoice Date %' }] 
+    InvDate;
+    @UI.lineItem: [{ position : 330 , label: 'Vehicle Number' }] 
+    vehicleno;
+    @UI.lineItem: [{ position : 340 , label: 'Packing AMount %' }] 
+    packingamt;
+    @UI.lineItem: [{ position : 350 , label: 'Freight AMount %' }] 
+    freightamt;
+    @UI.lineItem: [{ position : 360 , label: 'Other Amount' }] 
+    Othersamt;
+    @UI.lineItem: [{ position : 370 , label: 'Invoice Number 1' }] 
+    invoice_number;
+    @UI.lineItem: [{ position : 380 , label: 'Gross Rate %' }] 
+    GrossRate;
+    @UI.lineItem: [{ position : 390 , label: 'Net Rate' }] 
+    Netrate;
+    @UI.lineItem: [{ position : 400 , label: 'Net AMount' }] 
+    totaluiNetamt;
+    @UI.lineItem: [{ position : 410 , label: 'CGST AMt ' }] 
+    cgstamt;
+    @UI.lineItem: [{ position : 420 , label: 'SGST AMt' }]     
+    sgstamt;
+    @UI.lineItem: [{ position : 430 , label: 'Igst Amt' }] 
+    igstamt;
+    @UI.lineItem: [{ position : 440 , label: 'Compensation Cess' }] 
+    Compensationcess;
+    @UI.lineItem: [{ position : 450 , label: 'TCS %' }] 
+    tcsvalue;
+    @UI.lineItem: [{ position : 460 , label: 'Cgst Rate' }] 
+    crate;
+    @UI.lineItem: [{ position : 470 , label: 'Sgst Rate' }] 
+    srate;
+    @UI.lineItem: [{ position : 480 , label: 'Igst Rate' }] 
+    irate;
+    @UI.lineItem: [{ position : 490 , label: 'TCS Rate' }] 
+    tcsrate;
+    @UI.lineItem: [{ position : 500 , label: 'Road Permit No' }] 
+    roadpermitno;
+    @UI.lineItem: [{ position : 510 , label: '57 F4 no' }] 
+    f4no;
+    @UI.lineItem: [{ position : 520 , label: '57 F4 Date' }] 
+    f4date;
+    @UI.lineItem: [{ position : 530 , label: 'PEPL GSTIN' }] 
+    TaxNumber1;
+    @UI.lineItem: [{ position : 540 , label: 'Drawing Rev Level' }] 
+    drgrevno;
+    @UI.lineItem: [{ position : 550 , label: 'COP Certificate' }] 
+    copcert;
+    @UI.lineItem: [{ position : 560 , label: 'COP Date' }] 
+    copdate;
+    @UI.lineItem: [{ position : 570 , label: 'Customer GSTIN' }] 
+    tmlgstin;
+     @UI.lineItem: [{ position : 580 , label: 'field 1' }] 
+    field1;
+    @UI.lineItem: [{ position : 590 , label: 'field 2' }] 
+    field2;
+    @UI.lineItem: [{ position : 600 , label: 'field 3' }] 
+    field3;
+    @UI.lineItem: [{ position : 610 , label: 'field 4' }] 
+    field4;
+    @UI.lineItem: [{ position : 620 , label: 'field 4' }] 
+    field5;
+    @UI.lineItem: [{ position : 630 , label: 'Receiver ID' }] 
+    receiverid;
+    @UI.lineItem: [{ position : 640 , label: 'Sender ID' }] 
+    AccountByCustomer;
+    @UI.lineItem: [{ position : 650 , label: 'HSN Code' }] 
+    ConsumptionTaxCtrlCode_1;
+    @UI.lineItem: [{ position : 660 , label: 'SAC Code' }] 
+    ConsumptionTaxCtrlCode1;
+    @UI.lineItem: [{ position : 670 , label: 'Invoice Date' }] 
+    InDate;
+    @UI.lineItem: [{ position : 680 , label: 'Subtotal' }] 
+    subtotal;
+    @UI.lineItem: [{ position : 690 , label: 'Tax BAse Value' }] 
+    taxbasevalue;
+    @UI.lineItem: [{ position : 700 , label: 'UGST %' }] 
+    utgstrate;
+    @UI.lineItem: [{ position : 710 , label: 'UTGST Amount' }] 
+    Utgstamt;
+//    @UI.lineItem: [{ position : 720 , label: 'Remark' }] 
+//    remark;
+//    @UI.lineItem: [{ position : 730 , label: 'Item Remarks' }] 
+//    itemremark;
+    @UI.lineItem: [{ position : 740 , label: 'Party Site Remarks' }] 
+    partysideremarks;
+    @UI.lineItem: [{ position : 750 , label: 'QR Code' }] 
+    qrcode;
+    @UI.lineItem: [{ position : 760 , label: 'IRN No' }] 
+    irnno;
+    @UI.lineItem: [{ position : 770 , label: 'Digital Invoice File Name' }] 
+    filename;
+    @UI.lineItem: [{ position : 780 , label: 'Item Class' }] 
+    itemclass;
+    @UI.lineItem: [{ position : 790 , label: 'Alternate S/W Code' }] 
+    swcode;
+    @UI.lineItem: [{ position : 800 , label: 'Customer no' }] 
+    @UI.selectionField: [{ position : 20  }]
+    customer;
+    
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bin History Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zbinrep"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_682FA7C8763DE0509A5E9D6A05B924B8A89F8069_TM",
+    "semanticObject": "zbin_rep",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_682FA7C8763DE0509A5E9D6A05B924B8A89F8069_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bin History Report"
+      }
+    }
+  ]
+}

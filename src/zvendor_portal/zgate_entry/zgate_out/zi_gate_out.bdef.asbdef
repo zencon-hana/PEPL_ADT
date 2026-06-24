@@ -1,0 +1,23 @@
+unmanaged implementation in class zbp_i_gate_out unique;
+strict ( 2 );
+
+define behavior for ZI_GATE_OUT //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  update( features : instance );
+  //delete;
+  field ( readonly ) SapUuid, BilldocNo, BilldocItem;
+
+  field ( readonly : update ) Action, AsnNo, BillDt, BillInvNo, CompCode, CreatedAt, CreatedBy,
+                              Criticality, CustMatCode, CustName, CustNo, DirInd, DisplayBy, GateCat,
+                              GateNo, InvRecvd, MatText, MatdocItem, MatdocNo, MatdocYr, Material, Message,
+                              NetAmount, Plant, Quantity, ShpCustName, ShpCustNo, StatInd, StrLoc, TotalAmount,
+                              Unit, VehicleNo, Xicon;
+
+  static save ( finalize ) action ( authorization : global, precheck ) getdata parameter za_gate_out;
+  save ( finalize ) action( features : instance, precheck ) postgateentry result[1] $self;
+}

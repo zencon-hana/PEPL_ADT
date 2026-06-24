@@ -1,0 +1,4 @@
+@EndUserText.label: 'Upload amendment file'
+define service ZZ1_UI_VPR_UPLD {
+  expose ZC_VPR_ITEM;
+}

@@ -1,0 +1,98 @@
+@Metadata.layer: #CUSTOMER
+
+annotate view ZC_BOM_UPLOAD_ITEM with
+{
+  @UI.facet: [
+    {
+      id:              'HeaderData',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'BOM Header',
+      position:        10,
+      targetQualifier: 'HeaderGroup'
+    },
+    {
+      id:              'ItemData',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Item Data',
+      position:        20,
+      targetQualifier: 'ItemGroup'
+    },
+    {
+      id:              'StatusData',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Processing Status',
+      position:        30,
+      targetQualifier: 'StatusGroup'
+    }
+  ]
+
+  UploadUUID;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10, label: 'Material' }]
+  Material;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20, label: 'Plant' }]
+  Plant;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30, label: 'BOM Usage' }]
+  BomUsage;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40, label: 'Alternative BOM' }]
+  AltBom;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50, label: 'Base Qty' }]
+  BaseQty;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 60, label: 'Base UoM' }]
+  BaseUom;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 70, label: 'Valid From' }]
+  ValidFrom;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 80, label: 'Valid To' }]
+  ValidTo;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 10, label: 'Item No' }]
+  ItemNo;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 20, label: 'Item Category' }]
+  ItemCategory;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 30, label: 'Component' }]
+  Component;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 40, label: 'Comp Qty' }]
+  CompQty;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 50, label: 'Comp UoM' }]
+  CompUom;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 60, label: 'Sort String' }]
+  SortString;
+
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 70, label: 'Item Text' }]
+  ItemText;
+
+  @UI.fieldGroup: [{ qualifier: 'StatusGroup', position: 10, label: 'Status'
+                     }]
+  @UI.lineItem: [{
+    type:       #FOR_ACTION,
+    dataAction: 'ExecuteUpload',
+    label:      'Execute BOM Upload',
+    position:   200
+    
+  },
+  {
+    type:       #FOR_ACTION,
+    dataAction: 'ResetStatus',
+    label:      'Reset Status',
+    position:   210
+  }]
+  UploadStatus;
+
+  @UI.fieldGroup: [{ qualifier: 'StatusGroup', position: 20, label: 'Message' }]
+  MsgText;
+}

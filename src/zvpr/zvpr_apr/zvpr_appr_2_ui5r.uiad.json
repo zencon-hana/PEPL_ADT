@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Approve Condition Record-VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprappr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F9D0A4390FA16E4391EF71CEAF28B209828D969D_TM",
+    "semanticObject": "ZVPR_APPR1",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F9D0A4390FA16E4391EF71CEAF28B209828D969D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Approve Condition Record-VPR"
+      }
+    }
+  ]
+}

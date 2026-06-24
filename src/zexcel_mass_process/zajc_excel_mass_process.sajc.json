@@ -1,0 +1,26 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Catalog for mass process",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "className": "ZCL_EXCEL_PROCESS_AJC"
+  },
+  "parameters": [
+    {
+      "name": "MD_ARCHIEVE",
+      "screenElement": "radioButton"
+    },
+    {
+      "name": "MD_CHD_UUID",
+      "title": "Row ID"
+    },
+    {
+      "name": "MD_HDR_UUID",
+      "title": "File ID",
+      "singleValues": true
+    }
+  ]
+}

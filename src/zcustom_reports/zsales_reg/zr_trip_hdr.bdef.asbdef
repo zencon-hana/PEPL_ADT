@@ -1,0 +1,58 @@
+managed implementation in class ZBP_R_TRIP_HDR unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_TRIP_HDR alias ZrTripHdr
+persistent table ZTRIP_HDR
+//extensible
+//draft table ZTRIP_HDR_D
+etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   Dbkey,
+   Creteduser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( numbering : managed )
+   Dbkey;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZTRIP_HDR //corresponding extensible
+  {
+    Dbkey = dbkey;
+    Vbeln = vbeln;
+    Reference = reference;
+    Tknum = tknum;
+    Acknumber = acknumber;
+    Vehno = vehno;
+    Dname = dname;
+    Tnam = tnam;
+    Kunnr = kunnr;
+    Cname = cname;
+    Unlod = unlod;
+    Comp = comp;
+    Lrnum = lrnum;
+    Fileupload = fileupload;
+    CreatedAt = created_at;
+    Creteduser = creteduser;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+    Deleted = deleted;
+  }
+
+}

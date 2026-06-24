@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_GLACC'
+@MappingRole: true
+define role ZR_GLACC {
+  grant select on ZR_GLACC
+  where TRUE;
+}

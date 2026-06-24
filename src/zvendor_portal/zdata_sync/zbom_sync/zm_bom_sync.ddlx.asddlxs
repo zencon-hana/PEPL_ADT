@@ -1,0 +1,86 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Bill Of Material',
+                   typeNamePlural: 'Bill Of Material Sync',
+                   title: { type: #STANDARD, value: 'fgmat' },
+                   description: { type: #STANDARD, value: 'Fmaktx' } } }
+annotate entity ZC_BOM_SYNC
+    with 
+{
+@UI.facet: [{ label: 'BOM Details', id: 'bom', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+
+@UI: { lineItem:       [ { position: 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON} ] }
+@UI: { identification: [{ position: 10, label: 'ID', criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]  }
+@EndUserText.label: 'ID'
+Xicon;
+@UI.lineItem: [{ position : 20, label : 'Status' }]
+@UI.identification: [{ position : 20, label : 'Status' }]   
+@UI.hidden: true
+status;
+@UI.lineItem: [{ position : 30, label : 'Message' }]
+@UI.identification: [{ position : 30, label : 'Message' }]   
+mstxt;
+@UI.lineItem: [{ position : 40, label : 'Criticality' }]
+@UI.identification: [{ position : 40, label : 'Criticality' }]  
+@UI.hidden: true
+criticality;
+@UI.lineItem: [{ position : 50, label : 'FG Material No'}]
+@UI.identification: [{ position : 50, label : 'FG Material No' }]
+Fgmat;
+@UI.lineItem: [{ position : 50, label : 'FG Material Desc'}]
+@UI.identification: [{ position : 50, label : 'FG Material Desc' }]
+Fmaktx;
+@UI.lineItem: [{ position : 60, label : 'Plant' }]
+@UI.identification: [{ position : 60, label : 'Plant' }]
+Plant;
+@UI.lineItem: [{ position : 70,label : 'BOM no' }]
+@UI.identification: [{ position : 70, label : 'BOM no' }]
+Bomno;
+@UI.lineItem: [{ position : 80 , label : 'BOM Usage'}]
+@UI.identification: [{ position : 80, label : 'BOM Usage' }]
+Busage;
+@UI.lineItem: [{ position : 90, label : 'Alternate BOM No' }]
+@UI.identification: [{ position : 90, label : 'Alternate BOM No' }]
+Altbom;
+@UI.lineItem: [{ position : 100 , label : 'Item Node'}]
+@UI.identification: [{ position : 100, label : 'Item Node' }]
+Itnode;
+@UI.lineItem: [{ position : 110, label : 'Counter'  }]
+@UI.identification: [{ position : 110, label : 'Counter' }]
+Counter;
+@UI.lineItem: [{ position : 120 , label : 'Unit Of Measure'}]
+@UI.identification: [{ position : 120, label : 'Unit Of Measure' }]
+Unit;
+@UI.lineItem: [{ position : 130 , label : 'Base Quantity' }]
+@UI.identification: [{ position : 130, label : 'Base Quantity' }]
+Quantity;
+@UI.lineItem: [{ position : 140, label : 'Component' }]
+@UI.identification: [{ position : 140, label : 'Component' }]
+Compo;
+@UI.lineItem: [{ position : 150, label : 'Component Desc'}]
+@UI.identification: [{ position : 150, label : 'Component Desc' }]
+Cmaktx;
+@UI.lineItem: [{ position : 160, label : 'Item Category' }]
+@UI.identification: [{ position : 160, label : 'Item Category' }]
+Itcat;
+@UI.lineItem: [{ position : 170, label : 'Component Unit' }]
+@UI.identification: [{ position : 170, label : 'Component Unit' }]
+Cunit;
+@UI.lineItem: [{ position : 180, label : 'Component Quantity' }]
+@UI.identification: [{ position : 180, label : 'Component Quantity' }]
+Cqty;
+@UI.lineItem: [{ position : 190, label : 'BOM created on' }]
+@UI.identification: [{ position : 190, label : 'BOM created on' }]   
+Erdat;
+@UI: { lineItem:       [ { position: 200, type: #FOR_ACTION,dataAction: 'post',label:'Sync Data',invocationGrouping: #CHANGE_SET} ,
+                          { importance: #HIGH, type :#FOR_ACTION, dataAction: 'getbom',label:'Enter FG Material', invocationGrouping: #CHANGE_SET }] }
+@UI: { identification: [{ position: 200,label : 'Sync Data', type : #FOR_ACTION, dataAction: 'post', invocationGrouping: #CHANGE_SET }]  }
+@EndUserText.label: 'Action'
+@UI.hidden: true
+Action;
+@UI.lineItem: [{ position : 210, label : 'Created At' }]
+@UI.identification: [{ position : 210, label : 'Created At' }]   
+CreatedAt;
+@UI.lineItem: [{ position : 220, label : 'Created By' }]
+@UI.identification: [{ position : 220, label : 'Created By' }]   
+CreatedBy;
+}

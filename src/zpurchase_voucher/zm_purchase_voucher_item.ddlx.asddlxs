@@ -1,0 +1,81 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_PURCHASE_VCHER_ITEM with
+{
+  @UI.facet: [{ label: 'Purchase Voucher Head', id: 'PV_Head' , purpose: #STANDARD,type:#IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Accounting Document' }]
+  @UI.identification: [{ position: 10, label: 'Accounting Document' }]
+  AccountingDocument;
+
+  @UI.lineItem: [{ position: 20, label: 'Company Code' }]
+  @UI.identification: [{ position: 20, label: 'Company Code' }]
+  CompanyCode;
+
+  @UI.lineItem: [{ position: 30, label: 'Fiscal Year' }]
+  @UI.identification: [{ position: 30, label: 'Fiscal Year' }]
+  FiscalYear;
+
+  @UI.lineItem: [{ position: 40, label: 'Ledger' }]
+  @UI.identification: [{ position: 40, label: 'Ledger' }]
+  Ledger;
+
+  @UI.lineItem: [{ position: 50, label: 'Ledger GL Line Item' }]
+  @UI.identification: [{ position: 50, label: 'Ledger GL Line Item' }]
+  LedgerGLLineItem;
+
+  @UI.lineItem: [{ position: 60, label: 'Supplier' }]
+  @UI.identification: [{ position: 60, label: 'Supplier' }]
+  Supplier;
+
+  @UI.lineItem: [{ position: 70, label: 'Reference Document' }]
+  @UI.identification: [{ position: 70, label: 'Reference Document' }]
+  ReferenceDocument;
+
+  @UI.lineItem: [{ position: 80, label: 'Material Document' }]
+  @UI.identification: [{ position: 80, label: 'Material Document' }]
+  MaterialDocument;
+
+  @UI.lineItem: [{ position: 90, label: 'Posting Date' }]
+  @UI.identification: [{ position: 90, label: 'Posting Date' }]
+  PostingDate;
+
+  @UI.lineItem: [{ position: 100, label: 'Material' }]
+  @UI.identification: [{ position: 100, label: 'Material' }]
+  Material;
+
+  @UI.lineItem: [{ position: 110, label: 'UOM' }]
+  @UI.identification: [{ position: 110, label: 'UOM' }]
+  UOM;
+
+  @UI.lineItem: [{ position: 120, label: 'Cost Center' }]
+  @UI.identification: [{ position: 120, label: 'Cost Center' }]
+  CostCenter;
+
+  @UI.lineItem: [{ position: 130, label: 'Company Code Currency' }]
+  @UI.identification: [{ position: 130, label: 'Company Code Currency' }]
+  CompanyCodeCurrency;
+
+  @UI.lineItem: [{ position: 140, label: 'Service Quantity' }]
+  @UI.identification: [{ position: 140, label: 'Service Quantity' }]
+  servqty;
+
+  @UI.lineItem: [{ position: 150, label: 'Book Quantity' }]
+  @UI.identification: [{ position: 150, label: 'Book Quantity' }]
+  bookqty;
+
+  @UI.lineItem: [{ position: 160, label: 'Service Rate' }]
+  @UI.identification: [{ position: 160, label: 'Service Rate' }]
+  serrte;
+
+  @UI.lineItem: [{ position: 170, label: 'Amount INR' }]
+  @UI.identification: [{ position: 170, label: 'Amount INR' }]
+  amtinr;
+
+  @UI.lineItem: [{ position: 180, label: 'Product Name' }]
+  @UI.identification: [{ position: 180, label: 'Product Name' }]
+  ProductName;
+  
+  @UI.lineItem: [{ position: 190, label: 'GRN ' }]
+  @UI.identification: [{ position: 190, label: 'GRN' }]
+  grnnum;
+
+}

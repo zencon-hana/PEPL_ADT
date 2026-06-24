@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_ar_dbnt_head unique;
+strict ( 2 );
+
+define behavior for ZI_AR_DBNT_HEAD //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) FiscalYear, CompanyCode, AccountingDocument;
+  action zip result [1..*] zst_ar_dbnt  ;
+  action priview result [1] zst_ar_dbnt ;
+}

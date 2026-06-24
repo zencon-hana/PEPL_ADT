@@ -1,0 +1,55 @@
+managed implementation in class ZBP_R_GRN_UPLD unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_GRN_UPLD alias ZrGrnUpld
+persistent table ZGRN_UPLD
+//extensible
+//draft table ZGRN_UPLD_D
+etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Vbeln;
+//   Grnno;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Vbeln,
+   Grnno;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZGRN_UPLD //corresponding extensible
+  {
+    Vbeln = vbeln;
+    Grnno = grnno;
+    Grndt = grndt;
+    Mjahr = mjahr;
+    Grqty = grqty;
+    Acqty = acqty;
+    Rjqty = rjqty;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}

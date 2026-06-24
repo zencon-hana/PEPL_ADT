@@ -1,0 +1,76 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_VEND_MAST with
+{
+  @UI.lineItem: [{ position: 10 , label: 'Vendor' }]
+  @UI.selectionField: [{ position: 10 }]
+  Supplier;
+  @UI.lineItem: [{ position: 20 , label: 'Country' }]
+  Country;
+  @UI.lineItem: [{ position: 30 , label: 'Name of Vendor' }]
+  SupplierName;
+  @UI.lineItem: [{ position: 40 , label: 'Name2' }]
+  Name2;
+  @UI.lineItem: [{ position: 50 , label: 'Name3' }]
+  Name3;
+  @UI.lineItem: [{ position: 60 , label: 'Name4' }]
+  Name4;
+  @UI.lineItem: [{ position: 70 , label: 'City' }]
+  CityName;
+  @UI.lineItem: [{ position: 80 , label: 'District' }]
+  DistrictName;
+  @UI.lineItem: [{ position: 90 , label: 'Postal Code' }]
+  PostalCode;
+  @UI.lineItem: [{ position: 100 , label: 'Street' }]
+  Street;
+  @UI.lineItem: [{ position: 110 , label: 'Address' }]
+  Address;
+  @UI.lineItem: [{ position: 120 , label: 'Supplier Account Group' }]
+  SupplierAccountGroup;
+  @UI.lineItem: [{ position: 130 , label: 'Customer' }]
+  Customer;
+  @UI.lineItem: [{ position: 140 , label: 'Telephone1' }]
+  Telephone1;
+  @UI.lineItem: [{ position: 150 , label: 'Telephone2' }]
+  Telephone2;
+  @UI.lineItem: [{ position: 160 , label: 'Fax Number' }]
+  FaxNumber;
+  @UI.lineItem: [{ position: 170 , label: 'PO Box' }]
+  POBox;
+  @UI.lineItem: [{ position: 180 , label: 'Company Code' }]
+  CompanyCode;
+  @UI.lineItem: [{ position: 190 , label: 'Reconciliation Account' }]
+  ReconciliationAccount;
+  @UI.lineItem: [{ position: 200 , label: 'Payment Terms Key' }]
+  PaymentTerms;
+  @UI.lineItem: [{ position: 210 , label: 'Withholding Tax Code' }]
+  WithholdingTaxCode;
+  @UI.lineItem: [{ position: 220 , label: 'Withholding Tax Country' }]
+  WithholdingTaxCountry;
+  @UI.lineItem: [{ position: 230 , label: 'Permanent Account Number' }]
+  PAN;
+  @UI.lineItem: [{ position: 240 , label: 'VAT Registration' }]
+  VATRegistration;
+  @UI.lineItem: [{ position: 250 , label: 'GST No.' }]
+  GSTIN;
+  @UI.lineItem: [{ position: 260 , label: 'Bank Details ID' }]
+  BankDetailsID;
+  @UI.lineItem: [{ position: 270 , label: 'Bank Name' }]
+  BankName;
+  @UI.lineItem: [{ position: 280 , label: 'Bank Number' }]
+  BankNumber;
+  @UI.lineItem: [{ position: 290 , label: 'Bank Control Key' }]
+  BankControlKey;
+  @UI.lineItem: [{ position: 300 , label: 'Bank Account Holder Name' }]
+  BankAccountHolderName;
+  @UI.lineItem: [{ position: 310 , label: 'Account Name' }]
+  AccountName;
+  @UI.lineItem: [{ position: 320 , label: 'Bank Reference Details' }]
+  BankReferenceDetails;
+  @UI.lineItem: [{ position: 330 , label: 'MSME No' }]
+  MSMENo;
+  @UI.lineItem: [{ position: 340 , label: 'MSME Type' }]
+  MSMEType;
+  @UI.lineItem: [{ position: 350 , label: 'Email Address' }]
+  EmailAddress;
+
+}

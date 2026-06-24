@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Vendor Amendment Print"
+  },
+  "ui5AppDetails": {
+    "appId": "zuivpramend"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1E5E34E36F6AB6A793957CA8722F3B49304B637B_TM",
+    "semanticObject": "ZVPR_AMDEMENT",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1E5E34E36F6AB6A793957CA8722F3B49304B637B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Vendor Amendment Print",
+        "subtitle": "APP"
+      }
+    }
+  ]
+}

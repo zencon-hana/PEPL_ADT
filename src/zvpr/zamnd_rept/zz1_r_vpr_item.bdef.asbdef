@@ -1,0 +1,56 @@
+managed implementation in class ZZ1_BP_R_VPR_ITEM unique;
+strict ( 2 );
+define behavior for ZZ1_R_VPR_ITEM alias VPR_Item
+persistent table ZVPR_ITEM_new
+with additional save
+etag master LocalLastChangedAt
+lock master
+late numbering
+authorization master( global )
+
+{
+  field ( mandatory : create ) Ebeln, Ebelp, Kschl, Newfr;// Del_flg;
+
+  field ( readonly ) Zprid, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt;
+
+  field ( readonly : update ) Ebeln, Ebelp,  Kschl, Newfr;//, Del_flg;
+
+  create;
+  update;
+  delete;
+
+  validation check_records on save { create; update; }
+  determination get_zprid  on save { create; }
+
+  action UpdSdate parameter zz1_i_UpdSdate_param result [1] $self;
+  action (features : instance) CreateConditionRecord result [1] $self;
+  action (features : instance) Approve result [1] $self;
+
+  mapping for ZVPR_ITEM_new
+  {
+    Zprid = zprid;
+    Ebeln = ebeln;
+    Ebelp = ebelp;
+    Kschl = kschl;
+    Newfr = newfr;
+    Oldfr = oldfr;
+    Oldpr = oldpr;
+    Newpr = newpr;
+    Curr = curr;
+    Sdate = sdate;
+    Newto = newto;
+    Aprcd = aprcd;
+    Aprdt = aprdt;
+    Schdt = schdt;
+    Oldcd = oldcd;
+    Newcd = newcd;
+    Lifnr = lifnr;
+    plant = plant;
+    Del_flg = del_flg;
+    LocalCreatedBy = local_created_by;
+    createdAt      = created_at;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

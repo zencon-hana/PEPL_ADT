@@ -1,0 +1,21 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_PORD_CONF //alias <alias_name>
+{
+  use update;
+
+  use action getf4data;
+  use action getprddata;
+  use action crtprdordconf;
+
+  use association _item;
+}
+
+define behavior for ZC_PORD_CONF_ITEM //alias <alias_name>
+{
+  use update;
+
+  use association _head;
+}

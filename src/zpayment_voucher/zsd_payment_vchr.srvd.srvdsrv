@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Payment Voucher'
+@ObjectModel.leadingEntity.name: 'ZC_PAYMENT_VCHR_HEAD'
+define service ZSD_PAYMENT_VCHR {
+  expose ZC_PAYMENT_VCHR_HEAD;
+  expose ZC_PAYMENT_VCHR_ITEM;
+}

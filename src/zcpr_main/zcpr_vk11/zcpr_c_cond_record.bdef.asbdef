@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+
+define behavior for ZCPR_C_COND_RECORD //alias <alias_name>
+{
+
+  use action Post;
+//  use action Post2;
+  use action Simulate;
+}

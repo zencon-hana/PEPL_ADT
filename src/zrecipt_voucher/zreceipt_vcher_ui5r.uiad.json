@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "AR Receipt Voucher"
+  },
+  "ui5AppDetails": {
+    "appId": "zreceiptvoucher"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AFDC7024A05AD85A924CD52D3EB3D4B905560A74_TM",
+    "semanticObject": "zreceipt_vocher",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AFDC7024A05AD85A924CD52D3EB3D4B905560A74_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "AR Receipt Voucher",
+        "subtitle": "Print App"
+      }
+    }
+  ]
+}

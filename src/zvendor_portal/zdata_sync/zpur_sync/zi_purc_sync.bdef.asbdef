@@ -1,0 +1,15 @@
+unmanaged implementation in class zbp_i_purc_sync unique;
+strict ( 2 );
+
+define behavior for ZI_PURC_SYNC //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) ebeln, ebelp;
+  save ( finalize ) action(features : instance, precheck ) post result[1] $self;
+}

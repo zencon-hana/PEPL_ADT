@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Job work Consumption'
+define service ZSD_Job_Work_Cons {
+  expose ZC_JOB_WORK_CONS;
+}

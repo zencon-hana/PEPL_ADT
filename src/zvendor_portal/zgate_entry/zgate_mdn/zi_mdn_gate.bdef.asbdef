@@ -1,0 +1,24 @@
+unmanaged implementation in class zbp_i_mdn_gate unique;
+strict ( 2 );
+
+define behavior for ZI_MDN_GATE //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  update( features : instance, precheck );
+  //delete;
+  field ( readonly ) SapUuid, GateNo;
+
+  field ( readonly : update ) AsnNo, BilldocItem, BilldocNo, CompCode, ConfId, CreatedAt, CreatedBy, DisplayBy,
+                              CustMatCode, CustName, CustNo, DelNoteQty, DelNoteUnit, DirInd, ShpVendNo, ShpVendName,
+                              GateCat, InvRecvd, MatText, MatdocItem, MatdocNo, MatdocYr, Material, MdnNo, MdnItem, Message, Plant,
+                              PurordItem, PurordNo, Quantity, StatInd, StrLoc, Unit, VehicleNo, SchOpenQty, SchOqtyUnit, NetAmount,
+                              TotalAmount, VendInvNo, VendName, VendNo, action, criticality, xicon, EwbNo, ModeOfTrns;
+
+  static save ( finalize ) action ( authorization : global, precheck ) getmdn parameter za_mdn_gate;
+  save ( finalize ) action (features : instance, precheck ) cretgate result[1] $self;
+  action (features : instance) addinv result[1] $self;
+}

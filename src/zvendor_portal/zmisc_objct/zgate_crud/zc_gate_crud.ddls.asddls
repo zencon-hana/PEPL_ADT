@@ -1,0 +1,50 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Consumption View - Gate Entry CRUD'
+@Metadata: {    allowExtensions: true, ignorePropagatedAnnotations: true }
+define root view entity ZC_GATE_CRUD
+  provider contract transactional_query
+  as projection on ZI_GATE_CRUD
+{
+  key SapUuid,
+  key GateNo,
+      GateCat,
+      DirInd,
+      StatInd,
+      MdnNo,
+      VendInvNo,
+      VendInvDt,
+      VendNo,
+      VendName,
+      PurordNo,
+      PurordItem,
+      CompCode,
+      Plant,
+      StrLoc,
+      Material,
+      MatText,
+      Quantity,
+      Unit,
+      DelNoteQty,
+      DelNoteUnit,
+      CustMatCode,
+      MatDrwNo,
+      MatdocNo,
+      MatdocItem,
+      MatdocYr,
+      InvRecvd,
+      BilldocNo,
+      BilldocItem,
+      CustNo,
+      CustName,
+      ConfId,
+      AsnNo,
+      VehicleNo,
+      ReasonCode,
+      EwbNo,
+      ModeOfTrns,
+      CreatedBy,
+      CreatedAt,
+      LastChangedBy,
+      LocalLastChangedAt,
+      LastChangedAt
+}

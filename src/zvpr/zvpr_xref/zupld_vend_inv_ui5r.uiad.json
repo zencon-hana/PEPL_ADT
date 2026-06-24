@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Upload Vendor Invoice",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Upload Vendor Invoices"
+  },
+  "ui5AppDetails": {
+    "appId": "upldvendinv"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2A518E09C2CA141BDCEF687519832BBA52D9D56B_TM",
+    "semanticObject": "ZUPLDVEND",
+    "action": "VPR",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2A518E09C2CA141BDCEF687519832BBA52D9D56B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Upload Vendor Invoices"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+@Metadata.layer: #CORE
+annotate entity ZZ1_C_VPR_REPT
+    with 
+{
+    @UI.lineItem: [ { position: 10 , label : 'POAM Number'}]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [{ position: 10 }]
+//   @Consumption.filter.mandatory:  true
+@Consumption.filter.selectionType: #SINGLE
+   @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'ZVPR_I_AMNDNO_VH'} }]
+  zprid;
+  
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+//  @UI.selectionField: [{ position: 20 }]
+  amndt;
+  
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  @UI.selectionField: [{ position: 30 }]
+  schdt;
+  
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  ebeln;
+  
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
+  ebelp;
+  
+  @UI.lineItem: [ { position: 60 } ]
+  @UI.identification: [ { position: 60 } ]
+  newfr;
+
+  
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70 } ]
+  oldfr;
+  
+  
+  @UI.identification: [ { position: 80 } ]
+  @UI.lineItem: [ { position: 80 } ]
+  oldpr;
+  
+  
+  @UI.identification: [ { position: 90 } ]
+  @UI.lineItem: [ { position: 90 } ]
+  newpr;
+  
+
+//  @UI.lineItem: [ { position: 100 } ]               //Commented by Sukhwinder
+//  @UI.identification: [ { position: 100 } ]
+//  newto;
+  
+   @UI.lineItem: [ { position: 110 } ]
+  @UI.identification: [ { position: 110 } ]
+  @UI.selectionField: [{ position: 110 }]
+  lifnr;
+  
+  @UI.lineItem: [ { position: 120 } ]
+  @UI.identification: [ { position: 120 } ]
+  aprdt;
+  
+  @UI.lineItem: [ { position: 130 } ]
+  @UI.identification: [ { position: 130 } ]
+  matnr;
+
+  @UI.lineItem: [ { position: 140 } ]
+  @UI.identification: [ { position: 140 } ]
+  maktx;    
+}

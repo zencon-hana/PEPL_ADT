@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Goods Receipt"
+  },
+  "ui5AppDetails": {
+    "appId": "zmdocsync"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A5FF31B0B4232F6E3EDEC31ECD0AF953D9D5B15F_TM",
+    "semanticObject": "ZMDOC_SYNC",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A5FF31B0B4232F6E3EDEC31ECD0AF953D9D5B15F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Goods Receipt",
+        "subtitle": "Goods Receipt Sync"
+      }
+    }
+  ]
+}

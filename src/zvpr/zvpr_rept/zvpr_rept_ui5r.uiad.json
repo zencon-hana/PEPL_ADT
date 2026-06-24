@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Amendment Status Report VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprrept"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_06280CE53C2CB5B6B3E1C7782550850287C0A49A_TM",
+    "semanticObject": "zvpr_rept",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_06280CE53C2CB5B6B3E1C7782550850287C0A49A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Amendment Status Report VPR"
+      }
+    }
+  ]
+}

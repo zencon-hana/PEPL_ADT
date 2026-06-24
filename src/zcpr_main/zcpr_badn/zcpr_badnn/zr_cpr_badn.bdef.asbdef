@@ -1,0 +1,70 @@
+managed implementation in class ZBP_R_CPR_BADN unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_CPR_BADN alias ZrCprBadn
+persistent table ZCPR_BADN
+//extensible
+//draft table ZCPR_BADN_D
+etag master LocalLastChangedAt
+lock master //total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Amdno,
+   Xblnr;
+
+  field ( readonly )
+   Cpudt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Amdno,
+   Xblnr;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZCPR_BADN //corresponding extensible
+  {
+    Amdno = amdno;
+    Xblnr = xblnr;
+    Lifnr = lifnr;
+    Ebeln = ebeln;
+    Ebelp = ebelp;
+    Kdmat = kdmat;
+    Txz01 = txz01;
+    Werks = werks;
+    Refno = refno;
+    Belnr = belnr;
+    Budat = budat;
+    CukyField = cuky_field;
+    Oldpr = oldpr;
+    Newpr = newpr;
+    Netpr = netpr;
+    UnitField = unit_field;
+    Menge = menge;
+    Netwr = netwr;
+    Mblnr = mblnr;
+    Grdat = grdat;
+    Fkdat = fkdat;
+    Cgstn = cgstn;
+    Sgstn = sgstn;
+    Cpudt = cpudt;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+    Status = status;
+  }
+
+}

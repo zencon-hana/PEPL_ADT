@@ -1,0 +1,7 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_MDN_GATE
+    with 
+{
+    @EndUserText.label: 'MDN No'
+    mdnno;  
+}

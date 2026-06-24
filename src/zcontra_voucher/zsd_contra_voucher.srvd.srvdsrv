@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Contra Voucher'
+@ObjectModel.leadingEntity.name: 'ZC_CONTRA_VOUCHER_HEAD'
+define service ZSD_CONTRA_VOUCHER {
+  expose ZC_CONTRA_VOUCHER_HEAD;
+  expose ZC_CONTRA_VOUCHER_ITEM;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZZ1_C_PURCHASEORDERVPR'
+define service ZZ1_C_PURCHASEORDERVPR {
+  expose zz1_c_PurchaseOrderVpr;
+}

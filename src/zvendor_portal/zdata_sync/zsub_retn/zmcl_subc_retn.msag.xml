@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_SUBC_RETN</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class - Subc Retn</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_SUBC_RETN</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Data Sync Successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_SUBC_RETN</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Either Data Not Synced or Portal Response is not in JSON</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_SUBC_RETN</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Data &amp;1 - &amp;2 added to Portal</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_SUBC_RETN</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Data &amp;1 - &amp;2 Updated to Portal</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

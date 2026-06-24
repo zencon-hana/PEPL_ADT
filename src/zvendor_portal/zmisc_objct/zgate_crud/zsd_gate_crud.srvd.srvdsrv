@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serv Def - VP - Gate Entry'
+@ObjectModel: { leadingEntity: { name: 'ZC_GATE_CRUD' } }
+define service ZSD_GATE_CRUD {
+  expose ZC_GATE_CRUD;
+}

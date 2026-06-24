@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for MIRO Park'
+define service ZSD_MIRO_PARK {
+  expose ZC_MIRO_P;
+}

@@ -1,0 +1,105 @@
+@Metadata.layer: #CORE
+annotate entity ZVPR_C_AMND
+    with 
+{
+    @UI.lineItem: [ { position: 10 , label : 'POAM Number'}]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [{ position: 10 }]
+//   @Consumption.filter.mandatory:  true
+@Consumption.filter.selectionType: #SINGLE
+   @Consumption.valueHelpDefinition: [{ entity: { element: 'Amdno' , name: 'ZVPR_I_AMNDNO_VH'} }]
+  zprid;
+  
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+//  @UI.selectionField: [{ position: 20 }]
+  lifnr;
+  
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  @UI.selectionField: [{ position: 30 }]
+ ebeln;
+  
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  ebelp;
+  
+
+  @UI.lineItem: [ { position: 60 } ]
+  @UI.identification: [ { position: 60 } ]
+  newfr;
+
+  
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70 } ]
+  oldfr;
+  
+  
+  @UI.identification: [ { position: 80 } ]
+  @UI.lineItem: [ { position: 80 } ]
+  oldpr;
+  
+  
+  @UI.identification: [ { position: 90 } ]
+  @UI.lineItem: [ { position: 90 } ]
+  newpr;
+  
+
+  @UI.lineItem: [ { position: 100 } ]
+  @UI.identification: [ { position: 100 } ]
+ matnr;
+  
+   @UI.lineItem: [ { position: 110 } ]
+  @UI.identification: [ { position: 110 } ]
+  @UI.selectionField: [{ position: 110 }]
+  maktx;
+  
+  @UI.lineItem: [ { position: 120 } ]
+  @UI.identification: [ { position: 120 } ]
+  city;
+  
+  @UI.lineItem: [ { position: 130 } ]
+  @UI.identification: [ { position: 130 } ]
+  pincode;
+
+  @UI.lineItem: [ { position: 140 } ]
+  @UI.identification: [ { position: 140 } ]
+  street   ; 
+    
+   @UI.lineItem: [ { position: 150 } ]
+  @UI.identification: [ { position: 150 } ]
+  cntry;  
+  
+ @UI.lineItem: [ { position: 160, label : 'UACPL Company Name' } ]
+  @UI.identification: [ { position: 160 } ]
+  ucname;
+     
+  @UI.lineItem: [ { position: 170 , label : 'UACPL Address'} ]
+  @UI.identification: [ { position: 170 } ]
+  uaddress;
+  
+  @UI.lineItem: [ { position: 180 , label : 'UACPL City'} ]
+  @UI.identification: [ { position: 180 } ]
+  ucity;
+  
+  @UI.lineItem: [ { position: 190 ,  label : 'UACPL Pincode'} ]
+  @UI.identification: [ { position: 190 } ]
+  upostcode;
+
+  @UI.lineItem: [ { position: 200 ,  label : 'UACPL Street'} ]
+  @UI.identification: [ { position: 200 } ]
+  ustreet; 
+  
+  @UI.lineItem: [ { position: 210 ,  label : 'Schedule Date'} ]
+  @UI.identification: [ { position: 210 } ]
+  schdt; 
+  
+  @UI.lineItem: [ { position: 220 ,  label : 'Supplier Name'} ]
+  @UI.identification: [ { position: 220 } ]
+  name1; 
+    
+  @UI.lineItem: [ { position: 230 ,  label : 'Unit of measure'} ]
+  @UI.identification: [ { position: 230 } ]
+  meins;   
+    
+}

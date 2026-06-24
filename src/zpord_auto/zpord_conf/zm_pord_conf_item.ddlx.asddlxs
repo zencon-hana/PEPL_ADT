@@ -1,0 +1,207 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Order Input Data',
+                   typeNamePlural: 'Order Input Data',
+                   title: { type: #STANDARD, value: 'Orderid' , label: 'Production Order No' },
+                   description: { type: #STANDARD, value: 'Orderitem', label: 'Item' } } }
+annotate entity ZC_PORD_CONF_ITEM with
+{
+  @UI.facet: [{ label: 'Goods Movement Data', id: 'pord_gmvt', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 },
+              { label: 'Batch Details', id: 'Batch', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 20, targetElement: '_btch' }]
+
+  @UI.lineItem: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]
+  @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON, label :'ID' }]
+  @EndUserText.label: 'ID'                
+  xicon;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'Message' }]
+  @EndUserText.label: 'Message' 
+  Message;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'SapID' }]
+  @EndUserText.label: 'SapID' 
+  SapUuid;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label :'SrNo' }]
+  @EndUserText.label: 'SrNo' 
+  SrNo;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Order No' }]
+  @EndUserText.label: 'Order No' 
+  Orderid;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Item' }]
+  @EndUserText.label: 'Item' 
+  Orderitem;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Goods Mvt' }]
+  @EndUserText.label: 'Goods Mvt' 
+  Goodsmovementtype;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Component' }]
+  @EndUserText.label: 'Component' 
+  Material;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'Description' }]
+  @EndUserText.label: 'Description' 
+  Description;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Str Loc' }]
+  @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_STRLOC_F4', element: 'StorageLocation' },
+                                          additionalBinding: [{ element: 'Product', localElement: 'Material' },
+                                                              { element: 'Plant', localElement: 'Plant' }] }] }
+  @EndUserText.label: 'Str Loc' 
+  Storagelocation;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Batch' }]
+  @EndUserText.label: 'Batch' 
+  Batch;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Comp Qty' }]
+  @EndUserText.label: 'Comp Qty' 
+  Quantityinentryunit;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Comp Qty' }]
+  @EndUserText.label: 'Comp Qty' 
+  CompQty;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'UoM' }]
+  @EndUserText.label: 'UoM' 
+  Entryunit;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'Unres. Qty' }]
+  @EndUserText.label: 'Unres. Qty' 
+  Availableqty;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Unres. Qty' }]
+  @EndUserText.label: 'Unres. Qty' 
+  UnrsQty;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'UoM' }]
+  @EndUserText.label: 'UoM' 
+  Qtyunit;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Plant' }]
+  @EndUserText.label: 'Plant' 
+  Plant;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'Reservation' }]
+  @EndUserText.label: 'Reservation' 
+  Reservation;
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Item' }]
+  @EndUserText.label: 'Item' 
+  Reservationitem;
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Inv Val Type' }]
+  @EndUserText.label: 'Inv Val Type' 
+  Inventoryvaluationtype;
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Reason Code' }]
+  @EndUserText.label: 'Reason Code' 
+  Goodsmovementreasoncode;
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'Ref Doc Type' }]
+  @EndUserText.label: 'Ref Doc Type' 
+  Goodsmovementrefdoctype;
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'Inv Use Code' }]
+  @EndUserText.label: 'Inv Use Code' 
+  Inventoryusabilitycode;
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'Spl Stock Type' }]
+  @EndUserText.label: 'Spl Stock Type' 
+  Inventoryspecialstocktype;
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'Sales Order' }]
+  @EndUserText.label: 'Sales Order' 
+  Salesorder;
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Item' }]
+  @EndUserText.label: 'Item' 
+  Salesorderitem;
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :'WBS Ext ID' }]
+  @EndUserText.label: 'WBS Ext ID' 
+  Wbselementexternalid;
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'Supplier' }]
+  @EndUserText.label: 'Supplier' 
+  Supplier;
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :'Customer' }]
+  @EndUserText.label: 'Customer' 
+  Customer;
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'ResIsFinallyIssued' }]
+  @EndUserText.label: 'ResIsFinallyIssued' 
+  Reservationisfinallyissued;
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Iscompletelydelivered' }]
+  @EndUserText.label: 'Iscompletelydelivered' 
+  Iscompletelydelivered;
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Shelflifeexpirationdate' }]
+  @EndUserText.label: 'Shelflifeexpirationdate' 
+  Shelflifeexpirationdate;
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Manufacturedate' }]
+  @EndUserText.label: 'Manufacturedate'
+  Manufacturedate;
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Storagetype' }]
+  @EndUserText.label: 'Storagetype'
+  Storagetype;
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label :'Storagebin' }]
+  @EndUserText.label: 'Storagebin'
+  Storagebin;
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Ewmwarehouse' }]
+  @EndUserText.label: 'Ewmwarehouse'
+  Ewmwarehouse;
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label :'Ewmstoragebin' }]
+  @EndUserText.label: 'Ewmstoragebin'
+  Ewmstoragebin;
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label :'Entryunitisocode' }]
+  @EndUserText.label: 'Entryunitisocode'
+  Entryunitisocode;
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 400, label :'Entryunitsapcode' }]
+  @EndUserText.label: 'Entryunitsapcode'
+  Entryunitsapcode;
+  @UI.lineItem: [{ position : 410 }]
+  @UI.identification: [{ position : 410, label :'Ordertype' }]
+  @EndUserText.label: 'Ordertype'
+  Ordertype;
+  @UI.lineItem: [{ position : 420 }]
+  @UI.identification: [{ position : 420, label :'Confirmationgroup' }]
+  @EndUserText.label: 'Confirmationgroup'
+  Confirmationgroup;
+  @UI.lineItem: [{ position : 430 }]
+  @UI.identification: [{ position : 430, label :'Manufacturingordercategory' }]
+  @EndUserText.label: 'Manufacturingordercategory'
+  Manufacturingordercategory;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 440 }]
+  @UI.identification: [{ position : 440, label :'FG SapID' }]
+  @EndUserText.label: 'FG SapID'
+  FgUuid;
+  @UI.lineItem: [{ position : 450 }]
+  @UI.identification: [{ position : 450, label :'FG Material' }]
+  @EndUserText.label: 'FG Material'
+  Fgmaterial;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 460 }]
+  @UI.identification: [{ position : 460, label :'criticality' }]
+  @EndUserText.label: 'criticality'
+  criticality;
+
+}

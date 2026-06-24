@@ -1,0 +1,28 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_VEND_CUST_ACC_ITM with
+{
+  @UI.facet: [{ label: 'Vendor / Customer Acct Stat', id: 'AP_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [ { position: 10 , label : 'Voucher Number'} ]
+  @UI.identification: [ { position: 10, label : 'Voucher Number' } ]
+  AccountingDocument;
+
+  @UI.lineItem: [ { position: 20 , label : 'Reference  Number'} ]
+  @UI.identification: [ { position: 20, label : 'Reference  Number' } ]
+  refnumber;
+
+  @UI.lineItem: [ { position: 30 , label : 'Document Date'} ]
+  @UI.identification: [ { position: 30, label : 'Document Date' } ]
+  DocumentDate;
+
+  @UI.lineItem: [ { position: 40 , label : 'Document Type'} ]
+  @UI.identification: [ { position: 40, label : 'Document Type' } ]
+  AccountingDocumentType;
+
+  @UI.lineItem: [ { position: 50 , label : 'Narration'} ]
+  @UI.identification: [ { position: 50, label : 'Narration' } ]
+  AccountingDocumentHeaderText;
+
+  @UI.lineItem: [ { position: 60 , label : 'Amount'} ]
+  @UI.identification: [ { position: 60, label : 'Amount' } ]
+  NetAmountIsPosted;
+}

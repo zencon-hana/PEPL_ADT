@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Job Work Consumption Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zjobworkcons"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E98B73AB2A4BE96DF74CA283EFEC9DC8C742A8DE_TM",
+    "semanticObject": "ZJob_Work_Cons",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E98B73AB2A4BE96DF74CA283EFEC9DC8C742A8DE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Job Work Consumption Report"
+      }
+    }
+  ]
+}

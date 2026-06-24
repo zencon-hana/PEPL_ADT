@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZZ1_C_VPR_REPT'
+define service ZZ1_C_VPR_REPT {
+  expose ZZ1_C_VPR_REPT;
+}

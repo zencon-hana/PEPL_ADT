@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_VPR_XREF'
+@MappingRole: true
+define role ZC_VPR_XREF {
+  grant select on ZC_VPR_XREF
+  where INHERITING CONDITIONS FROM ENTITY ZR_VPR_XREF REPLACING { ROOT WITH _BaseEntity };
+}

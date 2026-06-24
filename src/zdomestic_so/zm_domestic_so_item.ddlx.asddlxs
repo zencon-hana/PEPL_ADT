@@ -1,0 +1,64 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_DOMESTIC_SO_ITEM_1
+    with 
+{
+   @UI.facet: [
+  {
+    label: 'Sales Order Item Print',
+    id: 'SALES_ORDER_ITEM',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    position: 10
+  }
+]
+
+@UI.lineItem: [ { position: 10 , label : 'Sales Order'} ]
+@UI.identification: [ { position: 10, label : 'Sales Order' } ]
+SalesOrder;
+
+
+@UI.lineItem: [ { position: 20 , label : 'Sales Order Item'} ]
+@UI.identification: [ { position: 20, label : 'Sales Order Item' } ]
+SalesOrderItem;
+
+
+@UI.lineItem: [ { position : 30, label : 'Material' } ]
+@UI.identification: [ { position : 30 , label : 'Material' } ]
+Material;
+
+
+@UI.lineItem: [ { position : 40, label : 'Sales Order Item Text' } ]
+@UI.identification: [ { position : 40 , label : 'Sales Order Item Text' } ]
+SalesOrderItemText;
+
+
+@UI.lineItem: [ { position : 50, label : 'Requested Quantity' } ]
+@UI.identification: [ { position : 50 , label : 'Requested Quantity' } ]
+RequestedQuantity;
+
+
+@UI.lineItem: [ { position : 60, label : 'UOM' } ]
+@UI.identification: [ { position : 60 , label : 'UOM' } ]
+RequestedQuantityUnit;
+
+
+@UI.lineItem: [ { position : 70, label : 'Expected Delivery' } ]
+@UI.identification: [ { position : 70 , label : 'Expected Delivery' } ]
+Expected_delivery;
+
+
+@UI.lineItem: [ { position : 80, label : 'Currency' } ]
+@UI.identification: [ { position : 80 , label : 'Currency' } ]
+TransactionCurrency;
+
+
+@UI.lineItem: [ { position : 90, label : 'Net Amount' } ]
+@UI.identification: [ { position : 90 , label : 'Net Amount' } ]
+NetAmount;
+
+
+@UI.lineItem: [ { position : 100, label : 'Dispatch Date' } ]
+@UI.identification: [ { position : 100 , label : 'Dispatch Date' } ]
+dispatch_date;
+    
+}

@@ -1,0 +1,7 @@
+projection;
+strict ( 2 );
+
+define behavior for ZZ1_C_VPR_COND_REC alias Update_cond
+{
+  use action CreateConditionRecord;
+}

@@ -1,0 +1,40 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_AR_CRNT_ITEM
+    with 
+{
+  @UI.lineItem: [ { position: 10 , label : 'Company Code'} ]
+  @UI.identification: [ { position: 10, label : 'Company Code' } ]
+  @UI.selectionField: [{ position: 10 }]
+  AccountingDocument;
+  
+  @UI.lineItem: [ { position: 20 , label : 'Company Code'} ]
+  @UI.identification: [ { position: 20, label : 'Company Code' } ]
+  @UI.selectionField: [{ position: 20 }]
+  CompanyCode;
+
+  @UI.lineItem: [ { position: 30 , label : 'Fiscal Year'} ]
+  @UI.identification: [ { position: 30, label : 'Fiscal Year' } ]
+  @UI.selectionField: [{ position: 30 }]
+  FiscalYear;
+
+  @UI.lineItem: [ { position: 40 , label : 'Ledger'} ]
+  @UI.identification: [ { position: 40, label : 'Ledger' } ]
+  Ledger;
+
+  @UI.lineItem: [ { position: 50 , label : 'Ledger GL Line Item'} ]
+  @UI.identification: [ { position: 50, label : 'Ledger GL Line Item' } ]
+  LedgerGLLineItem;
+  
+  @UI.lineItem: [ { position: 60 , label : 'Product Name'} ]
+  @UI.identification: [ { position: 60, label : 'Product Name' } ]
+  ProductName;
+  
+   @UI.lineItem: [ { position: 70 , label : 'Taxable Amount'} ]
+  @UI.identification: [ { position: 70, label : 'Taxable Amount' } ]
+  CreditAmountInCoCodeCrcy;
+  
+   @UI.lineItem: [ { position: 80 , label : 'Taxable Amount'} ]
+  @UI.identification: [ { position: 80, label : 'Taxable Amount' } ]
+  Quantity;
+    
+}

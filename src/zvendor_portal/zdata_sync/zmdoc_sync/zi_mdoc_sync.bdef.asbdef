@@ -1,0 +1,15 @@
+unmanaged implementation in class zbp_i_mdoc_sync unique;
+strict ( 2 );
+
+define behavior for ZI_MDOC_SYNC //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) MaterialDocument, MaterialDocumentYear, MaterialDocumentItem;
+  save ( finalize ) action post result[1] $self;
+}

@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+
+define behavior for ZZ1_C_VPR_APPROVE alias Approve_Record
+{
+  use action Approve;
+  use action UpdSdate;
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Maintain Comm user for API"
+  },
+  "ui5AppDetails": {
+    "appId": "zapiuser"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1BB2DFD347A7A22D9299250CBF46E8B73A3C9210_TM",
+    "semanticObject": "ZAPI_USER",
+    "action": "TABLE",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1BB2DFD347A7A22D9299250CBF46E8B73A3C9210_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Maintain Comm user for API"
+      }
+    }
+  ]
+}

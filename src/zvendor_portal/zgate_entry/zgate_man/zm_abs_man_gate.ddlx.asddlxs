@@ -1,0 +1,31 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_MAN_GATE with
+{
+  
+  @EndUserText: { label: 'Supplier No', quickInfo: 'Supplier No' }
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_VEND_F4', element: 'Supplier' },
+                                        useForValidation: true }]
+  ven_no;
+  
+  @EndUserText: { label: 'Material', quickInfo: 'Material' }
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_MAT_F4', element: 'Product' },
+                                        useForValidation: true }]
+  material;
+
+  @EndUserText: { label: 'Invoice No', quickInfo: 'Invoice No' }
+  ven_inv_no;
+
+  @EndUserText: { label: 'Invoice Date', quickInfo: 'Invoice Date' }
+  ven_inv_dt;
+
+  @EndUserText: { label: 'Vehicle No', quickInfo: 'Vehicle No' }
+  vehicle_no;
+  
+  @EndUserText: { label: 'Purchase Doc No', quickInfo: 'Purchase Doc No' }
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_PDET_HEAD', element: 'ebeln' },
+                                        additionalBinding: [{ localElement: 'ven_no',   element: 'Supplier'}, 
+                                                            { localElement: 'material', element: 'Product' }],
+                                        useForValidation: true }]
+  purc_doc_no;  
+
+}

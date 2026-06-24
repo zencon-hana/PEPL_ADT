@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Post Credit note & Return Delivery",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Post Credit note & Return Delivery"
+  },
+  "ui5AppDetails": {
+    "appId": "postcreditnotegoodmovementnew"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_078C82523D913D16E7F7D5C0DC8601367E619FF8_TM",
+    "semanticObject": "zcrnotegoodsmovementnew",
+    "action": "create",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_078C82523D913D16E7F7D5C0DC8601367E619FF8_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Post Credit note & Return Delivery"
+      }
+    }
+  ]
+}

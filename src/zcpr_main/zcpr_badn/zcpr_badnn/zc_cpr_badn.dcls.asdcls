@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_CPR_BADN'
+@MappingRole: true
+define role ZC_CPR_BADN {
+  grant select on ZC_CPR_BADN
+  where INHERITING CONDITIONS FROM ENTITY ZR_CPR_BADN REPLACING { ROOT WITH _BaseEntity };
+}

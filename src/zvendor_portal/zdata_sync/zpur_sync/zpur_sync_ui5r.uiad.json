@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Purchase Order"
+  },
+  "ui5AppDetails": {
+    "appId": "zpursync"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_D70DAAF5A911B39FD52C79BB0EFC96FF69134110_TM",
+    "semanticObject": "ZPUR_SYNC",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_D70DAAF5A911B39FD52C79BB0EFC96FF69134110_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Purchase Order",
+        "subtitle": "Purchase Order Sync"
+      }
+    }
+  ]
+}

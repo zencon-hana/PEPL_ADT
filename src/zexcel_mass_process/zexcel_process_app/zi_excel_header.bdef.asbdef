@@ -1,0 +1,75 @@
+managed implementation in class zbp_i_excel_header unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_EXCEL_HEADER alias Header
+persistent table zexcel_header
+with additional save
+draft table zexcel_D
+lock master total etag LocalLastChangedAt
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create ( authorization : global );
+  update ( features : instance );
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+    {validation file ; }
+
+  determination update_status on save {create;}
+  validation file on save { create; update; }
+  action refreh result [0..*] $self;
+
+  side effects {action refreh affects $self ; }
+
+  field ( readonly ) Id, LocalCreatedAt, LocalCreatedBy, LocalLastChangedAt, LocalLastChangedBy, LastChangedAt;
+  field ( numbering : managed ) Id;
+  field ( mandatory :create) ProcessedType;
+  association _Items { create; with draft; }
+
+
+
+  mapping for zexcel_header
+    {
+      Id                 = id;
+      ProcessedType      = processed_type;
+      ExcelUpload        = excel_upload;
+      Status             = status;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZI_EXCEL_CHILD alias Item
+persistent table zexcel_child
+draft table zexcel_Itm_D
+lock dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+
+  field ( readonly ) Id, ChildId;
+  field ( numbering : managed ) ChildId;
+
+
+  association _Header{ with draft; }
+
+  mapping for zexcel_child
+    {
+      Id      = id;
+      ChildId = child_id;
+      RowNo   = row_no;
+      Message = message;
+    }
+}

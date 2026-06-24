@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VP - Data Sync - Subcon Challan"
+  },
+  "ui5AppDetails": {
+    "appId": "zchlnsync"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_F43C2FB500DB2FF9FD04F51DE72B999A304418DA_TM",
+    "semanticObject": "ZCHLN_SYNC",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_F43C2FB500DB2FF9FD04F51DE72B999A304418DA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VP - Data Sync - Subcon Challan",
+        "subtitle": "Subcon Challan Sync"
+      }
+    }
+  ]
+}

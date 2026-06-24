@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Excell Upload Configuration"
+  },
+  "ui5AppDetails": {
+    "appId": "zexcelconfig"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_581DA8F8094C9CDC5267D2799359933340825B09_TM",
+    "semanticObject": "ZEXCEL_CONFIG",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_581DA8F8094C9CDC5267D2799359933340825B09_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Excell Upload Configuration"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Report for Returnable Challan"
+  },
+  "ui5AppDetails": {
+    "appId": "zretchallanrep"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4808E14EDA80A09BF4EE9C7D5E288376558F8A7D_TM",
+    "semanticObject": "zret_challan_rep",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4808E14EDA80A09BF4EE9C7D5E288376558F8A7D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Report for Returnable Challan"
+      }
+    }
+  ]
+}

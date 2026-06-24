@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "VPR Amendment Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zamndrept"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2C101007CA8168B1389786C754B8E3644979B308_TM",
+    "semanticObject": "zamnd_rept",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2C101007CA8168B1389786C754B8E3644979B308_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "VPR Amendment Report"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Purchase Price Trend History Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprhist"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0DA370242443016B93DA949DD4BEAC81C4314AB7_TM",
+    "semanticObject": "zvpr_hist",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0DA370242443016B93DA949DD4BEAC81C4314AB7_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Purchase Price Trend History Report"
+      }
+    }
+  ]
+}

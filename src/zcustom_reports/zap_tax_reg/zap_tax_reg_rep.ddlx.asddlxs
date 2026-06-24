@@ -1,0 +1,103 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZAP_TAX_REG_REP with
+{
+  @UI.lineItem: [{ position: 10 , label: 'Accouning Site Code' }]
+  AccSiteCode;
+  @UI.lineItem: [{ position: 20 , label: 'Accounting Site GSTIN' }]
+  AccSiteGSTIN;
+  @UI.lineItem: [{ position: 30 , label: 'Accounting Site Descripion' }]
+  AccSiteDesc;
+  @UI.lineItem: [{ position: 40 , label: 'Accounting Period' }]
+  AccPeriod;
+  @UI.lineItem: [{ position: 50 , label: 'Voucher Number' }]
+  @UI.selectionField: [{ position: 10 }]
+  VoucherNumber;
+  @UI.lineItem: [{ position: 60 , label: 'Voucher Date' }]
+  @UI.selectionField: [{ position: 20 }]
+  VoucherDate;
+  @UI.lineItem: [{ position: 70 , label: 'Voucher Type' }]
+  VoucherType;
+  @UI.lineItem: [{ position: 80 , label: 'Transaction Type' }]
+  TransType;
+  @UI.lineItem: [{ position: 90 , label: 'Purchase Order Number' }]
+  PurOrderNumber;
+  @UI.lineItem: [{ position: 100 , label: 'Purchase Order Item' }]
+  PurOrderItem;
+  @UI.lineItem: [{ position: 110 , label: 'Purchase Order Date' }]
+  PurOrdDate;
+  @UI.lineItem: [{ position: 120 , label: 'Purchase Order Type' }]
+  PurOrdType;
+  @UI.lineItem: [{ position: 130 , label: 'GST Party Type' }]
+  GSTPartyType;
+  @UI.lineItem: [{ position: 140 , label: 'Party Code' }]
+  @UI.selectionField: [{ position: 30 }]
+  PartyCode;
+  @UI.lineItem: [{ position: 150 , label: 'Party Description' }]
+  PartyDesc;
+  @UI.lineItem: [{ position: 160 , label: 'Party City' }]
+  PartyCity;
+  @UI.lineItem: [{ position: 170 , label: 'Party State' }]
+  PartyState;
+  @UI.lineItem: [{ position: 180 , label: 'Party Country' }]
+  PartyCountry;
+  @UI.lineItem: [{ position: 190 , label: 'Party PIN Code' }]
+  PartyPIN;
+  @UI.lineItem: [{ position: 200 , label: 'Party GSTIN' }]
+  PartyGSTIN;
+  @UI.lineItem: [{ position: 210 , label: 'Net Due Date' }]
+  NetDueDate;
+  @UI.lineItem: [{ position: 220 , label: 'Item Service Code' }]
+  ItemSerCode;
+  @UI.lineItem: [{ position: 230 , label: 'Item Service Code Description' }]
+  ItemSerCodeDesc;
+  @UI.lineItem: [{ position: 240 , label: 'Item Service Type' }]
+  ItemSerType;
+  @UI.lineItem: [{ position: 250 , label: 'Item Service Group' }]
+  ItemSerGrp;
+//  @UI.lineItem: [{ position: 260 , label: 'Plant' }]
+//  plant;
+  @UI.lineItem: [{ position: 270 , label: 'Item Service Category' }]
+  ItemSerCat;
+//  @UI.lineItem: [{ position: 280 , label: 'Plant GSTIN' }]
+//  plantgstin;
+  @UI.lineItem: [{ position: 290 , label: 'HSN SAC Code' }]
+  HSN;
+  @UI.lineItem: [{ position: 300 , label: 'Purchase Item Service Quantity' }]
+  POQty;
+  @UI.lineItem: [{ position: 310 , label: 'Unit of Measure' }]
+  UOM;
+  @UI.lineItem: [{ position: 320 , label: 'Item Service Rate' }]
+  NetPriceAmt;
+//  @UI.lineItem: [{ position: 330 , label: 'Item Service Detail Amount' }]
+  @UI.lineItem: [{ position: 330 , label: 'Tax Base Amount' }]
+  ItemSerDetailAmt;
+  @UI.lineItem: [{ position: 340 , label: 'Total Tax Amount' }]
+  TotalTaxAmt;
+  @UI.lineItem: [{ position: 350 , label: 'Total Voucher Amount' }]
+  TotalAmount;
+  @UI.lineItem: [{ position: 360 , label: 'Tax Deducted at Source Assembly Value' }]
+  TaxBaseAmt;
+  @UI.lineItem: [{ position: 370 , label: 'Tax Deducted at Source Tax Code' }]
+  TaxCode;
+  @UI.lineItem: [{ position: 380 , label: 'GL Account' }]
+  GLAcc;
+  @UI.lineItem: [{ position: 390 , label: 'GL Description' }]
+  GLDesc;
+  @UI.lineItem: [{ position: 400 , label: 'Tax Deducted At Source Tax Rate' }]
+  TaxRate;
+  @UI.lineItem: [{ position: 410 , label: 'Total TDS' }]
+  WithTaxAmt;
+  @UI.lineItem: [{ position: 420 , label: 'CGST Code' }]
+  CGSTCode;
+  @UI.lineItem: [{ position: 430 , label: 'CGST Amount' }]
+  CGSTAmount;
+  @UI.lineItem: [{ position: 440 , label: 'SGST Code' }]
+  SGSTCode;
+  @UI.lineItem: [{ position: 450 , label: 'SGST Amount' }]
+  SGSTAmount;
+  @UI.lineItem: [{ position: 460 , label: 'IGST Code' }]
+  IGSTCode;
+  @UI.lineItem: [{ position: 470 , label: 'IGST Amount' }]
+  IGSTAmount;
+
+}

@@ -1,0 +1,61 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'CPR item view'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity zcpr_i_item
+  as select from zcpr_item_db_01
+{
+  key amdid                 as Amdid,
+  key amdno                 as Amdno,
+      id                    as Id,
+      lifnr                 as Lifnr,
+      bstnk                 as Bstnk,
+      lpad( posex,6,'0')    as Posex,
+      kdmat                 as Kdmat,
+      txz01                 as Txz01,
+      ablad                 as Ablad,
+      pcond                 as Pcond,
+      oldfr                 as Oldfr,
+      @Semantics.amount.currencyCode: 'Waers'
+      oldpr                 as Oldpr,
+      newfr                 as Newfr,
+      @Semantics.amount.currencyCode: 'Waers'
+      newpr                 as Newpr,
+      waers                 as Waers,
+      meins                 as Meins,
+      etrac                 as Etrac,
+      ntrac                 as Ntrac,
+      newto                 as Newto,
+      knumh                 as Knumh,
+      nknumh                as Nknumh,
+      refno                 as Refno,
+      ritem                 as Ritem,
+      aubel                 as Aubel,
+      aupos                 as Aupos,
+      vkorg                 as Vkorg,
+      vtweg                 as Vtweg,
+      spart                 as Spart,
+      kunnr                 as Kunnr,
+      matnr                 as Matnr,
+      werks                 as Werks,
+      lgort                 as Lgort,
+      vstel                 as Vstel,
+      kmein                 as Kmein,
+      kunwe                 as Kunwe,
+      kpein                 as Kpein,
+      kschl                 as Kschl,
+      sdate                 as Sdate,
+      auart                 as Auart,
+      usnam                 as Usnam,
+      cngdt                 as Cngdt,
+      chusr                 as Chusr,
+      mwskz                 as Mwskz,
+      cpudt                 as Cpudt,
+      cputm                 as Cputm,
+      chuser                as Chuser,
+      cngtm                 as Cngtm,
+      last_changed_by       as LastChangedBy,
+      last_changed_at       as LastChangedAt,
+      local_last_changed_at as LocalLastChangedAt,
+      status                as Status
+}

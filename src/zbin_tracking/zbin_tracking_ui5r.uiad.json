@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Bin Tracking"
+  },
+  "ui5AppDetails": {
+    "appId": "zbintracking"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_B6AEEB43F65E145A7C15AF9B6C1200939E1CF4D1_TM",
+    "semanticObject": "ZBIN_TRACKING",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_B6AEEB43F65E145A7C15AF9B6C1200939E1CF4D1_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Bin Tracking"
+      }
+    }
+  ]
+}

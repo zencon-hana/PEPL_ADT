@@ -1,0 +1,7 @@
+abstract;
+//strict ( 2 );
+
+define behavior for zrk_a_sub_con_po //alias <alias_name>
+{
+  field ( mandatory )  transporter_name, vehicle_no;
+}

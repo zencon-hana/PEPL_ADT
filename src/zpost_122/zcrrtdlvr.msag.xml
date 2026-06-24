@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZCRRTDLVR</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message class for 122</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZCRRTDLVR</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Quality Usage Decision is Pending.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZCRRTDLVR</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Document can not be posted,as Invoice is not available.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZCRRTDLVR</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Please Check Material Stock for the plant and Storage location.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZCRRTDLVR</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Please check available quantity against the document.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZCRRTDLVR</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Please Maintain Tax Rate.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZCRRTDLVR</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Eway Bill &amp;1 Generated.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

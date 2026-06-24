@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "BOM Explosion Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zbomexp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1C66A71C6D78EDFE00C7C382FB843FC1107020DB_TM",
+    "semanticObject": "zbom_exp",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1C66A71C6D78EDFE00C7C382FB843FC1107020DB_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "BOM Explosion Report"
+      }
+    }
+  ]
+}

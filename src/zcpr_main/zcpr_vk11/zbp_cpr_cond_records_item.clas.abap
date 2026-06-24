@@ -1,0 +1,9 @@
+CLASS zbp_cpr_cond_records_item DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zcpr_cond_records_item.
+class-data lt_map TYPE TABLE FOR MAPPED  i_slsprcgconditionrecordtp_2 .
+CLASS-DATA ls_cond_rec TYPE ZCPR_COND_RECORDS_ITEM.
+ENDCLASS.
+
+
+
+CLASS ZBP_CPR_COND_RECORDS_ITEM IMPLEMENTATION.
+ENDCLASS.

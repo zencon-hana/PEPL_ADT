@@ -1,0 +1,11 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_MDOC_CRET //alias <alias_name>
+{
+  use update;
+
+  use action getmdn;
+  use action postgr;
+}

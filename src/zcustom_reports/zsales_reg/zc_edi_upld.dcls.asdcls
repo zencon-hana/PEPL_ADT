@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_EDI_UPLD'
+@MappingRole: true
+define role ZC_EDI_UPLD {
+  grant select on ZC_EDI_UPLD
+  where INHERITING CONDITIONS FROM ENTITY ZR_EDI_UPLD REPLACING { ROOT WITH _BaseEntity };
+}

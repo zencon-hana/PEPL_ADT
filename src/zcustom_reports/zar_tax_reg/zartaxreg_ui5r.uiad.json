@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "AR Tax Register"
+  },
+  "ui5AppDetails": {
+    "appId": "zartaxreg"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4E71C8CE9C43DD1508BE78E167446E3F1F1A442C_TM",
+    "semanticObject": "zartaxreg",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4E71C8CE9C43DD1508BE78E167446E3F1F1A442C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "AR Tax Register"
+      }
+    }
+  ]
+}

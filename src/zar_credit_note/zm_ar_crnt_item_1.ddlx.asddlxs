@@ -1,0 +1,41 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_AR_CRNT_ITEM_1
+    with 
+{
+ @UI.facet: [{ label: 'AR Credit Note Print', id: 'AR_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+   @UI.lineItem: [ { position: 10 , label : 'Company Code'} ]
+  @UI.identification: [ { position: 10, label : 'Company Code' } ]
+  @UI.selectionField: [{ position: 10 }]
+  AccountingDocument;
+  
+  @UI.lineItem: [ { position: 20 , label : 'Company Code'} ]
+  @UI.identification: [ { position: 20, label : 'Company Code' } ]
+  @UI.selectionField: [{ position: 20 }]
+  CompanyCode;
+
+  @UI.lineItem: [ { position: 30 , label : 'Fiscal Year'} ]
+  @UI.identification: [ { position: 30, label : 'Fiscal Year' } ]
+  @UI.selectionField: [{ position: 30 }]
+  FiscalYear;
+
+  @UI.lineItem: [ { position: 40 , label : 'Ledger'} ]
+  @UI.identification: [ { position: 40, label : 'Ledger' } ]
+  Ledger;
+
+  @UI.lineItem: [ { position: 50 , label : 'Ledger GL Line Item'} ]
+  @UI.identification: [ { position: 50, label : 'Ledger GL Line Item' } ]
+  LedgerGLLineItem;
+    
+  @UI.lineItem: [ { position: 50 , label : 'Cgst_per'} ]
+  @UI.identification: [ { position: 50, label : 'Cgst_per' } ]
+  Cgst_per;  
+  
+  @UI.lineItem: [ { position: 60 , label : 'Sgst_per'} ]
+  @UI.identification: [ { position: 60, label : 'Sgst_per' } ]
+  Sgst_per;
+  
+   @UI.lineItem: [ { position: 70 , label : 'Igst_per'} ]
+  @UI.identification: [ { position: 70, label : 'Igst_per' } ]
+  Igst_per;
+    
+}

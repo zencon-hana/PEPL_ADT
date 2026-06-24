@@ -1,0 +1,24 @@
+@Metadata.layer: #CUSTOMER
+annotate entity za_pord_bom_add
+    with 
+{
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_MAT_F4', element: 'Product' },
+                                            additionalBinding: [{ element: 'UoM', localElement: 'qunit' }] }] }
+    @EndUserText.label: 'Component'
+    product;
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_BOM_PLNT_F4', element: 'Plant' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'product' },
+                                                                { element: 'StorageLocation', localElement: 'strloc' }] }] }
+    @EndUserText.label: 'Plant'
+    matplnt;
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_BOM_PLNT_F4', element: 'StorageLocation' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'product' },
+                                                                { element: 'Plant', localElement: 'matplnt' }] }] }
+    @EndUserText.label: 'Str Loc'
+    strloc;
+    @EndUserText.label: 'Quantity'
+    quant;
+    @EndUserText.label: 'Unit'
+    qunit; 
+    
+}

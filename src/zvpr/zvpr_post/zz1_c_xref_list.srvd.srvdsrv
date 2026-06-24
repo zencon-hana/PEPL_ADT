@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZZ1_C_XREF_LIST'
+define service ZZ1_C_XREF_LIST {
+  expose ZZ1_C_XREF_LIST;
+}

@@ -1,0 +1,13 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZA_GATE_RCOD
+    with 
+{
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_GATE_RCOD_F4', element: 'ReasonCode' },
+                                            additionalBinding: [{ localElement: 'reason', element: 'Description' }] }] }
+    //@Consumption: { filter: { selectionType: #SINGLE }}
+    @EndUserText: { label: 'Select Reason Code' }
+    reason_code;
+    @EndUserText: { label: 'Reason' }
+    reason;
+    
+}

@@ -1,0 +1,19 @@
+unmanaged implementation in class zbp_billingdocument_trip_tp unique;
+strict ( 2 );
+
+define behavior for ZBillingDocument_TRIP_TP alias tracking
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly ) BillingDocument, BillingDocumentDate, BillingDocumentType, DeliveryDocument,
+  Criticality, Kunnr, SoldToParty, SoldToPartyName, Tknum;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+  action GenerateTrip result [0..1] $self;
+
+  //  validation ValidateBillingNumber on save { create; }
+  create;
+  update ( features : instance );
+  delete;
+}

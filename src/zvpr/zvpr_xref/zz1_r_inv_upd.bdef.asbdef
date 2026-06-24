@@ -1,0 +1,69 @@
+managed implementation in class zbp_z1_r_inv_upd unique;
+strict ( 2 );
+
+define behavior for zz1_r_inv_upd //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+etag master singleton
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) singleton;
+  association _child { create; }
+}
+
+define behavior for ZZ1_R_VPR_XREF //alias <alias_name>
+persistent table zvpr_xref
+lock dependent by _parent
+authorization dependent by _parent
+etag master singleton
+{
+  field ( mandatory : create ) singleton,Zprid, Belnr, Gjahr, Buzei, Refno, Zline;
+
+  field ( readonly ) LocalCreatedBy,  LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt;
+
+  field ( readonly : update ) singleton,Zprid, Belnr, Gjahr, Buzei, Refno, Zline;
+
+
+
+  update;
+  delete;
+
+  association _parent;
+
+  mapping for ZVPR_XREF
+  {
+    Zprid = zprid;
+    Belnr = belnr;
+    Gjahr = gjahr;
+    Buzei = buzei;
+    Refno = refno;
+    Zline = zline;
+    Ebeln = ebeln;
+    Ebelp = ebelp;
+    Lifnr = lifnr;
+    Xblnr = xblnr;
+    Bldat = bldat;
+    Refdt = refdt;
+    Oldpr = oldpr;
+    Newpr = newpr;
+    Menge = menge;
+    Netwr = netwr;
+    Wrbtr = wrbtr;
+    Inamt = inamt;
+    Zlast = zlast;
+    Vmeng = vmeng;
+    Vrate = vrate;
+    Znetpr = znetpr;
+    Curr = curr;
+    Quan = quan;
+    supiv = supiv;
+    supyr = supyr;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+  }

@@ -1,0 +1,13 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_PORD_CRET //alias <alias_name>
+{
+  use update;
+
+  use action getprddata;
+  use action getplndata;
+  use action crtprdord;
+
+}

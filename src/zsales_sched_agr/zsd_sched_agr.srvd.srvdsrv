@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for Scheduling Agree'
+@ObjectModel.leadingEntity.name: 'ZC_SALES_SCHED_AGR_HEAD'
+define service ZSD_SCHED_AGR {
+  expose ZC_SALES_SCHED_AGR_HEAD;
+  expose ZC_SALES_SCHED_AGR_ITEM;
+}

@@ -1,0 +1,125 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+  typeName: 'Packing List',
+  typeNamePlural: 'Packing Lists',
+  title: { type: #STANDARD, value: 'SalesDocument' }
+
+}
+
+annotate view ZC_PCKING_LIST_HEAD with
+{
+
+  @UI.facet: [
+    {
+      id:       'GeneralInfo',
+      purpose:  #STANDARD,
+      type:     #IDENTIFICATION_REFERENCE,
+      label:    'Packing List Details',
+      position: 10
+    }
+  ]
+
+
+
+  @UI: {
+    identification: [{ position: 10 }],
+    lineItem:       [{ position: 10 }]
+  }
+
+  @EndUserText.label: 'Sales Document'
+  SalesDocument;
+
+
+  @UI: {
+    identification: [{ position: 20 }],
+    lineItem:       [{ position: 20 }]
+  }
+  @EndUserText.label: 'Delivery Document'
+  DeliveryDoc;
+
+  @UI: {
+    identification: [{ position: 30 }],
+    lineItem:       [{ position: 30 }]
+  }
+  @EndUserText.label: 'Buy Order No'
+  BuyOrderNo;
+
+  @UI: {
+    identification: [{ position: 40 }],
+    lineItem:       [{ position: 40 }]
+  }
+  @EndUserText.label: 'Buyer Date'
+  BuyerDate;
+
+  @UI: {
+    identification: [{ position: 50 }],
+    lineItem:       [{ position: 50 }]
+  }
+  @EndUserText.label: 'Sold To Party'
+  SoldToParty;
+  
+    @UI: {
+    identification: [{ position: 60 }],
+    lineItem:       [{ position: 60 }]
+  }
+  @EndUserText.label: 'Ship To Party'
+  shiptoparty;
+  @UI: {
+    identification: [{ position: 70 }]
+  }
+  @EndUserText.label: 'Pre-Carriage By'
+  PreCarriageBy;
+
+  @UI: {
+    identification: [{ position: 80 }]
+  }
+  @EndUserText.label: 'Custom Seal No'
+  CustomSealNo;
+
+  @UI: {
+    identification: [{ position: 90 }]
+  }
+  @EndUserText.label: 'Port Seal No'
+  PortSealNo;
+
+  @UI: {
+    identification: [{ position: 100 }]
+  }
+  @EndUserText.label: 'Port Seal Description'
+  portsealnotxt;
+
+  @UI: {
+    identification: [{ position: 110 }]
+  }
+  @EndUserText.label: 'Notify To'
+  NotifyTo;
+
+  @UI: {
+    identification: [{ position: 120 }]
+  }
+  @EndUserText.label: 'Port of Loading'
+  PortOfLoading;
+   @UI: {
+    identification: [{ position: 130 }]
+  }
+  @EndUserText.label: 'Packing List No'
+  packinglistno;
+  @UI: {
+    identification: [{ position: 140 }]
+  }
+  @EndUserText.label: 'Container No'
+  continerno;
+  @UI: {
+    identification: [{ position: 150, hidden: true }],
+    lineItem:       [{ position: 60 }]
+  }
+  @EndUserText.label: 'Created By'
+  createdby;
+
+  @UI: {
+    identification: [{ position: 160, hidden: true }],
+    lineItem:       [{ position: 70 }]
+  }
+  @EndUserText.label: 'Created At'
+  createdat;
+}

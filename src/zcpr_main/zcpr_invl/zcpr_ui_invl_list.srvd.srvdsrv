@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serce Defination for ZCPR_INVL'
+define service ZCPR_UI_INVL_LIST {
+  expose ZCPR_C_INVL_LIST;
+  expose zcpr_i_amdnovh;
+}

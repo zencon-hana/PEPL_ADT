@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Maintain Taxcode Percentage"
+  },
+  "ui5AppDetails": {
+    "appId": "ztaxcode"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_CFBB1584BF37CEEDB340F887B6219F7C9E63A3C2_TM",
+    "semanticObject": "ztax_code",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_CFBB1584BF37CEEDB340F887B6219F7C9E63A3C2_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Maintain Taxcode Percentage"
+      }
+    }
+  ]
+}

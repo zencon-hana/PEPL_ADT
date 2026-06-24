@@ -1,0 +1,103 @@
+@Metadata.layer: #CORE
+annotate entity ZDISP_DATA
+    with 
+{
+    @EndUserText.label: 'Amendment No'
+  @UI.lineItem:       [ { position: 30 , label: 'Amendment No' } ]//
+  @UI.identification: [ { position: 30 , label: 'Amendment No' } ]
+  AMDNO;
+
+  @EndUserText.label: 'Vendor'
+  @UI.lineItem:       [ { position: 40 , label: 'Vendor' } ]//
+  @UI.identification: [ { position: 40 , label: 'Vendor' } ]
+  vendor;
+
+  @EndUserText.label: 'Purch.Doc.'
+  @UI.lineItem:       [ { position: 50 , label: 'Purch.Doc.' } ]
+  @UI.identification: [ { position: 50 , label: 'Purch.Doc.' } ]
+  bstnk;
+
+
+  @EndUserText.label: 'Item'
+  @UI.lineItem:       [ { position: 60 , label: 'Item' } ]
+  @UI.identification: [ { position: 60 , label: 'Item' } ]
+  posex;
+
+  @EndUserText.label: 'Material'
+  @UI.lineItem:       [ { position: 70 , label: 'Material' } ]
+  @UI.identification: [ { position: 70 , label: 'Material' } ]
+  kdmat;
+
+  @EndUserText.label: 'Material Desc'
+  @UI.lineItem:       [ { position: 80 , label: 'Material Desc' } ]
+  @UI.identification: [ { position: 80 , label: 'Material Desc' } ]
+  arktx;
+
+//  @EndUserText.label: 'Plant'
+//  @UI.lineItem:       [ { position:90, label: 'Plant' } ]
+//  @UI.identification: [ { position: 90 , label: 'Plant' } ]
+//  ablad;
+
+  @EndUserText.label: 'Cond Type'
+  @UI.lineItem:       [ { position: 100 , label: 'Cond Type' } ]
+  @UI.identification: [ { position: 100 , label: 'Cond Type' } ]
+  kschl;
+
+  @EndUserText.label: 'Exst From Dt'
+  @UI.lineItem:       [ { position: 110 , label: 'Exst From Dt' } ]
+  @UI.identification: [ { position: 110 , label: 'Exst From Dt' } ]
+  oldfr;
+
+  @EndUserText.label: 'Exst Rate'
+  @UI.lineItem:       [ { position: 120 , label: 'Exst Rate' } ]
+  @UI.identification: [ { position: 120 , label: 'Exst Rate' } ]
+  oldpr;
+
+  @EndUserText.label: 'New From Dt  '
+  @UI.lineItem:       [ { position: 130 , label: 'New From Dt' } ]
+  @UI.identification: [ { position: 130 , label: 'New From Dt' } ]
+  newfr;
+
+  @EndUserText.label: 'New Rate'
+  @UI.lineItem:       [ { position: 140 , label: 'New Rate' } ]
+  @UI.identification: [ { position: 140 , label: 'New Rate' } ]
+  newpr;
+
+  @EndUserText.label: 'Curr'
+  @UI.lineItem:       [ { position: 150 , label: 'Curr' } ]
+  @UI.identification: [ { position: 150 , label: 'Curr' } ]
+  waerS;
+
+  @EndUserText.label: 'Unit'
+  @UI.lineItem:       [ { position: 160 , label: 'Unit' } ]
+  @UI.identification: [ { position: 160 , label: 'Unit' } ]
+  meins;
+
+  @EndUserText.label: 'Exst Track No'
+  @UI.lineItem:       [ { position: 170 , label: 'Exst Track No' } ]
+  @UI.identification: [ { position: 170 , label: 'Exst Track No' } ]
+  etrac;
+
+  @EndUserText.label: 'New Track No'
+  @UI.lineItem:       [ { position: 180 , label: 'New Track No' } ]
+  @UI.identification: [ { position: 180 , label: 'New Track No' } ]
+  ntrac;
+
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Product' , name: 'I_ProductStdVH'}  }]
+  @UI.selectionField: [{ position: 200 }]
+
+//  @Consumption.filter.mandatory:  true
+//  @EndUserText.label: 'Material'
+//  @UI.lineItem:       [ { position: 200 , label: 'Material' } ]
+//  @UI.identification: [ { position: 200 , label: 'Material' } ]
+  material;
+
+  @Consumption.valueHelpDefinition: [{ entity: { element: 'Customer' , name: 'I_Customer_VH'}  }]
+  @UI.selectionField: [{ position: 190 }]
+//  @Consumption.filter.mandatory:  true
+  @EndUserText.label: 'Customer'
+  @UI.lineItem:       [ { position: 190 , label: 'Customer' } ]
+  @UI.identification: [ { position: 190 , label: 'Customer' } ]
+  KUNNR;
+    
+}

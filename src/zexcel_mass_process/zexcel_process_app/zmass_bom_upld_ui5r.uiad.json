@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Mass upload utility"
+  },
+  "ui5AppDetails": {
+    "appId": "zmassuld"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1BF6EAA9A83CF0CB82A0645441DF8E4BD1A039E3_TM",
+    "semanticObject": "ZEXCEL_UPLD_MASS",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1BF6EAA9A83CF0CB82A0645441DF8E4BD1A039E3_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Mass upload utility"
+      }
+    }
+  ]
+}

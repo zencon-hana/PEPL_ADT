@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Recipt Voucher'
+@ObjectModel.leadingEntity.name: 'ZC_RECIPT_VOUCHER_HEAD'
+define service ZSD_RECIPT_VOUCHER {
+  expose ZC_RECIPT_VOUCHER_HEAD;
+  expose ZC_RECIPT_VOUCHER_ITEM;
+}

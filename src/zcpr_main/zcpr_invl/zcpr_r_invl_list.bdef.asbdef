@@ -1,0 +1,10 @@
+managed implementation in class zbp_cpr_r_invl_list unique;
+strict ( 2 );
+
+define behavior for ZCPR_R_INVL_LIST //alias <alias_name>
+persistent table zcpr_xref //zcpr_invl_db
+lock master
+authorization master ( instance )
+{
+action ( features : instance ) PostDocument result [1] $self;
+}

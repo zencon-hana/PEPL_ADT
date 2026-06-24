@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for Domestic SO'
+@ObjectModel.leadingEntity.name: 'ZC_DOMESTIC_SO_ITEM'
+define service ZSD_Domestic_SO {
+  expose ZC_DOMESTIC_SO_ITEM;
+  expose ZC_DOMESTIC_SO_ITEM_1;
+}

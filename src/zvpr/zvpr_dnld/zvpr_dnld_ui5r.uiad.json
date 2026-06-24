@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Download Amendment File-VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprdnld"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_21464A9CFD0A947BC0537FEB5E33677ABCFB0493_TM",
+    "semanticObject": "ZVPR_DNLD",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_21464A9CFD0A947BC0537FEB5E33677ABCFB0493_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Download Amendment File-VPR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+@EndUserText.label: 'Service Defination for ZC_CPR_BADN'
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_CPR_BADN'
+  }
+}
+define service ZAPI_CPR_BADN_O4
+  provider contracts odata_v4_webapi {
+  expose ZC_CPR_BADN;
+}

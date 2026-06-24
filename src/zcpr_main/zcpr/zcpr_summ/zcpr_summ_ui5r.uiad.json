@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Supplementary Invoice Summary"
+  },
+  "ui5AppDetails": {
+    "appId": "zcprsumm"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2FBFE6B70C6D21914D43DD8C865961C849027013_TM",
+    "semanticObject": "zcpr_summ",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2FBFE6B70C6D21914D43DD8C865961C849027013_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Supplementary Invoice Summary"
+      }
+    }
+  ]
+}

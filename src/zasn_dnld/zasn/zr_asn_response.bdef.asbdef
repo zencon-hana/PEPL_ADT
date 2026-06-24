@@ -1,0 +1,54 @@
+managed implementation in class ZBP_R_ASN_RESPONSE unique;
+strict ( 2 );
+//with draft;
+extensible;
+define behavior for ZR_ASN_RESPONSE alias ZrAsnResponse
+persistent table ZASN_RESPONSE
+extensible
+//draft table ZASN_RESPONSE_D
+etag master LocalLastChangedAt
+lock master// total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Vbeln,
+   Asnno;
+
+  field ( readonly )
+   Creteduser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Vbeln,
+   Asnno;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZASN_RESPONSE corresponding extensible
+  {
+    Vbeln = VBELN;
+    Asnno = ASNNO;
+    Ponum = PONUM;
+    Poitem = POITEM;
+    Menge = MENGE;
+    Digis = DIGIS;
+    Error = ERROR;
+    Status = Status;
+    Creteduser = CRETEDUSER;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

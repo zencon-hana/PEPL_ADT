@@ -1,0 +1,129 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Bill of Material',
+                   typeNamePlural: 'Bill of Material',
+                   title: { type: #STANDARD, value: 'Matnr', label: 'Material' },
+                   description: { type: #STANDARD, value: 'Maktx', label: 'Description' } } }
+annotate entity ZC_PORD_BOM
+    with 
+{
+    @UI.facet: [{ label: 'Bill of Material', id: 'BillOfMat', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+
+    @UI.lineItem: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON }]
+    @UI.identification: [{ position : 10, label :'Deletion Flag', criticality: 'criticality', criticalityRepresentation: #WITH_ICON }]
+    @EndUserText.label: 'Deletion Flag' 
+    xicon;
+    @UI.lineItem: [{ position : 20 }]
+    @UI.identification: [{ position : 20, label :'Component' }]
+    @EndUserText.label: 'Component' 
+    Compo;
+    @UI.lineItem: [{ position : 30 }]
+    @UI.identification: [{ position : 30, label :'Description' }]
+    @EndUserText.label: 'Description' 
+    Cptxt;
+    @UI.lineItem: [{ position : 40 }]
+    @UI.identification: [{ position : 40, label :'Cal Comp Qty' }]
+    @EndUserText.label: 'Cal Comp Qty' 
+    Cmclq;
+    @UI.lineItem: [{ position : 50 }]
+    @UI.identification: [{ position : 50, label :'UoM' }]
+    @EndUserText.label: 'UoM' 
+    Cmclu;
+    @UI.lineItem: [{ position : 60 }]
+    @UI.identification: [{ position : 60, label :'Unrs. Qty' }]
+    @EndUserText.label: 'Unrs. Qty' 
+    Unrst;
+    @UI.lineItem: [{ position : 70 }]
+    @UI.identification: [{ position : 70, label :'UoM' }]
+    @EndUserText.label: 'UoM' 
+    Stuom;
+    @UI.lineItem: [{ position : 80 }]
+    @UI.identification: [{ position : 80, label :'Plant' }]
+    @EndUserText.label: 'Plant' 
+    Plant;
+    @UI.lineItem: [{ position : 90 }]
+    @UI.identification: [{ position : 90, label :'Str Loc' }]
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_BOM_PLNT_F4', element: 'StorageLocation' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'Compo' },
+                                                                { element: 'Plant', localElement: 'Plant' }] }] }
+    @EndUserText.label: 'Str Loc' 
+    Stloc;
+    @UI.lineItem: [{ position : 100 }]
+    @UI.identification: [{ position : 100, label :'FG Material' }]
+    @EndUserText.label: 'FG Material' 
+    Matnr;
+    @UI.lineItem: [{ position : 110 }]
+    @UI.identification: [{ position : 110, label :'Description' }]
+    @EndUserText.label: 'Description'     
+    Maktx;
+    @UI.lineItem: [{ position : 120 }]
+    @UI.identification: [{ position : 120, label :'Prod Ver' }]
+    @EndUserText.label: 'Prod Ver' 
+    Prver;
+    @UI.lineItem: [{ position : 130 }]
+    @UI.identification: [{ position : 130, label :'FG Base Qty' }]
+    @EndUserText.label: 'FG Base Qty' 
+    Fquan;
+    @UI.lineItem: [{ position : 140 }]
+    @UI.identification: [{ position : 140, label :'UoM' }]
+    @EndUserText.label: 'UoM' 
+    Funit;
+    @UI.lineItem: [{ position : 150 }]
+    @UI.identification: [{ position : 150, label :'Comp Qty' }]
+    @EndUserText.label: 'Comp Base Qty' 
+    Cmpqt;
+    @UI.lineItem: [{ position : 160 }]
+    @UI.identification: [{ position : 160, label :'UoM' }]
+    @EndUserText.label: 'UoM' 
+    Cmput;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 170 }]
+    @UI.identification: [{ position : 170, label :'Create' }]
+    @EndUserText.label: 'Create' 
+    Crflg;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 180 }]
+    @UI.identification: [{ position : 180, label :'Update' }]
+    @EndUserText.label: 'Update' 
+    Upflg;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 190 }]
+    @UI.identification: [{ position : 190, label :'Del Flag' }]
+    @EndUserText.label: 'Del Flag' 
+    Dlflg;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 200 }]
+    @UI.identification: [{ position : 200, label :'Order Cat' }]
+    @EndUserText.label: 'Order Cat' 
+    Ortyp;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 210 }]
+    @UI.identification: [{ position : 210, label :'Planned Order' }]
+    @EndUserText.label: 'Planned Order' 
+    Plnor;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 220 }]
+    @UI.identification: [{ position : 220, label :'User' }]
+    @EndUserText.label: 'User' 
+    Ernam;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 230 }]
+    @UI.identification: [{ position : 230, label :'SAPID' }]
+    @EndUserText.label: 'SAPID' 
+    Sap_Uuid;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 240 }]
+    @UI.identification: [{ position : 240, label :'FGSAPID' }]
+    @EndUserText.label: 'FGSAPID' 
+    Fg_Uuid;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 250, importance: #HIGH, type :#FOR_ACTION, dataAction: 'createbom',label:'Add Item', invocationGrouping: #CHANGE_SET },
+                   { position : 250, importance: #HIGH, type :#FOR_ACTION, dataAction: 'deletebom',label:'Delete Item', invocationGrouping: #CHANGE_SET }]
+    @UI.identification: [{ position : 250, label :'action' }]
+    @EndUserText.label: 'action'  
+    action;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 260 }]
+    @UI.identification: [{ position : 260, label :'criticality' }]
+    @EndUserText.label: 'criticality'  
+    criticality;
+}

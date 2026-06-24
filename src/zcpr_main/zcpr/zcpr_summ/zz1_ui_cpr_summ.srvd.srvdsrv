@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZCPR_C_SUMM'
+define service ZZ1_UI_CPR_SUMM {
+  expose ZCPR_C_SUMM as cpr_summ;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZCPR_C_COND_RECORD'
+define service ZCPR_UI_COND_RECORD {
+  expose ZCPR_C_COND_RECORD as VK11;
+}

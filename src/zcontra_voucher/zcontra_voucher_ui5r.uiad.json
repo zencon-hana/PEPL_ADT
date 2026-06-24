@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Contra Voucher"
+  },
+  "ui5AppDetails": {
+    "appId": "zcontravoucher"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E71442205FFC54B8922D9A846AA57AB2F59ABAFF_TM",
+    "semanticObject": "ZCONTRA_VOUCHER",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E71442205FFC54B8922D9A846AA57AB2F59ABAFF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Contra Voucher",
+        "subtitle": "Print App"
+      }
+    }
+  ]
+}

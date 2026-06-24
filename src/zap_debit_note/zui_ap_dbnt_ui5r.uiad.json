@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "ZUI_AP_DBNT",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Customer Debit Note"
+  },
+  "ui5AppDetails": {
+    "appId": "zapdbnt"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_15A1A7A5768FF81035CBA904414C08912A0CCF8F_TM",
+    "semanticObject": "zap_dbnt",
+    "action": "AP_Debit_Note",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_15A1A7A5768FF81035CBA904414C08912A0CCF8F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Customer Debit Note"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZMCL_MDN_GATE</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class - Gate MDN</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Gate Entry - &amp;1 Updated. Invoice Received.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>MDN No - &amp;1 is already being processed by User - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Entry for MDN - &amp;1 is already uploaded.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Gate Entry - &amp;1 already Exists for MDN - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Data Added for - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Char : ,./;:|!@#$%^*_+=~|\[{]}()&quot; Not allowed Before and After Inv No</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Please Enter Invoice Number</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Future Invoice Date &amp;1 is not allowed.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Please Enter the Date</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Gate Entry - &amp;1 already Exists of &amp;2 for Inv No - &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Gate Entry - &amp;1 created for MDN - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Delivery Note Qty - &amp;1 is greater than Open Quantity - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Drawing No - $1 is allowed between $2 - $3. MDN Drawing No is $4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_MDN_GATE</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Please Select all the Lines to create Gate Entry</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

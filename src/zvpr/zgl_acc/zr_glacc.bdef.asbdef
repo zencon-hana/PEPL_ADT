@@ -1,0 +1,46 @@
+managed implementation in class ZBP_R_GLACC unique;
+strict ( 2 );
+//with draft;
+//extensible;
+define behavior for ZR_GLACC alias ZrGlacc
+persistent table ZGL_ACC
+//extensible
+//draft table ZGLACC_D
+etag master LocalLastChangedAt
+lock master //total etag LocalLastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Bklas;
+
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Bklas;
+
+
+  create;
+  update;
+  delete;
+
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZGL_ACC //corresponding extensible
+  {
+    Bklas = bklas;
+    Hkont = hkont;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}

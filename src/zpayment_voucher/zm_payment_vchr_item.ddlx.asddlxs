@@ -1,0 +1,47 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_PAYMENT_VCHR_ITEM with
+{
+  @UI.facet: [{ label: 'Payment Voucher Head', id: 'PV_Head' , purpose: #STANDARD, type:#IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Ledger' }]
+  @UI.identification: [{ position: 10, label: 'Ledger' }]
+  Ledger;
+
+  @UI.lineItem: [{ position: 20, label: 'Ledger Item' }]
+  @UI.identification: [{ position: 20, label: 'Ledger Item' }]
+  LedgerGLLineItem;
+
+  @UI.lineItem: [{ position: 30, label: 'Ledger' }]
+  @UI.identification: [{ position: 30, label: 'Ledger' }]
+  OriginalReferenceDocument;
+
+  @UI.lineItem: [{ position: 40, label: 'Ledger' }]
+  @UI.identification: [{ position: 40, label: 'Ledger' }]
+  AccountingDocumentDate;
+ 
+   @UI.lineItem: [{ position: 50, label: 'Supporting Document No' }]
+  @UI.identification: [{ position: 50, label: 'Supporting Document No' }]
+  suppdoc;
+
+  @UI.lineItem: [{ position: 60, label: 'Supplier Invoice No' }]
+  @UI.identification: [{ position: 60, label: 'Supplier Invoice No' }]
+  suppinv;
+
+  @UI.lineItem: [{ position: 70, label: 'Net Due Date' }]
+  @UI.identification: [{ position: 70, label: 'Net Due Date' }]
+  NetDueDate;
+
+  @UI.lineItem: [{ position: 80, label: 'Cost Center' }]
+  @UI.identification: [{ position: 80, label: 'Cost Center' }]
+  CostCenter;
+
+
+  @UI.lineItem: [{ position: 90, label: 'Original Voucher Amount' }]
+  @UI.identification: [{ position: 90, label: 'Original Voucher Amount' }]
+  orginvch;
+
+  
+  @UI.lineItem: [{ position: 100, label: 'TDS Deducted' }]
+  @UI.identification: [{ position: 100, label: 'TDS Deducted' }]
+  tdsde;
+
+}

@@ -1,0 +1,139 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Order Input Data',
+                   typeNamePlural: 'Order Input Data',
+                   title: { type: #STANDARD, value: 'Matnr', label: 'Material' },
+                   description: { type: #STANDARD, value: 'Maktx', label: 'Description' } } }
+annotate entity ZC_PORD_CRET
+    with 
+{
+    @UI.facet: [{ label: 'Production Order Data', id: 'pord_cret', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 },
+                { label: 'Bill of Material', id: 'BOM', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 30, targetElement: '_item' } ]
+
+    @UI.lineItem: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON }]
+    @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON, label :'ID' }]
+    @EndUserText.label: 'ID'                
+    xicon;
+    @UI.lineItem: [{ position : 20 }]
+    @UI.identification: [{ position : 20, label :'Message' }]
+    @EndUserText.label: 'Message'    
+    Message;
+//    @Consumption: { semanticObject: 'ProductionOrder' }
+    @UI.lineItem: [{ position : 30}]
+    @UI.identification: [{ position : 30, label :'Production Order No' }]
+    @EndUserText.label: 'Production Order No'    
+    Prdor; 
+    @UI.lineItem: [{ position : 40}]
+    @UI.identification: [{ position : 40, label :'Planned Order No' }]
+    @EndUserText.label: 'Planned Order No'    
+    Plnor; 
+    @UI.lineItem: [{ position : 50 }]
+    @UI.identification: [{ position : 50, label :'Material' }]
+    @EndUserText.label: 'Material'     
+    Matnr;
+    @UI.lineItem: [{ position : 60 }]
+    @UI.identification: [{ position : 60, label :'Description' }]
+    @EndUserText.label: 'Description'  
+    Maktx;
+    @UI.lineItem: [{ position : 70, criticality: 'mlcriticality', criticalityRepresentation: #ONLY_ICON }]
+    @UI.identification: [{ position : 70, criticality: 'mlcriticality', criticalityRepresentation: #ONLY_ICON, label :'Multiple Version' }]
+    @EndUserText.label: 'MVer'                
+    Mlver;
+    @UI.lineItem: [{ position : 80 }]
+    @UI.identification: [{ position : 80, label :'Plant' }]
+    @EndUserText.label: 'Plant'  
+    Werks;
+    @UI.lineItem: [{ position : 90 }]
+    @UI.identification: [{ position : 90, label :'Storage Location' }]
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_STRLOC_F4', element: 'StorageLocation' },
+                                          additionalBinding: [{ element: 'Plant', localElement: 'Werks' }] }] }
+    @EndUserText.label: 'Str Loc'  
+    Strlc;
+    @UI.lineItem: [{ position : 100 }]
+    @UI.identification: [{ position : 100, label :'Plant Name' }]
+    @EndUserText.label: 'Plant Name'  
+    Pname;
+    @UI.lineItem: [{ position : 110 }]
+    @UI.identification: [{ position : 110, label :'Order Type' }]
+    @EndUserText.label: 'Order Type'  
+    Autyp;
+    @UI.lineItem: [{ position : 120 }]
+    @UI.identification: [{ position : 120, label :'Order Category' }]
+    @EndUserText.label: 'Order Category'  
+    Aucat;
+    @UI.lineItem: [{ position : 130 }]
+    @UI.identification: [{ position : 130, label :'Production Version' }]
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_PVER_F4', element: 'ProductionVersion' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'Matnr' }],
+                                            useForValidation: true }] }
+    @EndUserText.label: 'Production Version'  
+    Prver;
+    @UI.lineItem: [{ position : 140 }]
+    @UI.identification: [{ position : 140, label : 'Order Qty' }]
+    @EndUserText.label: 'Order Qty'  
+    Menge;
+    @UI.lineItem: [{ position : 150 }]
+    @UI.identification: [{ position : 150, label :'UoM' }]
+    @EndUserText.label: 'UoM'  
+    Meins;
+    @UI.lineItem: [{ position : 160 }]
+    @UI.identification: [{ position : 160, label :'Cost Center' }]
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_COSTC_F4', element: 'CostCenter' } }] }
+    @EndUserText.label: 'Cost Center'  
+    Costc;
+    @UI.lineItem: [{ position : 170 }]
+    @UI.identification: [{ position : 170, label :'Bill of Material' }]
+    @EndUserText.label: 'Bill Of Material'  
+    Bomno;
+    @UI.lineItem: [{ position : 180 }]
+    @UI.identification: [{ position : 180, label :'Alt BOM' }]
+    @EndUserText.label: 'Alt BOM'  
+    Altbm;
+    @UI.lineItem: [{ position : 190 }]
+    @UI.identification: [{ position : 190, label :'BOM Usg' }]
+    @EndUserText.label: 'BOM Usg'  
+    Bmusg;
+    @UI.lineItem: [{ position : 200 }]
+    @UI.identification: [{ position : 200, label :'Reference Order' }]
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_REFORD_F4', element: 'ProductionOrder' },
+                                            additionalBinding: [{ element: 'Product', localElement: 'Matnr' }],
+                                            useForValidation: true }] }                                     
+    @EndUserText.label: 'Reference Order'  
+    Refor;
+    @UI.lineItem: [{ position : 210 }]
+    @UI.identification: [{ position : 210, label :'Posting Date' }]
+    @EndUserText.label: 'Posting Date'  
+    Budat;
+    @UI.lineItem: [{ position : 220 }]
+    @UI.identification: [{ position : 220, label :'User' }]
+    @EndUserText.label: 'User'  
+    Ernam;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 230 }]
+    @UI.identification: [{ position : 230, label :'Time' }]
+    @EndUserText.label: 'Time'  
+    Ezeit;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 240 }]
+    @UI.identification: [{ position : 240, label :'SAPID' }]
+    @EndUserText.label: 'SAPID'  
+    Sap_Uuid;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 250 }]
+    @UI.identification: [{ position : 250, label :'criticality' }]
+    @EndUserText.label: 'criticality'  
+    criticality;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 260 }]
+    @UI.identification: [{ position : 260, label :'criticality' }]
+    @EndUserText.label: 'criticality'  
+    mlcriticality;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 270, importance: #HIGH, type :#FOR_ACTION, dataAction: 'getplndata',label:'Enter Planned Order Data' },
+                   { position : 270, importance: #HIGH, type :#FOR_ACTION, dataAction: 'getprddata',label:'Enter Order Data', invocationGrouping: #CHANGE_SET }, 
+                   { position : 270, importance: #HIGH, type :#FOR_ACTION, dataAction: 'crtprdord',label:'Create Production Order', invocationGrouping: #CHANGE_SET } ]
+    @UI.identification: [{ position : 270, label :'action' },
+                         { position : 270, importance: #HIGH, type :#FOR_ACTION, dataAction: 'crtprdord',label:'Create Production Order', invocationGrouping: #CHANGE_SET }]
+    @EndUserText.label: 'action'  
+    action;
+    
+}

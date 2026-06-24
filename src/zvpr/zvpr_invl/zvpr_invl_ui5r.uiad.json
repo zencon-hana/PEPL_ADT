@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "List of Billing Documents-VPR"
+  },
+  "ui5AppDetails": {
+    "appId": "zvprinvl"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_9C3416A40D12D7007C7EC254A7BA0F919741FD63_TM",
+    "semanticObject": "ZVPR_INVL",
+    "action": "TRANSACTION",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_9C3416A40D12D7007C7EC254A7BA0F919741FD63_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "List of Billing Documents-VPR"
+      }
+    }
+  ]
+}

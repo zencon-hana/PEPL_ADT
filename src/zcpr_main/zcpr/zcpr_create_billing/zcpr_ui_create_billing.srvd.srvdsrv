@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZCPR_C_CREATE_BILLING'
+define service Zcpr_ui_create_billing {
+  expose zcpr_c_create_billing;
+}

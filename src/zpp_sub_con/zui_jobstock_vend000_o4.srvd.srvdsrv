@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_JOBSTOCK_VEND000'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_JOBSTOCK_VEND000'
+  }
+}
+define service ZUI_JOBSTOCK_VEND000_O4 provider contracts odata_v4_ui {
+  expose ZC_JOBSTOCK_VEND000;
+}

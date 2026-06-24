@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_GLACC'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_GLACC'
+  }
+}
+define service ZUI_GLACC_O4 provider contracts odata_v4_ui {
+  expose ZC_GLACC;
+}

@@ -1,0 +1,15 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_BIN_TRACKING'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_BIN_TRACKING'
+  }
+}
+define service ZUI_BIN_TRACKING_O4
+  provider contracts odata_v4_ui {
+  expose ZC_BIN_TRACKING;
+  expose ZC_BIN_TRACK_MATDOC        as BinMatdocApp;
+  expose ZC_BIN_RETUN_DETAILS       as RetrunItems;
+  expose ZC_BIN_TRACK_MATDOC_RETURN as ReturnMaterialDocuments;
+}

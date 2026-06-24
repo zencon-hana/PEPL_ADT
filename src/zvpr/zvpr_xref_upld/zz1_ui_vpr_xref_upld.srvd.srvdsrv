@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for XREF Invoice Upload'
+define service ZZ1_UI_VPR_XREF_UPLD {
+  expose ZC_VPR_XREF;
+}

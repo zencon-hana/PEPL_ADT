@@ -1,0 +1,48 @@
+managed implementation in class ZBP_R_CSPLANT unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CSPLANT alias ZrCsplant
+persistent table ZCSPLANT
+extensible
+draft table ZCSPLANT_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Plant,
+   Costcenter;
+
+  field ( readonly )
+   Creteduser,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Plant,
+   Costcenter;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCSPLANT corresponding extensible
+  {
+    Plant = PLANT;
+    Costcenter = COSTCENTER;
+    Creteduser = CRETEDUSER;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

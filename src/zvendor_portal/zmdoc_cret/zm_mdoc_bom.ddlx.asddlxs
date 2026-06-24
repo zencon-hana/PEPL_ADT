@@ -1,0 +1,84 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'GR - Bill of Material',
+                   typeNamePlural: 'GR - Bill of Material',
+                   title: { type: #STANDARD, value: 'Material', label: 'Component' }  }  }
+annotate entity ZC_MDOC_BOM with
+{
+
+  @UI.facet: [{ label: 'GR - Bill of Material', id: 'GR', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 10 }]
+  @UI.identification: [{ position : 10, label : 'SAP_UUID' }]
+  @EndUserText.label: 'SAP_UUID'
+  SapUuid;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label : 'Component' }]
+  @EndUserText.label: 'Component'
+  Material;
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  MatText;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label : 'FG_UUID' }]
+  @EndUserText.label: 'FG_UUID'
+  FgUuid;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label : 'Material' }]
+  @EndUserText.label: 'Material'
+  Fgmaterial;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  FgMatText;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label : 'Batch' }]
+  @EndUserText.label: 'Batch'
+  Batch;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label : 'BOM Qty' }]
+  @EndUserText.label: 'Quantity'
+  BomQty;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label : 'UoM' }]
+  @EndUserText.label: 'UoM'
+  BomUnit;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label : 'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label : 'Str Loc' }]
+  @EndUserText.label: 'Str Loc'
+  StrLoc;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label : 'Purch. Doc No' }]
+  @EndUserText.label: 'Purch. Doc No'
+  PurordNo;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label : 'Item' }]
+  @EndUserText.label: 'Item'
+  PurordItem;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label : 'Supplier' }]
+  @EndUserText.label: 'Supplier'
+  VendorNo;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label : 'Gate Entry No' }]
+  @EndUserText.label: 'Gate Entry No'
+  GateNo;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label : 'Created By' }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label : 'Display By' }]
+  @EndUserText.label: 'Display By'  
+  DisplayBy;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label : 'Created At' }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+}

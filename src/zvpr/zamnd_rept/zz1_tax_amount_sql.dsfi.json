@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SCALAR FUNCTION FOR TAX CALCULATION",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "scalarFunctionName": "ZZ1_TAX_AMOUNT",
+  "engine": "sqlEngine",
+  "sqlProperties": {
+    "amdpReference": "zcl_tax_amount=>get_tax_amount",
+    "autoExposedInSqlServices": false
+  }
+}

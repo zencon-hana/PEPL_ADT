@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZPURCHASE'
+define service ZPURCHASE {
+  expose ZPURCHASE;
+}

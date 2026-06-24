@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Pord Util User'
+@ObjectModel: { leadingEntity: { name: 'ZC_PORD_USER' } }
+define service ZSD_PORD_USER {
+  expose ZC_PORD_USER;
+}

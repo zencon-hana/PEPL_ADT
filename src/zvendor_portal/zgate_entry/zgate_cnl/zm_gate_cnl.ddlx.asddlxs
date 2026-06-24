@@ -1,0 +1,209 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Gate Entry - Cancel and Update',
+                   typeNamePlural: 'Gate Entry - Cancel and Update',
+                   title: { type: #STANDARD, value: 'GateNo', label: 'Gate Entry No' }  }  }
+annotate entity ZC_GATE_CNL with
+{
+
+  @UI.facet: [{ label: 'Gate Entry Info', id: 'gate_entry', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+  
+  @UI.lineItem: [{ position : 10, criticality: 'Criticality', criticalityRepresentation: #ONLY_ICON }]
+  @UI.identification: [{ position : 10, criticality: 'Criticality', criticalityRepresentation: #ONLY_ICON, label :'ID' }]
+  @EndUserText.label: 'ID' 
+  Xicon;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'Message' }]
+  @EndUserText.label: 'Message' 
+  Message;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label : 'SAP_UUID' }]
+  @EndUserText.label: 'SAP_UUID'
+  SapUuid;
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label : 'Gate Entry No' }]
+  @UI.selectionField: [{    position : 10  }]
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_GATE_F4', element: 'GateNo' },
+                                        useForValidation: true }]
+  @Consumption.filter:{ mandatory: true }
+  @EndUserText.label: 'Gate Entry No'
+  GateNo;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label : 'Category' }]
+  @EndUserText.label: 'Category'
+  GateCat;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label : 'Dir Ind' }]
+  @EndUserText.label: 'Dir Ind'
+  DirInd;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label : 'Status' }]
+  @EndUserText.label: 'Status'
+  StatInd;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label : 'MDN No' }]
+  @UI.selectionField: [{    position : 20  }]
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_GATE_F4', element: 'MdnNo' },
+                                        useForValidation: true }]
+  @EndUserText.label: 'MDN No'
+  MdnNo;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label : 'Supp Inv No' }]
+  @EndUserText.label: 'Supp Inv No'
+  VendInvNo;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label : 'Supp Inv Dt' }]
+  @UI.selectionField: [{    position : 50  }]
+  @EndUserText.label: 'Supp Inv Dt'
+  VendInvDt;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label : 'Supp No' }]
+  @UI.selectionField: [{    position : 30  }]
+  @Consumption.valueHelpDefinition: [{  entity: {   name: 'ZI_VEND_F4',   element: 'Supplier'},
+                                        useForValidation: true }]
+  @EndUserText.label: 'Supp No'
+  VendNo;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label : 'Supp Name' }]
+  @EndUserText.label: 'Supp Name'
+  VendName;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label : 'Pur. Doc No' }]
+  @EndUserText.label: 'Pur. Doc No'
+  PurordNo;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label : 'Pur. Doc Item' }]
+  @EndUserText.label: 'Pur. Doc Item'
+  PurordItem;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label : 'Comp Code' }]
+  @EndUserText.label: 'Comp Code'
+  CompCode;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label : 'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label : 'Str Loc' }]
+  @EndUserText.label: 'Str Loc'
+  StrLoc;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label : 'Material' }]
+  @EndUserText.label: 'Material'
+  Material;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label : 'Description' }]
+  @EndUserText.label: 'Description'
+  MatText;
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label : 'Quantity' }]
+  @EndUserText.label: 'Quantity'
+  Quantity;
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label : 'UoM' }]
+  @EndUserText.label: 'UoM'
+  Unit;
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label : 'Del Note Qty' }]
+  @EndUserText.label: 'Del Note Qty'
+  DelNoteQty;
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label : 'UoM' }]
+  @EndUserText.label: 'UoM'
+  DelNoteUnit;
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label : 'Cust Mat Code' }]
+  @EndUserText.label: 'Cust Mat Code'
+  CustMatCode;
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label : 'Mat Doc No' }]
+  @EndUserText.label: 'Mat Doc No'
+  MatdocNo;
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label : 'Item' }]
+  @EndUserText.label: 'Item'
+  MatdocItem;
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label : 'Year' }]
+  @EndUserText.label: 'Year'
+  MatdocYr;
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label : 'Inv Recvd Ind' }]
+  @EndUserText.label: 'Inv Recvd Ind'
+  InvRecvd;
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label : 'Bill Doc No' }]
+  @EndUserText.label: 'Bill Doc No'
+  BilldocNo;
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label : 'Item' }]
+  @EndUserText.label: 'Item'
+  BilldocItem;
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label : 'Customer No' }]
+  @UI.selectionField: [{    position : 40  }]
+  @Consumption.valueHelpDefinition: [{  entity: {   name: 'ZI_CUST_F4',   element: 'Customer'}, 
+                                        useForValidation: true }]                                   
+  @EndUserText.label: 'Customer No'
+  CustNo;
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label : 'Name' }]
+  @EndUserText.label: 'Name'
+  CustName;
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label : 'Confirmation ID' }]
+  @EndUserText.label: 'Conf ID'
+  ConfId;
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label : 'ASN No' }]
+  @EndUserText.label: 'ASN No'
+  AsnNo;
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label : 'Vehicle No' }]
+  @EndUserText.label: 'Vehicle No'
+  VehicleNo;
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label : 'Reason Code' }]
+  @EndUserText.label: 'Reason Code'
+  ReasonCode;
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label : 'Created By' }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label : 'Display By' }]
+  @EndUserText.label: 'Display By'
+  DisplayBy;
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label : 'Created At' }]
+  @UI.selectionField: [{    position : 60  }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 400, label : 'Last Changed By' }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 410 }]
+  @UI.identification: [{ position : 410, label : 'Local Last Changed At' }]
+  @EndUserText.label: 'Local Last Changed At'
+  LocalLastChangedAt;
+  @UI.lineItem: [{ position : 420 }]
+  @UI.identification: [{ position : 420, label : 'Last Changed At' }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedAt;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 430 },
+                 { type : #FOR_ACTION, dataAction: 'cancelgateentry', label : 'Cancel Gate Entry',  invocationGrouping: #CHANGE_SET },
+                 { type : #FOR_ACTION, dataAction: 'invcrecvd', label : 'Update Invoice Receipt',  invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [ { position : 430, label : 'Action' },
+                        { type : #FOR_ACTION, dataAction: 'cancelgateentry', label : 'Cancel Gate Entry',  invocationGrouping: #CHANGE_SET },
+                        { type : #FOR_ACTION, dataAction: 'invcrecvd', label : 'Update Invoice Receipt',  invocationGrouping: #CHANGE_SET }]
+  @EndUserText.label: 'Action'
+  Action;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 440 }]
+  @UI.identification: [{ position : 440, label : 'Criticality' }]
+  @EndUserText.label: 'Criticality'
+  Criticality;
+}

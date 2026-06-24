@@ -1,0 +1,108 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Gate Entry - Manual Item',
+                   typeNamePlural: 'Gate Entry - Manual Item',
+                   title: { type: #STANDARD, value: 'PurordNo' , label: 'Purc Doc No' },
+                   description: { type: #STANDARD, value: 'PurordItem', label: 'Item' } } }
+annotate entity ZC_MAN_GATE_ITEM with
+{
+
+  @UI.facet: [{ label: 'Gate Entry Item Data', id: 'gate_item', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 }]
+  
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 10 }]
+  @UI.identification: [{ position : 10, label :'SapID' }]
+  @EndUserText.label: 'SapID'   
+  SapUuid;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'PO No' }]
+  @EndUserText.label: 'PO No'  
+  PurordNo;
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'Item' }]
+  @EndUserText.label: 'Item' 
+  PurordItem;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label :'HeadID' }]
+  @EndUserText.label: 'HeadID' 
+  HeadUuid;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Del Note Qty' }]
+  @EndUserText.label: 'Del Note Qty'
+  DelNoteQty;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'UoM' }]
+  @EndUserText.label: 'UoM'
+  DelNoteUnit;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Sch Open Qty' }]
+  @EndUserText.label: 'Sch Open Qty'  
+  SchOpenQty;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'UoM' }]
+  @EndUserText.label: 'UoM'
+  SchOqtyUnit;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'Net Amt' }]
+  @EndUserText.label: 'Net Amt'
+  NetAmount;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Total Amt' }]
+  @EndUserText.label: 'Total Amt'
+  TotalAmount;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Material' }]
+  @EndUserText.label: 'Material'
+  Material;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Description' }]
+  @EndUserText.label: 'Description'
+  MatText;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Comp Code' }]
+  @EndUserText.label: 'Comp Code'
+  CompCode;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'Str. Loc' }]
+  @EndUserText.label: 'Str. Loc'
+  StrLoc;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Vendor' }]
+  @EndUserText.label: 'Vendor'
+  VendNo;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'Name' }]
+  @EndUserText.label: 'Name'
+  VenName;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Category' }]
+  @EndUserText.label: 'Category'
+  GateCat;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Created By' }]
+  @EndUserText.label: 'Created By'
+  Createdby;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'Created At' }]
+  @EndUserText.label: 'Created At'
+  Createdat;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Last Changed At' }]
+  @EndUserText.label: 'Last Changed At'
+  Lastchangedat;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Last Changed By' }]
+  @EndUserText.label: 'Last Changed By'
+  Lastchangedby;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Local Last Changed At' }]
+  @EndUserText.label: 'Local Last Changed At'
+  Locallastchangedat;
+}

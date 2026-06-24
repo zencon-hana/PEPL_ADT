@@ -1,0 +1,86 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_PR_HEAD with
+{
+  @UI.facet: [{ label: 'Purchase Req Print', id: 'PR_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 },
+              { label: 'Purchase Req Item', id: 'PRitem', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 20, targetElement: '_item' } ]
+  @UI.lineItem: [ { position: 10 , label : 'Purchase Requistion Number'}]
+  @UI.identification: [ { position: 10 } ]
+  @Consumption.filter.multipleSelections: true
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption :  { valueHelpDefinition: [{ entity: { name: 'ZVH_PR', element: 'PurchaseRequisition'},
+                                           additionalBinding: [
+                                           { element: 'PurchaseReqnCreationDate', localElement: 'PurchaseReqnCreationDate' }
+                                          ] }] }
+  PurchaseRequisition;
+
+
+  @UI.lineItem: [ { position: 20 , label : 'Purchase Requistion Date'} ]
+  @UI.identification: [ { position: 20, label : 'Purchase Requistion Date' } ]
+  @UI.selectionField: [{ position: 20 }]
+  PurchaseReqnCreationDate;
+
+  @UI.lineItem: [ { position: 30 , label : 'PR Item'} ]
+  @UI.identification: [ { position: 30, label : 'PR Item' } ]
+
+  PurchaseRequisitionItem;
+
+  @UI.lineItem: [ { position: 40 , label : 'Plant'} ]
+  @UI.identification: [ { position: 40, label : 'Plant' } ]
+
+  Plant;
+
+  @UI.lineItem: [ { position: 50 , label : 'Vendor'} ]
+  @UI.identification: [ { position: 50, label : 'Vendor' } ]
+
+  Supplier;
+
+  @UI.lineItem: [ { position: 60 , label : 'Vendor Name'} ]
+  @UI.identification: [ { position: 60, label : 'Vendor Name' } ]
+
+  SupplierName;
+
+
+  @UI.lineItem: [{ position : 70, importance: #HIGH, type :#FOR_ACTION, dataAction: 'PRIVIEW',label:'Print Priview', invocationGrouping: #CHANGE_SET, hidden : true}]
+  @UI.identification: [{ position : 70, importance: #HIGH, type :#FOR_ACTION, dataAction: 'PRIVIEW',label:'Print Priview' }]
+  @EndUserText.label: 'Priview'
+  priview;
+
+
+  @UI.lineItem: [{ position : 80, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET, hidden : true }]
+  @UI.identification: [{ position : 80, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip' }]
+  @EndUserText.label: 'Download ZIP'
+  ZIP;
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 90 }]
+  @UI.identification: [{ position: 90, label: 'PDF' }]
+  @EndUserText.label: 'PDF'
+  pdf_url;
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 100 }]
+  @UI.identification: [{ position: 100, label: 'status' }]
+  @EndUserText.label: 'status'
+  status;
+
+  @UI.hidden: true
+  @UI.lineItem: [{ position: 170 }]
+  @UI.identification: [{ position: 170, label: 'message' }]
+  @EndUserText.label: 'message'
+  message;
+  
+  @UI.lineItem: [{ position: 180 }]
+  @UI.identification: [{ position: 180, label: 'Requested Code' }]
+  @EndUserText.label: 'Requested Code '
+  ReleaseCode;
+  
+  @UI.lineItem: [{ position: 190 }]
+  @UI.identification: [{ position: 190, label: 'Requested By ' }]
+  @EndUserText.label: 'Requested By '
+  PurReqnSSPRequestor;
+  
+    @UI.lineItem: [{ position: 200 }]
+  @UI.identification: [{ position: 200, label: 'Requisition Type' }]
+  @EndUserText.label: 'Requisition Type '
+  requestype;
+}
