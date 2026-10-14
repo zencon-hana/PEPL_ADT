@@ -44,7 +44,7 @@ annotate entity ZC_PORD_CRET
     Werks;
     @UI.lineItem: [{ position : 90 }]
     @UI.identification: [{ position : 90, label :'Storage Location' }]
-    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_STRLOC_F4', element: 'StorageLocation' },
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_SCRP_STRLOC_F4', element: 'StorageLocation' },
                                           additionalBinding: [{ element: 'Plant', localElement: 'Werks' }] }] }
     @EndUserText.label: 'Str Loc'  
     Strlc;

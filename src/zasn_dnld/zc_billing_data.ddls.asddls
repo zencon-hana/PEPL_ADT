@@ -105,6 +105,7 @@ define root view entity ZC_BILLING_DATA
     batch,
     SalesType,                                                    
     ManufactureDate,
-    customer
+    customer,
+    plant
    
 } where BilledQuantity > 0

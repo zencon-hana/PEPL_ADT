@@ -25,136 +25,140 @@ annotate entity ZC_GATE_OUT with
   @EndUserText.label: 'Gate Entry No' 
   GateNo;
   @UI.lineItem: [{ position : 50 }]
-  @UI.identification: [{ position : 50, label :'Billing No' }]
-  @EndUserText.label: 'Billing No' 
-  BilldocNo;
-  @UI.lineItem: [{ position : 60 }]
-  @UI.identification: [{ position : 60, label :'Item' }]
-  @EndUserText.label: 'Item' 
-  BilldocItem;
-  @UI.lineItem: [{ position : 70 }]
-  @UI.identification: [{ position : 70, label :'Created By' }]
-  @EndUserText.label: 'Created By' 
-  CreatedBy;
-  @UI.lineItem: [{ position : 80 }]
-  @UI.identification: [{ position : 80, label :'Display By' }]
-  @EndUserText.label: 'Display By' 
-  DisplayBy;
-  @UI.lineItem: [{ position : 90 }]
-  @UI.identification: [{ position : 90, label :'Created At' }]
-  @EndUserText.label: 'Created At' 
-  CreatedAt;
-  @UI.lineItem: [{ position : 100 }]
-  @UI.identification: [{ position : 100, label :'Category' }]
-  @EndUserText.label: 'Category' 
-  GateCat;
-  @UI.lineItem: [{ position : 110 }]
-  @UI.identification: [{ position : 110, label :'Dir Ind' }]
-  @EndUserText.label: 'Dir Ind' 
-  DirInd;
-  @UI.lineItem: [{ position : 120 }]
-  @UI.identification: [{ position : 120, label :'Status' }]
-  @EndUserText.label: 'Status' 
-  StatInd;
-  @UI.lineItem: [{ position : 130 }]
-  @UI.identification: [{ position : 130, label :'Material' }]
-  @EndUserText.label: 'Material'
-  Material;
-  @UI.lineItem: [{ position : 130 }]
-  @UI.identification: [{ position : 130, label :'Description' }]
-  @EndUserText.label: 'Description'
-  MatText;
-  @UI.lineItem: [{ position : 140 }]
-  @UI.identification: [{ position : 140, label :'Quantity' }]
-  @EndUserText.label: 'Quantity'
-  Quantity;
-  @UI.lineItem: [{ position : 150 }]
-  @UI.identification: [{ position : 150, label :'UoM' }]
-  @EndUserText.label: 'UoM'
-  Unit;
-  @UI.lineItem: [{ position : 160 }]
-  @UI.identification: [{ position : 160, label :'Invoice No' }]
+  @UI.identification: [{ position : 50, label :'Invoice No' }]
   @EndUserText.label: 'Invoice No' 
   BillInvNo;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Billing No' }]
+  @EndUserText.label: 'Billing No' 
+  BilldocNo;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Item' }]
+  @EndUserText.label: 'Item' 
+  BilldocItem;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Created By' }]
+  @EndUserText.label: 'Created By' 
+  CreatedBy;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'Display By' }]
+  @EndUserText.label: 'Display By' 
+  DisplayBy;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Created At' }]
+  @EndUserText.label: 'Created At' 
+  CreatedAt;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Category' }]
+  @EndUserText.label: 'Category' 
+  GateCat;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Dir Ind' }]
+  @EndUserText.label: 'Dir Ind' 
+  DirInd;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Status' }]
+  @EndUserText.label: 'Status' 
+  StatInd;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'Material' }]
+  @EndUserText.label: 'Material'
+  Material;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'Description' }]
+  @EndUserText.label: 'Description'
+  MatText;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Quantity' }]
+  @EndUserText.label: 'Quantity'
+  Quantity;
   @UI.lineItem: [{ position : 170 }]
-  @UI.identification: [{ position : 170, label :'Bill Doc Dt' }]
+  @UI.identification: [{ position : 170, label :'UoM' }]
+  @EndUserText.label: 'UoM'
+  Unit;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Bill Doc Dt' }]
   @EndUserText.label: 'Bill Doc Dt' 
   BillDt;
-  @UI.lineItem: [{ position : 180 }]
-  @UI.identification: [{ position : 180, label :'Customer' }]
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'Customer' }]
   @EndUserText.label: 'Customer'  
   CustNo;
-  @UI.lineItem: [{ position : 190 }]
-  @UI.identification: [{ position : 190, label :'Name' }]
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Name' }]
   @EndUserText.label: 'Name'
   CustName;
-  @UI.lineItem: [{ position : 200 }]
-  @UI.identification: [{ position : 200, label :'Ship-To' }]
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Ship-To' }]
   @EndUserText.label: 'Ship-To'
   ShpCustNo;
-  @UI.lineItem: [{ position : 210 }]
-  @UI.identification: [{ position : 210, label :'Name' }]
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Name' }]
   @EndUserText.label: 'Name'
   ShpCustName;
-  @UI.lineItem: [{ position : 220 }]
-  @UI.identification: [{ position : 220, label :'Comp Code' }]
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'Comp Code' }]
   @EndUserText.label: 'Comp Code'
   CompCode;
-  @UI.lineItem: [{ position : 230 }]
-  @UI.identification: [{ position : 230, label :'Plant' }]
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'Plant' }]
   @EndUserText.label: 'Plant'
   Plant;
-  @UI.lineItem: [{ position : 240 }]
-  @UI.identification: [{ position : 240, label :'Str. Loc' }]
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'Str. Loc' }]
   @EndUserText.label: 'Str Loc'
   StrLoc;
-  @UI.lineItem: [{ position : 250 }]
-  @UI.identification: [{ position : 250, label :'Net Amt' }]
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'Net Amt' }]
   @EndUserText.label: 'Net Amount'
   NetAmount;
-  @UI.lineItem: [{ position : 260 }]
-  @UI.identification: [{ position : 260, label :'Total Amt' }]
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Tax Amt' }]
+  @EndUserText.label: 'Tax Amount'
+  TaxAmount;
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :'Total Amt' }]
   @EndUserText.label: 'Total Amt'
   TotalAmount;
-  @UI.lineItem: [{ position : 270 }]
-  @UI.identification: [{ position : 270, label :'Cust Mat Code' }]
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'Cust Mat Code' }]
   @EndUserText.label: 'Cust Mat Code'
   CustMatCode;
-  @UI.lineItem: [{ position : 280 }]
-  @UI.identification: [{ position : 280, label :'Mat Doc No' }]
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :'Mat Doc No' }]
   @EndUserText.label: 'Mat Doc No'
   MatdocNo;
-  @UI.lineItem: [{ position : 290 }]
-  @UI.identification: [{ position : 290, label :'Item' }]
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'Item' }]
   @EndUserText.label: 'Item'
   MatdocItem;
-  @UI.lineItem: [{ position : 300 }]
-  @UI.identification: [{ position : 300, label :'Year' }]
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Year' }]
   @EndUserText.label: 'Year'
   MatdocYr;
-  @UI.lineItem: [{ position : 310 }]
-  @UI.identification: [{ position : 310, label :'Inv Recvd' }]
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Inv Recvd' }]
   @EndUserText.label: 'Inv Recvd'
   InvRecvd;
-  @UI.lineItem: [{ position : 320 }]
-  @UI.identification: [{ position : 320, label :'ASN No' }]
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'ASN No' }]
   @EndUserText.label: 'ASN No'
   AsnNo;
-  @UI.lineItem: [{ position : 330 }]
-  @UI.identification: [{ position : 330, label :'Vehicle No' }]
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Vehicle No' }]
   @EndUserText.label: 'Vehicle No'
   VehicleNo;
   @UI.hidden: true
-  @UI.lineItem: [{ position : 340 },
+  @UI.lineItem: [{ position : 360 },
   //               { importance: #HIGH, type :#FOR_ACTION, dataAction: 'getdata',label:'Enter Billing Doc', invocationGrouping: #CHANGE_SET },
                  { importance: #HIGH, type :#FOR_ACTION, dataAction: 'postgateentry',label:'Post Gate Entry', invocationGrouping: #CHANGE_SET }]
-  @UI.identification: [{ position : 340, label :'Action' },
+  @UI.identification: [{ position : 360, label :'Action' },
                        { importance: #HIGH, type :#FOR_ACTION, dataAction: 'postgateentry',label:'Post Gate Entry', invocationGrouping: #CHANGE_SET }]
   @EndUserText.label: 'Action'
   Action;
   @UI.hidden: true
-  @UI.lineItem: [{ position : 350 }]
-  @UI.identification: [{ position : 350, label :'Criticality' }]
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Criticality' }]
   @EndUserText.label: 'Criticality'
   Criticality;
 

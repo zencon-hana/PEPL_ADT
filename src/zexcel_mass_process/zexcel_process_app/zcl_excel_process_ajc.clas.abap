@@ -56,111 +56,13 @@ ENDCLASS.
 CLASS ZCL_EXCEL_PROCESS_AJC IMPLEMENTATION.
 
 
-  METHOD if_oo_adt_classrun~main.
-    " Use the explicit Hex 16 type for the test variable
-    DATA lv_uuid TYPE sysuuid_x16.
-
-** Start the Process
-    start_process( EXPORTING iv_uuid = lv_uuid
-                   IMPORTING eo_obj  = DATA(lo_obj) ).
-
-** Update Logs
-    IF lo_obj IS BOUND.
-      lo_obj->update_logs(  ).
-    ENDIF.
-
-  ENDMETHOD.
-
-
-  METHOD start_process.
-
-** Data declaration.
-*    DATA lo_excel TYPE REF TO object .
-    DATA lo_excel TYPE REF TO zcl_excel_process.
-    DATA lt_logs TYPE STANDARD TABLE OF zexcel_child.
-    CONSTANTS lc_method_name TYPE char13 VALUE 'START_PROCESS'.
-
-** Update the File Status
-
-    MODIFY ENTITIES OF zi_excel_header
-    ENTITY header
-    UPDATE FIELDS ( status )
-    WITH VALUE #( ( %key      = VALUE #( id = iv_uuid )
-                    %is_draft = '00'
-                    status    = 'I'
-                    %control-status = if_abap_behv=>mk-on ) ).
-
-    COMMIT ENTITIES.
-
-** Get Process Type
-    SELECT SINGLE * FROM zi_excel_header
-      WHERE id = @iv_uuid
-      INTO @DATA(ls_excel_hdr).
-
-** If no records found
-    IF sy-subrc = 0.
-      SELECT SINGLE * FROM zi_excel_config
-       WHERE processedtype = @ls_excel_hdr-processedtype
-       INTO @DATA(ls_excel_config).
-
-      IF sy-subrc = 0.
-        ls_excel_hdr-status = 'I'.
-
-        TRY.
-** Class object
-            CREATE OBJECT lo_excel TYPE (ls_excel_config-processedclass).
-** Call method
-            CALL METHOD lo_excel->(lc_method_name)
-              EXPORTING
-                iv_excel_structure = ls_excel_config-processedtypeexcelstructure "'ZST_BOM_MASS_CREATION'
-                is_excel_header    = ls_excel_hdr
-              IMPORTING
-                et_logs            = lt_logs.
-
-          CATCH cx_sy_create_object_error cx_root INTO DATA(lx_create_error).
-            DATA(lv_message) = lx_create_error->get_longtext(  ).
-            TRY.
-                add_free_text( iv_severity = 'E'
-                               iv_text     = lv_message ).
-              CATCH cx_bali_runtime.
-                "handle exception
-            ENDTRY.
-
-        ENDTRY.
-      ELSE.
-** No Config Found for Process Type
-        TRY.
-            add_free_text( iv_severity = 'E'
-                           iv_text     = |No Record Found for { ls_excel_hdr-processedtype }| ).
-          CATCH cx_bali_runtime.
-            "handle exception
-        ENDTRY.
-      ENDIF.
-    ELSE.
-** No Record Found against UUID
-      TRY.
-          add_free_text( iv_severity = 'E'
-                         iv_text     = |No Record Found for { iv_uuid }| ).
-        CATCH cx_bali_runtime.
-          "handle exception
-      ENDTRY.
-    ENDIF.
-
-** Return Object
-    eo_obj = CAST #( lo_excel ).
-
-
-** Update Completion Of Process
-
-    MODIFY ENTITIES OF zi_excel_header
-    ENTITY header
-    UPDATE FIELDS ( status )
-    WITH VALUE #( ( %key      = VALUE #( id = iv_uuid )
-                    %is_draft = '00'
-                    status    = 'C'
-                    %control-status = if_abap_behv=>mk-on ) ).
-
-    COMMIT ENTITIES.
+  METHOD add_free_text.
+** Add Free Text message to BALI
+    CHECK go_log IS BOUND.
+    go_log->add_item(
+      item = cl_bali_free_text_setter=>create(
+               severity = iv_severity
+               text     = CONV #( iv_text ) ) ).
   ENDMETHOD.
 
 
@@ -176,16 +78,6 @@ CLASS ZCL_EXCEL_PROCESS_AJC IMPLEMENTATION.
                variable_2 = iv_var2
                variable_3 = iv_var3
                variable_4 = iv_var4 ) ).
-  ENDMETHOD.
-
-
-  METHOD add_free_text.
-** Add Free Text message to BALI
-    CHECK go_log IS BOUND.
-    go_log->add_item(
-      item = cl_bali_free_text_setter=>create(
-               severity = iv_severity
-               text     = CONV #( iv_text ) ) ).
   ENDMETHOD.
 
 
@@ -304,5 +196,113 @@ CLASS ZCL_EXCEL_PROCESS_AJC IMPLEMENTATION.
         save_log(  ).
       CATCH cx_bali_runtime.
     ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD if_oo_adt_classrun~main.
+    " Use the explicit Hex 16 type for the test variable
+    DATA lv_uuid TYPE sysuuid_x16.
+
+** Start the Process
+    start_process( EXPORTING iv_uuid = lv_uuid
+                   IMPORTING eo_obj  = DATA(lo_obj) ).
+
+** Update Logs
+    IF lo_obj IS BOUND.
+      lo_obj->update_logs(  ).
+    ENDIF.
+
+  ENDMETHOD.
+
+
+  METHOD start_process.
+
+** Data declaration.
+*    DATA lo_excel TYPE REF TO object .
+    DATA lo_excel TYPE REF TO zcl_excel_process.
+    DATA lt_logs TYPE STANDARD TABLE OF zexcel_child.
+    CONSTANTS lc_method_name TYPE char13 VALUE 'START_PROCESS'.
+
+** Update the File Status
+
+    MODIFY ENTITIES OF zi_excel_header
+    ENTITY header
+    UPDATE FIELDS ( status )
+    WITH VALUE #( ( %key      = VALUE #( id = iv_uuid )
+                    %is_draft = '00'
+                    status    = 'I'
+                    %control-status = if_abap_behv=>mk-on ) ).
+
+    COMMIT ENTITIES.
+
+** Get Process Type
+    SELECT SINGLE * FROM zi_excel_header
+      WHERE id = @iv_uuid
+      INTO @DATA(ls_excel_hdr).
+
+** If no records found
+    IF sy-subrc = 0.
+      SELECT SINGLE * FROM zi_excel_config
+       WHERE processedtype = @ls_excel_hdr-processedtype
+       INTO @DATA(ls_excel_config).
+
+      IF sy-subrc = 0.
+        ls_excel_hdr-status = 'I'.
+
+        TRY.
+** Class object
+            CREATE OBJECT lo_excel TYPE (ls_excel_config-processedclass).
+** Call method
+            CALL METHOD lo_excel->(lc_method_name)
+              EXPORTING
+                iv_excel_structure = ls_excel_config-processedtypeexcelstructure "'ZST_BOM_MASS_CREATION'
+                is_excel_header    = ls_excel_hdr
+              IMPORTING
+                et_logs            = lt_logs.
+
+          CATCH cx_sy_create_object_error cx_root INTO DATA(lx_create_error).
+            DATA(lv_message) = lx_create_error->get_longtext(  ).
+            TRY.
+                add_free_text( iv_severity = 'E'
+                               iv_text     = lv_message ).
+              CATCH cx_bali_runtime.
+                "handle exception
+            ENDTRY.
+
+        ENDTRY.
+      ELSE.
+** No Config Found for Process Type
+        TRY.
+            add_free_text( iv_severity = 'E'
+                           iv_text     = |No Record Found for { ls_excel_hdr-processedtype }| ).
+          CATCH cx_bali_runtime.
+            "handle exception
+        ENDTRY.
+      ENDIF.
+    ELSE.
+** No Record Found against UUID
+      TRY.
+          add_free_text( iv_severity = 'E'
+                         iv_text     = |No Record Found for { iv_uuid }| ).
+        CATCH cx_bali_runtime.
+          "handle exception
+      ENDTRY.
+    ENDIF.
+
+** Return Object
+    eo_obj = CAST #( lo_excel ).
+
+
+** Update Completion Of Process
+
+    MODIFY ENTITIES OF zi_excel_header
+    ENTITY header
+    UPDATE FIELDS ( status )
+    WITH VALUE #( ( %key      = VALUE #( id = iv_uuid )
+                    %is_draft = '00'
+                    status    = 'C'
+                    %control-status = if_abap_behv=>mk-on ) ).
+
+    COMMIT ENTITIES.
   ENDMETHOD.
 ENDCLASS.

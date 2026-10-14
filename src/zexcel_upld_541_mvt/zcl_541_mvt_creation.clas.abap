@@ -42,7 +42,7 @@ CLASS ZCL_541_MVT_CREATION IMPLEMENTATION.
       CONCATENATE lg_group-budat+04(04)
                   lg_group-budat+02(02)
                   lg_group-budat+00(02)
-            into lg_group-budat.
+            INTO lg_group-budat.
       CONDENSE lg_group-budat.
 
       REPLACE ALL OCCURRENCES OF '.' IN  lg_group-bldat WITH space.
@@ -50,9 +50,9 @@ CLASS ZCL_541_MVT_CREATION IMPLEMENTATION.
       CONCATENATE lg_group-bldat+04(04)
                   lg_group-bldat+02(02)
                   lg_group-bldat+00(02)
-            into lg_group-bldat.
+            INTO lg_group-bldat.
 
-    CONDENSE lg_group-bldat.
+      CONDENSE lg_group-bldat.
 
       MODIFY ENTITIES OF i_materialdocumenttp
 
@@ -67,13 +67,13 @@ CLASS ZCL_541_MVT_CREATION IMPLEMENTATION.
          goodsmovementcode = '04'
          postingdate       = lg_group-budat "sy-datum "
          documentdate      = lg_group-bldat "sy-datum"
-         MaterialDocumentHeaderText = lg_group-bktxt
+         materialdocumentheadertext = lg_group-bktxt
 
          %control = VALUE #(
            goodsmovementcode = cl_abap_behv=>flag_changed
            postingdate       = cl_abap_behv=>flag_changed
            documentdate      = cl_abap_behv=>flag_changed
-           MaterialDocumentHeaderText = cl_abap_behv=>flag_changed
+           materialdocumentheadertext = cl_abap_behv=>flag_changed
          )
        )
      )

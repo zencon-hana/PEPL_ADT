@@ -6,5 +6,5 @@ define behavior for ZC_PORD_BOM //alias <alias_name>
   use create;
   use update;
   use action createbom;
-  use action deletebom;
+  //use action deletebom;
 }

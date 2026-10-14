@@ -54,6 +54,8 @@ CLASS zcl_pord_cret DEFINITION
             end of ty_bkfls,
             tt_bkfls type standard table of ty_bkfls with default key.
 
+    types : ty_cnt type c length 1.
+
     class-data : ls_message type ty_message,
                  lt_message type tt_message.
 
@@ -105,7 +107,7 @@ CLASS zcl_pord_cret DEFINITION
                                          returning value(rt_quan) type menge_d,
                             get_ver_count importing ip_matnr type matnr
                                                     ip_plant type werks_d
-                                          returning value(rt_count) type i,
+                                          returning value(rt_count) type ty_cnt,
                             get_bom importing ip_data type ty_bom_input
                                     exporting ep_data type tt_bom_table
                                               ep_bomn type d_billofmaterialexplodebomr-ParentBillOfMaterial,
@@ -207,8 +209,9 @@ METHOD getprddata.
             ls_head_data-maktx = ls_mat-b-ProductDescription.
             ls_head_data-werks = ls_param-plant.
             data(lv_mver_cnt) = zcl_pord_cret=>get_ver_count(   ip_matnr = ls_head_data-matnr ip_plant = ls_head_data-werks ).
-            ls_head_data-mlcriticality = COND #( WHEN lv_mver_cnt gt 1 THEN 3
-                                                 ELSE 0 ).
+            ls_head_data-mlver = lv_mver_cnt.
+*            ls_head_data-mlcriticality = COND #( WHEN lv_mver_cnt gt 1 THEN 3
+*                                                 ELSE 0 ).
             ls_head_data-strlc = ls_mrp-ProductionInvtryManagedLoc.
             ls_head_data-pname = ls_plnt-PlantName.
             ls_head_data-prver = ls_param-verid.
@@ -222,6 +225,8 @@ METHOD getprddata.
                 ls_head_data-aucat = 'RWK'.
             elseif ls_param-ordtyp eq 'DISM'.
                 ls_head_data-aucat = 'DIS'.
+            elseif ls_param-ordtyp eq 'SCRP'.
+                ls_head_data-aucat = 'SCR'.
             elseif ls_mat-a-ProductType eq 'ZNFG' or ls_mat-a-ProductType eq 'UNBW' or ls_mat-a-ProductType eq 'ZNSF'.
                 ls_head_data-aucat = 'NVM'.
             else.
@@ -266,68 +271,70 @@ METHOD getprddata.
 
             append : ls_head_data to lt_head_data.
 
-            if lt_bom_data is not initial.
-                loop at lt_bom_data into data(ls_bom_data).
-                    TRY.
-                      ls_item_data-sap_uuid = getprd_uuid->create_uuid_x16( ).
-                      CATCH cx_uuid_error into lx_uuid .
-                        exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
-                        ##NO_HANDLER
-                    ENDTRY.
+            if ls_param-ordtyp ne 'SCRP'.
+                if lt_bom_data is not initial.
+                    loop at lt_bom_data into data(ls_bom_data).
+                        TRY.
+                          ls_item_data-sap_uuid = getprd_uuid->create_uuid_x16( ).
+                          CATCH cx_uuid_error into lx_uuid .
+                            exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
+                            ##NO_HANDLER
+                        ENDTRY.
 
-                    ls_item_data-prver = ls_bom_data-ProductionVersion.
-                    ls_item_data-fg_uuid = ls_head_data-sap_uuid.
-                    ls_item_data-matnr = ls_param-product.
-                    ls_item_data-maktx = ls_mat-b-ProductDescription.
-                    ls_item_data-fquan = ls_bom_data-BOMHeaderQuantityInBaseUnit.
-                    ls_item_data-funit = ls_bom_data-BOMHeaderBaseUnit.
-                    ls_item_data-compo = ls_bom_data-BillOfMaterialComponent.
-                    ls_item_data-cptxt = ls_bom_data-ComponentDescription.
-                    ls_item_data-cmpqt = ls_bom_data-BillOfMaterialItemQuantity.
-                    ls_item_data-cmput = ls_bom_data-BillOfMaterialItemUnit.
-                    ls_item_data-cmclq = COND #( WHEN ls_head_data-aucat eq 'DIS' THEN ( ls_bom_data-ComponentQuantityInBaseUoM * -1 )
-                                                 ELSE ls_bom_data-ComponentQuantityInBaseUoM ). "( ls_param-quant * ls_bom_data-ComponentQuantityInCompUoM ).
-                    ls_item_data-cmclu = ls_bom_data-BillOfMaterialItemUnit.
-                    ls_item_data-plant = ls_bom_data-Plant.
-                    ls_item_data-stloc = ls_bom_data-ProdOrderIssueLocation.
-                    ls_item_data-unrst = zcl_pord_cret=>get_unrs_stk(   ip_matnr = ls_item_data-compo
-                                                                        ip_werks = ls_item_data-plant
-                                                                        ip_lgort = ls_item_data-stloc ).
-                    ls_item_data-stuom = ls_item_data-cmclu.
-                    ls_item_data-ernam = CL_ABAP_CONTEXT_INFO=>get_user_technical_name( ).
-                    ls_item_data-ortyp = ls_head_data-aucat.
-                    ls_item_data-upflg = COND #( WHEN ls_head_data-aucat eq 'DIS' THEN 'X'
-                                                 ELSE space ). "( ls_param-quant * ls_bom_data-ComponentQuantityInCompUoM ).
+                        ls_item_data-prver = ls_bom_data-ProductionVersion.
+                        ls_item_data-fg_uuid = ls_head_data-sap_uuid.
+                        ls_item_data-matnr = ls_param-product.
+                        ls_item_data-maktx = ls_mat-b-ProductDescription.
+                        ls_item_data-fquan = ls_bom_data-BOMHeaderQuantityInBaseUnit.
+                        ls_item_data-funit = ls_bom_data-BOMHeaderBaseUnit.
+                        ls_item_data-compo = ls_bom_data-BillOfMaterialComponent.
+                        ls_item_data-cptxt = ls_bom_data-ComponentDescription.
+                        ls_item_data-cmpqt = ls_bom_data-BillOfMaterialItemQuantity.
+                        ls_item_data-cmput = ls_bom_data-BillOfMaterialItemUnit.
+                        ls_item_data-cmclq = COND #( WHEN ls_head_data-aucat eq 'DIS' THEN ( ls_bom_data-ComponentQuantityInBaseUoM * -1 )
+                                                     ELSE ls_bom_data-ComponentQuantityInBaseUoM ). "( ls_param-quant * ls_bom_data-ComponentQuantityInCompUoM ).
+                        ls_item_data-cmclu = ls_bom_data-BillOfMaterialItemUnit.
+                        ls_item_data-plant = ls_bom_data-Plant.
+                        ls_item_data-stloc = ls_bom_data-ProdOrderIssueLocation.
+                        ls_item_data-unrst = zcl_pord_cret=>get_unrs_stk(   ip_matnr = ls_item_data-compo
+                                                                            ip_werks = ls_item_data-plant
+                                                                            ip_lgort = ls_item_data-stloc ).
+                        ls_item_data-stuom = ls_item_data-cmclu.
+                        ls_item_data-ernam = CL_ABAP_CONTEXT_INFO=>get_user_technical_name( ).
+                        ls_item_data-ortyp = ls_head_data-aucat.
+                        ls_item_data-upflg = COND #( WHEN ls_head_data-aucat eq 'DIS' THEN 'X'
+                                                     ELSE space ). "( ls_param-quant * ls_bom_data-ComponentQuantityInCompUoM ).
 
-                    append : ls_item_data to lt_item_data.
-                     clear : ls_item_data.
-                endloop.
+                        append : ls_item_data to lt_item_data.
+                         clear : ls_item_data.
+                    endloop.
 
-                if ls_head_data-aucat eq 'DIS'.
-                    ls_item_data-prver = ls_head_data-prver.
-                    ls_item_data-fg_uuid = ls_head_data-sap_uuid.
-                    ls_item_data-matnr = ls_param-product.
-                    ls_item_data-maktx = ls_mat-b-ProductDescription.
-                    ls_item_data-fquan = ls_param-quant. "ls_bom_data-BOMHeaderQuantityInBaseUnit.
-                    ls_item_data-funit = ls_param-qunit. "ls_bom_data-BOMHeaderBaseUnit.
-                    ls_item_data-compo = ls_param-product. "ls_bom_data-BillOfMaterialComponent.
-                    ls_item_data-cptxt = ls_mat-b-ProductDescription. "ls_bom_data-ComponentDescription.
-                    ls_item_data-cmpqt = ls_param-quant. "ls_bom_data-BillOfMaterialItemQuantity.
-                    ls_item_data-cmput = ls_param-qunit. "ls_bom_data-BillOfMaterialItemUnit.
-                    ls_item_data-cmclq = ls_param-quant. "ls_bom_data-ComponentQuantityInBaseUoM.
-                    ls_item_data-cmclu = ls_param-qunit. "ls_bom_data-BillOfMaterialItemUnit.
-                    ls_item_data-plant = ls_head_data-werks. "ls_bom_data-Plant.
-                    ls_item_data-stloc = ls_head_data-strlc. "ls_bom_data-StorageLocation.
-                    ls_item_data-unrst = zcl_pord_cret=>get_unrs_stk(   ip_matnr = ls_item_data-compo
-                                                                        ip_werks = ls_item_data-plant
-                                                                        ip_lgort = ls_item_data-stloc ).
-                    ls_item_data-stuom = ls_item_data-cmclu.
-                    ls_item_data-ernam = CL_ABAP_CONTEXT_INFO=>get_user_technical_name( ).
-                    ls_item_data-ortyp = ls_head_data-aucat.
-                    ls_item_data-crflg = 'X'.
+                    if ls_head_data-aucat eq 'DIS'.
+                        ls_item_data-prver = ls_head_data-prver.
+                        ls_item_data-fg_uuid = ls_head_data-sap_uuid.
+                        ls_item_data-matnr = ls_param-product.
+                        ls_item_data-maktx = ls_mat-b-ProductDescription.
+                        ls_item_data-fquan = ls_param-quant. "ls_bom_data-BOMHeaderQuantityInBaseUnit.
+                        ls_item_data-funit = ls_param-qunit. "ls_bom_data-BOMHeaderBaseUnit.
+                        ls_item_data-compo = ls_param-product. "ls_bom_data-BillOfMaterialComponent.
+                        ls_item_data-cptxt = ls_mat-b-ProductDescription. "ls_bom_data-ComponentDescription.
+                        ls_item_data-cmpqt = ls_param-quant. "ls_bom_data-BillOfMaterialItemQuantity.
+                        ls_item_data-cmput = ls_param-qunit. "ls_bom_data-BillOfMaterialItemUnit.
+                        ls_item_data-cmclq = ls_param-quant. "ls_bom_data-ComponentQuantityInBaseUoM.
+                        ls_item_data-cmclu = ls_param-qunit. "ls_bom_data-BillOfMaterialItemUnit.
+                        ls_item_data-plant = ls_head_data-werks. "ls_bom_data-Plant.
+                        ls_item_data-stloc = ls_head_data-strlc. "ls_bom_data-StorageLocation.
+                        ls_item_data-unrst = zcl_pord_cret=>get_unrs_stk(   ip_matnr = ls_item_data-compo
+                                                                            ip_werks = ls_item_data-plant
+                                                                            ip_lgort = ls_item_data-stloc ).
+                        ls_item_data-stuom = ls_item_data-cmclu.
+                        ls_item_data-ernam = CL_ABAP_CONTEXT_INFO=>get_user_technical_name( ).
+                        ls_item_data-ortyp = ls_head_data-aucat.
+                        ls_item_data-crflg = 'X'.
 
-                    append : ls_item_data to lt_item_data.
-                     clear : ls_item_data.
+                        append : ls_item_data to lt_item_data.
+                         clear : ls_item_data.
+                    endif.
                 endif.
             endif.
 
@@ -507,7 +514,7 @@ METHOD getprddata.
 
         if lt_pln_enty is not initial.
             select *
-              from zdt_pord_cr_head
+              from zdt_pord_cr_head "#EC CI_NO_TRANSFORM
                for all entries in @lt_pln_enty
              where Sap_Uuid eq @lt_pln_enty-Sap_Uuid
                and matnr eq @lt_pln_enty-Matnr
@@ -570,17 +577,23 @@ METHOD getprddata.
 
   METHOD CHECK_RWKQTY.
     if ip_order is not initial.
-        select
-        single ConfirmationReworkQuantity
-          from I_ProductionOrderConfirmation
-         where ProductionOrder = @ip_order
-          into @data(lv_menge).
+        select ManufacturingOrder,
+               ManufacturingOrderOperation_2,
+               ConfirmationReworkQuantity
+          from I_MfgOrderConfirmation
+         where ManufacturingOrder = @ip_order
+          into table @data(lt_oprn).
 
-        if lv_menge is not initial or lv_menge gt 0.
-            rt_menge = lv_menge.
+        if lt_oprn is not initial.
+            sort lt_oprn by ManufacturingOrder ASCENDING ManufacturingOrderOperation_2 DESCENDING.
+
+            read table lt_oprn into data(ls_oprn) index 1.
+
+            rt_menge = ls_oprn-ConfirmationReworkQuantity.
         endif.
     endif.
-    clear : lv_menge.
+    clear : ls_oprn.
+    free : lt_oprn.
   ENDMETHOD.
 
 
@@ -652,6 +665,28 @@ METHOD getprddata.
               matlcompismarkedfordeletion type abap_boolean,
             end of ty_comp_keys.
 
+    types : tt_updt_comp_rslt type table for read result i_productionordertp\\productionorder\_component,
+            ty_updt_comp_rslt type structure for read result i_productionordertp\\productionorder\_component.
+
+    types : begin of ty_updt_comp_indx.
+            INCLUDE TYPE ty_updt_comp_rslt.
+    types : index type i,
+            srnum type i,
+            end of ty_updt_comp_indx,
+            tt_updt_comp_indx type standard table of ty_updt_comp_indx with default key.
+
+    types : begin of ty_updt_item.
+            INCLUDE TYPE ty_bom_dt_item_table.
+    types : index type i,
+            srnum type i,
+            end of ty_updt_item,
+            tt_updt_item type STANDARD TABLE OF ty_updt_item with default key.
+
+
+    data : lv_updt_matnr type matnr,
+           lv_index type i,
+           lv_srnum type i.
+
     data : lt_item type tt_bom_dt_item_table,
            ls_item type ty_bom_dt_item_table,
            lt_head type tt_bom_dt_head_table,
@@ -662,8 +697,14 @@ METHOD getprddata.
            ls_delt type ty_bom_dt_item_table,
            lt_updt type tt_bom_dt_item_table,
            ls_updt type ty_bom_dt_item_table,
+           lt_updt_item type tt_updt_item,
+           ls_updt_item type ty_updt_item,
            ls_comp type ty_comp_keys,
-           lt_comp type standard table of ty_comp_keys.
+           lt_comp type standard table of ty_comp_keys,
+           lt_updt_comp_tmp type tt_updt_comp_rslt,
+           ls_updt_comp_tmp type ty_updt_comp_rslt,
+           ls_updt_comp_indx type ty_updt_comp_indx,
+           lt_updt_comp_indx type tt_updt_comp_indx.
 
     data(lo_aobj) = new zcl_pord_cret(  ).
 
@@ -678,7 +719,7 @@ METHOD getprddata.
            for all entries in @lt_keys
          where sap_uuid eq @lt_keys-Sap_Uuid
            and matnr eq @lt_keys-Matnr
-           and aucat in ( 'RWK' , 'DIS' )
+           and aucat in ( 'SCR', 'DIS' )
           into table @lt_head.
 
         if lt_head is not initial.
@@ -721,14 +762,14 @@ METHOD getprddata.
                         FIELDS (   material
                                    billofmaterialitemcategory
                                    requiredquantity
+                                   StorageLocation
                                    baseunit    )
                         WITH VALUE #(  (   %key-orderinternalid = lt_opr_result[ 1 ]-%key-OrderInternalID
                                            %key-orderoperationinternalid = lt_opr_result[ 1 ]-%key-OrderOperationInternalID
                                            %target = VALUE #(  (   %data-material = ls_add-compo
                                                                    %data-billofmaterialitemcategory = 'L'
                                                                    %data-requiredquantity = ls_add-cmclq
-                                                                   %data-StorageLocation = COND #( WHEN ls_add-stloc is not initial THEN ls_add-stloc
-                                                                                                   ELSE '' )
+                                                                   %data-StorageLocation = ls_add-stloc
                                                                    %data-baseunit = ls_add-cmclu   )   )   )   )
                         FAILED DATA(lt_add_failed)
                         REPORTED DATA(lt_add_reported)
@@ -794,18 +835,74 @@ METHOD getprddata.
                 REPORTED DATA(lt_updt_comp_reported).
 
                 if lt_updt_comp_result is not initial.
-                    loop at lt_updt_comp_result into data(ls_updt_comp_result).
-                        loop at lt_updt into ls_updt where compo = ls_updt_comp_result-Material.
-                            if ls_updt-upflg eq 'X'.
-                                ls_comp-reservation = ls_updt_comp_result-Reservation.
-                                ls_comp-reservationitem = ls_updt_comp_result-ReservationItem.
-                                ls_comp-reservationrecordtype = ls_updt_comp_result-ReservationRecordType.
-                                ls_comp-requiredquantity = ls_updt-cmclq.
+                    lt_updt_comp_tmp = CORRESPONDING #( lt_updt_comp_result ).
+
+                    loop at lt_updt_comp_tmp into ls_updt_comp_tmp.
+                        read table lt_updt into ls_updt with key compo = ls_updt_comp_tmp-Material.
+                        if ls_updt is initial.
+                            delete lt_updt_comp_tmp where Reservation = ls_updt_comp_tmp-Reservation
+                                                      and ReservationItem = ls_updt_comp_tmp-ReservationItem
+                                                      and Material = ls_updt_comp_tmp-Material.
+                        endif.
+                        clear : ls_updt, ls_updt_comp_tmp.
+                    endloop.
+
+                    sort lt_updt_comp_tmp by Material ASCENDING.
+
+                    lv_index = 0.
+                    lv_srnum = 0.
+
+                    loop at lt_updt_comp_tmp into ls_updt_comp_tmp.
+                        if lv_updt_matnr ne ls_updt_comp_tmp-Material.
+                            clear : lv_updt_matnr.
+                            lv_index = lv_index + 1.
+                            lv_srnum = 0.
+                            lv_updt_matnr = ls_updt_comp_tmp-Material.
+                        endif.
+                        ls_updt_comp_indx = CORRESPONDING #( ls_updt_comp_tmp ).
+                        ls_updt_comp_indx-index = lv_index.
+                        lv_srnum = lv_srnum + 1.
+                        ls_updt_comp_indx-srnum = lv_srnum.
+
+                        append : ls_updt_comp_indx to lt_updt_comp_indx.
+                         clear : ls_updt_comp_indx, ls_updt_comp_tmp.
+                    endloop.
+
+                    sort lt_updt by compo ASCENDING.
+
+                    lv_index = 0.
+                    lv_srnum = 0.
+
+                    loop at lt_updt into ls_updt.
+                        if lv_updt_matnr ne ls_updt-compo.
+                            clear : lv_updt_matnr.
+                            lv_index = lv_index + 1.
+                            lv_srnum = 0.
+                            lv_updt_matnr = ls_updt-compo.
+                        endif.
+                        ls_updt_item = CORRESPONDING #( ls_updt ).
+                        ls_updt_item-index = lv_index.
+                        lv_srnum = lv_srnum + 1.
+                        ls_updt_item-srnum = lv_srnum.
+
+                        append : ls_updt_item to lt_updt_item.
+                         clear : ls_updt_item, ls_updt.
+                    endloop.
+
+                    loop at lt_updt_comp_indx into ls_updt_comp_indx.
+                        loop at lt_updt_item into ls_updt_item where compo = ls_updt_comp_indx-Material
+                                                                 and index = ls_updt_comp_indx-index
+                                                                 and srnum = ls_updt_comp_indx-srnum.
+                            if ls_updt_item-upflg eq 'X'.
+                                ls_comp-reservation = ls_updt_comp_indx-Reservation.
+                                ls_comp-reservationitem = ls_updt_comp_indx-ReservationItem.
+                                ls_comp-reservationrecordtype = ls_updt_comp_indx-ReservationRecordType.
+                                ls_comp-requiredquantity = ls_updt_item-cmclq.
                                 append : ls_comp to lt_comp.
-                                 clear : ls_comp.
+                                 clear : ls_comp, ls_updt_item.
                             endif.
                         endloop.
-                        clear : ls_updt_comp_result.
+                        clear : ls_updt_comp_indx.
                     endloop.
                 endif.
 
@@ -813,7 +910,7 @@ METHOD getprddata.
                      MODIFY ENTITIES OF i_productionordertp
                      ENTITY productionordercomponent
                      UPDATE FIELDS ( requiredquantity )
-                     WITH VALUE #(   FOR ls_comp_data IN lt_comp ( %key-Reservation = ls_comp_data-reservation
+                     WITH VALUE #( FOR ls_comp_data IN lt_comp ( %key-Reservation = ls_comp_data-reservation
                                                                    %key-ReservationItem = ls_comp_data-reservationitem
                                                                    %key-ReservationRecordType = ls_comp_data-reservationrecordtype
                                                                    %data-requiredquantity = ls_comp_data-requiredquantity  ) )
@@ -821,6 +918,7 @@ METHOD getprddata.
                      REPORTED DATA(reported_updt)
                      MAPPED DATA(mapped_updt).
                 endif.
+                free : lt_updt_comp_tmp, lt_updt_comp_indx, lt_updt_item.
             endif.
         endif.
     endif.
@@ -1014,6 +1112,7 @@ METHOD getprddata.
     clear : lv_tims, lv_sec1, lv_sec2, lv_btime, lv_diff_min.
   ENDMETHOD.
 
+
   METHOD GETPLNDATA.
     data : ls_param type za_pord_pln_ord,
            lt_head_data type tt_bom_dt_head_table,
@@ -1038,7 +1137,13 @@ METHOD getprddata.
             DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_lang )->if_message~get_longtext( ).
         ENDTRY.
 
-        if ls_param-plnord is not initial and
+        if ls_param-plnord is not initial.
+            select *
+              from I_PlannedOrder
+             where PlannedOrder eq @ls_param-plnord
+              into table @data(lt_plor).
+
+        elseif ls_param-plnord is not initial and
            ls_param-createdon is initial and
            ls_param-plant is initial and
            ls_param-product is initial.
@@ -1046,7 +1151,7 @@ METHOD getprddata.
             select *
               from I_PlannedOrder
              where PlannedOrder eq @ls_param-plnord
-              into table @data(lt_plor).
+              into table @lt_plor.
 
         elseif ls_param-plnord is initial and
                ls_param-createdon is initial and
@@ -1091,6 +1196,29 @@ METHOD getprddata.
 
         elseif ls_param-plnord is not initial and
                ls_param-createdon is not initial and
+               ls_param-plant is initial and
+               ls_param-product is not initial.
+
+                select *
+                  from I_PlannedOrder
+                 where Product eq @ls_param-product
+                   and PlndOrderPlannedStartDate eq @ls_param-createdon
+                   and PlannedOrder eq @ls_param-plnord
+                  into table @lt_plor.
+
+        elseif ls_param-plnord is not initial and
+               ls_param-createdon is initial and
+               ls_param-plant is initial and
+               ls_param-product is not initial.
+
+                select *
+                  from I_PlannedOrder
+                 where Product eq @ls_param-product
+                   and PlannedOrder eq @ls_param-plnord
+                  into table @lt_plor.
+
+        elseif ls_param-plnord is not initial and
+               ls_param-createdon is not initial and
                ls_param-plant is not initial and
                ls_param-product is not initial.
 
@@ -1105,7 +1233,7 @@ METHOD getprddata.
 
         if lt_plor is not initial.
             select *
-              from I_Product as a
+              from I_Product as a "#EC CI_NO_TRANSFORM
              inner join I_ProductDescription as b
                 on b~Product eq a~Product
                and b~Language eq @lv_sylang
@@ -1114,14 +1242,14 @@ METHOD getprddata.
               into table @data(lt_mat).
 
             select *
-              from I_plant"#EC CI_ALL_FIELDS_NEEDED
+              from I_plant "#EC CI_ALL_FIELDS_NEEDED
                for all entries in @lt_plor
-             where Plant = @lt_plor-ProductionPlant
+             where Plant = @lt_plor-ProductionPlant "#EC CI_NO_TRANSFORM
               into table @data(lt_plnt).
 
             select ManufacturingOrder,
                    PlannedOrder
-              from I_ManufacturingOrder
+              from I_ManufacturingOrder "#EC CI_NO_TRANSFORM
                for all entries in @lt_plor
              where PlannedOrder eq @lt_plor-PlannedOrder
               into table @data(lt_pord).
@@ -1129,7 +1257,7 @@ METHOD getprddata.
             select Product,
                    Plant,
                    ProductionInvtryManagedLoc
-              from I_ProductPlantBasic
+              from I_ProductPlantBasic "#EC CI_NO_TRANSFORM
                for all entries in @lt_plor
              where Product eq @lt_plor-Product
                and Plant eq @lt_plor-ProductionPlant
@@ -1148,8 +1276,9 @@ METHOD getprddata.
                 ls_head_data-maktx = ls_mat-b-ProductDescription.
                 ls_head_data-werks = ls_plor-ProductionPlant.
                 data(lv_mver_cnt) = zcl_pord_cret=>get_ver_count(   ip_matnr = ls_head_data-matnr ip_plant = ls_head_data-werks ).
-                ls_head_data-mlcriticality = COND #( WHEN lv_mver_cnt gt 1 THEN 3
-                                                     ELSE 0 ).
+                ls_head_data-mlver = lv_mver_cnt.
+*                ls_head_data-mlcriticality = COND #( WHEN lv_mver_cnt gt 1 THEN 3
+*                                                     ELSE 0 ).
                 ls_head_data-strlc = COND #( WHEN ls_plor-StorageLocation is not initial THEN ls_plor-StorageLocation
                                              ELSE ls_mrp-ProductionInvtryManagedLoc ) .
                 ls_head_data-pname = ls_plnt-PlantName.
@@ -1257,6 +1386,7 @@ METHOD getprddata.
     free : lt_item_data, lt_head_data, lt_bom_data, lt_plor, lt_pord, lt_mat, lt_plnt, lt_mrp.
   ENDMETHOD.
 
+
   METHOD GET_PLN_BOM.
 
     data : ls_bom_table type ty_bom_table,
@@ -1294,6 +1424,7 @@ METHOD getprddata.
     free : lt_bom_table, lt_bom_result, lt_bom_failed, lt_bom_reported.
   ENDMETHOD.
 
+
   METHOD CREATE_PLN_PORD.
         data : lt_head type standard table of zdt_pord_cr_head,
                ls_head type zdt_pord_cr_head,
@@ -1326,7 +1457,7 @@ METHOD getprddata.
         )
         FAILED data(lt_failed)
         REPORTED data(lt_reported)
-        MAPPED data(lt_mapped).
+        MAPPED data(lt_mapped)  ##NO_TEXT.
 
         if lt_mapped is not initial.
            ep_map = CORRESPONDING #( lt_mapped ).
@@ -1361,6 +1492,7 @@ METHOD getprddata.
     free : lt_failed, lt_reported, lt_mapped, lt_head, lt_item, ls_message, lt_message.
   ENDMETHOD.
 
+
   METHOD GET_VER_COUNT.
     select count( * )
       from I_ProductionVersionTP
@@ -1372,5 +1504,4 @@ METHOD getprddata.
 
     clear : lv_count.
   ENDMETHOD.
-
 ENDCLASS.

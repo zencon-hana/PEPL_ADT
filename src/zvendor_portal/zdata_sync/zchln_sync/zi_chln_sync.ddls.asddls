@@ -16,12 +16,15 @@ define root view entity ZI_CHLN_SYNC as select from I_MaterialDocumentItem_2 as 
   association [1..*] to zdt_gr_sync                as tabl  on  tabl.materialdocument     = mItem.MaterialDocument
                                                             and tabl.materialdocumentyear = mItem.MaterialDocumentYear
                                                             and tabl.materialdocumentyear = mItem.MaterialDocumentYear
+                                                            and tabl.userid = $session.user
+                                                            //and $projection.sap_uuid = tabl.sap_uuid
   association [1..1] to I_ProductText              as prod  on $projection.Material  = prod.Product
 {
     
      key mItem.MaterialDocument,
   key mItem.MaterialDocumentYear,
   key mItem.MaterialDocumentItem,
+  //key tabl.sap_uuid,
       mItem.GoodsMovementType,
       mItem.Material,
       prod.ProductName,

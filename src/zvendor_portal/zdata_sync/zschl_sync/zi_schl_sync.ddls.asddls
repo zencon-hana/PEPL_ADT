@@ -4,12 +4,14 @@
 define root view entity ZI_SCHL_SYNC as select from I_SchedglineApi01
   association [1..*] to zdt_schl_sync as _line on I_SchedglineApi01.SchedulingAgreement = _line.purchaseorder
                                               and I_SchedglineApi01.SchedulingAgreementItem = _line.purchaseorderitem
-                                              and I_SchedglineApi01.ScheduleLine = _line.schdline   
+                                              and I_SchedglineApi01.ScheduleLine = _line.schdline 
+                                              and _line.userid = $session.user  
 {
     
   key cast(SchedulingAgreement as ebeln preserving type )     as ebeln,
   key cast(SchedulingAgreementItem as ebelp preserving type ) as ebelp,
   key ScheduleLine                                            as etenr,
+ // key _line.sap_uuid,
       DelivDateCategory,
       ScheduleLineDeliveryDate,
       SchedLineStscDeliveryDate,

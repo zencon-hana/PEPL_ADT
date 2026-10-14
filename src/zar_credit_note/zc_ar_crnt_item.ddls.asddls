@@ -18,7 +18,11 @@ define root view entity ZC_AR_CRNT_ITEM as select from ZI_AR_CRNT_ITEM
     @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
     amount,
     BaseUnit,
+    GLAccount,
+    GLAccountName,
     ConsumptionTaxCtrlCode,
+    IN_HSNOrSACCode,
+    DocumentItemText,
     @Semantics.quantity.unitOfMeasure: 'BaseUnit'
     Quantity,
     Cgst_per,

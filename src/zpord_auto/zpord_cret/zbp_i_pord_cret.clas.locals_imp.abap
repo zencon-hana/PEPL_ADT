@@ -116,6 +116,7 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
             ls_head_data-menge = COND #( WHEN ls_enty-%control-Menge eq '01' THEN ls_enty-Menge
                                          ELSE ls_head_data-menge ).
 
+
             if ls_enty-%control-Refor eq '01'.
                 data(lv_aufnr) = zcl_pord_cret=>get_ord( ip_order = ls_enty-Refor ).
 
@@ -236,10 +237,8 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
                                                                              ELSE if_abap_behv=>fc-o-enabled )
                                                            %action-crtprdord = COND #( WHEN ls_result-Prdor is not initial THEN if_abap_behv=>fc-o-disabled
                                                                                        ELSE if_abap_behv=>fc-o-enabled )
-                                                           %field-Costc = COND #( WHEN ls_result-Aucat eq 'NRM' or ls_result-Aucat eq 'RWK' or ls_result-Aucat eq 'DIS' or ls_result-Aucat eq 'PLN' THEN if_abap_behv=>fc-f-read_only
+                                                           %field-Costc = COND #( WHEN ls_result-Aucat ne 'NVM' THEN if_abap_behv=>fc-f-read_only
                                                                                   ELSE if_abap_behv=>fc-f-mandatory  )
-*                                                           %field-Strlc = COND #( WHEN ls_result-Strlc is not initial THEN if_abap_behv=>fc-f-mandatory
-*                                                                                  ELSE if_abap_behv=>fc-f-read_only )
                                                            %field-Refor = COND #( WHEN ls_result-Aucat eq 'RWK' THEN if_abap_behv=>fc-f-mandatory
                                                                                   ELSE if_abap_behv=>fc-f-read_only  )
                                                            %field-Menge = COND #( WHEN ls_result-Aucat eq 'RWK' THEN if_abap_behv=>fc-f-unrestricted
@@ -377,7 +376,7 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
 
                             APPEND VALUE #( %msg = new_message_with_text(
                                                      severity = if_abap_behv_message=>severity-error
-                                                     text     = |Please Select only one Planned Order| ) ) to reported-zi_pord_cret.
+                                                     text     = |Please Select only one Planned Order| ) ) to reported-zi_pord_cret  ##NO_TEXT.
 
                             clear : lv_count.
                         endif.
@@ -529,6 +528,25 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
                             "handle exception
                         ENDTRY.
                     endif.
+                WHEN 'SCRP'.
+                    if ls_auth-dismord eq space.
+                        APPEND VALUE #( %cid = keys[ 1 ]-%cid
+                                        matnr = keys[ 1 ]-%param-product ) to failed-zi_pord_cret.
+
+                        TRY.
+                            APPEND VALUE #( %cid = keys[ 1 ]-%cid
+                                            matnr = keys[ 1 ]-%param-product
+                                            %msg = new_message( id       = 'ZMCL_PORD_CRET'
+                                                                number   = '015'
+                                                                severity = if_abap_behv_message=>severity-error
+                                                                v1       = cl_abap_context_info=>get_user_formatted_name( iv_buser = lv_uauth )
+                                                                v2       = keys[ 1 ]-%param-ordtyp
+                                                                v3       = |Scrap Order| ##NO_TEXT
+                                                   )  ) TO reported-zi_pord_cret.
+                          CATCH cx_abap_context_info_error into lx_uauth ##NO_HANDLER.
+                            "handle exception
+                        ENDTRY.
+                    endif.
             endcase.
         else.
             if keys[ 1 ]-%param-ordtyp ne 'SORD'.
@@ -546,6 +564,7 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
                                                         v3       = COND #( WHEN keys[ 1 ]-%param-ordtyp eq 'ZJBW' THEN |Jobwork Order|
                                                                            WHEN keys[ 1 ]-%param-ordtyp eq 'REWK' THEN |Rework Order|
                                                                            WHEN keys[ 1 ]-%param-ordtyp eq 'DISM' THEN |Dismantle Order|
+                                                                           WHEN keys[ 1 ]-%param-ordtyp eq 'SCRP' THEN |Scrap Order|
                                                                            ELSE '' )
                                            )  ) TO reported-zi_pord_cret ##NO_TEXT.
                   CATCH cx_abap_context_info_error into lx_uauth ##NO_HANDLER.
@@ -633,6 +652,18 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
                                                             severity = if_abap_behv_message=>severity-error
                                                             v1       = ls_keys-%param-ordtyp
                                                             v2       = ls_keys-%param-product
+                                               )  ) TO reported-zi_pord_cret.
+                    endif.
+
+                    if ls_keys-%param-ordtyp eq 'SCRP' and ls_mat-a-ProductType ne 'ZSCR'.
+                        APPEND VALUE #( %cid = ls_keys-%cid matnr = ls_keys-%param-product ) to failed-zi_pord_cret.
+
+                        APPEND VALUE #( %cid = ls_keys-%cid
+                                        matnr = ls_keys-%param-product
+                                        %msg = new_message( id       = 'ZMCL_PORD_CRET'
+                                                            number   = '023'
+                                                            severity = if_abap_behv_message=>severity-error
+                                                            v1       = ls_keys-%param-product
                                                )  ) TO reported-zi_pord_cret.
                     endif.
                 endloop.
@@ -748,7 +779,7 @@ CLASS lhc_ZI_PORD_CRET IMPLEMENTATION.
                             %msg = new_message_with_text(
                                      severity = if_abap_behv_message=>severity-error
                                      text     = |'Please Select atleast one Planned Order'|
-                                   )  ) TO reported-zi_pord_cret.
+                                   )  ) TO reported-zi_pord_cret  ##NO_TEXT.
         endif.
     endif.
   ENDMETHOD.
@@ -978,6 +1009,11 @@ CLASS lsc_zi_pord_cret IMPLEMENTATION.
                                      ip_mapped = lt_mapped
                                      ip_keys   = lt_keys.
                             when 'DIS'.
+                                 call method lo_addf->addfunc
+                                   EXPORTING
+                                     ip_mapped = lt_mapped
+                                     ip_keys   = lt_keys.
+                            when 'SCR'.
                                  call method lo_addf->addfunc
                                    EXPORTING
                                      ip_mapped = lt_mapped

@@ -121,7 +121,7 @@ CLASS lsc_ZI_SCHL_SYNC IMPLEMENTATION.
         ENDTRY.
         wa_tabl = CORRESPONDING #( wa_buff ).
         wa_tabl-sap_uuid = uuid_sl.
-
+        wa_tabl-userid = cl_abap_context_info=>get_user_technical_name(  ).
         APPEND : wa_tabl TO it_tabl.
         CLEAR : wa_buff, wa_tabl, uuid_sl.
       ENDLOOP.

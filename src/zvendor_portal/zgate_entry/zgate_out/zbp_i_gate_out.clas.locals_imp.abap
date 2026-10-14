@@ -146,7 +146,7 @@ CLASS lhc_ZI_GATE_OUT IMPLEMENTATION.
 
   METHOD precheck_getdata.
     types : begin of ty_bdoc,
-                BillingDocument type vbeln,
+                invno type xblnr,
             end of ty_bdoc,
             tt_bdoc type standard table of ty_bdoc with default key.
 
@@ -163,7 +163,7 @@ CLASS lhc_ZI_GATE_OUT IMPLEMENTATION.
         split keys[ 1 ]-%param-billdoc at ',' into table lt_stab.
 
         loop at lt_stab into data(ls_stab).
-            ls_bdoc-billingdocument = ls_stab.
+            ls_bdoc-invno = ls_stab(12).
             append : ls_bdoc to lt_bdoc.
              clear : ls_bdoc, ls_stab.
         endloop.
@@ -171,16 +171,18 @@ CLASS lhc_ZI_GATE_OUT IMPLEMENTATION.
         select *
           from I_BillingDocument
            for all entries in @lt_bdoc
-         where BillingDocument eq @lt_bdoc-billingdocument
-           and BillingDocumentIsCancelled is not initial
+         where DocumentReferenceID eq @lt_bdoc-invno
+           and BillingDocumentIsCancelled eq ''
           into table @data(lt_vbrk).
 
-        select *
-          from zdt_gate_entry
-           for all ENTRIES IN @lt_bdoc
-         where billdoc_no eq @lt_bdoc-billingdocument
-           and stat_ind eq ''
-          into table @data(lt_tabl).
+        if lt_vbrk is not initial.
+            select *
+              from zdt_gate_entry
+               for all ENTRIES IN @lt_vbrk "#EC CI_NO_TRANSFORM
+             where billdoc_no eq @lt_vbrk-billingdocument
+               and stat_ind eq ''
+              into table @data(lt_tabl).
+        endif.
 
         if lt_tabl is not initial.
             loop at lt_tabl into data(ls_tabl).
@@ -193,6 +195,7 @@ CLASS lhc_ZI_GATE_OUT IMPLEMENTATION.
                                                         v1       = ls_tabl-gate_no
                                                         v2       = ls_tabl-billdoc_no )  ) to reported-zi_gate_out.
                 endif.
+                clear : ls_tabl.
             endloop.
         endif.
 
@@ -204,8 +207,9 @@ CLASS lhc_ZI_GATE_OUT IMPLEMENTATION.
                     APPEND VALUE #( %msg = new_message( id       = 'ZMCL_OUT_GATE'
                                                         number   = '003'
                                                         severity = if_abap_behv_message=>severity-error
-                                                        v1       = ls_vbrk-BillingDocument )  ) to reported-zi_gate_out.
+                                                        v1       = ls_vbrk-DocumentReferenceID )  ) to reported-zi_gate_out.
                 endif.
+                clear : ls_vbrk.
             endloop.
         endif.
     endif.

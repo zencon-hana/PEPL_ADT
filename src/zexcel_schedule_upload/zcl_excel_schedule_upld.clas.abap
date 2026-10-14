@@ -12,7 +12,9 @@ ENDCLASS.
 
 
 
-CLASS zcl_excel_schedule_upld IMPLEMENTATION.
+CLASS ZCL_EXCEL_SCHEDULE_UPLD IMPLEMENTATION.
+
+
   METHOD perform.
 
   DATA : lt_UPLD TYPE TABLE OF zst_schd_upld.
@@ -52,5 +54,4 @@ loop at lt_upld into data(ls_upld).
         REPORTED DATA(ls_reported_late).
         endloop.
   ENDMETHOD.
-
 ENDCLASS.

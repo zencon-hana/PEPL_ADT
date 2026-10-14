@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serv Def - Prod Cons Rept'
+@ObjectModel: { leadingEntity: { name: 'ZC_CONS_REPT_MAIN' } }
+define service ZSD_CONS_REPT_MAIN {
+  expose ZC_CONS_REPT_MAIN;
+}

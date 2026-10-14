@@ -21,7 +21,16 @@ define root view entity ZI_RECIPT_VOUCHER_HEAD
     left outer join I_JournalEntry                                                       as _ijrnl    on  _head.AccountingDocument = _ijrnl.AccountingDocument
                                                                                                       and _head.CompanyCode        = _ijrnl.CompanyCode
                                                                                                       and _head.FiscalYear         = _ijrnl.FiscalYear
-    left outer join I_BusinessUser                                                       as _usenme   on _ijrnl.AccountingDocCreatedByUser = _usenme.UserID
+    left outer join I_BusinessUserBasic                                                  as _usenme   on _ijrnl.AccountingDocCreatedByUser = _usenme.UserID
+    left outer join I_OperationalAcctgDocItem                                            as _iopacc1  on  _head.AccountingDocument            =  _iopacc1.AccountingDocument
+                                                                                                      and _head.CompanyCode                   =  _iopacc1.CompanyCode
+                                                                                                      and _head.FiscalYear                    =  _iopacc1.FiscalYear
+                                                                                                      and _iopacc1.AccountingDocumentItem        =  '002'
+                                                                                                      //and _iopacc1.ClearingAccountingDocument <> ''
+    left outer join I_Customer                                                           as _isupp    on _iopacc1.Customer = _isupp.Customer
+
+
+
   association [0..1] to I_PurchaseOrderAPI01      as _po     on  $projection.PONO = _po.PurchaseOrder
 
 
@@ -35,13 +44,13 @@ define root view entity ZI_RECIPT_VOUCHER_HEAD
                                                              and $projection.FiscalYear             = _iopacc.FiscalYear
                                                              and $projection.AccountingDocumentItem = _iopacc.AccountingDocumentItem
 
-  association [0..1] to I_Customer                as _isupp  on  $projection.Customer = _isupp.Customer
-
 
   association [0..1] to I_GLAccountText           as _igltxt on  $projection.cusacccde = _igltxt.GLAccount
                                                              and _igltxt.Language      = $session.system_language
-  association [0..1] to I_HouseBankAccountLinkage as _ihouse on  $projection.HouseBank = _ihouse.HouseBank
-
+    association [0..1] to I_GLAccountText           as _igltxt1 on  $projection.legacccde = _igltxt1.GLAccount
+                                                             and _igltxt1.Language      = $session.system_language                                                           
+  association [0..1] to I_HouseBankAccountLinkage as _ihouse on  $projection.HouseBank        = _ihouse.HouseBank
+                                                             and $projection.HouseBankAccount = _ihouse.HouseBankAccount
 {
   key _head.AccountingDocument,
   key _head.CompanyCode,
@@ -51,6 +60,7 @@ define root view entity ZI_RECIPT_VOUCHER_HEAD
       _head.LedgerGLLineItem,
       _head.AccountingDocumentItem,
       _head.HouseBank,
+      _head.HouseBankAccount,
       _ihouse.BankAccount,
       _ihouse.BankName,
       _iopacc.BusinessPlace                              as Plant,
@@ -58,7 +68,7 @@ define root view entity ZI_RECIPT_VOUCHER_HEAD
       _head.InvoiceReference,
       _head.InvoiceReferenceFiscalYear,
 
-      _ijritem1.Customer,
+      _iopacc1.Customer,
 
       _isupp.CustomerName,
 
@@ -140,8 +150,8 @@ define root view entity ZI_RECIPT_VOUCHER_HEAD
 
       _ijritem.GLAccount                                 as cusacccde,
       _igltxt.GLAccountName                              as cusaccdes,
-      _head2.GLAccount                                   as legacccde,
-      _head2.GLAccountName                               as legaccdes,
+      _iopacc1.GLAccount                                   as legacccde,
+      _igltxt1.GLAccountName                               as legaccdes,
       _ijritem.DocumentItemText                          as Headnarr,
 
       _usenme.PersonFullName                             as cretedby,

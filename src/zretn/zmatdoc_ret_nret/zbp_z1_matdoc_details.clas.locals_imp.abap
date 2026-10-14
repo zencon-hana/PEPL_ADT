@@ -179,14 +179,14 @@ CLASS lhc_zz1_matdoc_details IMPLEMENTATION.
                                              postingdate                   = sy-datum
                                              documentdate                  = COND #( WHEN ls_matdocheader-Mtype = '942' THEN  ls_matdocheader-Doumentdate  ELSE sy-datum )
                                              "referencedocument             = ls_matdocheader-referencedocument
-                                             materialdocumentheadertext    = COND #( WHEN ls_matdocheader-Mtype = '942' THEN  ls_matdocheader-HeaderText  ELSE ls_matdocheader-Remrk )
+*                                             materialdocumentheadertext    = COND #( WHEN ls_matdocheader-Mtype = '942' THEN  ls_matdocheader-HeaderText  ELSE ls_matdocheader-Remrk )
                                              VersionForPrintingSlip         = '3'
                                              ManualPrintIsTriggered         = 'X'
                                              %control-goodsmovementcode    = cl_abap_behv=>flag_changed
                                              %control-postingdate          = cl_abap_behv=>flag_changed
                                              %control-documentdate         = cl_abap_behv=>flag_changed
                                              "%control-referencedocument    = cl_abap_behv=>flag_changed
-                                             %control-materialdocumentheadertext = cl_abap_behv=>flag_changed
+*                                             %control-materialdocumentheadertext = cl_abap_behv=>flag_changed
 *                                             %control-VersionForPrintingSlip = cl_abap_behv=>flag_changed
 *                                             %control-ManualPrintIsTriggered = cl_abap_behv=>flag_changed
                                          ) ).
@@ -231,7 +231,8 @@ CLASS lhc_zz1_matdoc_details IMPLEMENTATION.
         single batch
         from I_MaterialDocumentItem_2 WITH PRIVILEGED ACCESS
         where MaterialDocument = @ls_matdocheader-RefMatdoc
-         and MaterialDocumentItem = '0001'
+          and Material         = @ls_matdocitem-Material
+          and StorageLocation is not initial
         into @data(lv_batch).
 
       endif.
@@ -280,13 +281,14 @@ CLASS lhc_zz1_matdoc_details IMPLEMENTATION.
                                                              CostCenter                     = COND #( WHEN ls_matdocheader-Mtype <> '941' THEN ls_matdocheader-kostl )
                                                              supplier                       = ls_matdocheader-Lifnr
                                                              YY1_vehno_MMI                  = ls_matdocheader-Vehno
-                                                             YY1_item_rate_MMI              = wa_val-Price
-*                                                             yy1_hsn_code_mmi               = wa_hsn-ConsumptionTaxCtrlCode
+                                                             YY1_item_rate1_MMI              = wa_val-Price
+*                                                             yy1_hsn_code1_mmi               = wa_hsn-ConsumptionTaxCtrlCode
                                                              YY1_HSN_CODE1_MMI              = wa_hsn-ConsumptionTaxCtrlCode
-                                                             YY1_vend_gstin_MMI             = wa_supl-TaxNumber3
+                                                              YY1_vend_gstin_MMI             = wa_supl-TaxNumber3
                                                              yy1_maktx_mmi                  = wa_maktx-ProductName
                                                              yy1_vname_mmi                  = wa_supl-suppliername
                                                              yy1_supplier_no_mmi            = wa_supl-supplier
+                                                             YY1_HeaderText_MMI            = ls_matdocheader-Remrk
 
                                                                    %control-materialdocumentline  = cl_abap_behv=>flag_changed
                                                                    %control-plant                 = cl_abap_behv=>flag_changed
@@ -301,13 +303,14 @@ CLASS lhc_zz1_matdoc_details IMPLEMENTATION.
                                                                    %control-Batch                 = cl_abap_behv=>flag_changed
                                                                    %control-supplier              = cl_abap_behv=>flag_changed
                                                                    %control-YY1_vehno_MMI         = cl_abap_behv=>flag_changed
-                                                                   %control-YY1_item_rate_MMI     = cl_abap_behv=>flag_changed
+                                                                   %control-YY1_item_rate1_MMI     = cl_abap_behv=>flag_changed
                                                                    %control-YY1_HSN_CODE1_MMI     = cl_abap_behv=>flag_changed
                                                                    %control-YY1_vend_gstin_MMI    = cl_abap_behv=>flag_changed
                                                                    %control-YY1_maktx_MMI         = cl_abap_behv=>flag_changed
                                                                    %control-CostCenter            = cl_abap_behv=>flag_changed
                                                                    %control-yy1_supplier_no_mmi   = cl_abap_behv=>flag_changed
                                                                    %control-yy1_vname_mmi         = cl_abap_behv=>flag_changed
+                                                                    %control-yy1_headertext_mmi         = cl_abap_behv=>flag_changed
                                                                )   TO   <ls_matdocitem>-%target.
         ENDIF.
       ENDIF.
@@ -340,7 +343,7 @@ CLEAR ls_create_reported.""""""""added by trupti
     ENDIF.
 
 
-
+  clear : ls_matdocitem,lv_batch.
   ENDMETHOD.
 
 

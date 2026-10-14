@@ -61,8 +61,10 @@ CLASS ZCL_TAB_FUNC IMPLEMENTATION.
                      unit as meins,
                      currency as waers,
                      netprice as netpr,
+                     netqty   as peins,
                      supplier as lifnr,
-                     name as lname
+                     name as lname,
+                     po_cat as po_cat
                   from zi_pord_f4
               UNION
                SELECT  mandt AS client,
@@ -77,8 +79,10 @@ CLASS ZCL_TAB_FUNC IMPLEMENTATION.
                        unit AS meins,
                        currency AS waers,
                        netprice AS netpr,
+                       netqty   as peins,
                        supplier AS lifnr,
-                       name AS lname
+                       name AS lname,
+                       po_cat as po_cat
                   FROM zi_schd_f4;
 
     RETURN select * from :it_data;

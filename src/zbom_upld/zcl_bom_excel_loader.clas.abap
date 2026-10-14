@@ -152,6 +152,41 @@ CLASS ZCL_BOM_EXCEL_LOADER IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD split_csv_line.
+
+  " Splits a CSV line by delimiter, handling double-quoted fields.
+    DATA lv_in      TYPE string.
+    DATA lv_len     TYPE i.
+    DATA lv_pos     TYPE i.
+    DATA lv_char    TYPE c.
+    DATA lv_field   TYPE string.
+    DATA lv_quoted  TYPE abap_bool VALUE abap_false.
+
+    lv_in  = iv_line.
+    lv_len = strlen( lv_in ).
+
+    DO lv_len TIMES.
+      lv_pos  = sy-index - 1.
+      lv_char = lv_in+lv_pos(1).
+
+      IF lv_char = '"'.
+        lv_quoted = COND abap_bool( WHEN lv_quoted = abap_false
+                                    THEN abap_true ELSE abap_false ).
+
+      ELSEIF lv_char = iv_delimiter AND lv_quoted = abap_false.
+        APPEND lv_field TO rt_cols.
+        CLEAR lv_field.
+
+      ELSE.
+        lv_field = |{ lv_field }{ lv_char }|.
+      ENDIF.
+    ENDDO.
+
+    " Append last field
+    APPEND lv_field TO rt_cols.
+  ENDMETHOD.
+
+
   METHOD parse_csv.
 
   " Pure string parsing — no external API needed, fully Cloud-compliant.
@@ -244,41 +279,6 @@ CLASS ZCL_BOM_EXCEL_LOADER IMPLEMENTATION.
         costing_ind   = CONV #( to_upper( lv_cost ) )
       ) TO et_rows.
     ENDLOOP.
-  ENDMETHOD.
-
-
-  METHOD split_csv_line.
-
-  " Splits a CSV line by delimiter, handling double-quoted fields.
-    DATA lv_in      TYPE string.
-    DATA lv_len     TYPE i.
-    DATA lv_pos     TYPE i.
-    DATA lv_char    TYPE c.
-    DATA lv_field   TYPE string.
-    DATA lv_quoted  TYPE abap_bool VALUE abap_false.
-
-    lv_in  = iv_line.
-    lv_len = strlen( lv_in ).
-
-    DO lv_len TIMES.
-      lv_pos  = sy-index - 1.
-      lv_char = lv_in+lv_pos(1).
-
-      IF lv_char = '"'.
-        lv_quoted = COND abap_bool( WHEN lv_quoted = abap_false
-                                    THEN abap_true ELSE abap_false ).
-
-      ELSEIF lv_char = iv_delimiter AND lv_quoted = abap_false.
-        APPEND lv_field TO rt_cols.
-        CLEAR lv_field.
-
-      ELSE.
-        lv_field = |{ lv_field }{ lv_char }|.
-      ENDIF.
-    ENDDO.
-
-    " Append last field
-    APPEND lv_field TO rt_cols.
   ENDMETHOD.
 
 

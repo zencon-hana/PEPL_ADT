@@ -1,12 +1,17 @@
 @Metadata.layer: #CUSTOMER
 annotate entity ZA_MAN_GATE with
 {
-  
+
   @EndUserText: { label: 'Supplier No', quickInfo: 'Supplier No' }
   @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_VEND_F4', element: 'Supplier' },
                                         useForValidation: true }]
   ven_no;
-  
+
+  @EndUserText: { label: 'Item Category', quickInfo: 'Item Category' } //Added by Sukhwinder on 20.07.2026
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_ITEM_CAT_F4', element: 'ItemCat' },
+                                        useForValidation: true }]
+  po_cat;
+
   @EndUserText: { label: 'Material', quickInfo: 'Material' }
   @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_MAT_F4', element: 'Product' },
                                         useForValidation: true }]
@@ -20,12 +25,13 @@ annotate entity ZA_MAN_GATE with
 
   @EndUserText: { label: 'Vehicle No', quickInfo: 'Vehicle No' }
   vehicle_no;
-  
+
   @EndUserText: { label: 'Purchase Doc No', quickInfo: 'Purchase Doc No' }
-  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_PDET_HEAD', element: 'ebeln' },
-                                        additionalBinding: [{ localElement: 'ven_no',   element: 'Supplier'}, 
-                                                            { localElement: 'material', element: 'Product' }],
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_PDET_ITEM', element: 'ebeln' },
+                                        additionalBinding: [{ element: 'lifnr', localElement: 'ven_no'},
+                                                            { element: 'matnr', localElement: 'material'},
+                                                            { element: 'po_cat', localElement: 'po_cat'}],
                                         useForValidation: true }]
-  purc_doc_no;  
+  purc_doc_no;
 
 }

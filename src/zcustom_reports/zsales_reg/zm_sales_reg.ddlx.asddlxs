@@ -1,0 +1,269 @@
+@Metadata.layer: #CORE
+annotate entity ZC_SALES_REG with
+{
+  @UI.lineItem: [{ position: 10 , label: 'Fiscal Year' }]
+  @Consumption.filter.mandatory: true
+  @UI.selectionField: [{ position: 30 }]
+  FiscalYear;
+  @UI.lineItem: [{ position: 20 , label: 'Accounting Document Type' }]
+  AccountingDocumentType;
+  @UI.lineItem: [{ position: 30 , label: 'Accounting Document Number' }]
+  AccountingDocument;
+  @UI.lineItem: [{ position: 40 , label: 'GL Account' }]
+  GLAccount;
+  @UI.lineItem: [{ position: 50 , label: 'GL Description' }]
+  GLDesc;
+  @UI.lineItem: [{ position: 60 , label: 'Billing Type' }]
+  @UI.selectionField: [{ position: 10 }]
+  BillingType;
+  @UI.lineItem: [{ position: 60 , label: 'Billing Document Number' }]
+  @UI.selectionField: [{ position: 20 }]
+  BillingNumber;
+  @UI.lineItem: [{ position: 70 , label: 'Billing Document Date' }]
+  @UI.selectionField: [{ position: 30 }]
+  DocDate;
+  @UI.lineItem: [{ position: 80 , label: 'Reference Document' }]
+  Reference;
+  @UI.lineItem: [{ position: 90 , label: 'Delivery Document Number' }]
+  DeliveryDocumentNumber;
+  @UI.lineItem: [{ position: 100 , label: 'Material Document Number' }]
+  MaterialDocument;
+  @UI.lineItem: [{ position: 110 , label: 'Customer Code' }]
+  @UI.selectionField: [{ position: 40 }]
+  customer;
+  @UI.lineItem: [{ position: 120 , label: 'Customer Name' }]
+  NameofCustomer;
+  @UI.lineItem: [{ position: 130 , label: 'PAN Number' }]
+  panno;
+  @UI.lineItem: [{ position: 130 , label: 'Customer GST No.' }]
+  GSTIN;
+  @UI.lineItem: [{ position: 140 , label: 'Street' }]
+  Street;
+  @UI.lineItem: [{ position: 150 , label: 'City' }]
+  City;
+  @UI.lineItem: [{ position: 160 , label: 'State Code' }]
+  StateCode;
+  @UI.lineItem: [{ position: 170 , label: 'State code Desccription' }]
+  StatecodeDesc;
+  @UI.lineItem: [{ position: 180 , label: 'Customer Postal Code' }]
+  PostalCode;
+  @UI.lineItem: [{ position: 190 , label: 'Country' }]
+  Country;
+  @UI.lineItem: [{ position: 200 , label: 'Customer PO Number' }]
+  PurchaseOrderNumber;
+  @UI.lineItem: [{ position: 210 , label: 'PO Date' }]
+  PurchaseOrderDate;
+  @UI.lineItem: [{ position: 220 , label: 'PO Line Item' }]
+  POLineItemNumber;
+  @UI.lineItem: [{ position: 230 , label: 'Sales Organization' }]
+  SalesOrganization;
+  @UI.lineItem: [{ position: 240 , label: 'Distribution Channel' }]
+  @UI.selectionField: [{ position: 50 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_DistributionChannel', element: 'DistributionChannel' }}]
+  DistributionChannel;
+  @UI.lineItem: [{ position: 250 , label: 'Distribution Channel Description' }]
+  DistributionChannelDescription;
+  @UI.lineItem: [{ position: 260 , label: 'Division' }]
+  @UI.selectionField: [{ position: 60 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Division', element: 'Division' }}]
+
+  Division;
+  @UI.lineItem: [{ position: 270 , label: 'Division Description' }]
+  DivisionDesc;
+  @UI.lineItem: [{ position: 280 , label: 'Sales Order Number' }]
+  SalesDocument;
+  @UI.lineItem: [{ position: 290 , label: 'Item' }]
+  Item;
+  @UI.lineItem: [{ position: 300 , label: 'Material' }]
+  @UI.selectionField: [{ position: 70 }]
+  material;
+  @UI.lineItem: [{ position: 310 , label: 'Material Description' }]
+  MaterialDescription;
+  @UI.lineItem: [{ position: 320 , label: 'Billing Quantity' }]
+  DeliveryQty;
+  @UI.lineItem: [{ position: 320 , label: 'Accounting Quantity' }]
+  Quantity;
+
+  @UI.lineItem: [{ position: 330 , label: 'Plant' }]
+  @UI.selectionField: [{ position: 80 }]
+  Plant;
+  @UI.lineItem: [{ position: 330 , label: 'Plant Description' }]
+  PlantName;
+  @UI.lineItem: [{ position: 330 , label: 'Plant GSTIN' }]
+  PlantGSTIN;
+  @UI.lineItem: [{ position: 330 , label: 'Plant State Code' }]
+  PlantSateCode;
+  @UI.lineItem: [{ position: 340 , label: 'Customer Material Number' }]
+  CustomerMateriaNumber;
+  @UI.lineItem: [{ position: 350 , label: 'Product Type' }]
+  ProductType;
+  @UI.lineItem: [{ position: 360 , label: 'Product Type Description' }]
+  ProductTypeDesc;
+  @UI.lineItem: [{ position: 370 , label: 'Make' }]
+  Make;
+  @UI.lineItem: [{ position: 380 , label: 'Make Description' }]
+  MakeDesc;
+  @UI.lineItem: [{ position: 400 , label: 'Profit Center' }]
+  ProfitCenter;
+  @UI.lineItem: [{ position: 410 , label: 'HSN Code' }]
+  HSNCode;
+  @UI.lineItem: [{ position: 420 , label: 'Ship To Party' }]
+  ShipToParty;
+  @UI.lineItem: [{ position: 430 , label: 'Ship To Party Customer Name' }]
+  shiptopartyname;
+  @UI.lineItem: [{ position: 440 , label: 'Shiptoparty GST No.' }]
+  shiptopartygstin;
+  @UI.lineItem: [{ position: 450 , label: 'Transporter Name' }]
+  Transportername;
+  //  @UI.lineItem: [{ position: 460 , label: 'Vehicle Number' }]
+  //  vehiclenumber;
+  @UI.lineItem: [{ position: 470 , label: 'Packing Details' }]
+  @UI.hidden: true       // added by AS on 29:05:2026
+  packingdetails;
+  @UI.lineItem: [{ position: 480 , label: 'ASN No' }]
+  EDI;
+  @UI.lineItem: [{ position: 490 , label: 'GRN NO.' }]
+  GRNNO;
+  @UI.lineItem: [{ position: 500 , label: 'GRN Date' }]
+  GRNDate;
+  @UI.lineItem: [{ position: 510 , label: 'GRN Quantity' }]
+  GRN_Quantity;
+  @UI.lineItem: [{ position: 520 , label: 'Rejected Qty' }]
+  GRRejectedQty;
+  @UI.lineItem: [{ position: 530 , label: 'Passed Qty' }]
+  GRAcceptedQty;
+  @UI.lineItem: [{ position: 540 , label: 'Invoice Number' }]
+  @UI.selectionField: [{ position: 90 }]
+  InvoiceNumber;
+  @UI.lineItem: [{ position: 560 , label: 'IRN Number' }]
+  IRNNumber;
+  @UI.lineItem: [{ position: 570 , label: 'Reason Code' }]
+  ReasonCode;
+  @UI.lineItem: [{ position: 580 , label: 'Remark' }]
+  RemarksTxt;
+    @UI.lineItem: [{ position: 590 , label: 'GST Party Type' }]
+  gstsalestype;
+  //  @UI.lineItem: [{ position: 590 , label: 'IRN Time' }]
+  //  IRNTime;
+  @UI.lineItem: [{ position: 600 , label: 'IRN Date' }]
+  IRNDate;
+  @UI.lineItem: [{ position: 610 , label: 'Eway Bill Number' }]
+  EwayBillNumber;
+  //  @UI.lineItem: [{ position: 620 , label: 'Eway Bill Gen Time' }]
+  //  EwayBillGenTime;
+  @UI.lineItem: [{ position: 630 , label: 'IN_EDocEWbillCancRsnCode' }]
+  IN_EDocEWbillCancRsnCode;
+  @UI.lineItem: [{ position: 640 , label: 'Eway Bill Gen Date' }]
+  EwayBillGenDate;
+  @UI.lineItem: [{ position: 650 , label: 'Basic Rate' }]
+  BasicRate;
+  @UI.lineItem: [{ position: 660 , label: 'Exchnge Rate' }]
+  ExchangeRate;
+  @UI.lineItem: [{ position: 670 , label: 'Tax Code' }]
+  TaxCode;
+  @UI.lineItem: [{ position: 680 , label: 'Tax Code Description' }]
+  TaxCodeDesc;
+  @UI.lineItem: [{ position: 690 , label: 'Basic Value' }]
+  BasicVal;
+  @UI.lineItem: [{ position: 700 , label: 'Discount' }]
+  Discount;
+  @UI.lineItem: [{ position: 710 , label: 'Discount FFC' }]
+  disffc;
+  @UI.lineItem: [{ position: 720 , label: 'Freight' }]
+  Freight;
+  @UI.lineItem: [{ position: 730 , label: 'Freight FFC' }]
+  freightffc;
+  @UI.lineItem: [{ position: 740 , label: 'Packing' }]
+  Packing;
+  @UI.lineItem: [{ position: 750 , label: 'Packing FFC' }]
+  packffc;
+  //  @UI.lineItem: [{ position: 690 , label: 'Taxable Amount' }]
+  @UI.lineItem: [{ position: 760 , label: 'Taxable Amount' }]
+  TaxableAmt;
+  @UI.lineItem: [{ position: 770 , label: 'IGST Rate%' }]
+  igst_per;
+  @UI.lineItem: [{ position: 780 , label: 'IGST Amount' }]
+  igst_amt;
+  @UI.lineItem: [{ position: 790 , label: 'CGST Rate%' }]
+  cgst_per;
+  @UI.lineItem: [{ position: 800 , label: 'CGST Amount' }]
+  cgst_amt;
+  @UI.lineItem: [{ position: 810 , label: 'SGST Rate%' }]
+  sgst_per;
+  @UI.lineItem: [{ position: 820 , label: 'SGST Amount' }]
+  sgst_amt;
+  @UI.lineItem: [{ position: 830 , label: 'TCS%' }]
+  TCS_per;
+  @UI.lineItem: [{ position: 840 , label: 'TCS Amount' }]
+  TCSAmt;
+  //  @UI.lineItem: [{ position: 780 , label: 'Gross Amt in INR' }]
+  @UI.lineItem: [{ position: 850 , label: 'Total Amount' }]
+  GrossAmountinINR;
+  @UI.lineItem: [{ position: 860 , label: 'Currency' }]
+  Currency;
+  @UI.lineItem: [{ position: 870 , label: 'Material Type' }]
+  MaterialType;
+  @UI.lineItem: [{ position: 880 , label: 'Material Type Description' }]
+  MaterialTypeDesc;
+  @UI.lineItem: [{ position: 890 , label: 'Account Group' }]
+  AccountGroup;
+  @UI.lineItem: [{ position: 900 , label: 'Account Group Description' }]
+  AccountGroupDesc;
+  @UI.lineItem: [{ position: 910 , label: 'Shipping Bill No' }]
+  shippingbillno;
+  @UI.lineItem: [{ position: 920 , label: 'Shipping Bill Date' }]
+  shippingbilldate;
+  @UI.lineItem: [{ position: 930 , label: 'FOB value of goods' }]
+  fobvalueofgoods;
+  @UI.lineItem: [{ position: 940 , label: 'Port Code' }]
+  Portcd;
+  @UI.lineItem: [{ position: 950 , label: 'Bill of Lading' }]
+  billofladding;
+  @UI.lineItem: [{ position: 960 , label: 'Bank Realisation Certificate' }]
+  bankrealisatiocertificate;
+  @UI.lineItem: [{ position: 970 , label: 'Base Unit of Measure' }]
+  meins;
+  @UI.lineItem: [{ position: 980 , label: 'Controlling Area' }]
+  ControllingArea;
+  @UI.lineItem: [{ position: 990 , label: 'Remark' }]
+  Remark;
+  @UI.lineItem: [{ position: 1000 , label: 'Acknowledgement Number' }]
+  AckNumber;
+  @UI.lineItem: [{ position: 1100 , label: 'Acknowledgement Date' }]
+  InvDate;
+  @UI.lineItem: [{ position: 1200 , label: 'GST Party Type' }]
+  GSTPartyType;
+  @UI.lineItem: [{ position: 1300 , label: 'Sales Type' }]
+  SalesType;
+  @UI.lineItem: [{ position: 1400 , label: 'Section' }]
+  Section2;
+  @UI.lineItem: [{ position: 1500 , label: 'Total Value FFC' }]
+  ItemAmt;
+  @UI.lineItem: [{ position: 1600 , label: 'Item level discount' }]
+  Itemleveldis;
+  @UI.lineItem: [{ position: 1700 , label: 'Vehicle Number' }]
+  vehicleNumber;
+  @UI.lineItem: [{ position: 1800 , label: 'Document Currency' }]
+  waers;
+  @UI.lineItem: [{ position: 1900 , label: 'Business Place' }]
+  BusinessPlace;
+  @UI.lineItem: [{ position: 2000 , label: 'Company Code' }]
+  CompanyCode; 
+   
+  @UI.lineItem: [{ position: 2100 , label: 'Created On' }]
+  createdon;
+  @UI.lineItem: [{ position: 2200 , label: 'Customer State Code' }]
+  CustomerSateCode;
+  @UI.lineItem: [{ position: 2300 , label: 'Exchange Rate Type' }]
+  ExchangeRateType;
+  @UI.lineItem: [{ position: 2400 , label: 'Journal Entry Date ' }]
+  DocumentDate;
+  @UI.lineItem: [{ position: 2500 , label: 'Posting Date' }]
+  PostingDate;
+  @UI.lineItem: [{ position: 2600 , label: 'Posting view Item' }]
+  AccountingDocumentItem;
+  @UI.lineItem: [{ position: 2700 , label: 'Tax Number 3' }]
+  TaxNumber3;
+  @UI.lineItem: [{ position: 2800 , label: 'Accounting Document Type Desc' }]
+  accountingdocumenttypedesc;
+}

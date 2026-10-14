@@ -10,6 +10,8 @@ define abstract entity ZA_MDOC_RBOM
   created_at            : abp_creation_tstmpl;
   vendor_no             : abap.char(10);
   bm_material           : abap.char(18);
+  mat_grp               : abap.char(18);
+  item_cat              : pstyp;
   batch                 : charg_d;
   purord_no             : abap.char(10);
   purord_item           : abap.numc(5);
@@ -20,8 +22,14 @@ define abstract entity ZA_MDOC_RBOM
   actual_qty            : abap.dec(13,2);
   quantity              : abap.dec(13,2);
   unit                  : abap.char(3);
+  qty_alt_unit          : abap.dec(13,2);
+  alt_unit              : abap.unit(3);
+  factor                : abap.dec(13,3);
   del_note_qty          : abap.dec(13,2);
   del_note_unit         : abap.char(3);
+  net_amount            : abap.dec(13,2);
+  qty_per               : abap.dec(13,2);
+  total_amount          : abap.dec(13,2);
   dir_ind               : abap.char(1);
   mat_text              : abap.char(40);
   vend_inv_no           : abap.char(16);

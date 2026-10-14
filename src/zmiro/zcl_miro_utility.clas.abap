@@ -533,17 +533,56 @@ CLASS ZCL_MIRO_UTILITY IMPLEMENTATION.
 
 
   METHOD prepare_header_data.
+  DATA: lv_date     TYPE d,
+        lv_time     TYPE t,
+        lv_timestamp TYPE timestampl.
+
+
+    select
+    single *
+    from I_MaterialDocumentHeader_2
+    where MaterialDocument = @is_zc_miro-PurchasingHistoryDocument
+     into @data(ls_matdoc).
+
+    if ls_matdoc is not initial.
+      lv_date = ls_matdoc-CreationDate.
+      lv_time = ls_matdoc-creationTime.
+    endif.
+    if lv_date is not initial and lv_time is not initial.
+        CONVERT DATE lv_date
+                TIME lv_time
+                INTO TIME STAMP lv_timestamp
+                TIME ZONE 'UTC'.
+
+        CONVERT TIME STAMP lv_timestamp
+                TIME ZONE 'INDIA'
+                INTO DATE DATA(lv_ist_date)
+                     TIME DATA(lv_ist_time).
+
+*    if lv_ist_date is not initial.
+*      is_zc_miro-PostingDate = lv_ist_date.
+*    endif.
+
+    endif.
+
     rs_header_business_data = VALUE #( company_code               = is_zc_miro-companycode                       "Mandatory
                                        document_date              = COND #( WHEN mv_user_documnt_dt IS NOT INITIAL
                                                                             THEN mv_user_documnt_dt
                                                                             WHEN is_zc_miro-DocumentDate IS NOT INITIAL
                                                                             THEN is_zc_miro-DocumentDate
                                                                             ELSE cl_abap_context_info=>get_system_date( ) )       "Mandatory
+*                                       posting_date               = COND #( WHEN mv_user_post_dt IS NOT INITIAL
+*                                                                            THEN mv_user_post_dt
+*                                                                            WHEN is_highest_posting_date IS NOT INITIAL
+*                                                                            THEN is_highest_posting_date
+*                                                                            ELSE is_zc_miro-postingdate )       "Mandatory
+
                                        posting_date               = COND #( WHEN mv_user_post_dt IS NOT INITIAL
                                                                             THEN mv_user_post_dt
                                                                             WHEN is_highest_posting_date IS NOT INITIAL
                                                                             THEN is_highest_posting_date
-                                                                            ELSE is_zc_miro-postingdate )       "Mandatory
+                                                                            ELSE lv_ist_date )       "Mandatory
+
                                        supplier_invoice_idby_invc = COND #( WHEN mv_new_reference_no IS NOT INITIAL
                                                                             THEN mv_new_reference_no
                                                                             ELSE is_zc_miro-documentreferenceid )              "Mandatory

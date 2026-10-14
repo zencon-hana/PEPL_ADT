@@ -34,6 +34,8 @@ define root view entity ZI_MDN_GATE
       sch_open_qty                as SchOpenQty,
       sch_oqty_unit               as SchOqtyUnit,
       net_amount                  as NetAmount,
+      qty_per                     as QtyPer,
+      coalesce( cast(net_amount  /  qty_per  as abap.dec(13,3) ),cast( 0 as abap.dec(13,3) )) as PerPieceRate,
       total_amount                as TotalAmount,
       cust_mat_code               as CustMatCode,
       mat_drw_no                  as MatDrwNo,

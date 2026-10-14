@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for Journal Voucher'
+@ObjectModel.leadingEntity.name: 'ZC_JOURNAL_VOUCHER_HEAD'
+define service ZSD_JOURNAL_VOUCHER {
+  expose ZC_JOURNAL_VOUCHER_HEAD;
+  expose ZC_JOURNAL_VOUCHER_ITEM;
+}

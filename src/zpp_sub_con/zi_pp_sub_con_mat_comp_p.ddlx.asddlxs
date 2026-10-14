@@ -2,7 +2,15 @@
 @UI.headerInfo:{ typeName: 'Material component',
                  typeNamePlural: 'Material components',
                  title: { type: #STANDARD, value: 'BillOfMaterialComponent' } }
-@UI.presentationVariant: [{ sortOrder: [{ by: 'BillOfMaterialComponent', direction: #ASC }] }]
+//@UI.presentationVariant: [{ sortOrder: [{ by: 'BillOfMaterialComponent', direction: #ASC }] }]
+@UI.presentationVariant: [
+  {
+    sortOrder: [
+      { by: 'PostQuantity', direction: #DESC },
+      { by: 'BillOfMaterialComponent', direction: #ASC }
+    ]
+  }
+]
 annotate entity zi_pp_sub_con_mat_comp_p with
 {
   @UI.facet: [{ id: 'idMaterialComponents',
@@ -13,12 +21,12 @@ annotate entity zi_pp_sub_con_mat_comp_p with
 
   //  PurchaseOrder;
   //  PurchaseOrderItem;
-//  @UI: { lineItem: [{ position: 10, importance: #HIGH },
-//  //         identification: [{ position: 10, label: 'Material' }],
-//         selectionField: [{ position: 10 }] }
-//  Material;
-//  @UI: { lineItem: [{ position: 11, importance: #HIGH }] }
-//  MaterialDescription;
+  //  @UI: { lineItem: [{ position: 10, importance: #HIGH },
+  //  //         identification: [{ position: 10, label: 'Material' }],
+  //         selectionField: [{ position: 10 }] }
+  //  Material;
+  //  @UI: { lineItem: [{ position: 11, importance: #HIGH }] }
+  //  MaterialDescription;
   @UI: { lineItem: [{ position: 20, importance: #HIGH },
                         { type: #FOR_ACTION, position: 20, dataAction: 'CreateDocs', label:'Create sub cons.', invocationGrouping: #CHANGE_SET }],
   //       identification: [{ position: 20, label: 'Material component' }],
@@ -30,33 +38,33 @@ annotate entity zi_pp_sub_con_mat_comp_p with
   Plant;
   @UI: { lineItem: [{ position: 23, importance: #HIGH }] }
   StorageLocation;
-  @UI: { lineItem: [{ position: 30, importance: #HIGH }] }//, cssDefault.width: '120px'
+  @UI: { lineItem: [{ position: 30, importance: #HIGH }] } //, cssDefault.width: '120px'
   //       identification: [{ position: 30, label: 'Component current stock' }] }
   MaterialCurrentStock;
-  @UI: { lineItem: [{ position: 40, importance: #HIGH }] }//cssDefault.width: '120px' 
+  @UI: { lineItem: [{ position: 40, importance: #HIGH }] } //cssDefault.width: '120px'
   //       identification: [{ position: 40, label: 'Post quantity' }] }
   PostQuantity;
-//    @UI: { lineItem: [{ position: 50, importance: #HIGH }] }
-//  //       identification: [{ position: 40, label: 'Post quantity' }] }
-//   @Consumption.valueHelpDefinition: [{
-//      entity: { name: 'ZZ1_BATCH_VH', element: 'Charg' },
-//   additionalBinding: [
-//        { localElement: 'BillOfMaterialComponent', element: 'Material' },
-//        { localElement: 'Plant',    element: 'Plant' } ],
-//        useForValidation: true   }]  
-//  charg;
-   @UI: { lineItem: [{ position: 60, importance: #HIGH  }] }//, cssDefault.width: '120px'
-   @EndUserText.label: 'Ven Stk Limit'
+  //    @UI: { lineItem: [{ position: 50, importance: #HIGH }] }
+  //  //       identification: [{ position: 40, label: 'Post quantity' }] }
+  //   @Consumption.valueHelpDefinition: [{
+  //      entity: { name: 'ZZ1_BATCH_VH', element: 'Charg' },
+  //   additionalBinding: [
+  //        { localElement: 'BillOfMaterialComponent', element: 'Material' },
+  //        { localElement: 'Plant',    element: 'Plant' } ],
+  //        useForValidation: true   }]
+  //  charg;
+  @UI: { lineItem: [{ position: 60, importance: #HIGH  }] }//, cssDefault.width: '120px'
+  @EndUserText.label: 'Ven Stk Limit'
   vmenge;
-   @UI: { lineItem: [{ position: 70,importance: #HIGH }] } //cssDefault.width: '120px'
-   @EndUserText.label: 'Vendor Stk'
+  @UI: { lineItem: [{ position: 70,importance: #HIGH }] } //cssDefault.width: '120px'
+  @EndUserText.label: 'Vendor Stk'
   vcstock;
-//    @UI: { lineItem: [{ position: 80,importance: #HIGH }] }
-//   @EndUserText.label: 'Difference'
-//  diff;
-//  @UI: { lineItem: [{ position: 50, importance: #HIGH }] }
-//  YearnMatDoc;
-//  @UI: { lineItem: [{ position: 50, importance: #HIGH }] }
-//  //       identification: [{ position: 50, label: 'Material Doc. item text' }] }
-//  MatdocItemtext;
+  //    @UI: { lineItem: [{ position: 80,importance: #HIGH }] }
+  //   @EndUserText.label: 'Difference'
+  //  diff;
+  //  @UI: { lineItem: [{ position: 50, importance: #HIGH }] }
+  //  YearnMatDoc;
+  //  @UI: { lineItem: [{ position: 50, importance: #HIGH }] }
+  //  //       identification: [{ position: 50, label: 'Material Doc. item text' }] }
+  //  MatdocItemtext;
 }

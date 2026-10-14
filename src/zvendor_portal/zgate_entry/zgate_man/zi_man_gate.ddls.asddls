@@ -21,7 +21,7 @@ define root view entity ZI_MAN_GATE
     _head.last_changed_by       as LastChangedBy,
     _head.local_last_changed_at as LocalLastChangedAt,
     _head.last_changed_at       as LastChangedAt,
-
+    
     cast('' as abap.char(3)) as xicon,
     cast('' as abap.char(3)) as action,
 

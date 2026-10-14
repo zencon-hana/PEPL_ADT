@@ -432,7 +432,8 @@ METHOD if_oo_adt_classrun~main.
                                        ( CONV STRING( 'YY1_SHIFT_CODEENDTM_CFM'  ) )
                                        ( CONV STRING( 'YY1_SHIFT_CODESHFCD_CFM'  ) )
                                        ( CONV STRING( 'YY1_SHIFT_CODESHFTM_CFM'  ) )
-                                       ( CONV STRING( 'YY1_SHIFT_CODESTRTM_CFM'  ) ) ).
+                                       ( CONV STRING( 'YY1_SHIFT_CODESTRTM_CFM'  ) )
+                                       ( CONV STRING( 'YY1_DATE_CFM'  ) ) ).
 
         lt_item_desc_node = VALUE #(    ( CONV string( 'CONFIRMATION_GROUP' ) )
                                         ( CONV string( 'CONFIRMATION_COUNT' ) )

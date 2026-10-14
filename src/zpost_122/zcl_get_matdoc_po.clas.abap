@@ -16,6 +16,10 @@ ENDCLASS.
 CLASS ZCL_GET_MATDOC_PO IMPLEMENTATION.
 
 
+  METHOD if_sadl_exit_calc_element_read~get_calculation_info.
+  ENDMETHOD.
+
+
   METHOD if_sadl_exit_calc_element_read~calculate.
     DATA lt_original_data TYPE STANDARD TABLE OF zmm_materialdocumentitem_c WITH DEFAULT KEY.
     lt_original_data = CORRESPONDING #( it_original_data ).
@@ -38,9 +42,5 @@ CLASS ZCL_GET_MATDOC_PO IMPLEMENTATION.
     ENDLOOP.
     ct_calculated_data = CORRESPONDING #(  lt_original_data ).
 
-  ENDMETHOD.
-
-
-  METHOD if_sadl_exit_calc_element_read~get_calculation_info.
   ENDMETHOD.
 ENDCLASS.

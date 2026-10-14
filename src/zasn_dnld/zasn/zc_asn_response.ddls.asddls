@@ -13,7 +13,7 @@ define root view entity ZC_ASN_RESPONSE
   association [1..1] to ZR_ASN_RESPONSE as _BaseEntity on $projection.Vbeln = _BaseEntity.Vbeln and $projection.Asnno = _BaseEntity.Asnno
 {
   key Vbeln,
-  key Asnno,
+  Asnno,
   Ponum,
   Poitem,
   Menge,

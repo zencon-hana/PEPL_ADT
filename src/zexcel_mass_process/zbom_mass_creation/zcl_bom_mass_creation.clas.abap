@@ -44,7 +44,7 @@ CLASS ZCL_BOM_MASS_CREATION IMPLEMENTATION.
               SET FIELDS WITH VALUE
                 #( ( %cid       = 'TEST_HDR'
                      material   =  lg_group-material
-                     BOMHeaderQuantityInBaseUnit = lg_group-base_quantity
+                     bomheaderquantityinbaseunit = lg_group-base_quantity
                      billofmaterialvariantusage = '1'
                      plant = lg_group-plant
                      headervaliditystartdate = lv_new_date
@@ -63,7 +63,7 @@ CLASS ZCL_BOM_MASS_CREATION IMPLEMENTATION.
                                                billofmaterialitemquantity = ls_item-component_base_qty
                                                billofmaterialcomponent    = ls_item-bom_component
                                                isproductionrelevant       = abap_true
-                                               BOMItemIsCostingRelevant   = ls_item-indicator_for_costing
+                                               bomitemiscostingrelevant   = ls_item-indicator_for_costing
                                                validitystartdate          = lv_new_date
                                                  )  ) ) )
 

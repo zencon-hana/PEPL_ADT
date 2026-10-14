@@ -67,10 +67,33 @@ define custom entity ZBOM_EXP
       ParentMatQty   : abap.dec(13,2);
 
       @UI.lineItem   : [ { position: 120 } ]
-      @EndUserText.label: 'Parent Maerial Batch'
+      @EndUserText.label: 'Parent Material Batch'
       @UI.selectionField: [{ position : 50 }]
       ParentMatbatch : charg_d;
 
+      @Semantics.amount.currencyCode: 'Currency'
+      @UI.lineItem   : [ { position: 125 } ]
+      @EndUserText.label: 'Sales Price'
+//      @UI.selectionField: [{ position : 50 }]
+      SalesPrice : dmbtr;
+      
+      @Semantics.amount.currencyCode: 'Currency'
+      @UI.lineItem   : [ { position: 126 } ]
+      @EndUserText.label: 'Landed Price'
+//      @UI.selectionField: [{ position : 50 }]
+      LandedPrice : dmbtr;      
+
+      @Semantics.amount.currencyCode: 'Currency'
+      @UI.lineItem   : [ { position: 127 } ]
+      @EndUserText.label: 'Landed Price as per MAP'
+//      @UI.selectionField: [{ position : 50 }]
+      LandedPriceMAp : dmbtr;  
+      
+      @UI.lineItem   : [ { position: 127 } ]
+      @EndUserText.label: 'Currency'
+//      @UI.selectionField: [{ position : 50 }]
+      Currency : waers;
+      
       @UI.lineItem   : [ { position: 130 } ]
       @EndUserText.label: 'Component'
       Componant      : matnr;
@@ -88,6 +111,11 @@ define custom entity ZBOM_EXP
       @EndUserText.label: 'Component Quantity'
       CompQty        : abap.dec(13,2);
 
+      @UI.lineItem   : [ { position: 165 } ]
+      @EndUserText.label: 'Component Quantity'
+      @UI.hidden     : true
+      Qty261        : abap.dec(13,2);
+      
       @UI.lineItem   : [ { position: 170 } ]
       //      @UI.selectionField: [{ position : 50 }]
       @EndUserText.label: 'Component Batch'
@@ -103,14 +131,33 @@ define custom entity ZBOM_EXP
       @UI.hidden     : true
       PurOrditem     : ebelp;
 
-      @UI.lineItem   : [ { position: 190 } ]
+      @UI.lineItem   : [ { position: 200 } ]
       @EndUserText.label: 'Price'
       Price          : abap.dec(13,2);
+      
+      @UI.lineItem   : [ { position: 210 } ]
+      @EndUserText.label: 'Amount'
+      amount          : abap.dec(13,2);
+     
 
       @UI.lineItem   : [ { position: 90 } ]
       @UI.hidden     : true
       @EndUserText.label: 'Component Material Type'
       CompMatType    : mtart;
-
+      
+      @UI.lineItem   : [ { position: 100 } ]
+      @UI.selectionField: [{ position:100 }]
+      @EndUserText.label: 'Posting Date'
+      budat    : budat;
+      
+      @Semantics.amount.currencyCode: 'Currency'
+      @UI.lineItem   : [ { position: 230 } ]
+      @EndUserText.label: 'Moving Average Price'
+      movingAveragePrice    : dmbtr;      
+      
+      @Semantics.amount.currencyCode: 'Currency'
+      @UI.lineItem   : [ { position: 240 } ]
+      @EndUserText.label: 'Amount as per MAP'
+      movingAverageAmount    : dmbtr; 
 
 }

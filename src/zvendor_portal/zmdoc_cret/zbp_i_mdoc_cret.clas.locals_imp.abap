@@ -119,6 +119,8 @@ CLASS lhc_ZI_MDOC_CRET IMPLEMENTATION.
 
                        ls_data-qty_alt_unit = CEIL( ls_data-qty_alt_unit ).
 
+                       ls_data-total_amount = ( ls_data-actual_qty * ls_data-net_amount ).
+
                        modify : lt_data from ls_data.
 
                        INSERT VALUE #( stats = 'UPDT' data = CORRESPONDING #( ls_data ) ) INTO TABLE lhc_buffer=>mt_buff.
@@ -532,7 +534,7 @@ CLASS lhc_ZI_MDOC_CRET IMPLEMENTATION.
                                     ) TO reported-zi_mdoc_cret.
                         endif.
                     elseif lv_mat_otol gt 0.
-                        if wa_tabl-MatGrp ne '55002'.
+                        if wa_tabl-MatGrp ne '55002' and wa_tabl-MatGrp ne '55003'.
                             if wa_tabl-DelNoteQty gt wa_tabl-SchOpenQty.
 
                                   APPEND VALUE #( %key = ls_keys-%key ) to failed-zi_mdoc_cret.

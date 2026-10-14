@@ -6,7 +6,7 @@ define root view entity ZR_ASN_RESPONSE
   as select from zasn_response
 {
   key vbeln as Vbeln,
-  key asnno as Asnno,
+  asnno as Asnno,
   ponum as Ponum,
   poitem as Poitem,
   menge as Menge,

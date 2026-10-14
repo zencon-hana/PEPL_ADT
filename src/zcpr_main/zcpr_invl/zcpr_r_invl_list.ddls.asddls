@@ -1,9 +1,9 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'Interface view for Billing List'
-@Metadata.ignorePropagatedAnnotations: true
-define root view entity ZCPR_R_INVL_LIST as select from ZCPR_I_INVL_LIST
+@EndUserText.label: 'Interface View for the BillingList App'
+define root view entity ZCPR_R_INVL_LIST
+  as select from ZCPR_I_INVL_LIST
 {
-  key Amdid,
+  key       Amdid,
   key BillingDocument                                                                                     as vbeln,
       BillingDocumentItem                                                                                 as posnr,
   
@@ -21,25 +21,23 @@ define root view entity ZCPR_R_INVL_LIST as select from ZCPR_I_INVL_LIST
       Ablad,
       Pcond,
       Oldfr,
-      @Semantics.amount.currencyCode : 'waers'
       Oldpr,
       Newfr,    
-      @Semantics.amount.currencyCode : 'waers'
       Newpr,
       @Semantics.amount.currencyCode : 'waers'
       Newpr - Oldpr                                                                                       as netpr,
       Waers,
-      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       BillingQuantity                                                                                     as fkimg,
       @Semantics.quantity.unitOfMeasure: 'meins'
-      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       Rjqty                                                                                               as rtqty, // rejection Quantity ( logic will be driven later )
       @Semantics.quantity.unitOfMeasure: 'meins'
-      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       cast( get_numeric_value( BillingQuantity )  - get_numeric_value( Rjqty ) as abap.quan( 13, 0 )  )    as tlqty, //  Billing Quantity - Rejection Quantity
       meins,
       @Semantics.amount.currencyCode : 'waers'
-      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       cast( ( get_numeric_value( Newpr ) - get_numeric_value( Oldpr ) ) *  ( get_numeric_value( BillingQuantity )  - get_numeric_value( Rjqty ) ) as abap.curr( 13, 2 )  )     as dmbtr, // ( newpr - Oldpr )  * BillingQuantity
 
       Kunwe,
@@ -52,9 +50,9 @@ define root view entity ZCPR_R_INVL_LIST as select from ZCPR_I_INVL_LIST
       Vtweg,
       Grnno                                                                                               as cgrno,
       Grndt                                                                                               as cgrdt,
-      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       Acqty,
-      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       Rjqty,
       BillingDocumentType                                                                                 as fkart,
       exits,
@@ -62,4 +60,6 @@ define root view entity ZCPR_R_INVL_LIST as select from ZCPR_I_INVL_LIST
       salesdocumenttype,
       postingcriticality,
       cast('' as abap.dats ) as nfrom
+      
+
 }

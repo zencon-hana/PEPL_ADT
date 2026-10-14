@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def-Inspection Lot Report'
+@ObjectModel.leadingEntity.name: 'ZC_INSP_REP'
+define service ZSD_INSP_REP {
+  expose ZC_INSP_REP;
+}

@@ -19,6 +19,9 @@ define root view entity ZC_PURCHASE_VCHER_ITEM
       TaxCode,
       grnnum,
       MaterialDocument,
+      PONO,
+      PurchaseOrderDate,
+      DocumentDate,
       PostingDate,
       Material,
       UOM,
@@ -27,6 +30,7 @@ define root view entity ZC_PURCHASE_VCHER_ITEM
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       rate,
       CostCenter,
+      GRNNUMBER,
       CompanyCodeCurrency,
       Cgst_per,
       Sgst_per,
@@ -39,5 +43,12 @@ define root view entity ZC_PURCHASE_VCHER_ITEM
       serrte,
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       amtinr,
-      ProductName
+      ProductName,
+      @Semantics.quantity.unitOfMeasure: 'UOM'
+      sqty,
+      BaseUnit,
+      @Semantics.quantity.unitOfMeasure: 'UOM'
+      bqty,
+      IN_HSNOrSACCode,
+      refdoc
 }

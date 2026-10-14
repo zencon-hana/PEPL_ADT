@@ -310,6 +310,7 @@ METHOD if_oo_adt_classrun~main.
     ENDIF.
   ENDMETHOD.
 
+
   METHOD CLEAN_PORD_CONF_BTCH_DT.
     data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
 
@@ -339,5 +340,4 @@ METHOD if_oo_adt_classrun~main.
       rt_resp = 'NA'.
     ENDIF.
   ENDMETHOD.
-
 ENDCLASS.

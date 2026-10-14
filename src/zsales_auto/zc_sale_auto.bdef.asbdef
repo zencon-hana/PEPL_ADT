@@ -43,11 +43,11 @@ authorization master ( instance )
   IGST_rate,
   IGST_value;
 
-  field ( mandatory ) Quantity, QuantityUnit, VehicleNo; //ForwadingAgent, TransporterName, DriverLicenceNo, DriverName;
+  field ( mandatory ) Quantity, QuantityUnit;// VehicleNo; //ForwadingAgent, TransporterName, DriverLicenceNo, DriverName;
 
   action ( precheck ) CreateSuccessorDocs result [1] $self;
-  action GenerateEinvoice;
-  action GenerateEwayBill;
+//  action GenerateEinvoice;
+//  action GenerateEwayBill;
 //  action ( features : instance ) DownloadEinvoice result [0..1] ZEWAYPAYLOADDWNLD;
 //  action ( features : instance ) CancelEinvoice deep parameter Z_EINV_CANCEL_ST;
 }

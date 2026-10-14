@@ -56,7 +56,7 @@ define view entity ZI_MIRO_JOINS
   key PurchasingHistoryDocumentItem, //buzei
       case when _ServiceEntrySheetItem.ServiceEntrySheet is null
       then DocumentReferenceID
-      else _ServiceEntrySheetItem.ServiceEntrySheetName end                                                                           as DocumentReferenceID, //xblnr
+      else _ServiceEntrySheetItem.ServiceEntrySheetName end                                      as DocumentReferenceID, //xblnr
       DocumentDate,                  //bldat
       ReferenceDocument,             //lfbnr
       ReferenceDocumentFiscalYear,   //lfgja
@@ -66,9 +66,9 @@ define view entity ZI_MIRO_JOINS
       then
       dats_add_days(_MatDoc.CreationDate,1,'NULL')
       else
-      _MatDoc.CreationDate end                                                                                                        as PostingDate,
-      _MatDoc.CreationDate                                                                                                            as MatDocCreateDate,
-      _MatDoc.CreationTime                                                                                                            as MatDocCreateTime,
+      _MatDoc.CreationDate end                                                                   as PostingDate,
+      _MatDoc.CreationDate                                                                       as MatDocCreateDate,
+      _MatDoc.CreationTime                                                                       as MatDocCreateTime,
       //      @Consumption.valueHelpDefinition: [ { entity: { name: 'I_Material', element: 'Material ' } }]
       Material,                      //matnr
       Plant,                         //werks
@@ -77,17 +77,21 @@ define view entity ZI_MIRO_JOINS
       QuantityInDeliveryQtyUnit,     //lsmng
       DeliveryQuantityUnit,          //lsmeh
       @Semantics.quantity.unitOfMeasure:'PurchaseOrderQuantityUnit'
-      _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit                                                                               as Quantity,
+      _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit                                          as Quantity,
       //      Quantity,                      //menge
       @Semantics.quantity.unitOfMeasure:'OrderPriceUnit'
       QtyInPurchaseOrderPriceUnit, //bpmng
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       case when AccountAssignmentCategory = 'A'
       then cast( ( QtyInPurchaseOrderPriceUnit * curr_to_decfloat_amount( NetPriceAmount ) ) as abap.curr( 14, 2 ) )
-      else PurOrdAmountInCompanyCodeCrcy end                                                                                          as PurOrdAmountInCompanyCodeCrcy, //dmbtr
+      else PurOrdAmountInCompanyCodeCrcy end                                                     as PurOrdAmountInCompanyCodeCrcy, //dmbtr
       @Semantics.amount.currencyCode: 'Currency'
-      cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit * curr_to_decfloat_amount( NetPriceAmount ) ) as abap.curr( 13, 2 ) ) as PurchaseOrderAmount,
-       
+      //      cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit * curr_to_decfloat_amount( NetPriceAmount ) ) as abap.curr( 13, 2 ) ) as PurchaseOrderAmount,//commented by trupti
+      case when NetPriceQuantity > 0
+      then cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit ) * ( get_numeric_value(NetPriceAmount)  / get_numeric_value(NetPriceQuantity ))  as abap.dec( 13, 2 )  )
+      else cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit ) * ( get_numeric_value(NetPriceAmount)  / 1 )  as abap.dec( 13, 2 )  )
+      end                                                                                        as PurchaseOrderAmount,
+      //
       //      PurchaseOrderAmount,           //wrbtr
       Currency,                      //waers
       DebitCreditCode,               //shkzg
@@ -100,8 +104,12 @@ define view entity ZI_MIRO_JOINS
       PurchaseOrderItemText,     //txz01
       @Semantics.amount.currencyCode: 'ItemDocumentCurrency'
       @DefaultAggregation: #NONE
-      cast( NetPriceAmount as abap.curr( 15, 2 ) ) as NetPriceAmount,  //Added by Sukhwinder
-//      NetPriceAmount,            //netpr
+      //      cast( NetPriceAmount as abap.curr( 15, 2 ) ) as NetPriceAmount,  //Added by Sukhwinder commented by trupti
+      //      cast( get_numeric_value(NetPriceAmount)  / get_numeric_value(NetPriceQuantity) as abap.dec( 15, 2 ) ) as NetPriceAmount, //added by trupti
+      case when NetPriceQuantity > 0  //Added by Sukhwinder
+      then cast( get_numeric_value(NetPriceAmount)  / get_numeric_value(NetPriceQuantity) as abap.dec( 15, 2 ) )
+      else cast( get_numeric_value(NetPriceAmount)  / 1 as abap.dec( 15, 2 ) ) end               as NetPriceAmount,
+      //      NetPriceAmount,            //netpr
       @Semantics.quantity.unitOfMeasure: 'ItemOrderPriceUnit'
       NetPriceQuantity,          //peinh
       AccountAssignmentCategory, //knttp
@@ -120,53 +128,53 @@ define view entity ZI_MIRO_JOINS
       @ObjectModel.foreignKey.association: '_CompanyCode'
       CompanyCode, //bukrs
       Supplier,    //lifnr,
-      _supplier.BPSupplierName                                                                                                        as SupplierName,
+      _supplier.BPSupplierName                                                                   as SupplierName,
       _supplier.BusinessPartnerPanNumber,
       case when PurchaseOrderItemCategory = '0'
       then cast( '1000' as abap.numc( 4 ) )
-      else cast( '1000' as abap.numc( 4 ) ) end                                                                                       as secco,
+      else cast( '1000' as abap.numc( 4 ) ) end                                                  as secco,
 
       case when ( cast( cast( substring($session.system_date, 5, 2) as abap.numc( 2 ) ) as abap.int1 ) < 4 )
            then cast( concat( cast( cast( cast( substring($session.system_date, 1, 4) as abap.numc( 4 ) ) as abap.int2 ) - 1 as abap.char( 12 ) ) , '0401') as abap.dats )
-           else cast( concat( substring($session.system_date, 1, 4) , '0401') as abap.dats ) end                                      as TANExemptDate,
+           else cast( concat( substring($session.system_date, 1, 4) , '0401') as abap.dats ) end as TANExemptDate,
 
       _MaterialDocumentItem.MaterialDocument,
       _MaterialDocumentItem.MaterialDocumentItem,
       _MaterialDocumentItem.MaterialDocumentYear,
       @Semantics.quantity.unitOfMeasure: 'MatdDeliveryQuantityUnit'
-      _MaterialDocumentItem.QuantityInDeliveryQtyUnit                                                                                 as MatdQuantityInDeliveryQtyUnit, //lsmng
-      _MaterialDocumentItem.DeliveryQuantityUnit                                                                                      as MatdDeliveryQuantityUnit,      //lsmeh
+      _MaterialDocumentItem.QuantityInDeliveryQtyUnit                                            as MatdQuantityInDeliveryQtyUnit, //lsmng
+      _MaterialDocumentItem.DeliveryQuantityUnit                                                 as MatdDeliveryQuantityUnit,      //lsmeh
       @Semantics.quantity.unitOfMeasure: 'EntryUnit'
-      _MaterialDocumentItem.QuantityInEntryUnit,                                                                                                                        //erfmg
-      _MaterialDocumentItem.EntryUnit,                                                                                                                                  //erfme
+      _MaterialDocumentItem.QuantityInEntryUnit,                                                                                   //erfmg
+      _MaterialDocumentItem.EntryUnit,                                                                                             //erfme
       @Semantics.quantity.unitOfMeasure: 'MatdOrderPriceUnit'
       case when _MaterialDocumentItem.OrderPriceUnit = 'TO'
       then ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit * 1000 )
-      else _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit end                                                                      as MatdQtyInPOPriceUnit,          //bpmng
+      else _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit end                                 as MatdQtyInPOPriceUnit,          //bpmng
 
-      _MaterialDocumentItem.OrderPriceUnit                                                                                            as MatdOrderPriceUnit,            //bprme
+      _MaterialDocumentItem.OrderPriceUnit                                                       as MatdOrderPriceUnit,            //bprme
 
       case when AccountAssignmentCategory <> 'K' and PurchaseOrderItemCategory = '0'
       then '4Q'
       when PurchaseOrderItemCategory = ' ' or PurchaseOrderItemCategory = ''
       then '4Q'
-      else coalesce( _SupplierWithHoldingTax.WithholdingTaxCode, '' ) end                                                             as WithholdingTaxCode,
+      else coalesce( _SupplierWithHoldingTax.WithholdingTaxCode, '' ) end                        as WithholdingTaxCode,
 
       case when AccountAssignmentCategory <> 'K' and PurchaseOrderItemCategory = '0'
             then '4Q'
             when PurchaseOrderItemCategory = ' ' or PurchaseOrderItemCategory = ''
             then '4Q'
-            else coalesce( _SupplierWithHoldingTax.WithholdingTaxType, '' ) end                                                       as WithholdingTaxType,
+            else coalesce( _SupplierWithHoldingTax.WithholdingTaxType, '' ) end                  as WithholdingTaxType,
 
-      concat( PurchasingHistoryDocument, PurchasingHistoryDocumentYear )                                                              as yearmblnr,
+      concat( PurchasingHistoryDocument, PurchasingHistoryDocumentYear )                         as yearmblnr,
 
       _ServiceEntrySheetItem.ServiceEntrySheet,
       _ServiceEntrySheetItem.ServiceEntrySheetItem,
       _MaterialDocumentItem.CostCenter,
-      coalesce( GLAccount, _MaterialDocumentItem.GLAccount )                                                                          as GLAccount,
+      coalesce( GLAccount, _MaterialDocumentItem.GLAccount )                                     as GLAccount,
       AssetNo,
       @Semantics.quantity.unitOfMeasure: 'EntryUnit'
-      _MaterialDocumentItem.short_qty, 
+      _MaterialDocumentItem.short_qty,
       //      _SupplierItem.SupplierInvoice as SupInv,
       //      _SupplierItem.SupplierInvoiceItem as SupInvItem,
 
@@ -218,7 +226,7 @@ association [0..1] to I_SupplierWithHoldingTax     as _SupplierWithHoldingTax   
   key PurchasingHistoryDocumentYear, //gjahr
   key PurchasingHistoryDocument,     //belnr
   key PurchasingHistoryDocumentItem, //buzei
-      _MaterialDocumentItem.ReferenceDocument                                                                                         as DocumentReferenceID, //xblnr
+      _MaterialDocumentItem.ReferenceDocument                                                                                        as DocumentReferenceID, //xblnr
       DocumentDate,                  //bldat
       ReferenceDocument,             //lfbnr
       ReferenceDocumentFiscalYear,   //lfgja
@@ -228,9 +236,9 @@ association [0..1] to I_SupplierWithHoldingTax     as _SupplierWithHoldingTax   
       then
       dats_add_days(_MatDoc.CreationDate,1,'NULL')
       else
-      _MatDoc.CreationDate end                                                                                                        as PostingDate,
-      _MatDoc.CreationDate                                                                                                            as MatDocCreateDate,
-      _MatDoc.CreationTime                                                                                                            as MatDocCreateTime,
+      _MatDoc.CreationDate end                                                                                                       as PostingDate,
+      _MatDoc.CreationDate                                                                                                           as MatDocCreateDate,
+      _MatDoc.CreationTime                                                                                                           as MatDocCreateTime,
       //      @Consumption.valueHelpDefinition: [ { entity: { name: 'I_Material', element: 'Material ' } }]
       Material,                      //matnr
       Plant,                         //werks
@@ -239,14 +247,14 @@ association [0..1] to I_SupplierWithHoldingTax     as _SupplierWithHoldingTax   
       QuantityInDeliveryQtyUnit,     //lsmng
       DeliveryQuantityUnit,          //lsmeh
       //@Semantics.quantity.unitOfMeasure:'PurchaseOrderQuantityUnit'
-      _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit                                                                               as Quantity,
+      _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit                                                                              as Quantity,
       //      Quantity, //menge
       //@Semantics.quantity.unitOfMeasure:'OrderPriceUnit'
       QtyInPurchaseOrderPriceUnit, //bpmng
       //@Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       PurOrdAmountInCompanyCodeCrcy, //dmbtr
       //      cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit * ( coalesce( curr_to_decfloat_amount( FIRate ), curr_to_decfloat_amount( NetPriceAmount ) ) ) ) as abap.curr( 13, 2 ) ) as PurchaseOrderAmount,
-      cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit * curr_to_decfloat_amount( NetPriceAmount ) ) as abap.curr( 13, 2 ) ) as PurchaseOrderAmount,
+      cast( ( _MaterialDocumentItem.QtyInPurchaseOrderPriceUnit * curr_to_decfloat_amount( NetPriceAmount ) ) as abap.dec( 13, 2 ) ) as PurchaseOrderAmount,
       //      PurchaseOrderAmount,           //wrbtr
       Currency,                      //waers
       DebitCreditCode,               //shkzg
@@ -260,8 +268,9 @@ association [0..1] to I_SupplierWithHoldingTax     as _SupplierWithHoldingTax   
       PurchaseOrderItemText, //txz01
       //@Semantics.amount.currencyCode: 'ItemDocumentCurrency'
       //@DefaultAggregation: #NONE
-//      NetPriceAmount, //netpr
-      cast( NetPriceAmount as abap.curr( 15, 2 ) ) as NetPriceAmount,  //Added by Sukhwinder
+      //      NetPriceAmount, //netpr
+      //      cast( NetPriceAmount as abap.curr( 15, 2 ) ) as NetPriceAmount,  //Added by Sukhwinder
+      cast( NetPriceAmount as abap.dec( 15, 2 ) )                                                                                    as NetPriceAmount, ///added by trupti
       //@Semantics.quantity.unitOfMeasure: 'ItemOrderPriceUnit'
       NetPriceQuantity,          //peinh
       AccountAssignmentCategory, //knttp
@@ -280,15 +289,15 @@ association [0..1] to I_SupplierWithHoldingTax     as _SupplierWithHoldingTax   
       //@ObjectModel.foreignKey.association: '_CompanyCode'
       CompanyCode, //bukrs
       Supplier,    //lifnr,
-      _supplier.BPSupplierName                                                                                                        as SupplierName,
+      _supplier.BPSupplierName                                                                                                       as SupplierName,
       _supplier.BusinessPartnerPanNumber,
       case when PurchaseOrderItemCategory = '0'
       then cast( '1000' as abap.numc( 4 ) )
-      else cast( '1000' as abap.numc( 4 ) ) end                                                                                       as secco,
+      else cast( '1000' as abap.numc( 4 ) ) end                                                                                      as secco,
 
       case when ( cast( cast( substring($session.system_date, 5, 2) as abap.numc( 2 ) ) as abap.int1 ) < 4 )
       then cast( concat( cast( cast( cast( substring($session.system_date, 1, 4) as abap.numc( 4 ) ) as abap.int2 ) - 1 as abap.char( 12 ) ) , '0401') as abap.dats )
-      else cast( concat( substring($session.system_date, 1, 4) , '0401') as abap.dats ) end                                           as TANExemptDate,
+      else cast( concat( substring($session.system_date, 1, 4) , '0401') as abap.dats ) end                                          as TANExemptDate,
 
       MaterialDocument,
       MaterialDocumentItem,
@@ -304,22 +313,22 @@ association [0..1] to I_SupplierWithHoldingTax     as _SupplierWithHoldingTax   
       then '4Q'
       when YY1_PSTYP2_PDI = ' ' or YY1_PSTYP2_PDI = ''
       then '4Q'
-      else coalesce( _SupplierWithHoldingTax.WithholdingTaxCode, '' ) end                                                             as WithholdingTaxCode,
+      else coalesce( _SupplierWithHoldingTax.WithholdingTaxCode, '' ) end                                                            as WithholdingTaxCode,
 
       case when AccountAssignmentCategory <> 'K' and YY1_PSTYP2_PDI = '0'
       then '4Q'
       when YY1_PSTYP2_PDI = ' ' or YY1_PSTYP2_PDI = ''
       then '4Q'
-      else coalesce( _SupplierWithHoldingTax.WithholdingTaxType, '' ) end                                                             as WithholdingTaxType,
+      else coalesce( _SupplierWithHoldingTax.WithholdingTaxType, '' ) end                                                            as WithholdingTaxType,
 
-      concat( PurchasingHistoryDocument, PurchasingHistoryDocumentYear )                                                              as yearmblnr,
+      concat( PurchasingHistoryDocument, PurchasingHistoryDocumentYear )                                                             as yearmblnr,
 
-      cast ('' as abap.char(10))                                                                                                      as ServiceEntrySheet,
-      cast ('00000' as abap.numc(5))                                                                                                  as ServiceEntrySheetItem,
+      cast ('' as abap.char(10))                                                                                                     as ServiceEntrySheet,
+      cast ('00000' as abap.numc(5))                                                                                                 as ServiceEntrySheetItem,
       _MaterialDocumentItem.CostCenter,
-      coalesce( GLAccount, _MaterialDocumentItem.GLAccount )                                                                          as GLAccount,
+      coalesce( GLAccount, _MaterialDocumentItem.GLAccount )                                                                         as GLAccount,
       AssetNo,
-      _MaterialDocumentItem.short_qty, 
+      _MaterialDocumentItem.short_qty,
       //      @Semantics.amount.currencyCode: 'ItemDocumentCurrency'
       //      sum( _AccountDocItem.AmountInTransactionCurrency )                                                                              as FIAmount,
       //Associations

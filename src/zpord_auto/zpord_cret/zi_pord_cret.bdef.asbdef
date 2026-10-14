@@ -11,7 +11,7 @@ authorization master ( instance )
   update ( features : instance );
   //delete;
   field ( readonly : update ) Sap_Uuid, Matnr, Maktx, Werks, Pname, Autyp,
-  Aucat, Meins, Prdor, Strlc, Bomno, Altbm, Bmusg,
+  Aucat, Meins, Prdor, Bomno, Altbm, Bmusg, Strlc,
   Ernam, criticality, xicon, Message, action, Plnor, Mlver, mlcriticality;
 
   field ( features : instance ) Costc, Refor, Menge, Prver;

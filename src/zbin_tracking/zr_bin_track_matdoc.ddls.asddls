@@ -27,7 +27,7 @@ define root view entity ZR_BIN_TRACK_MATDOC
       PackingMaterialRequired,
       case when BillingDocumentType = 'F2' then TransporterName else Trans end                                    as TransporterName,
       case when BillingDocumentType = 'F2' then VehicleNumber else Vech end                                       as VehicleNumber,
-      PackagingDetails,
+      //PackagingDetails,
       PackagingMatStoLocation,
       Plant,
       ShipToParty,

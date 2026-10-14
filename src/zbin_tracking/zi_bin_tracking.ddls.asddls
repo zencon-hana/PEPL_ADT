@@ -51,7 +51,7 @@ define view entity ZI_BIN_TRACKING
       _CustFld.YY1_VehicleNumber_DLH                                                                as VehicleNumber,
       substring( _VehTrans.MaterialDocumentHeaderText ,1 , 10 )                                     as Vech,
       substring( _VehTrans.MaterialDocumentHeaderText ,11 , 15 )                                    as Trans,
-      _CustFld.YY1_PackingDetails_DLH                                                               as PackagingDetails,
+     // _CustFld.YY1_PackingDetails_DLH                                                               as PackagingDetails,
 
       _Bin.Lgort                                                                                    as PackagingMatStoLocation,
       Plant,

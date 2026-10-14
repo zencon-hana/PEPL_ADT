@@ -226,8 +226,11 @@ CLASS ZCL_CLEAR_TABLE IMPLEMENTATION.
 
   METHOD clean_scha_sync_dt.
     FREE : it_scha_sync.
+    data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
+
     SELECT *
       FROM zdt_scha_sync
+
       INTO TABLE @it_scha_sync."#EC CI_NOWHERE
 
     IF it_scha_sync IS NOT INITIAL.
@@ -253,16 +256,19 @@ CLASS ZCL_CLEAR_TABLE IMPLEMENTATION.
 
   METHOD clean_schl_sync_dt.
     FREE : it_schl_sync.
+    data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
     SELECT *
       FROM zdt_schl_sync
+      where userid = @lv_user
       INTO TABLE @it_schl_sync."#EC CI_NOWHERE
 
     IF it_schl_sync IS NOT INITIAL.
-      DELETE FROM zdt_schl_sync."#EC CI_NOWHERE
+      DELETE FROM zdt_schl_sync where userid = @lv_user."#EC CI_NOWHERE
       FREE : it_schl_sync.
 
       SELECT *
         FROM zdt_schl_sync
+        where userid = @lv_user
         INTO TABLE @it_schl_sync."#EC CI_NOWHERE
 
       IF it_schl_sync IS INITIAL.

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Cheque Print"
+  },
+  "ui5AppDetails": {
+    "appId": "zchequeprint"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_8FB8A34B7D1E20205EEA6677EE89A480C8A2EB03_TM",
+    "semanticObject": "zcheque_print",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_8FB8A34B7D1E20205EEA6677EE89A480C8A2EB03_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Cheque Print",
+        "subtitle": "App"
+      }
+    }
+  ]
+}

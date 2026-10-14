@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Application Log Object - PO SA Sync",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "subobjects": [
+    {
+      "name": "ZALO_POSA_SYNC_SO",
+      "description": "Application Log SubObject - PO SA Sync"
+    }
+  ]
+}

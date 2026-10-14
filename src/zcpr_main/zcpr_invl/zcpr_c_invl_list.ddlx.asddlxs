@@ -22,6 +22,7 @@ annotate entity ZCPR_C_INVL_LIST
   @EndUserText.label: 'POAM NO'
   @Consumption.filter.selectionType: #SINGLE
   @UI.lineItem:       [ { position: 10 , label: 'POAM No' } ,
+                        { type: #FOR_ACTION,  dataAction: 'CalcAndShowTotal', label:'Show Total' },
                         {  type  : #FOR_ACTION, dataAction: 'PostDocument' , label: 'Post Document',invocationGrouping: #CHANGE_SET }]
   @UI.identification: [ { position: 10 , label: 'POAM No' } ]  
   Amdno;

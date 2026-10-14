@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination for Display BOM Details'
+@ObjectModel.leadingEntity.name: 'ZDISP_BOM'
+define service ZSD_DISP_BOM {
+  expose ZDISP_BOM;
+}

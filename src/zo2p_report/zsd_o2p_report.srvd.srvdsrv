@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for O2P Report'
+define service Zsd_o2p_report {
+  expose ZC_O2P_REPORT;
+}

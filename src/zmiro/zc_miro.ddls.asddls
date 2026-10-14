@@ -2,7 +2,8 @@
 @EndUserText.label: 'Miro root view'
 
 define root view entity ZC_MIRO
-  as select from zi_miro_tax
+  as select from zi_miro_tax 
+   
 {
 
   key PurchaseOrder,

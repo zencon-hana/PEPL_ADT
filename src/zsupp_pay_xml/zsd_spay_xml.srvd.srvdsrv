@@ -1,0 +1,6 @@
+@EndUserText.label: 'Serv Def - Supp Pay - XML'
+@ObjectModel: { leadingEntity: {    name: 'ZC_SPAY_XML'    }   }
+define service ZSD_SPAY_XML {
+  expose ZC_SPAY_XML;
+  expose ZI_XML_STAGE;
+}

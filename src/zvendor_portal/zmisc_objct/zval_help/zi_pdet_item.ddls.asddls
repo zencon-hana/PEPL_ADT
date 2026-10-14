@@ -14,6 +14,8 @@ define root view entity ZI_PDET_ITEM as select from ZTF_PO_ITEM
     meins,
     waers,
     netpr,
+    peins,
     lifnr,
-    lname
+    lname,
+    po_cat
 }

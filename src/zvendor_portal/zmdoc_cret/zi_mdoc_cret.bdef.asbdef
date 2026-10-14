@@ -14,7 +14,8 @@ authorization master ( instance )
   field ( readonly : update ) MdnNo, GateCretAt, CreatedBy, DisplayBy, CreatedAt, VendorNo, Material,
   PurordNo, PurordItem, CompCode, Plant, StrLoc, SchOpenQty, Quantity, Unit, DelNoteQty, AltUnit, MatGrp,
   DelNoteUnit, DirInd, MatText, VendInvNo, VendInvDate, VehicleNo, MatdocNo, MatdocYr, CustMatCode, ItemCat,
-  VendName, StatInd, ReasonCode, MatdocItem, Category, ConfId, xicon, action, message, criticality, Batch;
+  VendName, StatInd, ReasonCode, MatdocItem, Category, ConfId, xicon, action, message, criticality, Batch,
+  QtyPer, PerPieceprice, TotalAmount;
 
   field ( features : instance ) ActualQty, QtyAltUnit;
 

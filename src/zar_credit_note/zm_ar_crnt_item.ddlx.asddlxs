@@ -36,5 +36,6 @@ annotate entity ZC_AR_CRNT_ITEM
    @UI.lineItem: [ { position: 80 , label : 'Taxable Amount'} ]
   @UI.identification: [ { position: 80, label : 'Taxable Amount' } ]
   Quantity;
+  
     
 }

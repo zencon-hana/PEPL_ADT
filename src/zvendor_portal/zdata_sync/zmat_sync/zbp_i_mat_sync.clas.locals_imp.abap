@@ -118,6 +118,7 @@ CLASS lsc_zi_mat_sync IMPLEMENTATION.
             if ls_buff-stats eq 'POST'.
                 ls_tabl = CORRESPONDING #( ls_buff-data ).
                 ls_tabl-sap_uuid = zcl_mat_sync=>get_uuid( ).
+                ls_tabl-userid = cl_abap_context_info=>get_user_technical_name(  ).
                 append : ls_tabl to lt_tabl.
                  clear : ls_tabl.
             endif.

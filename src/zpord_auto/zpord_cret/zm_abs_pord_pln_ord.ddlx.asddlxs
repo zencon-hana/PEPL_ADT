@@ -17,7 +17,7 @@ annotate entity ZA_PORD_PLN_ORD with
   createdon;
   @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_PLN_ORD_F4', element: 'PlannedOrder' },
                                           additionalBinding: [{ element: 'Product', localElement: 'product' },
-                                                              { element: 'Plant', localElement: 'plant' }],
+                                                              { element: 'MRPPlant', localElement: 'plant' }],
                                           useForValidation: true }] }
   @EndUserText.label: 'Planned Order'
   plnord;

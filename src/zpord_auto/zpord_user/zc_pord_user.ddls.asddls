@@ -14,6 +14,7 @@ define root view entity ZC_PORD_USER
 //      Nvalord,
       Rewkord,
       Dismord,
+      Scrpord,
       CreatedBy,
       CreatedAt,
       LastChangedBy,
@@ -22,5 +23,6 @@ define root view entity ZC_PORD_USER
       Nrmcritic,
       Nvlcritic,
       Rwkcritic,
-      Discritic    
+      Discritic,
+      Scrcritic    
 }

@@ -399,7 +399,7 @@ CLASS lhc_zc_miro IMPLEMENTATION.
         into @data(wa_insp).
 
 *        if wa_insp-InspectionLot is not initial and wa_insp-Inspectionlothasusagedecision <> 'X'.
-         if <ls_miro>-InspectionLot is not initial and <ls_miro>-InspLotUsageDecisionValuation NE 'A'.
+         if <ls_miro>-InspectionLot is not initial and <ls_miro>-InspLotUsageDecisionValuation = ' '. " wa_insp-Inspectionlothasusagedecision <> 'X'."<ls_miro>-InspLotUsageDecisionValuation NE 'A'.
           APPEND VALUE #( %key = <ls_miro>-%key
                           %msg = new_message(
                                     id       = 'ZMIRO_MSG'
@@ -466,7 +466,7 @@ CLASS lhc_zc_miro IMPLEMENTATION.
       SINGLE *
       FROM I_FiscalYearPeriod       "#EC CI_ALL_FIELDS_NEEDED
       WHERE FiscalYearVariant = 'V3'
-      AND  FiscalPeriodstartDate lT @LV_DATE AND FiscalPeriodEndDate gT @LV_DATE
+      AND  FiscalPeriodstartDate le @LV_DATE AND FiscalPeriodEndDate ge @LV_DATE
       INTO @lv_fyear.
 
 

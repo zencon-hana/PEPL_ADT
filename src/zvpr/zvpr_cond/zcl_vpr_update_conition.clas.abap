@@ -5,6 +5,8 @@ CLASS zcl_vpr_update_conition DEFINITION
 
   PUBLIC SECTION.
 
+*  DATA : application_log_object_name   TYPE if_bali_object_handler=>ty_object VALUE 'ZVPR',
+*         application_log_sub_obj1_name TYPE if_bali_object_handler=>ty_object VALUE 'ZVPR_UPD_COND'.
   INTERFACES if_apj_rt_exec_object .
     INTERFACES if_apj_dt_exec_object.
     INTERFACES if_oo_adt_classrun.
@@ -56,7 +58,7 @@ METHOD add_text_to_app_log_or_console.
         application_log = cl_bali_log=>create_with_header(
                                header = cl_bali_header_setter=>create( object      = 'ZVPR'
                                                                        subobject   = 'ZVPR_UPD_COND'
-                                                                       external_id = 'VPR COND' ) ).
+                                                                       external_id = 'VPR COND' ) ).##NO_TEXT.
       CATCH cx_bali_runtime INTO DATA(lx_bali).
 
     DATA(lv_text) = lx_bali->get_text( ).

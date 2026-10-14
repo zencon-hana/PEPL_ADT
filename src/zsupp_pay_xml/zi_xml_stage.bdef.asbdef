@@ -1,0 +1,28 @@
+managed implementation in class zbp_i_xml_stage unique;
+strict ( 2 );
+
+define behavior for ZI_XML_STAGE //alias <alias_name>
+persistent table zdt_xml_stage
+lock master
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly, numbering : managed ) ExportUuid;
+
+  mapping for zdt_xml_stage
+  {
+    ExportUuid         = export_uuid;
+    Filename        = filename;
+    MimeType           = mimetype;
+    Attachment         = attachment;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+
+}

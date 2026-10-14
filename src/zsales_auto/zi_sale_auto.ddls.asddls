@@ -90,6 +90,10 @@ define view entity ZI_SALE_AUTO
       case when OutboundDelivery = ''
       then coalesce( _UserInput.packingdetails, cast( '' as abap.char(30) ) )
       else cast( '' as abap.char(25) ) end              as PackingDetails,
+      case when OutboundDelivery = ''
+      then coalesce( _UserInput.numberofpackages, cast( '' as abap.char(30) ) )
+      else cast( '' as abap.char(25) ) end              as NumberOfPackages,
+      
       case when OutboundDelivery = '' //is null
       then case when _UserInput.forwadingagent = '' or _UserInput.forwadingagent = '0000000000'
            then ForwardingAgentCustomer
@@ -167,7 +171,8 @@ association [0..1] to ZR_MAT_OBD                 as _MatObd    on  _MatObd.Matnr
       coalesce( _UserInput.transportername, cast( '' as abap.char(25) ) )  as TransporterName,
       coalesce( _UserInput.drivername, cast( '' as abap.char(25) ) )       as DriverName,
       coalesce( _UserInput.driverlicenceno, cast( '' as abap.char(25) ) )  as DriverLicenceNo,
-      coalesce( _UserInput.packingdetails, cast( '' as abap.char(30) ) )   as PackingDetails,
+      coalesce( _UserInput.packingdetails, cast( '' as abap.char(30) ) )   as packingDetails,
+      coalesce( _UserInput.numberofpackages, cast( '' as abap.char(30) ) )   as NumberOfPackages,
       case when _UserInput.forwadingagent = '' or _UserInput.forwadingagent = '0000000000'
            then ForwardingAgent
            else coalesce( _UserInput.forwadingagent, ForwardingAgent ) end as ForwadingAgent,

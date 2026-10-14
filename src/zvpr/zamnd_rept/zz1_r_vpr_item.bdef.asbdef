@@ -23,7 +23,7 @@ authorization master( global )
   determination get_zprid  on save { create; }
 
   action UpdSdate parameter zz1_i_UpdSdate_param result [1] $self;
-  action (features : instance) CreateConditionRecord result [1] $self;
+  action (features : instance,precheck) CreateConditionRecord result [1] $self;
   action (features : instance) Approve result [1] $self;
 
   mapping for ZVPR_ITEM_new

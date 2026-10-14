@@ -9,6 +9,7 @@ provider contract transactional_query
   key MaterialDocument,
   key MaterialDocumentYear,
   key MaterialDocumentItem,
+ // key   sap_uuid,
       GoodsMovementType,
       Material,
       ProductName,

@@ -16,7 +16,7 @@ authorization master ( instance )
                               CustMatCode, CustName, CustNo, DelNoteQty, DelNoteUnit, DirInd, ShpVendNo, ShpVendName,
                               GateCat, InvRecvd, MatText, MatdocItem, MatdocNo, MatdocYr, Material, MdnNo, MdnItem, Message, Plant,
                               PurordItem, PurordNo, Quantity, StatInd, StrLoc, Unit, VehicleNo, SchOpenQty, SchOqtyUnit, NetAmount,
-                              TotalAmount, VendInvNo, VendName, VendNo, action, criticality, xicon, EwbNo, ModeOfTrns;
+                              TotalAmount, VendInvNo, VendName, VendNo, action, criticality, xicon, EwbNo, ModeOfTrns, QtyPer, PerPieceRate;
 
   static save ( finalize ) action ( authorization : global, precheck ) getmdn parameter za_mdn_gate;
   save ( finalize ) action (features : instance, precheck ) cretgate result[1] $self;

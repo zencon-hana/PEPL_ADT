@@ -82,6 +82,7 @@ CLASS zcl_mdn_gate DEFINITION
               maktx TYPE string,
               meins TYPE meins,
               netpr type p length 13 decimals 2,
+              peinh type p length 5 decimals 0,
             END OF ty_item.
 
     TYPES : BEGIN OF ty_shto,
@@ -426,10 +427,12 @@ CLASS ZCL_MDN_GATE IMPLEMENTATION.
               INTO @DATA(ls_pord).
 
             wa_gate-net_amount = ls_pord-NetPriceAmount.
-            wa_gate-total_amount = wa_gate-del_note_qty * wa_gate-net_amount.
+            wa_gate-qty_per = ls_pord-NetPriceQuantity.
+            wa_gate-total_amount = ( ( wa_gate-del_note_qty * wa_gate-net_amount ) / wa_gate-qty_per ).
           ELSE.
             wa_gate-net_amount = ls_schd-NetPriceAmount.
-            wa_gate-total_amount = wa_gate-del_note_qty * wa_gate-net_amount.
+            wa_gate-qty_per = ls_pord-NetPriceQuantity.
+            wa_gate-total_amount = ( ( wa_gate-del_note_qty * wa_gate-net_amount ) / wa_gate-qty_per ).
           ENDIF.
 
           wa_gate-display_by = cl_abap_context_info=>get_user_technical_name( ).
@@ -528,6 +531,7 @@ CLASS ZCL_MDN_GATE IMPLEMENTATION.
                     wa_item-meins = zcl_mdn_gate=>get_unit( ip_unit = wa_schd-OrderQuantityUnit ).
                   ENDIF.
                   wa_item-netpr = wa_schd-NetPriceAmount.
+                  wa_item-peinh = wa_schd-NetPriceQuantity.
                   APPEND : wa_item TO it_item.
                   CLEAR : wa_item, wa_schd.
                 ENDLOOP.
@@ -555,6 +559,7 @@ CLASS ZCL_MDN_GATE IMPLEMENTATION.
                       wa_item-meins = zcl_mdn_gate=>get_unit( ip_unit = wa_pord-PurchaseOrderQuantityUnit ).
                     ENDIF.
                     wa_item-netpr = wa_pord-NetPriceAmount.
+                    wa_item-peinh = wa_pord-NetPriceQuantity.
                     APPEND : wa_item TO it_item.
                     CLEAR : wa_item, wa_pord.
                   ENDLOOP.
@@ -610,7 +615,8 @@ CLASS ZCL_MDN_GATE IMPLEMENTATION.
                   wa_tabl-material = wa_mdat-material.
                   wa_tabl-mat_text = wa_item-maktx.
                   wa_tabl-net_amount = wa_item-netpr.
-                  wa_tabl-total_amount = ( wa_tabl-net_amount * wa_tabl-del_note_qty ).
+                  wa_tabl-qty_per = wa_item-peinh.
+                  wa_tabl-total_amount = ( ( wa_tabl-net_amount * wa_tabl-del_note_qty ) / wa_tabl-qty_per ).
                   wa_tabl-vend_name = wa_lfa1-suppliername.
                   wa_tabl-plant = wa_item-werks.
                   wa_tabl-vend_inv_no = wa_mdat-deldocno.

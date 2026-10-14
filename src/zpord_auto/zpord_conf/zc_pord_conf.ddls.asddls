@@ -111,6 +111,7 @@ define root view entity ZC_PORD_CONF
     xicon,
     Message,
     criticality,
+    YY1_Date_CFM, //Added by Sukhwinder on 08.10.2026
     
     /* Association */
     

@@ -1,18 +1,20 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Interface view for Schd Agmt sync'
 @Metadata.ignorePropagatedAnnotations: true
-/*+[hideWarning] { "IDS" : [ "CARDINALITY_CHECK" ]  } */
+
 define root view entity ZI_SCHA_SYNC
   as select from I_SchedgAgrmtItmApi01 as sch_item
   association [1..1] to I_SchedgagrmthdrApi01        as _sch_head on  sch_item.SchedulingAgreement = _sch_head.SchedulingAgreement
   association [*]    to I_SchedgAgrmtReleaseDocAPI01 as _sch_rel  on  sch_item.SchedulingAgreement     = _sch_rel.SchedulingAgreement
                                                                   and sch_item.SchedulingAgreementItem = _sch_rel.SchedulingAgreementItem                                                                
-  association [1..1] to zdt_schl_sync                as _tabl     on  sch_item.SchedulingAgreement     = _tabl.purchaseorder
+  association [1..*] to zdt_schl_sync                as _tabl     on  sch_item.SchedulingAgreement     = _tabl.purchaseorder
                                                                   and sch_item.SchedulingAgreementItem = _tabl.purchaseorderitem
+                                                                  and _tabl.userid = $session.user
 {
 
   key cast( sch_item.SchedulingAgreement as ebeln preserving type )                                   as PONum,
   key sch_item.SchedulingAgreementItem                                                                as POItem,
+//     key _tabl.sap_uuid,
       _sch_head.PurchasingDocumentDeletionCode                                                        as DelInd,
       _sch_head.CreationDate                                                                          as CreatedOn,
       cast( substring( cast( _sch_head.LastChangeDateTime as abap.char( 32 ) ), 1, 8 ) as abap.dats ) as LastChangeDate,
@@ -52,4 +54,4 @@ define root view entity ZI_SCHA_SYNC
       _sch_head,
       _sch_rel,
       _tabl
-}
+}where Material is not initial and PurchasingDocumentDeletionCode = ''

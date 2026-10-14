@@ -41,7 +41,7 @@ define root view entity ZCPR_COND_RECORDS_ITEM
        when ( vkorg is initial 
               or vtweg is initial or spart is initial
               or auart is initial or matnr is initial
-              or ablad is initial ) then '1' else '3' end                                        as condreccriticlty,
+              ) then '1' else '3' end                                                            as condreccriticlty,
        cast(' ' as abap.char( 1 ) )                                                              as Status
 //knumh is initial or
 }

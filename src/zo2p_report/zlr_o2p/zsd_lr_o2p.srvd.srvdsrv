@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for LR O2P'
+define service ZSD_LR_O2P {
+  expose ZI_LR_O2P;
+}

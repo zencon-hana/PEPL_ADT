@@ -59,11 +59,14 @@ annotate entity ZSALES_REG with
   SalesOrganization;
   @UI.lineItem: [{ position: 240 , label: 'Distribution Channel' }]
   @UI.selectionField: [{ position: 50 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_DistributionChannel', element: 'DistributionChannel' }}]
   DistributionChannel;
   @UI.lineItem: [{ position: 250 , label: 'Distribution Channel Description' }]
   DistributionChannelDescription;
   @UI.lineItem: [{ position: 260 , label: 'Division' }]
   @UI.selectionField: [{ position: 60 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Division', element: 'Division' }}]
+
   Division;
   @UI.lineItem: [{ position: 270 , label: 'Division Description' }]
   DivisionDesc;
@@ -97,9 +100,6 @@ annotate entity ZSALES_REG with
   Make;
   @UI.lineItem: [{ position: 380 , label: 'Make Description' }]
   MakeDesc;
-//  @UI.lineItem: [{ position: 390 , label: 'Unloading Pont' }]
-//  @UI.hidden: true
-//  unloadingpont;
   @UI.lineItem: [{ position: 400 , label: 'Profit Center' }]
   ProfitCenter;
   @UI.lineItem: [{ position: 410 , label: 'HSN Code' }]
@@ -116,9 +116,8 @@ annotate entity ZSALES_REG with
   //  vehiclenumber;
   @UI.lineItem: [{ position: 470 , label: 'Packing Details' }]
   @UI.hidden: true       // added by AS on 29:05:2026
-  PackingDetails;
-  @UI.lineItem: [{ position: 480 , label: 'EDI' }]
-  @UI.hidden: true   // added by AS on 29:05:2026
+  packingdetails;
+  @UI.lineItem: [{ position: 480 , label: 'ASN No' }]
   EDI;
   @UI.lineItem: [{ position: 490 , label: 'GRN NO.' }]
   GRNNO;
@@ -139,14 +138,14 @@ annotate entity ZSALES_REG with
   ReasonCode;
   @UI.lineItem: [{ position: 580 , label: 'Remark' }]
   RemarksTxt;
-  @UI.lineItem: [{ position: 590 , label: 'IRN Time' }]
-  IRNTime;
+//  @UI.lineItem: [{ position: 590 , label: 'IRN Time' }]
+//  IRNTime;
   @UI.lineItem: [{ position: 600 , label: 'IRN Date' }]
   IRNDate;
   @UI.lineItem: [{ position: 610 , label: 'Eway Bill Number' }]
   EwayBillNumber;
-//  @UI.lineItem: [{ position: 620 , label: 'Eway Bill Gen Time' }]
-//  EwayBillGenTime;
+  //  @UI.lineItem: [{ position: 620 , label: 'Eway Bill Gen Time' }]
+  //  EwayBillGenTime;
   @UI.lineItem: [{ position: 630 , label: 'IN_EDocEWbillCancRsnCode' }]
   IN_EDocEWbillCancRsnCode;
   @UI.lineItem: [{ position: 640 , label: 'Eway Bill Gen Date' }]
@@ -161,60 +160,84 @@ annotate entity ZSALES_REG with
   TaxCodeDesc;
   @UI.lineItem: [{ position: 690 , label: 'Basic Value' }]
   BasicVal;
-  @UI.lineItem: [{ position: 700 , label: 'IGST Rate%' }]
+  @UI.lineItem: [{ position: 700 , label: 'Discount' }]
+  Discount;
+  @UI.lineItem: [{ position: 710 , label: 'Discount FFC' }]
+  disffc;
+  @UI.lineItem: [{ position: 720 , label: 'Freight' }]
+  Freight;
+  @UI.lineItem: [{ position: 730 , label: 'Freight FFC' }]
+  freightffc;
+  @UI.lineItem: [{ position: 740 , label: 'Packing' }]
+  Packing;
+  @UI.lineItem: [{ position: 750 , label: 'Packing FFC' }]
+  packffc;
+  //  @UI.lineItem: [{ position: 690 , label: 'Taxable Amount' }]
+  @UI.lineItem: [{ position: 760 , label: 'Taxable Amount' }]
+  TaxableAmt;
+  @UI.lineItem: [{ position: 770 , label: 'IGST Rate%' }]
   igst_per;
-  @UI.lineItem: [{ position: 710 , label: 'IGST Amount' }]
+  @UI.lineItem: [{ position: 780 , label: 'IGST Amount' }]
   igst_amt;
-  @UI.lineItem: [{ position: 720 , label: 'CGST Rate%' }]
+  @UI.lineItem: [{ position: 790 , label: 'CGST Rate%' }]
   cgst_per;
-  @UI.lineItem: [{ position: 730 , label: 'CGST Amount' }]
+  @UI.lineItem: [{ position: 800 , label: 'CGST Amount' }]
   cgst_amt;
-  @UI.lineItem: [{ position: 740 , label: 'SGST Rate%' }]
+  @UI.lineItem: [{ position: 810 , label: 'SGST Rate%' }]
   sgst_per;
-  @UI.lineItem: [{ position: 750 , label: 'SGST Amount' }]
+  @UI.lineItem: [{ position: 820 , label: 'SGST Amount' }]
   sgst_amt;
-  @UI.lineItem: [{ position: 760 , label: 'TCS%' }]
+  @UI.lineItem: [{ position: 830 , label: 'TCS%' }]
   TCS_per;
-  @UI.lineItem: [{ position: 770 , label: 'TCS Amount' }]
+  @UI.lineItem: [{ position: 840 , label: 'TCS Amount' }]
   TCSAmt;
-  @UI.lineItem: [{ position: 780 , label: 'Gross Amt in INR' }]
+  //  @UI.lineItem: [{ position: 780 , label: 'Gross Amt in INR' }]
+  @UI.lineItem: [{ position: 850 , label: 'Total Amount' }]
   GrossAmountinINR;
-  @UI.lineItem: [{ position: 790 , label: 'Currency' }]
+  @UI.lineItem: [{ position: 860 , label: 'Currency' }]
   Currency;
-  @UI.lineItem: [{ position: 800 , label: 'Material Type' }]
+  @UI.lineItem: [{ position: 870 , label: 'Material Type' }]
   MaterialType;
-  @UI.lineItem: [{ position: 810 , label: 'Material Type Description' }]
+  @UI.lineItem: [{ position: 880 , label: 'Material Type Description' }]
   MaterialTypeDesc;
-  @UI.lineItem: [{ position: 820 , label: 'Account Group' }]
+  @UI.lineItem: [{ position: 890 , label: 'Account Group' }]
   AccountGroup;
-  @UI.lineItem: [{ position: 830 , label: 'Account Group Description' }]
+  @UI.lineItem: [{ position: 900 , label: 'Account Group Description' }]
   AccountGroupDesc;
-  @UI.lineItem: [{ position: 840 , label: 'Shipping Bill No' }]
+  @UI.lineItem: [{ position: 910 , label: 'Shipping Bill No' }]
   shippingbillno;
-  @UI.lineItem: [{ position: 850 , label: 'Shipping Bill Date' }]
+  @UI.lineItem: [{ position: 920 , label: 'Shipping Bill Date' }]
   shippingbilldate;
-  @UI.lineItem: [{ position: 860 , label: 'FOB value of goods' }]
+  @UI.lineItem: [{ position: 930 , label: 'FOB value of goods' }]
   fobvalueofgoods;
-  @UI.lineItem: [{ position: 870 , label: 'Port Code' }]
+  @UI.lineItem: [{ position: 940 , label: 'Port Code' }]
   Portcd;
-  @UI.lineItem: [{ position: 880 , label: 'Bill of Ladding' }]
+  @UI.lineItem: [{ position: 950 , label: 'Bill of Lading' }]
   billofladding;
-  @UI.lineItem: [{ position: 890 , label: 'Bank Realisation Certificate' }]
+  @UI.lineItem: [{ position: 960 , label: 'Bank Realisation Certificate' }]
   bankrealisatiocertificate;
-  @UI.lineItem: [{ position: 900 , label: 'Base Unit of Measure' }]
+  @UI.lineItem: [{ position: 970 , label: 'Base Unit of Measure' }]
   meins;
-  @UI.lineItem: [{ position: 910 , label: 'Controlling Area' }]
+  @UI.lineItem: [{ position: 980 , label: 'Controlling Area' }]
   ControllingArea;
-  @UI.lineItem: [{ position: 920 , label: 'Remark' }]
+  @UI.lineItem: [{ position: 990 , label: 'Remark' }]
   Remark;
-  @UI.lineItem: [{ position: 930 , label: 'Acknowledgement Number' }]
+  @UI.lineItem: [{ position: 1000 , label: 'Acknowledgement Number' }]
   AckNumber;
-  @UI.lineItem: [{ position: 930 , label: 'GST Party Type' }]
+  @UI.lineItem: [{ position: 1100 , label: 'Acknowledgement Date' }]
+  InvDate;
+  @UI.lineItem: [{ position: 1200 , label: 'GST Party Type' }]
   GSTPartyType;
-  @UI.lineItem: [{ position: 930 , label: 'Sales Type' }]
+  @UI.lineItem: [{ position: 1300 , label: 'Sales Type' }]
   SalesType;
-  @UI.lineItem: [{ position: 930 , label: 'Section' }]
+  @UI.lineItem: [{ position: 1400 , label: 'Section' }]
   Section2;
-  @UI.lineItem: [{ position: 930 , label: 'Item Amount' }]
+  @UI.lineItem: [{ position: 1500 , label: 'Total Value FFC' }]
   ItemAmt;
+  @UI.lineItem: [{ position: 1600 , label: 'Item level discount' }]
+  Itemleveldis;
+  @UI.lineItem: [{ position: 1700 , label: 'Vehicle Number' }]
+  vehicleNumber;
+    @UI.lineItem: [{ position: 1800 , label: 'Document Currency' }]
+  waers;
 }

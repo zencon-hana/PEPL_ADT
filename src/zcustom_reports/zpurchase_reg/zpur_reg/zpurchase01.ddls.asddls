@@ -16,6 +16,7 @@ define view entity ZPURCHASE01
                                                                                  or(
                                                                                    b.AccountingDocumentItemType       = 'S'
                                                                                    and b.TransactionTypeDetermination = 'KBS'
+                                                                                   //                                                                                   or b.TransactionTypeDetermination  = 'RKA'
                                                                                  )
                                                                                )
 
@@ -53,11 +54,14 @@ define view entity ZPURCHASE01
                                                                               and a.FiscalYear              = zz.FiscalYear
                                                                               and zz.AccountingDocumentItem = '002'
 
-    left outer join I_OperationalAcctgDocItem                     as I        on  a.AccountingDocument           = I.AccountingDocument
-                                                                              and a.FiscalYear                   = I.FiscalYear
-                                                                              and a.CompanyCode                  = I.CompanyCode
-                                                                              and I.TransactionTypeDetermination = 'JII'
-                                                                              and b.TaxItemGroup                 = I.TaxItemGroup
+    left outer join I_OperationalAcctgDocItem                     as I        on  a.AccountingDocument             = I.AccountingDocument
+                                                                              and a.FiscalYear                     = I.FiscalYear
+                                                                              and a.CompanyCode                    = I.CompanyCode
+                                                                              and (
+                                                                                 I.TransactionTypeDetermination    = 'JII'
+                                                                                 or I.TransactionTypeDetermination = 'JIM'
+                                                                               )
+                                                                              and b.TaxItemGroup                   = I.TaxItemGroup
 
     left outer join I_OperationalAcctgDocItem                     as q        on  a.AccountingDocument           = q.AccountingDocument
                                                                               and a.FiscalYear                   = q.FiscalYear
@@ -100,72 +104,133 @@ define view entity ZPURCHASE01
                                                                               and _with.AccountingDocument     = zq.AccountingDocument
                                                                               and _with.AccountingDocumentItem = zq.AccountingDocumentItem
 
+    left outer join I_OperationalAcctgDocItem                     as _jim     on  a.AccountingDocument              = _jim.AccountingDocument
+                                                                              and a.FiscalYear                      = _jim.FiscalYear
+                                                                              and a.CompanyCode                     = _jim.CompanyCode
+                                                                              and _jim.TransactionTypeDetermination = 'JIM'
+                                                                              and b.TaxItemGroup                    = _jim.TaxItemGroup
+
+    left outer join I_OperationalAcctgDocItem                     as _rka     on  a.AccountingDocument              = _rka.AccountingDocument
+                                                                              and a.FiscalYear                      = _rka.FiscalYear
+                                                                              and a.CompanyCode                     = _rka.CompanyCode
+                                                                              and _rka.TransactionTypeDetermination = 'RKA'
+                                                                              and b.TaxItemGroup                    = _rka.TaxItemGroup
+
 
 {
-  key   a.AccountingDocument                                   as DocumentNumber,
-  key   a.CompanyCode                                          as CompanyCode,
-  key   a.FiscalYear                                           as FiscalYear,
+  key   a.AccountingDocument                                                 as DocumentNumber,
+  key   a.CompanyCode                                                        as CompanyCode,
+  key   a.FiscalYear                                                         as FiscalYear,
         @Semantics.amount.currencyCode:'waers'
         b.AmountInTransactionCurrency,
-        zq.WithholdingTaxCode                                  as WithholdingTaxCode,
-        zq.AccountingDocument                                  as AD1,
-        zq.AccountingDocumentItem                              as ADItem1,
+        zq.WithholdingTaxCode                                                as WithholdingTaxCode,
+        zq.AccountingDocument                                                as AD1,
+        zq.AccountingDocumentItem                                            as ADItem1,
         case when o.PurchaseOrderType is not initial
         then o.PurchaseOrderType
-        else pp.PurchasingDocumentType end                     as PurchaseOrderType,
-        b.AccountingDocument                                   as AD,
-        b.PurchasingDocument                                   as PO,
-        b.PurchasingDocumentItem                               as POitem,
-        substring( l.OriginalReferenceDocument, 1, 10 )        as IRDocNumber,
-        b.Plant                                                as Plant,
-        b.DocumentDate                                         as DocumentDate,
-        a.FiscalPeriod                                         as FiscalPeriod,
-        a.AccountingDocumentType                               as DocumentType,
-        a.PostingDate                                          as PostingDate,
-        a.DebitCreditCode                                      as DCIndictor,
-        b.TaxCode                                              as TaxCode,
-        b.BaseUnit                                             as meins,
-        b.GLAccount                                            as GLAccount1,
-        a.CompanyCodeCurrency                                  as waers,
-        z.AccountingDocumentItem                               as AccountingDocumentItem,
-        cast(b.Quantity as abap.dec(13,2))                     as invoiceQuantity,
+        else pp.PurchasingDocumentType end                                   as PurchaseOrderType,
+        b.AccountingDocument                                                 as AD,
+        b.PurchasingDocument                                                 as PO,
+        b.PurchasingDocumentItem                                             as POitem,
+        substring( l.OriginalReferenceDocument, 1, 10 )                      as IRDocNumber,
+        b.Plant                                                              as Plant,
+        b.DocumentDate                                                       as DocumentDate,
+        a.FiscalPeriod                                                       as FiscalPeriod,
+        a.AccountingDocumentType                                             as DocumentType,
+        a.PostingDate                                                        as PostingDate,
+        a.DebitCreditCode                                                    as DCIndictor,
+        b.TaxCode                                                            as TaxCode,
+        b.BaseUnit                                                           as meins,
+        b.GLAccount                                                          as GLAccount1,
+        a.CompanyCodeCurrency                                                as waers,
+        z.AccountingDocumentItem                                             as AccountingDocumentItem,
+        cast(b.Quantity as abap.dec(13,2))                                   as invoiceQuantity,
         @Semantics.amount.currencyCode:'waers'
-        b.AmountInFunctionalCurrency                           as TaxAmount,
-        b.IN_HSNOrSACCode                                      as HSNCode,
-        c.Supplier                                             as Vendor,
-        c.SupplierName                                         as VendorName,
-        c.TaxNumber3                                           as VendorGSTIN,
-        c.BPAddrCityName                                       as City,
-        c.Region                                               as Region,
-        c.BusinessPartnerPanNumber                             as PAN,
-        d.ProductGroup                                         as MaterialGroup,
-        d.Product                                              as Poduct1,
-        e.ProductDescription                                   as ProductDescription,
-        @Semantics.amount.currencyCode:'waers'
-        g.AmountInTransactionCurrency                          as CGSTAmount,
-        @Semantics.amount.currencyCode:'waers'
-        H.AmountInTransactionCurrency                          as SGSTAmount,
-        @Semantics.amount.currencyCode:'waers'
-        I.AmountInTransactionCurrency                          as IGSTAmount,
-        k.cgst                                                 as Cgst,
-        cast(k.sgst as abap.fltp(16,2))                        as Sgst,
-        cast(k.igst as abap.fltp(16,2))                        as Igst,
-        r.DocumentReferenceID                                  as Reference,
-        n.GLAccountName                                        as GLDesc1,
-        p.ProductGroupName                                     as Materialgroupdesc,
-        case
-        when b.Quantity = 0 then 0
-        else cast(b.AmountInFunctionalCurrency as abap.dec( 16,2 )) / cast( b.Quantity as abap.dec( 16,2 ))
-        end                                                    as IR,
+        //        b.AmountInFunctionalCurrency                                         as TaxAmount,
+        case a.AccountingDocumentType
+        when 'RK'
+        then b.AmountInFunctionalCurrency
+        else
+        (case _rka.TransactionTypeDetermination
+        when 'RKA'
+        then b.AmountInFunctionalCurrency + _rka.AmountInFunctionalCurrency
+        else b.AmountInFunctionalCurrency
+        end )
+        end                                                                  as TaxAmount,
 
         @Semantics.amount.currencyCode:'waers'
-        case I.TransactionTypeDetermination
+        case a.AccountingDocumentType
+        when 'RK'
+        then (case I.TransactionTypeDetermination
         when 'JII'
+        then
+        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(I.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        when 'JIM'
         then
         cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(I.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
         else
         cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(g.AmountInTransactionCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(H.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
-        end                                                    as Total,
+        end)
+        else
+        (case _rka.TransactionTypeDetermination
+        when 'RKA'
+        then
+        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(_rka.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(g.AmountInTransactionCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(H.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        else
+        (case I.TransactionTypeDetermination
+        when 'JII'
+        then
+        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(I.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        when 'JIM'
+        then
+        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(I.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        else
+        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(g.AmountInTransactionCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(H.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        end)
+        end)
+        end                                                                  as Total,
+
+        @Semantics.amount.currencyCode:'waers'
+        (_jim.OriglTxAbsltBaseAmtInAddlCrcy1 - b.AmountInFunctionalCurrency) as AssessableValue,
+        b.IN_HSNOrSACCode                                                    as HSNCode,
+        c.Supplier                                                           as Vendor,
+        c.SupplierName                                                       as VendorName,
+        c.TaxNumber3                                                         as VendorGSTIN,
+        c.BPAddrCityName                                                     as City,
+        c.Region                                                             as Region,
+        c.BusinessPartnerPanNumber                                           as PAN,
+        d.ProductGroup                                                       as MaterialGroup,
+        d.Product                                                            as Poduct1,
+        e.ProductDescription                                                 as ProductDescription,
+        @Semantics.amount.currencyCode:'waers'
+        g.AmountInTransactionCurrency                                        as CGSTAmount,
+        @Semantics.amount.currencyCode:'waers'
+        H.AmountInTransactionCurrency                                        as SGSTAmount,
+        @Semantics.amount.currencyCode:'waers'
+        I.AmountInTransactionCurrency                                        as IGSTAmount,
+        k.cgst                                                               as Cgst,
+        cast(k.sgst as abap.fltp(16,2))                                      as Sgst,
+        cast(k.igst as abap.fltp(16,2))                                      as Igst,
+        r.DocumentReferenceID                                                as Reference,
+        n.GLAccountName                                                      as GLDesc1,
+        p.ProductGroupName                                                   as Materialgroupdesc,
+        case
+        when b.Quantity = 0 then 0
+        else cast(b.AmountInFunctionalCurrency as abap.dec( 16,2 )) / cast( b.Quantity as abap.dec( 16,2 ))
+        end                                                                  as IR,
+
+        //        @Semantics.amount.currencyCode:'waers'
+        //        (case I.TransactionTypeDetermination
+        //        when 'JII'
+        //        then
+        //        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(I.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        //        when 'JIM'
+        //        then
+        //        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(I.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        //        else
+        //        cast(coalesce(get_numeric_value(b.AmountInFunctionalCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(g.AmountInTransactionCurrency),0)as abap.curr( 16, 2 )) + cast(coalesce(get_numeric_value(H.AmountInTransactionCurrency),0)as abap.curr( 16, 2 ))
+        //        end )
+        //        end                                                                  as Total,
 
         case c.Region
         when 'AN' then 'ANDAMAN AND NICOBAR ISLANDS'
@@ -205,7 +270,7 @@ define view entity ZPURCHASE01
         when 'UP' then 'UTTAR PRADESH'
         when 'WB' then 'WEST BENGAL'
         else ''
-        end                                                    as RegionDesc,
+        end                                                                  as RegionDesc,
 
         case b.TaxCode
         //        case zq.WithholdingTaxCode
@@ -256,8 +321,12 @@ define view entity ZPURCHASE01
         when 'VF' then 'Input Non Ded - IGST 12%'
         when 'VG' then 'Input Non Ded - IGST 18%'
         when 'VH' then 'Input Non Ded - IGST 28%'
+        when 'K1' then 'IGST 18% - Imports'
+        when 'K2' then 'IGST 18% - Imports + Comp CESS 18%'
+        when 'K3' then 'IGST 18% - Imports - ND'
+        when 'K4' then 'IGST 18% - Imports + Comp CESS 18% - ND'
         else ''
-        end                                                    as TaxCodeDesc,
+        end                                                                  as TaxCodeDesc,
 
         case b.TaxCode
         when 'G0' then 'NO'
@@ -309,38 +378,38 @@ define view entity ZPURCHASE01
         when 'S9' then 'NO'
         when 'SA' then 'NO'
         else ''
-        end                                                    as RevercedChargeFlag,
+        end                                                                  as RevercedChargeFlag,
 
-        j.IsReversed                                           as ReversedIndicator,
-        j.ReversalReferenceDocument                            as ReversalReferenceDocument,
+        j.IsReversed                                                         as ReversedIndicator,
+        j.ReversalReferenceDocument                                          as ReversalReferenceDocument,
 
         case a.AccountingDocumentType
         when 'RE' then 'INV'
         when 'KG' then 'CR'
         when 'KR' then 'INV'
         else ' '
-        end                                                    as DocumentType1,
+        end                                                                  as DocumentType1,
 
         case a.AccountingDocumentType
         when 'RE' then 'TAX'
         when 'KG' then 'TAX'
         when 'KR' then 'INV'
         else ' '
-        end                                                    as SupplyType,
+        end                                                                  as SupplyType,
         @Semantics.amount.currencyCode:'waers'
-        q.AmountInTransactionCurrency                          as dif,
+        q.AmountInTransactionCurrency                                        as dif,
         _plant.PlantName,
-        _buplace.IN_GSTIdentificationNumber                    as PlantGSTIN,
-        substring( _buplace.IN_GSTIdentificationNumber, 1, 2 ) as PlantSateCode,
-        substring( c.TaxNumber3, 1, 2 )                        as VendorSateCode,
+        _buplace.IN_GSTIdentificationNumber                                  as PlantGSTIN,
+        substring( _buplace.IN_GSTIdentificationNumber, 1, 2 )               as PlantSateCode,
+        substring( c.TaxNumber3, 1, 2 )                                      as VendorSateCode,
         _po.PurchaseOrderDate,
         a.DocumentItemText,
         r.CompanyCodeCurrency,
         r.ExchangeRate,
-        _with.WithholdingTaxPercent                            as TDSRate,
+        _with.WithholdingTaxPercent                                          as TDSRate,
 
-        b.CostCenter                                           as CostCenter,  //Added by SR on 01.06.2026
-        b.ProfitCenter                                         as ProfitCenter //Added by SR on 01.06.2026
+        b.CostCenter                                                         as CostCenter,  //Added by SR on 01.06.2026
+        b.ProfitCenter                                                       as ProfitCenter //Added by SR on 01.06.2026
 
 }
 where
@@ -350,13 +419,14 @@ where
            a.AccountingDocumentType = 'RE'
         or a.AccountingDocumentType = 'KR'
         or a.AccountingDocumentType = 'RR'
+        or a.AccountingDocumentType = 'RK'
       )
     )
 
     or(
       (
-           a.AccountingDocumentType = 'KA'
-        or a.AccountingDocumentType = 'KG'
+//           a.AccountingDocumentType = 'KA'
+         a.AccountingDocumentType = 'KG'
       )
     )
   )

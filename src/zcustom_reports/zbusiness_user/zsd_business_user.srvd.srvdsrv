@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination-Business User Details'
+@ObjectModel.leadingEntity.name: 'ZC_BUSINESS_USER'
+define service ZSD_BUSINESS_USER {
+  expose ZC_BUSINESS_USER;
+}

@@ -171,7 +171,7 @@ CLASS ZCL_PRREQ_PRINT IMPLEMENTATION.
 
 
   METHOD zip.
-    DATA: lv_uuid TYPE sysuuid_x16,
+  DATA: lv_uuid TYPE sysuuid_x16,
           lv_url  TYPE string.
 
 
@@ -186,24 +186,18 @@ CLASS ZCL_PRREQ_PRINT IMPLEMENTATION.
 
       IF lt_invoices IS NOT INITIAL.
         TRY.
-*            DATA(lo_form) = cl_fp_form_reader=>create_form_reader( CONV #( 'ZFM_PUREQ_PRINT' ) ).
-            DATA(lo_form) = cl_fp_form_reader=>create_form_reader(
-                      CONV #( 'ZFM_PUREQ_PRINT' ) ).
-*            DATA(lo_fdp_util) = cl_fp_fdp_services=>get_instance( lo_form->get_fdp_name( ) ).
-            DATA(lo_fdp_util) = cl_fp_fdp_services=>get_instance(
-                           lo_form->get_fdp_name( ) ).
+            DATA(lo_form) = cl_fp_form_reader=>create_form_reader( CONV #( 'ZFM_PUREQ_PRINT' ) ).
+            DATA(lo_fdp_util) = cl_fp_fdp_services=>get_instance( lo_form->get_fdp_name( ) ).
             DATA(lo_zip)  = NEW cl_abap_zip( ).
             DATA lv_pdf_binary TYPE xstring.
-            DATA ls_response TYPE zst_vend_db_cd.
+            DATA ls_response TYPE zst_ap_dbnt.
             DATA output TYPE string.
             DATA(lv_layout) = lo_form->get_layout( ).
             DATA(lv_embed)  = lo_form->get_font_embed( ).
 
-          CATCH cx_fp_form_reader INTO DATA(lx_form_reader).
+          LOOP AT lt_invoices INTO DATA(ls_invoice).
 
-            DATA(lv_error) = lx_form_reader->get_text( ).
 
-            LOOP AT lt_invoices INTO DATA(ls_invoice).
 
               DATA(lt_keys) = lo_fdp_util->get_keys( ).
               ASSIGN lt_keys[ name = 'PURCHASEREQUISITION' ] TO FIELD-SYMBOL(<fs_compcde>).
@@ -225,7 +219,7 @@ CLASS ZCL_PRREQ_PRINT IMPLEMENTATION.
               TRY.
                   DATA(lv_xml) = lo_fdp_util->read_to_xml_v2( lt_keys ).
 
-                  cl_fp_ads_util=>render_pdf(
+                   cl_fp_ads_util=>render_pdf(
                       EXPORTING
                         iv_locale     = 'en_US'
                         iv_xdp_layout = lv_layout
@@ -260,14 +254,17 @@ CLASS ZCL_PRREQ_PRINT IMPLEMENTATION.
             ENDIF.
 
 
-*            lv_error TYPE abap_bool VALUE abap_false.
+            DATA lv_error TYPE abap_bool VALUE abap_false.
 
           CATCH cx_fp_fdp_error cx_fp_ads_util INTO DATA(lx_loop_error1).
+            lx_loop_error1->if_message~get_longtext( ).
             lv_error = abap_true.
 
+          CATCH cx_fp_form_reader INTO DATA(lx_form).
 
+            DATA(lv_msg) = lx_form->get_text( ).
+            "handle exception
         ENDTRY.
-
       ENDIF.
     ENDIF.
   ENDMETHOD.

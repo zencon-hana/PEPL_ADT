@@ -1,4 +1,7 @@
-CLASS lhc_ZI_AP_CRNT_HEAD DEFINITION INHERITING FROM cl_abap_behavior_handler.
+CLASS lhc_zi_ap_crnt_head DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PUBLIC SECTION.
+    CLASS-DATA gt_pending TYPE TABLE OF zvendor_cr_note.
+    CLASS-DATA gt_pending_update TYPE TABLE OF zvendor_cr_note.
   PRIVATE SECTION.
 
     METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
@@ -15,10 +18,13 @@ CLASS lhc_ZI_AP_CRNT_HEAD DEFINITION INHERITING FROM cl_abap_behavior_handler.
 
     METHODS zip FOR MODIFY
       IMPORTING keys FOR ACTION zi_ap_crnt_head~zip RESULT result.
+    METHODS remark FOR MODIFY
+      IMPORTING keys FOR ACTION zi_ap_crnt_head~remark.
+
 
 ENDCLASS.
 
-CLASS lhc_ZI_AP_CRNT_HEAD IMPLEMENTATION.
+CLASS lhc_zi_ap_crnt_head IMPLEMENTATION.
 
   METHOD get_instance_authorizations.
   ENDMETHOD.
@@ -50,21 +56,41 @@ CLASS lhc_ZI_AP_CRNT_HEAD IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD zip.
-data(lo_print) = new zcl_ap_crnt_note(  ).
-call method lo_print->print_doc
-  EXPORTING
-    keys     =  keys
-  CHANGING
-    result   = result
-    mapped   = mapped
-    failed   = failed
-    reported = reported
-  .
+    DATA(lo_print) = NEW zcl_ap_crnt_note(  ).
+    CALL METHOD lo_print->print_doc
+      EXPORTING
+        keys     = keys
+      CHANGING
+        result   = result
+        mapped   = mapped
+        failed   = failed
+        reported = reported.
+  ENDMETHOD.
+
+
+
+
+  METHOD remark.
+    LOOP AT keys INTO DATA(ls_key).
+      DATA(ls_param) = ls_key-%param.
+
+      APPEND VALUE zvendor_cr_note(
+        accountingdocument  = ls_key-accountingdocument
+        fiscalyear       = ls_key-fiscalyear
+        companycode         = ls_key-companycode
+         note =  ls_param-remark
+
+
+        last_changed_by = sy-uname
+      ) TO lhc_zi_ap_crnt_head=>gt_pending_update.
+
+      APPEND VALUE #( %key = ls_key-%key ) TO mapped-zi_ap_crnt_head.
+    ENDLOOP.
   ENDMETHOD.
 
 ENDCLASS.
 
-CLASS lsc_ZI_AP_CRNT_HEAD DEFINITION INHERITING FROM cl_abap_behavior_saver.
+CLASS lsc_zi_ap_crnt_head DEFINITION INHERITING FROM cl_abap_behavior_saver.
   PROTECTED SECTION.
 
     METHODS finalize REDEFINITION.
@@ -79,7 +105,7 @@ CLASS lsc_ZI_AP_CRNT_HEAD DEFINITION INHERITING FROM cl_abap_behavior_saver.
 
 ENDCLASS.
 
-CLASS lsc_ZI_AP_CRNT_HEAD IMPLEMENTATION.
+CLASS lsc_zi_ap_crnt_head IMPLEMENTATION.
 
   METHOD finalize.
   ENDMETHOD.
@@ -88,6 +114,53 @@ CLASS lsc_ZI_AP_CRNT_HEAD IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD save.
+    IF  lhc_zi_ap_crnt_head=>gt_pending_update IS NOT INITIAL.
+      DATA ls_note TYPE zvendor_cr_note.
+
+      LOOP AT lhc_zi_ap_crnt_head=>gt_pending_update INTO DATA(ls_upd).
+
+        GET TIME STAMP FIELD DATA(lv_ts).
+
+        CLEAR ls_note.
+
+        ls_note-accountingdocument = ls_upd-accountingdocument.
+        ls_note-fiscalyear         = ls_upd-fiscalyear.
+        ls_note-companycode        = ls_upd-companycode.
+        ls_note-note               = ls_upd-note.
+        ls_note-last_changed_by    = ls_upd-last_changed_by.
+        ls_note-last_changed_at    = lv_ts.
+
+
+        SELECT SINGLE
+          FROM zvendor_cr_note
+          FIELDS accountingdocument
+          WHERE accountingdocument = @ls_upd-accountingdocument
+            AND fiscalyear         = @ls_upd-fiscalyear
+            AND companycode        = @ls_upd-companycode
+          INTO @DATA(lv_accountingdocument).
+
+        IF sy-subrc = 0.
+
+
+          UPDATE zvendor_cr_note
+             SET note            = @ls_note-note,
+                 last_changed_by = @ls_note-last_changed_by,
+                 last_changed_at = @ls_note-last_changed_at
+           WHERE accountingdocument = @ls_note-accountingdocument
+             AND fiscalyear         = @ls_note-fiscalyear
+             AND companycode        = @ls_note-companycode.
+
+        ELSE.
+
+
+          INSERT zvendor_cr_note FROM @ls_note.
+
+        ENDIF.
+
+      ENDLOOP.
+
+      CLEAR lhc_zi_ap_crnt_head=>gt_pending_update.
+    ENDIF.
   ENDMETHOD.
 
   METHOD cleanup.

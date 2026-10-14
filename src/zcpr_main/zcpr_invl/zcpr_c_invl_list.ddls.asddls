@@ -1,14 +1,15 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'Interface view for Billing List'
-@Metadata.ignorePropagatedAnnotations: true
+@EndUserText.label: 'Interface View for the Billing  List Application'
 @Metadata.allowExtensions: true
+@ObjectModel.query.implementedBy: 'ABAP:ZCPR_BILLING_READ'
+
 define root view entity ZCPR_C_INVL_LIST
   provider contract transactional_query
   as projection on ZCPR_R_INVL_LIST
 {
   key Amdid,
   key vbeln,
-      posnr,
+      posnr,         
       Amdno,
       fkdat,
       xblnr,
@@ -23,24 +24,19 @@ define root view entity ZCPR_C_INVL_LIST
       Ablad,
       Pcond,
       Oldfr,
-      @Semantics.amount.currencyCode: 'waers'
       Oldpr,
       Newfr,
-      @Semantics.amount.currencyCode: 'waers'
       Newpr,
-      @Semantics.amount.currencyCode: 'waers'
       netpr,
       Waers,
-      //      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       fkimg,
-      //      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       rtqty,
-      //      @Aggregation.default: #SUM
-      @Semantics.quantity.unitOfMeasure: 'meins'
+//      @Aggregation.default: #SUM
       tlqty,
       meins,
-      //      @Aggregation.default: #SUM
-      @Semantics.amount.currencyCode : 'waers'
+//      @Aggregation.default: #SUM
       dmbtr,
       Kunwe,
       Kunnr,
@@ -52,11 +48,11 @@ define root view entity ZCPR_C_INVL_LIST
       Vtweg,
       cgrno,
       cgrdt,
-      //      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       Acqty,
-      //      @Aggregation.default: #SUM
+//      @Aggregation.default: #SUM
       Rjqty,
-      fkart,
+      fkart ,
       status,
       exits,
       postingcriticality

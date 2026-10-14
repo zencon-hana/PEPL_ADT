@@ -13,4 +13,5 @@ authorization master ( instance )
   field ( readonly ) CompanyCode, FiscalYear, AccountingDocument;
   action zip result [1..*] zst_ap_dbnt;
   action priview result [1] zst_ap_dbnt;
+   action Remark parameter zabstract_remark;
 }

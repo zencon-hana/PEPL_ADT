@@ -110,7 +110,7 @@ define root view entity ZI_PURCHASE_VCHR_HEAD
       _ijrnl.TransactionCurrency                         as Currency,
       _ijrnl.AbsoluteExchangeRate,
 
-      _head2.PurchasingDocument                          as PONO,
+      _head.PurchasingDocument                          as PONO,
       _po.PurchaseOrderDate                              as Pdte,
       _po.PurchaseOrderType                              as potype,
       case
@@ -129,12 +129,13 @@ define root view entity ZI_PURCHASE_VCHR_HEAD
       end                                                as SupInvDate,
       _ijritem.NetDueDate                                as duedte,
 
-      _ijritem.GLAccount                                 as suppacccde,
+      _head.GLAccount                                    as suppacccde,
+      _head.GLAccountName,
       _ijritem.DocumentItemText                          as Headnarr,
 
       _usenme.PersonFullName                             as cretedby,
       _ijrnl.AccountingDocumentCreationDate              as creatdte,
-
+      _iopacc.DocumentDate,
       case _ijrnl.TransactionCurrency
         when 'INR'
           then 'Domestic Currency'

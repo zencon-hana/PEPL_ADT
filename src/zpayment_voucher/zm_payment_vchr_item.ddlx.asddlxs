@@ -43,5 +43,7 @@ annotate entity ZC_PAYMENT_VCHR_ITEM with
   @UI.lineItem: [{ position: 100, label: 'TDS Deducted' }]
   @UI.identification: [{ position: 100, label: 'TDS Deducted' }]
   tdsde;
+  
+  
 
 }

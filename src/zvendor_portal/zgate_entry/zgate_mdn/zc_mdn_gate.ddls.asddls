@@ -34,6 +34,8 @@ define root view entity ZC_MDN_GATE
    SchOpenQty,
    SchOqtyUnit,
    NetAmount,
+   QtyPer,
+   PerPieceRate,
    TotalAmount,
    CustMatCode,
    MatDrwNo,

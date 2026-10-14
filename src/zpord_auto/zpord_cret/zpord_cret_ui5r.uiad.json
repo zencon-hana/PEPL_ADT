@@ -8,7 +8,7 @@
   "generalInformation": {
     "appType": "ui5",
     "catalogId": "SAP_TC_UI5_REPO_UIAD",
-    "targetMappingTitle": "Pord - Production Order Utility - Order Creation"
+    "targetMappingTitle": "Production Order Utility - Order Creation"
   },
   "ui5AppDetails": {
     "appId": "zpordcret"
@@ -27,7 +27,7 @@
       "tileType": "static",
       "isDefault": true,
       "standard": {
-        "title": "Pord - Production Order Utility - Order Creation"
+        "title": "Production Order Utility - Order Creation"
       }
     }
   ]

@@ -115,16 +115,51 @@ CLASS ZCL_JOB_MAT_SYNC IMPLEMENTATION.
          DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_brun )->if_message~get_longtext( ).
     ENDTRY.
 
-    select Product,
-           Plant
-      from I_ProductPlantBasic "#EC CI_NOWHERE
-      into table @data(lt_marc).
+    SELECT a~SchedulingAgreement,
+           b~SchedulingAgreementItem,
+           b~Material
+      FROM i_schedgagrmthdrapi01 as a
+     inner join I_SchedgAgrmtItmApi01 as b
+        on b~SchedulingAgreement eq a~SchedulingAgreement
+     WHERE b~Material is not initial
+      INTO TABLE @DATA(lt_schd_item).
+
+    if lt_schd_item is not initial.
+        select Product,
+               Plant
+          from I_ProductPlantBasic "#EC CI_NOWHERE
+           for all entries in @lt_schd_item
+         where Product eq @lt_schd_item-Material
+          into table @data(lt_marc).
+    endif.
+
+    SELECT a~PurchaseOrder,
+           a~PurchaseOrderItem,
+           a~Material,
+           a~Plant
+      FROM I_PurchaseOrderItemAPI01 as a
+     inner join I_PurchaseOrderAPI01 as b
+        on b~PurchaseOrder eq a~PurchaseOrder
+     WHERE b~PurchaseOrderType not in ( 'ZSER' , 'ZDSR' , 'ZRET', 'ZAMO', 'ZCAP' )
+       and Material is not initial
+       and a~IsCompletelyDelivered eq ''
+      INTO TABLE @DATA(lt_po_item).
+
+    if lt_po_item is not initial.
+        select Product,
+               Plant
+          from I_ProductPlantBasic "#EC CI_NOWHERE
+           for all entries in @lt_po_item
+         where Product eq @lt_po_item-Material
+           and Plant eq @lt_po_item-Plant
+        appending table @lt_marc.
+    endif.
 
     lt_data = VALUE tt_mat_sync( for ls_marc in lt_marc ( material = ls_marc-Product
                                                           plant = ls_marc-Plant ) ).
 
     if lt_marc is not initial.
-        data(lv_resp) = zcl_data_sync=>mat_sync(    ip_table = lt_data ).
+        data(lv_resp) = zcl_data_sync=>mat_sync( ip_table = lt_data ).
 
         if lv_resp is not initial.
             call method zcl_job_mat_sync=>json_data
@@ -172,7 +207,7 @@ CLASS ZCL_JOB_MAT_SYNC IMPLEMENTATION.
             endif.
         endif.
     endif.
-    free : ls_resp, lt_data, lt_marc.
+    free : ls_resp, lt_data, lt_marc, lt_schd_item, lt_po_item.
   ENDMETHOD.
 
 

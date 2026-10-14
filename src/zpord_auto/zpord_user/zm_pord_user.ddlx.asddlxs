@@ -46,46 +46,55 @@ annotate entity ZC_PORD_USER
     @UI.identification: [{ position : 90, label :'Dismantle Order', criticality: 'Discritic', criticalityRepresentation: #ONLY_ICON }]
     @EndUserText.label: 'Dism Ord' 
     Dismord;
-    @UI.lineItem: [{ position : 100}]
-    @UI.identification: [{ position : 100, label :'Created At' }]
+    @UI.lineItem: [{ position : 100, criticality: 'Scrcritic', criticalityRepresentation: #ONLY_ICON}]
+    @UI.identification: [{ position : 100, label :'Scrap Order', criticality: 'Scrcritic', criticalityRepresentation: #ONLY_ICON }]
+    @EndUserText.label: 'Scrp Ord' 
+    Scrpord;
+    @UI.lineItem: [{ position : 110}]
+    @UI.identification: [{ position : 110, label :'Created At' }]
     @EndUserText.label: 'Created At' 
     CreatedAt;
-    @UI.lineItem: [{ position : 110}]
-    @UI.identification: [{ position : 110, label :'Created By' }]
+    @UI.lineItem: [{ position : 120}]
+    @UI.identification: [{ position : 120, label :'Created By' }]
     @EndUserText.label: 'Created By' 
     CreatedBy;
-    @UI.lineItem: [{ position : 120}]
-    @UI.identification: [{ position : 120, label :'Last Changed At' }]
+    @UI.lineItem: [{ position : 130}]
+    @UI.identification: [{ position : 130, label :'Last Changed At' }]
     @EndUserText.label: 'Last Changed At' 
     LastChangedAt;
-    @UI.lineItem: [{ position : 130}]
-    @UI.identification: [{ position : 130, label :'Last Changed By' }]
+    @UI.lineItem: [{ position : 140}]
+    @UI.identification: [{ position : 140, label :'Last Changed By' }]
     @EndUserText.label: 'Last Changed By' 
     LastChangedBy;
     @UI.hidden: true
-    @UI.lineItem: [{ position : 140}]
-    @UI.identification: [{ position : 140, label :'Local Last Change At' }]
+    @UI.lineItem: [{ position : 150}]
+    @UI.identification: [{ position : 150, label :'Local Last Change At' }]
     @EndUserText.label: 'Local Last Change At' 
     LocalLastChangedAt;
     @UI.hidden: true
-    @UI.lineItem: [{ position : 150}]
-    @UI.identification: [{ position : 150, label :'Nrmcritic' }]
+    @UI.lineItem: [{ position : 160}]
+    @UI.identification: [{ position : 160, label :'Nrmcritic' }]
     @EndUserText.label: 'Nrmcritic'
     Nrmcritic;
     @UI.hidden: true
-    @UI.lineItem: [{ position : 160}]
-    @UI.identification: [{ position : 160, label :'Nvlcritic' }]
+    @UI.lineItem: [{ position : 170}]
+    @UI.identification: [{ position : 170, label :'Nvlcritic' }]
     @EndUserText.label: 'Nvlcritic'
     Nvlcritic;
     @UI.hidden: true
-    @UI.lineItem: [{ position : 170}]
-    @UI.identification: [{ position : 170, label :'Rwkcritic' }]
+    @UI.lineItem: [{ position : 180}]
+    @UI.identification: [{ position : 180, label :'Rwkcritic' }]
     @EndUserText.label: 'Rwkcritic'
     Rwkcritic;
     @UI.hidden: true
-    @UI.lineItem: [{ position : 180}]
-    @UI.identification: [{ position : 180, label :'Discritic' }]
+    @UI.lineItem: [{ position : 190}]
+    @UI.identification: [{ position : 190, label :'Discritic' }]
     @EndUserText.label: 'Discritic'
     Discritic;
+    @UI.hidden: true
+    @UI.lineItem: [{ position : 200}]
+    @UI.identification: [{ position : 200, label :'Scrcritic' }]
+    @EndUserText.label: 'Scrcritic'
+    Scrcritic;
     
 }

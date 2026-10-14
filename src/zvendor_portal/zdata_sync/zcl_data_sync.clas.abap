@@ -181,13 +181,6 @@ ENDCLASS.
 CLASS ZCL_DATA_SYNC IMPLEMENTATION.
 
 
-  METHOD data_json.
-    rt_json = /ui2/cl_json=>serialize(  data = ip_data
-                                      compress = abap_false
-                                      pretty_name = /ui2/cl_json=>pretty_mode-user_low_case ).
-  ENDMETHOD.
-
-
   METHOD data_json_mblb.
     rt_json = /ui2/cl_json=>serialize(  data = ip_data
                                       compress = abap_false
@@ -1420,5 +1413,12 @@ CLASS ZCL_DATA_SYNC IMPLEMENTATION.
 
     free : lt_enty, wa_json, lv_resp, lv_url, lv_cotx_url, ls_json_body, lt_json_data.
 
+  ENDMETHOD.
+
+
+  METHOD data_json.
+    rt_json = /ui2/cl_json=>serialize(  data = ip_data
+                                      compress = abap_false
+                                      pretty_name = /ui2/cl_json=>pretty_mode-user_low_case ).
   ENDMETHOD.
 ENDCLASS.

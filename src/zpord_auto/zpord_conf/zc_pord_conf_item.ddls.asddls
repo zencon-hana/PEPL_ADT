@@ -2,9 +2,11 @@
 @EndUserText.label: 'Consumption View of Prod Ord Conf Item'
 @Metadata: { allowExtensions: true, ignorePropagatedAnnotations: true }
 define view entity ZC_PORD_CONF_ITEM as projection on ZI_PORD_CONF_ITEM
-association [1..*] to ZC_PORD_CONF_BTCH as _btch on ZI_PORD_CONF_ITEM.Orderid = _btch.Orderid
-                                                 and ZI_PORD_CONF_ITEM.Orderitem = _btch.Orderitem
-                                                 and ZI_PORD_CONF_ITEM.Material = _btch.Material
+association [1..*] to ZC_PORD_CONF_BTCH as _btch on _btch.Orderid = ZI_PORD_CONF_ITEM.Orderid
+                                                 and _btch.Orderitem = ZI_PORD_CONF_ITEM.Orderitem 
+                                                 and _btch.Material = ZI_PORD_CONF_ITEM.Material
+                                                 and _btch.Reservation = ZI_PORD_CONF_ITEM.Reservation 
+                                                 and _btch.Reservationitem = ZI_PORD_CONF_ITEM.Reservationitem
 {
   key     SapUuid,
   key     SrNo,

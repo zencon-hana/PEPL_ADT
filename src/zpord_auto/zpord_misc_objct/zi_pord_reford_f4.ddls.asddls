@@ -43,5 +43,5 @@ association [0..1] to I_ProductionOrderConfirmation as _conf on I_ProductionOrde
     _text
 } where ( ProductionOrderType = 'SORD' )
   and _head.CreationDate <= $session.system_date
-//  and _conf.ConfirmationReworkQuantity > 0
+  and _conf.ConfirmationReworkQuantity > 0
   and _conf.FinalConfirmationType = ''

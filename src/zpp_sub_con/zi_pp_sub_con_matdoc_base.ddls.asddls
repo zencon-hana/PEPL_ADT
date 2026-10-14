@@ -18,6 +18,7 @@ define view entity ZI_PP_SUB_CON_MATDOC_BASE
       MatDoc.MaterialBaseUnit,
       MatDoc.PurchaseOrder,
       MatDoc.PurchaseOrderItem,
+      MatDoc.Batch,
 //      _PO.Material,
       concat(MatDoc.MaterialDocumentYear,MatDoc.MaterialDocument) as YearnMatDoc,
       cast( concat( '00', MatDoc.MaterialDocumentItem ) as abap.numc( 6 ) ) as matdocItem6

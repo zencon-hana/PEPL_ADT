@@ -44,7 +44,8 @@ annotate entity ZC_PORD_BOM
     @UI.identification: [{ position : 90, label :'Str Loc' }]
     @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_BOM_PLNT_F4', element: 'StorageLocation' },
                                             additionalBinding: [{ element: 'Product', localElement: 'Compo' },
-                                                                { element: 'Plant', localElement: 'Plant' }] }] }
+                                                                { element: 'Plant', localElement: 'Plant' }],
+                                            useForValidation: true }] }
     @EndUserText.label: 'Str Loc' 
     Stloc;
     @UI.lineItem: [{ position : 100 }]

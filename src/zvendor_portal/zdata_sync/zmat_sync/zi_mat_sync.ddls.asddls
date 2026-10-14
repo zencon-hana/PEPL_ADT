@@ -7,11 +7,13 @@ association [1..1] to ZI_MAT_STOCK as _stck on $projection.Product = _stck.Mater
                                             and $projection.Plant = _stck.Plant
 association [1..1] to zdt_mat_sync as _tabl on $projection.Product = _tabl.product
                                             and $projection.Plant = _tabl.plant
+                                            and _tabl.userid = $session.user
 association [1..1] to I_ProductDescription as _desc on $projection.Product = _desc.Product
                                                     and _desc.Language = $session.system_language
 {
     key Product,
     key Plant,
+    //key _tabl.sap_uuid,
     _desc.ProductDescription as Description,
     cast( _stck.TotalStock as abap.dec( 13, 3 )) as TotalStock,
     cast( MaximumStockQuantity as abap.dec( 13, 3 )) as MaximumStockQuantity,

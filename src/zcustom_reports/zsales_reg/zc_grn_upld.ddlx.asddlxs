@@ -40,6 +40,19 @@ annotate view ZC_GRN_UPLD with
   } ]
   Grnno;
   
+    @EndUserText.label: 'Material no'
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Material no'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 , 
+    label: 'Material no'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+ matnr;
   @EndUserText.label: 'Grndt'
   @UI.identification: [ {
     position: 30 , 

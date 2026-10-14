@@ -8,6 +8,7 @@ define root view entity ZC_SCHA_SYNC
 {
   key PONum,
   key POItem,
+  //key sap_uuid,
       DelInd,
       CreatedOn,
       LastChangeDate,

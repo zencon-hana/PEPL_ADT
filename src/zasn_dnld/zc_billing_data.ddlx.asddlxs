@@ -6,6 +6,7 @@ annotate entity ZC_BILLING_DATA
     @UI.selectionField: [{ position : 10  }]
     @Consumption.filter.selectionType: #RANGE
     @Consumption.filter.multipleSelections: true
+    @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BillingDocumentStdVH', element: 'BillingDocument' }}] //Added by SR on 24.07.2026
     BillingDocument;
     @UI.lineItem: [{ position : 20 , label: 'Billing Item' }]
     BillingDocumentItem;
@@ -134,7 +135,7 @@ annotate entity ZC_BILLING_DATA
     field5;
     @UI.lineItem: [{ position : 630 , label: 'Receiver ID' }] 
     receiverid;
-    @UI.lineItem: [{ position : 640 , label: 'Sender ID' }] 
+    @UI.lineItem: [{ position : 640 , label: 'Vendor code' }] 
     AccountByCustomer;
     @UI.lineItem: [{ position : 650 , label: 'HSN Code' }] 
     ConsumptionTaxCtrlCode_1;
@@ -168,6 +169,12 @@ annotate entity ZC_BILLING_DATA
     swcode;
     @UI.lineItem: [{ position : 800 , label: 'Customer no' }] 
     @UI.selectionField: [{ position : 20  }]
+    @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Customer_VH', element: 'Customer' }}] //Added by SR on 17.07.2026
     customer;
+    @UI.lineItem: [{ position : 810 , label: 'Plant' }] 
+    @UI.selectionField: [{ position : 30  }]
+    @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PlantStdVH', element: 'Plant' }}] //Added by SR on 17.07.2026
+    plant;
+        
     
 }

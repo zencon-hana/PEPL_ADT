@@ -85,5 +85,4 @@ annotate entity ZC_EXCEL_CONFIG with
   @UI.lineItem: [ {    position: 130 ,    label: '_BaseEntity'  } ]
   @UI.selectionField: [ {    position: 130  } ]
   _BaseEntity;
-
 }

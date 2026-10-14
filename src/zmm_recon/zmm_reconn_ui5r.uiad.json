@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Subcon Challan Details Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zmmreconn"
+  },
+  "navigation": {
+    "targetMappingId": "ZMM_RECONN_UI5R_TM",
+    "semanticObject": "ZMM_RECON",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZMM_RECONN_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Subcon Challan Details Report"
+      }
+    }
+  ]
+}

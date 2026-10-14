@@ -44,6 +44,8 @@ CLASS lhc_ZI_PORD_BOM DEFINITION INHERITING FROM cl_abap_behavior_handler.
 
     METHODS deletebom FOR MODIFY
       IMPORTING keys FOR ACTION zi_pord_bom~deletebom RESULT result.
+    METHODS precheck_createbom FOR PRECHECK
+      IMPORTING keys FOR ACTION zi_pord_bom~createbom.
 
 *    METHODS set_crt_flg FOR DETERMINE ON MODIFY
 *      IMPORTING keys FOR zi_pord_bom~set_crt_flg.
@@ -118,7 +120,7 @@ CLASS lhc_ZI_PORD_BOM IMPLEMENTATION.
 *    IF lt_item IS NOT INITIAL.
 *      READ TABLE lt_item INTO DATA(ls_item) INDEX 1.
 
-      result = VALUE #( %create = if_abap_behv=>auth-unauthorized ) .
+*      result = VALUE #( %create = if_abap_behv=>auth-unauthorized ) .
 *    ENDIF.
 
 *    CLEAR : lv_flag_1, lv_flag.
@@ -228,11 +230,11 @@ CLASS lhc_ZI_PORD_BOM IMPLEMENTATION.
             failed   = failed
             reported = reported.
 
-       if mapped is not initial.
+        if mapped is not initial.
           APPEND VALUE #( %msg = new_message_with_text( severity = if_abap_behv_message=>severity-success
                                                         text     = |Item Added| ##NO_TEXT
                                  ) ) to reported-zi_pord_bom.
-       endif.
+        endif.
     endif.
   ENDMETHOD.
 
@@ -249,13 +251,19 @@ CLASS lhc_ZI_PORD_BOM IMPLEMENTATION.
                                     %action-deletebom = COND #( WHEN ls_enty-Ortyp eq 'NRM' or ls_enty-Ortyp eq 'NRV' or ls_enty-Ortyp eq 'DIS' THEN if_abap_behv=>fc-o-disabled
                                                                 ELSE COND #( WHEN ls_enty-Dlflg eq 'X' THEN if_abap_behv=>fc-o-disabled
                                                                              ELSE if_abap_behv=>fc-o-enabled )  )
-                                    %action-createbom = if_abap_behv=>fc-o-disabled
+*                                    %action-createbom = COND #( WHEN ls_enty-Ortyp eq 'SCR' THEN if_abap_behv=>fc-o-enabled
+*                                                                ELSE if_abap_behv=>fc-o-disabled )
                                     %update = COND #( WHEN ls_enty-Ortyp eq 'NRM' or
                                                            ls_enty-Ortyp eq 'NVM' or
-                                                           ls_enty-Ortyp eq 'RWK' or ls_enty-Ortyp eq 'DIS'
+                                                           ls_enty-Ortyp eq 'RWK' or
+                                                           ls_enty-Ortyp eq 'DIS' or
+                                                           ls_enty-Ortyp eq 'SCR'
                                                       THEN if_abap_behv=>fc-o-disabled
                                                       ELSE if_abap_behv=>fc-o-enabled  )
                                )  ).
+
+        else.
+*            result = VALUE #( ( %action-createbom = if_abap_behv=>fc-o-enabled ) ).
         endif.
     endif.
   ENDMETHOD.
@@ -275,6 +283,78 @@ CLASS lhc_ZI_PORD_BOM IMPLEMENTATION.
             reported = reported.
 
     endif.
+  ENDMETHOD.
+
+  METHOD precheck_createbom.
+    data : lt_strloc type string_table.
+
+    if keys is not initial.
+
+        data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
+
+        lt_strloc = VALUE #( ( CONV string( '2601' ) )
+                             ( CONV string( '2602' ) )
+                             ( CONV string( '2603' ) )
+                             ( CONV string( '2604' ) )
+                             ( CONV string( '2605' ) )
+                             ( CONV string( '3601' ) )
+                             ( CONV string( '3602' ) )
+                             ( CONV string( '3603' ) )
+                             ( CONV string( '4601' ) )
+                             ( CONV string( '4602' ) )
+                             ( CONV string( '4603' ) )
+                             ( CONV string( '2701' ) )
+                             ( CONV string( '3701' ) )
+                             ( CONV string( '4701' ) ) ).
+
+
+        select
+        single Prdor,
+               Autyp,
+               Werks,
+               Ernam
+          from zi_pord_cret
+         where Ernam eq @lv_user
+          into @data(ls_ord_typ).
+
+        if ls_ord_typ is not initial and ls_ord_typ-Autyp ne 'SCRP'.
+            APPEND VALUE #( %cid = keys[ 1 ]-%cid ) to failed-zi_pord_bom.
+
+            APPEND VALUE #( %msg = new_message( id       = 'ZMCL_PORD_CRET'
+                                                number   = '020'
+                                                severity = if_abap_behv_message=>severity-error
+                                                v1 = ls_ord_typ-Autyp
+                                   ) ) to reported-zi_pord_bom.
+
+        elseif ls_ord_typ is not initial and ls_ord_typ-Autyp eq 'SCRP' and ls_ord_typ-Prdor is not initial.
+            APPEND VALUE #( %cid = keys[ 1 ]-%cid ) to failed-zi_pord_bom.
+
+            APPEND VALUE #( %msg = new_message( id       = 'ZMCL_PORD_CRET'
+                                                number   = '021'
+                                                severity = if_abap_behv_message=>severity-error
+                                   ) ) to reported-zi_pord_bom.
+
+        elseif NOT line_exists( lt_strloc[ table_line = keys[ 1 ]-%param-strloc ] ) and ls_ord_typ is not initial and ls_ord_typ-Autyp eq 'SCRP'.
+            APPEND VALUE #( %cid = keys[ 1 ]-%cid ) to failed-zi_pord_bom.
+
+            APPEND VALUE #( %msg = new_message( id       = 'ZMCL_PORD_CRET'
+                                                number   = '022'
+                                                severity = if_abap_behv_message=>severity-error
+                                                v1 = keys[ 1 ]-%param-strloc
+                                   ) ) to reported-zi_pord_bom.
+
+        elseif ls_ord_typ is not initial and ls_ord_typ-Autyp eq 'SCRP' and ls_ord_typ-Werks ne keys[ 1 ]-%param-matplnt.
+            APPEND VALUE #( %cid = keys[ 1 ]-%cid ) to failed-zi_pord_bom.
+
+            APPEND VALUE #( %msg = new_message( id       = 'ZMCL_PORD_CRET'
+                                                number   = '024'
+                                                severity = if_abap_behv_message=>severity-error
+                                                v1 = keys[ 1 ]-%param-matplnt
+                                                v2 = ls_ord_typ-Werks
+                                   ) ) to reported-zi_pord_bom.
+        endif.
+    endif.
+    clear : ls_ord_typ.
   ENDMETHOD.
 
 ENDCLASS.

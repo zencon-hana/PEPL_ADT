@@ -86,6 +86,8 @@ CLASS lhc_vpr_item DEFINITION INHERITING FROM cl_abap_behavior_handler.
       IMPORTING keys FOR ACTION vpr_item~updsdate RESULT result.
     METHODS get_zprid FOR DETERMINE ON SAVE
       IMPORTING keys FOR vpr_item~get_zprid.
+    METHODS precheck_createconditionrecord FOR PRECHECK
+      IMPORTING keys FOR ACTION vpr_item~createconditionrecord.
 
 ENDCLASS.
 
@@ -386,6 +388,46 @@ CLASS lhc_vpr_item IMPLEMENTATION.
            INTO @zz1_bp_r_vpr_item=>lv_zprid.
 
 **
+
+  ENDMETHOD.
+
+  METHOD precheck_CreateConditionRecord.
+
+  data : lv_schdt type string.
+  if keys is not initial.
+
+    LOOP at keys into data(ls_keys).
+    select
+    single zprid,
+           schdt
+    from ZZ1_R_VPR_ITEM
+    where zprid  = @ls_keys-zprid
+      and ebeln  = @ls_keys-ebeln
+      and ebelp  = @ls_keys-ebelp
+      and kschl  = @ls_keys-kschl
+      and newfr  = @ls_keys-Newfr
+      into @data(ls_schdt).
+
+    if ls_schdt-schdt ne sy-datum.
+     concatenate ls_schdt-schdt+06(02)
+                 ls_schdt-schdt+04(02)
+                 ls_schdt-schdt+00(04)
+             into lv_schdt SEPARATED BY '/'.
+
+      APPEND VALUE #( %key = ls_keys-%key ) to failed-vpr_item.
+                      APPEND VALUE #( %msg = new_message(   id       = 'ZVPR'
+                                                            number   = '001'
+                                                            severity = if_abap_behv_message=>severity-error
+                                                            v1       = lv_schdt )
+                            ) TO reported-vpr_item.
+
+
+
+    endif.
+
+    endloop.
+
+  endif.
 
   ENDMETHOD.
 

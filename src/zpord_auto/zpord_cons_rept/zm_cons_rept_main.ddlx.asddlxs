@@ -1,0 +1,195 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Order Input Data',
+                   typeNamePlural: 'Order Input Data',
+                   title: { type: #STANDARD, value: 'Material', label: 'Material' },
+                   description: { type: #STANDARD, value: 'MaterialDocumentItemText', label: 'Item Description' } } }
+annotate entity ZC_CONS_REPT_MAIN with
+{
+  @UI.facet: [{ label: 'Production Order Data', id: 'cons_rept', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+
+  @UI.lineItem: [{ position : 10 }]
+  @UI.identification: [{ position : 10, label :'Production Order' }]
+  @Consumption.valueHelpDefinition: [{ entity: {  name: 'ZI_PORD_ORD_F4', element: 'ProductionOrder' } }]
+  @UI.selectionField: [{    position: 10 }]
+  @EndUserText.label: 'Production Order' 
+  ProductionOrder;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'Order Item' }]
+  @EndUserText.label: 'Order Item' 
+  ProductionOrderItem;
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'Order Type' }]
+  @EndUserText.label: 'Order Type'
+  OrderType;
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label :'FG Material' }]
+  @Consumption.valueHelpDefinition: [{ entity: {  name: 'ZI_PORD_MAT_F4', element: 'Product' } }]
+  @UI.selectionField: [{    position: 20 }]
+  @EndUserText.label: 'FG Material'
+  Product;
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Description' }]
+  @EndUserText.label: 'Description'
+  FDescription;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Order Qty' }]
+  @EndUserText.label: 'Order Qty'
+  OrderQty;
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Order Unit' }]
+  @EndUserText.label: 'Order Unit'
+  FUom;
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Order Created By' }]
+  @EndUserText.label: 'Order Created By'
+  OrdCreatedBy;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'Order Creation Date' }]
+  @Consumption.valueHelpDefinition: [{ entity: {  name: 'I_CalendarDate', element: 'CalendarDate' } }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Order Creation Date'
+  OrdCreationDate;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Confirmation Group' }]
+  @EndUserText.label: 'Confirmation Group'
+  ConfirmationGroup;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Confirmation Count' }]
+  @EndUserText.label: 'Confirmation Count'
+  ConfirmationCount;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Operation' }]
+  @EndUserText.label: 'Operation'
+  Operation;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Conf Posting Date' }]
+  @EndUserText.label: 'Conf Posting Date'
+  ConfPostingDate;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'Conf Created By' }]
+  @EndUserText.label: 'Conf Created By'
+  ConfCreatedBy;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'Conf Qty' }]
+  @EndUserText.label: 'Conf Qty'
+  ConfTotQty;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Conf Unit' }]
+  @EndUserText.label: 'Conf Unit'
+  ConfUnit;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'IsFinalConfirmation' }]
+  @EndUserText.label: 'IsFinalConfirmation'
+  IsFinalConfirmation;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'IsReversal' }]
+  @EndUserText.label: 'IsReversal'
+  IsReversal;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'IsReversed' }]
+  @EndUserText.label: 'IsReversed'
+  IsReversed;
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Mat Doc No' }]
+  @EndUserText.label: 'Mat Doc No'  
+  MaterialDocument;
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Mat Doc Item' }]
+  @EndUserText.label: 'Mat Doc Item'
+  MaterialDocumentItem;
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Mat Doc Year' }]
+  @EndUserText.label: 'Mat Doc Year'
+  MdocYear;
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'Mat Doc Posting Date' }]
+  @EndUserText.label: 'Mat Doc Posting Date'
+  MdocPostingDate;
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'Mat Doc Created By' }]
+  @EndUserText.label: 'Mat Doc Created By'
+  MdocCreatedBy;
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'Material' }]
+  @Consumption.valueHelpDefinition: [{ entity: {  name: 'ZI_PORD_MAT_F4', element: 'Product' } }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Material'
+  Material;
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'Item Description' }]
+  @EndUserText.label: 'Item Description'
+  MaterialDocumentItemText;
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Plant' }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :'Str. Loc' }]
+  @EndUserText.label: 'Str. Loc'
+  StorageLocation;
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'Mvt Type' }]
+  @EndUserText.label: 'Mvt Type'
+  GoodsMovementType;
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :'Mat Doc Qty' }]
+  @EndUserText.label: 'Mat Doc Qty'
+  QuantityInEntryUnit;
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'Mat Doc Unit' }]
+  @EndUserText.label: 'Mat Doc Unit'
+  EntryUnit;
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Cons Qty As per BOM' }]
+  @EndUserText.label: 'Cons Qty As per BOM'
+  QtyConsmp;
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Cons Diff' }]
+  @EndUserText.label: 'Cons Diff'
+  DiffCons;
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Reservation' }]
+  @EndUserText.label: 'Reservation'
+  Reservation;
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Resv. Item' }]
+  @EndUserText.label: 'Resv. Item'
+  ReservationItem;
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label :'Bill Of Material' }]
+  @EndUserText.label: 'Bill Of Material'
+  BillOfMaterial;
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Bill Of Material Item' }]
+  @EndUserText.label: 'Bill Of Material Item'
+  BillOfMaterialItemNumber;
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label :'BOM Item Qty' }]
+  @EndUserText.label: 'BOM Item Qty'
+  BillOfMaterialItemQuantity;
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label :'BOM Item Unit' }]
+  @EndUserText.label: 'BOM Item Unit'
+  BillOfMaterialItemUnit;
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 400, label :'BOM Base Qty' }]
+  @EndUserText.label: 'BOM Base Qty'
+  BOMHeaderQuantityInBaseUnit;
+  @UI.lineItem: [{ position : 410 }]
+  @UI.identification: [{ position : 410, label :'BOM Base Unit' }]
+  @EndUserText.label: 'BOM Base Unit'
+  BOMHeaderBaseUnit;
+  @UI.lineItem: [{ position : 420 }]
+  @UI.identification: [{ position : 420, label :'Cal. Comp Qty per Piece' }]
+  @EndUserText.label: 'Cal Comp Qty per Piece'
+  CompQtyPerHeaderUnit;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 430 }]
+  @UI.identification: [{ position : 430, label :'Qty Req for Mat Doc' }]
+  @EndUserText.label: 'Qty Req for Mat Doc'
+  ReqQtyforMdoc;
+  @UI.lineItem: [{ position : 440 }]
+  @UI.identification: [{ position : 440, label :'Date' }]
+  @EndUserText.label: 'Date'
+  YY1_Date_CFM;
+}

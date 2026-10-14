@@ -7,4 +7,5 @@ lock master
 authorization master ( instance )
 {
 action ( features : instance ) PostDocument result [1] $self;
+action CalcAndShowTotal ;//result [0..*] $self;
 }

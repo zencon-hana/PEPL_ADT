@@ -107,13 +107,29 @@ CLASS lsc_ZI_CHLN_SYNC IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD save.
-    DATA : it_tabl TYPE STANDARD TABLE OF zdt_gr_sync.
+    DATA : it_tabl TYPE STANDARD TABLE OF zdt_gr_sync,
+           wa_tabl TYPE zdt_gr_sync,
+           exc   TYPE REF TO cx_uuid_error.
 
     FREE : it_tabl.
+     DATA(getsa_uuid) = cl_uuid_factory=>create_system_uuid( ).
     IF lhc_buffer=>mt_buff IS NOT INITIAL.
       CALL METHOD zcl_clear_table=>clean_gr_sync_dt( ).
+        LOOP AT lhc_buffer=>mt_buff INTO DATA(wa_buff).
+        TRY.
+            DATA(uuid_sa)    = getsa_uuid->create_uuid_x16( ).
+          CATCH cx_uuid_error INTO exc .
+            DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( exc )->if_message~get_longtext( ).
+            ##NO_HANDLER
+        ENDTRY.
+        wa_tabl = CORRESPONDING #( wa_buff ).
+        wa_tabl-sap_uuid = uuid_sa.
+        wa_tabl-userid = cl_abap_context_info=>get_user_technical_name(  ).
 
-      it_tabl = CORRESPONDING #( lhc_buffer=>mt_buff ).
+        APPEND : wa_tabl TO it_tabl.
+        CLEAR : wa_buff, wa_tabl, uuid_sa.
+      ENDLOOP.
+*      it_tabl = CORRESPONDING #( lhc_buffer=>mt_buff ).
       IF it_tabl IS NOT INITIAL.
         INSERT zdt_gr_sync FROM TABLE @it_tabl.
       ENDIF.

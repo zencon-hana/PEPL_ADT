@@ -12,14 +12,18 @@ define view entity ZPURCHASE
   key _Pur.AccountingDocumentItem,
   key _Pur.IRDocNumber,
   key _Pur.Poitem,
-      //      @Semantics.amount.currencyCode:'waers'
-      @Aggregation.default: #SUM
-  key cast(_Pur.TaxAmount as abap.dec(13,2))       as TaxAmount,
   key _Pur.witTaxCode,
+
+      //      @Semantics.amount.currencyCode:'waers'
+      //      @Aggregation.default: #SUM
+  key _Pur.TaxAmount,
+      _Pur.AssessableValue,
+      //  key cast(_Pur.TaxAmount as abap.dec(13,2))       as TaxAmount,
       //      @Aggregation.default: #SUM
       //      cast(_Pur.TaxAmount as abap.dec(13,2))       as TaxAmount,
-      _Pur.PO,
+
       //      _Pur.Poitem,
+      _Pur.PO,
       _Pur.PurchaseOrderType,
       _Pur.SupplierInvoiceItem,
       _Pur.DocumentType,

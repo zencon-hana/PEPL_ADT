@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Order to Shipment'
+define service ZSD_ORD_SHIPMENT {
+  expose ZC_ORD_SHIPMENT;
+}

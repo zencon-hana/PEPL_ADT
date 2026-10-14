@@ -12,6 +12,7 @@ define root view entity ZI_PORD_USER
       normord               as Normord,
 //      nvalord               as Nvalord,
       rewkord               as Rewkord,
+      scrpord               as Scrpord,
       dismord               as Dismord,
       @Semantics: { user: { createdBy: true } }
       created_by            as CreatedBy,
@@ -38,5 +39,9 @@ define root view entity ZI_PORD_USER
       case when dismord is initial then 1
            when dismord is not initial then 3
            else 0
-       end                           as Discritic
+       end                           as Discritic,
+      case when scrpord is initial then 1
+           when scrpord is not initial then 3
+           else 0
+       end                           as Scrcritic
 }

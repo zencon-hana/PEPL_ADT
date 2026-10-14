@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service defination for ZSJ_DEMO_REP'
+define service ZSJ_DEMO {
+  expose ZSJ_DEMO_REP;
+}

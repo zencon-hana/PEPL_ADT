@@ -30,8 +30,8 @@ METHOD get_condition_record.
                                deltdconditionrecordisexcluded = 'X'
 
            _conditionrecordcriteriaitem = VALUE #( ( _conditiontype = VALUE #( ( pricingconditiontyperangesign = 'I' prcgconditiontyperangeoption = 'EQ' pricingconditiontyperangelow = 'ZR00' ) )
-           _conditiontable = VALUE #( ( pricingconditiontablerangesign = 'I' prcgconditiontablerangeoption = 'EQ' pricingconditiontablerangelow = '901' )
-                                      ( pricingconditiontablerangesign = 'I' prcgconditiontablerangeoption = 'EQ' pricingconditiontablerangelow = '901' ) )
+           _conditiontable = VALUE #( ( pricingconditiontablerangesign = 'I' prcgconditiontablerangeoption = 'EQ' pricingconditiontablerangelow = '630' )
+                                      ( pricingconditiontablerangesign = 'I' prcgconditiontablerangeoption = 'EQ' pricingconditiontablerangelow = '630' ) )
 
            _conditionfield = VALUE #(
            ( prcgconditionfieldrangename = 'MATERIAL'            prcgconditionfieldrangesign = 'I' prcgconditionfieldrangeoption = 'EQ' prcgconditionfieldrangelow = is_conditionfieldvalue-matnr )
@@ -123,11 +123,12 @@ METHOD get_condition_record.
 
 
       LOOP AT lt_final INTO DATA(ls_final).
+      CLEAR lt_conditiorecord2.
         get_condition_record( EXPORTING is_conditionfieldvalue = ls_final
                               CHANGING  ct_conditionrecord     = lt_conditiorecord2   ).
        if lt_conditiorecord2 is not initial.
 
-          DELETE it_results WHERE cgrdt NOT IN lt_conditiorecord2 and amdid = ls_final-amdid.
+          DELETE it_results WHERE ( cgrdt NOT IN  lt_conditiorecord2 and amdid = ls_final-amdid ).
        else.
            DELETE it_results WHERE amdid = ls_final-amdid.
        endif.

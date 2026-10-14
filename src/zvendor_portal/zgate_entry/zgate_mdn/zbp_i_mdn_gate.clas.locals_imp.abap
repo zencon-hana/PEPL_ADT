@@ -380,27 +380,33 @@ CLASS lhc_ZI_MDN_GATE IMPLEMENTATION.
                      and Supplier eq @it_tabl-VendNo
                     into table @data(lt_qtmp).
 
-                  select PurchaseOrder,
-                         PurchaseOrderItem,
-                         MaterialGroup,
-                         OverdelivTolrtdLmtRatioInPct,
-                         UnderdelivTolrtdLmtRatioInPct
-                    from I_PURCHASEORDERITEMAPI01 "#EC CI_NO_TRANSFORM
+                  select a~PurchaseOrder,
+                         a~PurchaseOrderItem,
+                         a~MaterialGroup,
+                         b~ExternalProductGroup,
+                         a~OverdelivTolrtdLmtRatioInPct,
+                         a~UnderdelivTolrtdLmtRatioInPct
+                    from I_PURCHASEORDERITEMAPI01 as a
+                   inner join i_product as b
+                      on b~Product eq a~Material "#EC CI_NO_TRANSFORM
                      for all entries in @it_tabl
-                   where PurchaseOrder eq @it_tabl-PurordNo
-                     and PurchaseOrderItem eq @it_tabl-PurordItem
+                   where a~PurchaseOrder eq @it_tabl-PurordNo
+                     and a~PurchaseOrderItem eq @it_tabl-PurordItem
                     into table @data(lt_pord_tol).
 
                   if lt_pord_tol is initial.
-                        select  SchedulingAgreement,
-                                SchedulingAgreementItem,
-                                MaterialGroup,
-                                UnderdelivTolrtdLmtRatioInPct,
-                                OverdelivTolrtdLmtRatioInPct
-                          from I_SCHEDGAGRMTITMAPI01 "#EC CI_NO_TRANSFORM
+                        select  a~SchedulingAgreement,
+                                a~SchedulingAgreementItem,
+                                a~MaterialGroup,
+                                b~ExternalProductGroup,
+                                a~UnderdelivTolrtdLmtRatioInPct,
+                                a~OverdelivTolrtdLmtRatioInPct
+                          from I_SCHEDGAGRMTITMAPI01 as a
+                         inner join I_Product as b
+                            on b~Product eq a~Material "#EC CI_NO_TRANSFORM
                            for all entries in @it_tabl
-                         where SchedulingAgreement eq @it_tabl-PurordNo
-                           and SchedulingAgreementItem eq @it_tabl-PurordItem
+                         where a~SchedulingAgreement eq @it_tabl-PurordNo
+                           and a~SchedulingAgreementItem eq @it_tabl-PurordItem
                           into table @data(lt_schd_tol).
                   endif.
 
@@ -517,15 +523,15 @@ CLASS lhc_ZI_MDN_GATE IMPLEMENTATION.
                                                                                SchedulingAgreementItem = wa_tabl-PurordItem.
                         lv_mat_otol = ls_schd_tol-OverdelivTolrtdLmtRatioInPct.
                         lv_mat_utol = ls_schd_tol-UnderdelivTolrtdLmtRatioInPct.
-                        lv_mat_mgrp = ls_schd_tol-MaterialGroup.
+                        lv_mat_mgrp = ls_schd_tol-ExternalProductGroup.
                     elseif ls_pord_tol is not initial.
                         lv_mat_otol = ls_pord_tol-OverdelivTolrtdLmtRatioInPct.
                         lv_mat_utol = ls_pord_tol-UnderdelivTolrtdLmtRatioInPct.
-                        lv_mat_mgrp = ls_pord_tol-MaterialGroup.
+                        lv_mat_mgrp = ls_pord_tol-ExternalProductGroup.
                     endif.
 
                     if wa_tabl-SchOpenQty is not initial.
-                        if lv_mat_mgrp ne '55002'.
+                        if lv_mat_mgrp ne '55002' and lv_mat_mgrp ne '55003'.
                             if wa_tabl-DelNoteQty gt wa_tabl-SchOpenQty.
                                APPEND VALUE #( %key-sapuuid = wa_tabl-sapuuid
                                                %key-mdnno = wa_tabl-mdnno ) to failed-zi_mdn_gate.

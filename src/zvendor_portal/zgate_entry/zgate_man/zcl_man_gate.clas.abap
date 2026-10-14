@@ -115,6 +115,8 @@ CLASS ZCL_MAN_GATE IMPLEMENTATION.
               FROM I_PurchaseOrderItemAPI01"#EC CI_NO_TRANSFORM
                FOR ALL ENTRIES IN @lt_pord_head
              WHERE PurchaseOrder EQ @lt_pord_head-PurchaseOrder
+               and PurchasingDocumentDeletionCode eq ''
+               and Material is not initial
               INTO TABLE @DATA(lt_pord_item)."#EC CI_ALL_FIELDS_NEEDED
 
             SELECT *
@@ -135,7 +137,22 @@ CLASS ZCL_MAN_GATE IMPLEMENTATION.
               FROM i_schedgagrmtitmapi01
                FOR ALL ENTRIES IN @lt_schd_head "lt_keys_chld"
              WHERE SchedulingAgreement EQ @lt_schd_head-SchedulingAgreement
+               and Material is not initial
+               and PurchasingDocumentDeletionCode eq ''
               INTO TABLE @DATA(lt_schd_item).
+
+            SELECT *
+              FROM i_schedgagrmtitmcndnapi01
+               FOR ALL ENTRIES IN @lt_schd_head
+             WHERE SchedulingAgreement = @lt_schd_head-SchedulingAgreement
+               AND ConditionRecord IS NOT INITIAL
+              INTO TABLE @DATA(lt_schd_cond).
+
+            SORT lt_schd_cond BY SCHEDULINGAGREEMENT ASCENDING
+                                 SCHEDULINGAGREEMENTITEM ASCENDING
+                                 ConditionRecord   DESCENDING.
+
+            DELETE ADJACENT DUPLICATES FROM lt_schd_cond COMPARING SCHEDULINGAGREEMENT SCHEDULINGAGREEMENTITEM.
 
            SELECT *
              FROM I_Supplier
@@ -203,6 +220,12 @@ CLASS ZCL_MAN_GATE IMPLEMENTATION.
                 ls_gate_i-sch_oqty_unit = zcl_man_gate=>get_unit( ip_unit = ls_pord_item-PurchaseOrderQuantityUnit ).
               endif.
               ls_gate_i-net_amount = ls_pord_item-NetPriceAmount.
+              if ls_pord_item-NetPriceQuantity = 0.
+                 ls_gate_i-qty_per = 1.
+              else.
+                 ls_gate_i-qty_per = ls_pord_item-NetPriceQuantity.
+              endif.
+              ls_gate_i-total_amount = ( ( ls_gate_i-net_amount * ls_gate_i-del_note_qty ) /  ls_gate_i-qty_per ).
               ls_gate_i-material = ls_pord_item-Material.
               ls_gate_i-mat_text = ls_pord_item-PurchaseOrderItemText.
               ls_gate_i-comp_code = ls_pord_item-CompanyCode.
@@ -223,6 +246,8 @@ CLASS ZCL_MAN_GATE IMPLEMENTATION.
           if lt_schd_item is not initial.
             LOOP AT lt_schd_item INTO DATA(ls_schd_item).
               READ TABLE lt_schd_head INTO ls_schd_head WITH KEY SchedulingAgreement = ls_schd_item-SchedulingAgreement.
+              READ TABLE lt_schd_cond INTO DATA(ls_schd_cond) WITH KEY SchedulingAgreement = ls_schd_item-SchedulingAgreement
+                                                                       SCHEDULINGAGREEMENTITEM  = ls_schd_item-SchedulingAgreementItem.
               READ TABLE lt_vend INTO ls_vend WITH KEY Supplier = ls_schd_head-Supplier.
 
               ls_gate_i-sap_uuid = zcl_man_gate=>get_uuid( ).
@@ -241,7 +266,11 @@ CLASS ZCL_MAN_GATE IMPLEMENTATION.
               elseif ls_schd_item-OrderPriceUnit ne ls_schd_item-OrderQuantityUnit.
                 ls_gate_i-sch_oqty_unit = zcl_man_gate=>get_unit( ip_unit = ls_schd_item-OrderQuantityUnit ).
               endif.
-              ls_gate_i-net_amount = ls_schd_item-NetPriceAmount.
+              ls_gate_i-net_amount = ls_schd_cond-ConditionRateAmount.
+*              ls_gate_i-net_amount = ls_schd_item-NetPriceAmount.
+              ls_gate_i-qty_per = ls_schd_cond-ConditionQuantity.
+*              ls_gate_i-qty_per = ls_schd_item-NetPriceQuantity.
+              ls_gate_i-total_amount = ( ( ls_gate_i-net_amount * ls_gate_i-del_note_qty ) /  ls_gate_i-qty_per ).
               ls_gate_i-material = ls_schd_item-Material.
               ls_gate_i-mat_text = ls_schd_item-PurchasingDocumentItemText.
               ls_gate_i-comp_code = ls_schd_item-CompanyCode.

@@ -18,6 +18,5 @@ annotate view ZC_EXCEL_CHILD with
   @UI: { lineItem: [{ position: 30 ,criticality: 'MessageCriticality',criticalityRepresentation: #WITHOUT_ICON}], identification: [{ position: 30 }] }
   Message;
   @UI.lineItem: [{ cssDefault.width: '0px' }]
-  MessageCriticality;
-  
+  MessageCriticality; 
 }

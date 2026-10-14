@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Export Shipping Details"
+  },
+  "ui5AppDetails": {
+    "appId": "zslsexp"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_35842CA60B9301D4DEB4C10AA9E0F62AE186575D_TM",
+    "semanticObject": "zsls_exp",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_35842CA60B9301D4DEB4C10AA9E0F62AE186575D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Export Shipping Details"
+      }
+    }
+  ]
+}

@@ -7,10 +7,12 @@ define root view entity ZI_PURC_SYNC
   association [1..1] to I_PurchaseOrderItemAPI01 as _Item on Head.PurchaseOrder = _Item.PurchaseOrder
   association [1..1] to I_Supplier               as _Bill on Head.Supplier = _Bill.Supplier
   association [1..1] to zdt_purc_sync            as _tabl on Head.PurchaseOrder = _tabl.purchaseorder
+                                                           and _tabl.userid = $session.user
 {
 
   key Head.PurchaseOrder                                              as ebeln,
   key _Item.PurchaseOrderItem                                         as ebelp,
+  //key _tabl.sap_uuid ,
       cast(Head.CompanyCode as bukrs preserving type )                as bukrs,
       Head.CreatedByUser                                              as ernam,
       Head.CreationDate                                               as erdat,
@@ -44,3 +46,6 @@ define root view entity ZI_PURC_SYNC
       _Bill,
       _tabl
 }
+where
+      _Item.Material                       is not initial
+  and _Item.PurchasingDocumentDeletionCode = ''

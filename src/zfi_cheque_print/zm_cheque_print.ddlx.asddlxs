@@ -1,0 +1,52 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_CHEQUE_PRINT_HEAD
+    with 
+{
+   @UI.facet: [{ label: 'Cheque Print', id: 'PV_Head' , purpose: #STANDARD, type:#IDENTIFICATION_REFERENCE, position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Accounting Document' }]
+  @UI.identification: [{ position: 10, label : 'Accounting Document'  }]
+  @Consumption.filter.multipleSelections: true
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'ZVH_CHEQUE_PRINT', element: 'AccountingDocument' },
+                                           additionalBinding: [{ element: 'CompanyCode',localElement: 'CompanyCode'  },
+                                                               { element: 'FiscalYear',localElement: 'FiscalYear'  } ]  }] }
+  @UI.selectionField: [{ position: 10 }]
+  AccountingDocument;
+  
+  @UI.lineItem: [{ position: 20, label: 'Company Code' }]
+  @UI.identification: [{ position: 20, label : 'Company Code'  }]
+  @UI.selectionField: [{ position: 20 }]
+  CompanyCode;
+
+  @UI.lineItem: [{ position: 30, label: 'Fiscal Year' }]
+  @UI.identification: [{ position: 30, label : 'Fiscal Year'  }]
+  @UI.selectionField: [{ position: 30 }]
+  FiscalYear;
+
+ 
+  @UI.lineItem: [{ position: 40, label: 'Supplier Name' }]
+  @UI.identification: [{ position: 40, label: 'Supplier Name' }]
+  SupplierName;
+
+  @UI.lineItem: [{ position: 50, label: 'Date' }]
+  @UI.identification: [{ position: 50, label: 'Date' }]
+  PostingDate;
+  @UI.lineItem: [{ position: 60, label: 'Total Amount' }]
+  @UI.identification: [{ position: 60, label: 'Total Amount' }]
+  Amount;
+
+   @UI.lineItem: [{ position :70, importance: #HIGH, type :#FOR_ACTION, dataAction: 'PRIVIEW',label:'Print Priview', invocationGrouping: #CHANGE_SET, hidden : true}]
+  @UI.identification: [{ position :70, importance: #HIGH, type :#FOR_ACTION, dataAction: 'PRIVIEW',label:'Print Priview' }]
+  @EndUserText.label: 'Priview'
+  priview;
+
+
+  @UI.lineItem: [{ position : 80, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET, hidden : true }]
+  @UI.identification: [{ position : 80, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip' }]
+  @EndUserText.label: 'Download ZIP'
+  zip;
+//  @UI.lineItem: [{ position: 70, label: 'Period' }]
+//  @UI.identification: [{ position: 70, label: 'Period' }]
+//  period;
+
+    
+}

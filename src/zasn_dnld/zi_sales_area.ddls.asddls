@@ -74,7 +74,7 @@ define view entity ZI_Sales_Area
       @Consumption.filter.multipleSelections: false
       @Consumption.filter.selectionType: null
       @Aggregation.default: null
-      _I_Customercompany.AccountByCustomer     as AccountByCustomer,
+      _I_CustomerSalesArea.AccountByCustomer     as AccountByCustomer,
 
       @EndUserText.label: 'Tax Number 1'
       @ObjectModel.foreignKey.association: null

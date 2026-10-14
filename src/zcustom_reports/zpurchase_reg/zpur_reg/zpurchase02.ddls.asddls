@@ -17,6 +17,10 @@ define view entity ZPURCHASE02
 
 {
   key a.DocumentNumber,
+      //      @Semantics.amount.currencyCode:'waers'
+      //      @Aggregation.default: #SUM
+  key cast(a.TaxAmount as abap.dec(13,2))                            as TaxAmount,
+      cast(a.AssessableValue as abap.dec(13,2))                      as AssessableValue,
       a.AD,
       a.PO,
       a.Poitem,
@@ -36,9 +40,9 @@ define view entity ZPURCHASE02
       a.AccountingDocumentItem,
       a.invoiceQuantity,
       a.IR,
-      @Semantics.amount.currencyCode:'waers'
-      @Aggregation.default: #SUM
-      a.TaxAmount,
+      //      //      @Semantics.amount.currencyCode:'waers'
+      //      @Aggregation.default: #SUM
+      //      cast(a.TaxAmount as abap.dec(13,2))                            as TaxAmount,
       a.HSNCode,
       a.PAN,
       a.Vendor,

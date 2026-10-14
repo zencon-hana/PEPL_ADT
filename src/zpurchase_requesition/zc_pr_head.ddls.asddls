@@ -8,7 +8,7 @@
 define root view entity ZC_PR_HEAD
   as projection on ZI_PR_HEAD
   association [0..*] to ZC_PR_ITEM as _item on  $projection.PurchaseRequisition     = _item.PurchaseRequisition
-                                            and $projection.PurchaseRequisitionItem = _item.PurchaseRequisitionItem
+                                      //      and $projection.PurchaseRequisitionItem = _item.PurchaseRequisitionItem
 {
   key ZI_PR_HEAD.PurchaseRequisition,
   key ZI_PR_HEAD.PurchaseReqnCreationDate,
@@ -19,7 +19,9 @@ define root view entity ZC_PR_HEAD
       ZI_PR_HEAD.ReleaseCode,
       ZI_PR_HEAD.PurReqnSSPRequestor,
       ZI_PR_HEAD.requestype,
+      reqtext,
       createdby,
+      headertext,
       ZI_PR_HEAD.SupplierName,
       ZI_PR_HEAD.priview,
       ZI_PR_HEAD.ZIP,

@@ -3,10 +3,11 @@
 @ObjectModel.sapObjectNodeType.name: 'ZGRN_UPLD'
 @EndUserText.label: '###GENERATED Core Data Service Entity'
 define root view entity ZR_GRN_UPLD
-  as select from ZGRN_UPLD
+  as select from zgrn_upld
 {
   key vbeln as Vbeln,
   key grnno as Grnno,
+  key matnr as matnr,
   grndt as Grndt,
   mjahr as Mjahr,
   grqty as Grqty,

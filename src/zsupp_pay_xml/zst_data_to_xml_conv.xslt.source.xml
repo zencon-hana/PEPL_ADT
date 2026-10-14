@@ -1,0 +1,161 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates"
+              xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <tt:root name="DOCUMENT"/>
+  <tt:template>
+    <Document>
+      <CstmrCdtTrfInitn>
+        <tt:ref name="DOCUMENT.cstmrcdttrfinitn.grphdr">
+          <GrpHdr>
+            <MsgId tt:value-ref="msgid"/>
+            <CreDtTm tt:value-ref="credttm"/>
+            <NbOfTxs tt:value-ref="nboftxs"/>
+            <CtrlSum tt:value-ref="ctrlsum"/>
+            <InitgPty>
+              <Nm tt:value-ref="initgpty.nm"/>
+              <Id>
+                <OrgId>
+                  <Othr>
+                    <Id tt:value-ref="initgpty.id.orgid.othr.id"/>
+                    <SchmeNm>
+                      <Cd tt:value-ref="initgpty.id.orgid.othr.schmenm.cd"/>
+                    </SchmeNm>
+                  </Othr>
+                </OrgId>
+              </Id>
+            </InitgPty>
+          </GrpHdr>
+        </tt:ref>
+        <tt:ref name="DOCUMENT.cstmrcdttrfinitn.pmtinf">
+          <PmtInf>
+            <PmtInfId tt:value-ref="pmtinfid"/>
+            <PmtMtd tt:value-ref="pmtmtd"/>
+            <BtchBookg tt:value-ref="btchbookg"/>
+            <NbOfTxs tt:value-ref="nboftxs"/>
+            <CtrlSum tt:value-ref="ctrlsum"/>
+            <ReqdExctnDt tt:value-ref="reqdexctndt"/>
+            <Dbtr>
+              <Nm tt:value-ref="dbtr.nm"/>
+              <PstlAdr>
+                <TwnNm tt:value-ref="dbtr.pstladr.twnnm"/>
+                <Ctry tt:value-ref="dbtr.pstladr.ctry"/>
+                <tt:loop ref="dbtr.pstladr.adr_line">
+                  <AdrLine tt:value-ref="$ref"/>
+                </tt:loop>
+              </PstlAdr>
+              <Id>
+                <OrgId>
+                  <Othr>
+                    <Id tt:value-ref="dbtr.id.orgid.othr.id"/>
+                    <SchmeNm>
+                      <Cd tt:value-ref="dbtr.id.orgid.othr.schmenm.cd"/>
+                    </SchmeNm>
+                  </Othr>
+                </OrgId>
+              </Id>
+              <CtryOfRes tt:value-ref="dbtr.ctryofres"/>
+            </Dbtr>
+            <DbtrAcct>
+              <Id>
+                <Othr>
+                  <Id tt:value-ref="dbtracct.id.othr.id"/>
+                  <SchmeNm>
+                    <Cd tt:value-ref="dbtracct.id.othr.schmenm.cd"/>
+                  </SchmeNm>
+                </Othr>
+              </Id>
+              <Ccy tt:value-ref="dbtracct.ccy"/>
+            </DbtrAcct>
+            <DbtrAgt>
+              <FinInstnId>
+                <BIC tt:value-ref="dbtragt.fininstnid.bic"/>
+              </FinInstnId>
+            </DbtrAgt>
+            <tt:loop ref="cdttrftxinf">
+              <CdtTrfTxInf>
+                <PmtId>
+                  <InstrId tt:value-ref="pmtid.instrid"/>
+                  <EndToEndId tt:value-ref="pmtid.endtoendid"/>
+                </PmtId>
+                <PmtTpInf>
+                  <InstrPrty tt:value-ref="pmttpinf.instrprty"/>
+                </PmtTpInf>
+                <Amt>
+                  <InstdAmt>
+                    <tt:attribute name="Ccy" value-ref="amt.instdamt.ccy"/>
+                    <tt:value ref="amt.instdamt.value"/>
+                  </InstdAmt>
+                </Amt>
+                <ChrgBr tt:value-ref="chrgbr"/>
+                <CdtrAgt>
+                  <FinInstnId>
+                    <ClrSysMmbId>
+                      <ClrSysId>
+                        <Cd tt:value-ref="cdtragt.fininstnid.clrsysmmbid.clrsysid.cd"/>
+                      </ClrSysId>
+                      <MmbId tt:value-ref="cdtragt.fininstnid.clrsysmmbid.mmbid"/>
+                    </ClrSysMmbId>
+                    <Nm tt:value-ref="cdtragt.fininstnid.nm"/>
+                    <PstlAdr>
+                      <Ctry tt:value-ref="cdtragt.fininstnid.pstladr.ctry"/>
+                    </PstlAdr>
+                  </FinInstnId>
+                  <BrnchId>
+                    <Id tt:value-ref="cdtragt.brnchid.id"/>
+                  </BrnchId>
+                </CdtrAgt>
+                <Cdtr>
+                  <Nm tt:value-ref="cdtr.nm"/>
+                  <PstlAdr>
+                    <StrtNm tt:value-ref="cdtr.pstladr.strtnm"/>
+                    <PstCd tt:value-ref="cdtr.pstladr.pstcd"/>
+                    <TwnNm tt:value-ref="cdtr.pstladr.twnnm"/>
+                    <CtrySubDvsn tt:value-ref="cdtr.pstladr.ctrysubdvsn"/>
+                    <Ctry tt:value-ref="cdtr.pstladr.ctry"/>
+                    <tt:loop ref="cdtr.pstladr.adr_line">
+                      <AdrLine tt:value-ref="$ref"/>
+                    </tt:loop>
+                  </PstlAdr>
+                </Cdtr>
+                <CdtrAcct>
+                  <Id>
+                    <Othr>
+                      <Id tt:value-ref="cdtracct.id.othr.id"/>
+                      <SchmeNm>
+                        <Cd tt:value-ref="cdtracct.id.othr.schmenm.cd"/>
+                      </SchmeNm>
+                    </Othr>
+                  </Id>
+                </CdtrAcct>
+                <Tax>
+                  <Cdtr>
+                    <TaxId tt:value-ref="tax.cdtr.taxid"/>
+                  </Cdtr>
+                  <Dbtr>
+                    <TaxId tt:value-ref="tax.dbtr.taxid"/>
+                  </Dbtr>
+                  <RefNb tt:value-ref="tax.refnb"/>
+                  <Dt tt:value-ref="tax.dt"/>
+                  <Rcrd>
+                    <Tp tt:value-ref="tax.rcrd.tp"/>
+                    <TaxAmt>
+                      <TaxblBaseAmt>
+                        <tt:attribute name="Ccy" value-ref="tax.rcrd.taxamt.taxblbaseamt.ccy"/>
+                        <tt:value ref="tax.rcrd.taxamt.taxblbaseamt.value"/>
+                      </TaxblBaseAmt>
+                      <TtlAmt>
+                        <tt:attribute name="Ccy" value-ref="tax.rcrd.taxamt.ttlamt.ccy"/>
+                        <tt:value ref="tax.rcrd.taxamt.ttlamt.value"/>
+                      </TtlAmt>
+                    </TaxAmt>
+                  </Rcrd>
+                </Tax>
+              </CdtTrfTxInf>
+            </tt:loop>
+          </PmtInf>
+        </tt:ref>
+      </CstmrCdtTrfInitn>
+    </Document>
+  </tt:template>
+</tt:transform>

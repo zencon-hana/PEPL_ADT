@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Supplier Payment"
+  },
+  "ui5AppDetails": {
+    "appId": "zspayxml"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1A746B5D6C917F2045A769CA23D160D21D19A92B_TM",
+    "semanticObject": "ZSPAY_XML",
+    "action": "Manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1A746B5D6C917F2045A769CA23D160D21D19A92B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Supplier Payment",
+        "subtitle": "XML and CSV File Utility"
+      }
+    }
+  ]
+}

@@ -7,6 +7,9 @@ define view entity ZMM_DATA_REP
   as select from    I_Product                     as a
     left outer join I_ProductPlantBasic           as b         on a.Product = b.Product
 
+    left outer join I_ProductStorageLocationBasic as _stor     on  _stor.Product = a.Product
+                                                               and _stor.Plant   = b.Plant
+
     left outer join I_ProductSales                as c         on a.Product = c.Product
 
     left outer join I_ProductValuationBasic       as d         on  a.Product = d.Product
@@ -36,8 +39,8 @@ define view entity ZMM_DATA_REP
 
     left outer join I_ProductStorage_2            as o         on a.Product = o.Product
 
-    left outer join I_StorageLocation             as p         on  b.ProductionInvtryManagedLoc = p.StorageLocation
-                                                               and b.Plant                      = p.Plant
+    left outer join I_StorageLocation             as p         on  p.StorageLocation = _stor.StorageLocation //b.ProductionInvtryManagedLoc = p.StorageLocation
+                                                               and p.Plant           = _stor.Plant
 
     left outer join ZMM_DATA_REP_01               as q         on a.Product = q.Product
 
@@ -54,6 +57,8 @@ define view entity ZMM_DATA_REP
   key a.Product                                            as Material,
   key b.Plant                                              as Plant,
   key d.ValuationArea                                      as ValuationArea,
+  key _prodsale.ProductDistributionChnl                    as ProductDistributionChnl,
+  key _stor.StorageLocation                                as StorageLocation,
       a.ProductType                                        as ProductType,
       a.CreationDate                                       as CreatedOn,
       a.ProductOldID                                       as OldProductNumber,
@@ -84,7 +89,7 @@ define view entity ZMM_DATA_REP
       b.ProductionSchedulingProfile                        as ProductionSchedulingProfile,
       b.ProductionSupervisor                               as ProductionSupervisor,
       b.MRPResponsible                                     as MRPController,
-      b.ProductionInvtryManagedLoc                         as StorageLocation,
+      //b.ProductionInvtryManagedLoc                         as StorageLocation,
       @Semantics.quantity.unitOfMeasure: 'meins'
       b.SafetyStockQuantity                                as SafetyStock,
       b.ConsumptionTaxCtrlCode                             as ControlCode,

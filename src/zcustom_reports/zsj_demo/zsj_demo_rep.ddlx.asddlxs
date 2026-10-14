@@ -1,0 +1,158 @@
+@Metadata.layer: #CORE
+annotate entity ZSJ_DEMO_REP
+    with 
+{
+  @UI.lineItem: [{ position: 10 , label: 'Plant' }]
+  @UI.selectionField: [{ position: 10 }]
+  Plant;
+  @UI.lineItem: [{ position: 20 , label: 'Material' }]
+  @UI.selectionField: [{ position: 20 }]
+  Material;
+  @UI.lineItem: [{ position: 30 , label: 'Material Description' }]
+  ProductDescription;
+  @UI.lineItem: [{ position: 40 , label: 'Material Type' }]
+  @UI.selectionField: [{ position: 40 }]
+  ProductType;
+  @UI.lineItem: [{ position: 50 , label: 'Material Type Description' }]
+  ProductTypeDes;
+  @UI.lineItem: [{ position: 60 , label: 'Material Group' }]
+  @UI.selectionField: [{ position: 30 }]
+  ProductGroup;
+  @UI.lineItem: [{ position: 100 , label: 'Material Group Description' }]
+  ProductGroupName;
+  @UI.lineItem: [{ position: 110 , label: 'External Material Group' }]
+  ExternalProductGroup;
+  @UI.lineItem: [{ position: 120 , label: 'External Material Group Description' }]
+  ExternalProductGroupName;
+  @UI.lineItem: [{ position: 130 , label: 'Division' }]
+  Division;
+  @UI.lineItem: [{ position: 140 , label: 'Division Description' }]
+  DivisionName;
+  @UI.lineItem: [{ position: 150 , label: 'Product Distribution Chnl' }]
+  ProductDistributionChnl;
+  @UI.lineItem: [{ position: 160 , label: 'Base Unit of Measure' }]
+  meins;
+  @UI.lineItem: [{ position: 170 , label: 'Purchasing Group' }]
+  @UI.selectionField: [{ position: 50 }]
+  PurchasingGroup;
+  @UI.lineItem: [{ position: 180 , label: 'MRP Type' }]
+  MRPType;
+  @UI.lineItem: [{ position: 190 , label: 'Procurement Type' }]
+  ProcurementType;
+  @UI.lineItem: [{ position: 200 , label: 'MRP Controller' }]
+  MRPController;
+  @UI.lineItem: [{ position: 210 , label: 'Rounding Profile' }]
+  RoundingProfile;
+  @UI.lineItem: [{ position: 220 , label: 'JIT Indicator' }]
+  JITDelivery;
+  @UI.lineItem: [{ position: 230 , label: 'Safety Stock' }]
+  SafetyStock;
+  @UI.lineItem: [{ position: 240 , label: 'Production Version' }]
+  ProductionVersion;
+  @UI.lineItem: [{ position: 250 , label: 'Production Version Text' }]
+  ProductionVersionText;
+  @UI.lineItem: [{ position: 260 , label: 'Special Procurement' }]
+  SpecialProcurement;
+  @UI.lineItem: [{ position: 270 , label: 'Minimum Lot Size' }]
+  MinimumLotSize;
+  @UI.lineItem: [{ position: 280 , label: 'Maximum Lot Size' }]
+  MaximumLotSize;
+  @UI.lineItem: [{ position: 290 , label: 'GR processing time' }]
+  GRprocessingtime;
+  @UI.lineItem: [{ position: 300 , label: 'Version Indicator' }]
+  VersionIndicator;
+  @UI.lineItem: [{ position: 310 , label: 'Old Material Number' }]
+  OldProductNumber;
+  @UI.lineItem: [{ position: 320 , label: 'Gross Weight' }]
+  GrossWeight;
+  @UI.lineItem: [{ position: 330 , label: 'Net Weight' }]
+  NetWeight;
+  @UI.lineItem: [{ position: 340 , label: 'Weight Unit' }]
+  WeightUnit;
+  @UI.lineItem: [{ position: 350 , label: 'General Item Category Group' }]
+  ItemCategoryGroup;
+  @UI.lineItem: [{ position: 360 , label: 'Transportation Group' }]
+  TransportationGroup;
+  @UI.lineItem: [{ position: 370 , label: 'HSN Code' }]
+  ControlCode;
+  @UI.lineItem: [{ position: 380 , label: 'Order Unit' }]
+  OrderUnit;
+  @UI.lineItem: [{ position: 390 , label: 'Automatic PO' }]
+  AutomaticPO;
+  @UI.lineItem: [{ position: 400 , label: 'Storage Conditions' }]
+  StorageConditions;
+  @UI.lineItem: [{ position: 410 , label: 'MRP Group' }]
+  MRPGroup;
+  @UI.lineItem: [{ position: 420 , label: 'Reorder Point' }]
+  ReorderPoint;
+  @UI.lineItem: [{ position: 430 , label: 'ABC Indicator' }]
+  ABCIndicator;
+  @UI.lineItem: [{ position: 440 , label: 'Storage Location' }]
+  StorageLocation;
+  @UI.lineItem: [{ position: 450 , label: 'Storage Location Name' }]
+  StorageLocationName;
+  @UI.lineItem: [{ position: 460 , label: 'Period Indicator' }]
+  PeriodIndicator;
+  @UI.lineItem: [{ position: 470 , label: 'Profit Center' }]
+  ProfitCenter;
+  @UI.lineItem: [{ position: 480 , label: 'Inspection Setup' }]
+  InspectionSetup;
+  @UI.lineItem: [{ position: 490 , label: 'Post to insp. stock' }]
+  Posttoinspstock;
+  @UI.lineItem: [{ position: 500 , label: 'Production Supervisor' }]
+  ProductionSupervisor;
+  @UI.lineItem: [{ position: 510 , label: 'Production Scheduling Profile' }]
+  ProductionSchedulingProfile;
+  @UI.lineItem: [{ position: 520 , label: 'Valuation Class' }]
+  ValuationClass;
+  @UI.lineItem: [{ position: 530 , label: 'Valuation Class Description' }]
+  ValuationClassDescription;
+  @UI.lineItem: [{ position: 540 , label: 'Price Control Indicator' }]
+  PriceControl;
+  @UI.lineItem: [{ position: 550 , label: 'Moving Average Price' }]
+  MovingAveragePrice;
+  @UI.lineItem: [{ position: 560 , label: 'Standard Price' }]
+  StandardPrice;
+  @UI.lineItem: [{ position: 570 , label: 'Source list' }]
+  Sourcelist;
+  @UI.lineItem: [{ position: 580 , label: 'Tax Classification' }]
+  TaxClassification;
+  @UI.lineItem: [{ position: 590 , label: 'Valuation Area' }]
+  ValuationArea;
+  @UI.lineItem: [{ position: 600 , label: 'Valuation Type' }]
+  ValuationType;
+  @UI.lineItem: [{ position: 610 , label: 'Availability Check' }]
+  AvailabilityCheck;
+  @UI.lineItem: [{ position: 620 , label: 'Marked for Deletion' }]
+  MarkedforDeletion;
+  @UI.lineItem: [{ position: 630 , label: 'Created On' }]
+  CreatedOn;
+  @UI.lineItem: [{ position: 640 , label: 'LOT SIZE' }]
+  LOTSIZE;
+  @UI.lineItem: [{ position: 650 , label: 'Coll Indv Requirement' }]
+  DependentRequirementsType;
+  @UI.lineItem: [{ position: 660 , label: 'Planning Strategy Group' }]
+  PlanningStrategyGroup;
+  @UI.lineItem: [{ position: 670 , label: 'Minimum Safety Stock' }]
+  MinimumSafetyStockQuantity;
+  @UI.lineItem: [{ position: 680 , label: 'In-house production time' }]
+  InHouseProductionTime;
+  @UI.lineItem: [{ position: 690 , label: 'Planned Delivery Time in Days' }]
+  PlannedDeliveryDurationInDays;
+  @UI.lineItem: [{ position: 700 , label: 'Authorization Group' }]
+  AuthorizationGroup;
+  @UI.lineItem: [{ position: 710 , label: 'Account Assigenment Group' }]
+  AccountDetnProductGroup;
+  @UI.lineItem: [{ position: 720 , label: 'Make' }]
+  Make1;
+  @UI.lineItem: [{ position: 730 , label: 'Make Description' }]
+  MakeDesc;
+  @UI.lineItem: [{ position: 740 , label: 'Product' }]
+  ProdGroup2;
+  @UI.lineItem: [{ position: 750 , label: 'Product Description' }]
+  ProdDesc;
+  @UI.lineItem: [{ position: 650 , label: 'waers' }]
+  @UI.hidden: true
+  waers;
+
+}

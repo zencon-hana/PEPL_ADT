@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defination - Sales Register'
+@ObjectModel.leadingEntity.name: 'ZC_SALES_REG'
+define service ZSD_SALES_REG {
+  expose ZC_SALES_REG;
+}

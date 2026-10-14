@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Order to Pay Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zo2preport"
+  },
+  "navigation": {
+    "targetMappingId": "ZO2P_REPORT_UI5R_TM",
+    "semanticObject": "zo2p_report",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZO2P_REPORT_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Order to Pay Report"
+      }
+    }
+  ]
+}

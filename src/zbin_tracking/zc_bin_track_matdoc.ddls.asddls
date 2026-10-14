@@ -49,8 +49,8 @@ define root view entity ZC_BIN_TRACK_MATDOC provider contract transactional_quer
       TransporterName,
       @UI.lineItem: [{ position: 160, label : 'Vechicle Number'  }]
       VehicleNumber,
-      @UI.lineItem: [{ position: 170, label : 'Packaging Details'  }]
-      PackagingDetails,
+     // @UI.lineItem: [{ position: 170, label : 'Packaging Details'  }]
+     //PackagingDetails,
       @UI.lineItem: [{ position: 180, label : 'Storage Location'  }]
       PackagingMatStoLocation,
       @UI.lineItem: [{ position: 190, label : 'Plant'  }]

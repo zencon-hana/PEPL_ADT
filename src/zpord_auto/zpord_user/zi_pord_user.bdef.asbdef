@@ -35,6 +35,7 @@ authorization master ( instance )
       Normord            = normord;
 //      Nvalord            = nvalord;
       Rewkord            = rewkord;
+      Scrpord            = scrpord;
       Dismord            = dismord;
       CreatedBy          = created_by;
       CreatedAt          = created_at;
@@ -45,6 +46,6 @@ authorization master ( instance )
       Nvlcritic          = nvlcritic;
       Rwkcritic          = rwkcritic;
       Discritic          = discritic;
-
+      Scrcritic          = scrcritic;
     }
 }

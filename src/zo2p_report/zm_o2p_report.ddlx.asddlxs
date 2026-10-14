@@ -1,0 +1,284 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_O2P_REPORT
+    with 
+{
+    @UI.facet: [{ id: 'Packinghead', purpose: #STANDARD, position:10, importance:#HIGH,label: 'Procure to Pay Report',type:#IDENTIFICATION_REFERENCE }]
+
+  @UI.lineItem: [{ position : 10 }]
+  @UI.identification: [{ position : 10, label :'Customer Code' }]
+  @EndUserText.label: 'Customer Code'
+  customercde;
+  
+  
+  
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'I_BillingDocument', element: 'BillingDocument' } }] }
+  @UI.selectionField: [{ position: 10  }]
+  @EndUserText.label: 'Billing Doc No'
+  invoice;
+  
+  @UI.lineItem: [{ position :20 }]
+ 
+  @UI.identification: [{ position : 20, label :'Invoice No' }]
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Invoice No'
+  refer;
+  
+  @Consumption.filter: {selectionType: #INTERVAL}
+  @UI.selectionField: [{ position: 20 }]
+  CreationDate;
+  
+  @UI.selectionField: [{ position: 30 }]
+  Plant;
+  
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'Invoice Date' }]
+  @EndUserText.label: 'Invoice Date'
+  invdate;
+
+  
+  @UI.identification: [{ position:40 , label: 'Item Sales Qty' }]
+  @UI.lineItem: [{ position: 40, label: 'Item Sales Qty' }]
+   qty;
+   
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Item Amount' }]
+  @EndUserText.label: 'Item Amount'
+  basicamt;
+  
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Sales Order No' }]
+  @EndUserText.label: 'Sales Order No'
+  salesorder;
+  
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Item Code' }]
+  @EndUserText.label: 'Item Code'
+  item_code;
+   
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Invoicing  Date & Time' }]
+  @EndUserText.label: 'Invoicing  Date & Time'  
+  invdtetime;  
+    
+    
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'ASN Plan Date' }]
+  @EndUserText.label: 'ASN Plan Date'  
+  asnplandtetime;  
+  
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'ASN Actual Date' }]
+  @EndUserText.label: 'ASN Actual Date'  
+  asndate;
+  
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'ASN Number' }]
+  @EndUserText.label: 'ASN Number'
+  asnno;
+  
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Time Delay' }]
+  @EndUserText.label: 'Time Delay'
+  timedelay;
+  
+   @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'ASN Status' }]
+ // @UI.selectionField: [{ position : 30 }]
+  //@Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_VENDNO_F4', element: 'Vendor' }}]
+  @EndUserText.label: 'ASN Status'
+  ASNStatus;
+  
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'LR Plan Date' }]
+  @EndUserText.label: 'LR Plan Date'
+  lrplandtetime;
+  
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'LR uploading Actual Date' }]
+  @EndUserText.label: 'LR uploading Actual Date'
+  lrupldactualdate;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Time Delay' }]
+  @EndUserText.label: 'Time Delay'
+  lrtimedely;
+  
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'LR No' }]
+  @EndUserText.label: 'LR No'
+  lr_no;
+  
+  
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'LR Date' }]
+  
+  @EndUserText.label: 'LR Date'
+  lr_date;
+  
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'LR Status' }]
+  @EndUserText.label: 'LR Status'
+  lrStatus;
+  
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Gate Dispatch Plan Date' }]
+  @EndUserText.label: 'Gate Dispatch Plan Date'
+   GATEDISPTdate;
+  
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Outward Gate Entry Posting Date' }]
+  @EndUserText.label: 'Outward Gate Entry Posting Date'
+  outwardgate;
+  
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Gate Dispatch Vehicle No' }]
+  @EndUserText.label: 'Gate Dispatch Vehicle No'
+  gatdisvechl;
+  
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'Time Delay' }]
+  @EndUserText.label: 'Time Delay'
+  gateTimedelay;
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'Outward Gate Entry Status' }]
+  @EndUserText.label: 'Outward Gate Entry Status'
+  outgateStatus;
+  
+   @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'Inv Cancellation Plan Time' }]
+  @EndUserText.label: 'Inv Cancellation Plan Time'
+  invcancplantime;
+  
+   @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'Invoice Cancellation Posting  Date & Time' }]
+  @EndUserText.label: 'Invoice Cancellation Posting  Date & Time'
+  invoicecanposdtetim;
+  
+   @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Time Delay' }]
+  @EndUserText.label: 'Time Delay'
+  invcanctimedelay;
+   @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Time Delay' }]
+  @EndUserText.label: 'Time Delay'
+  inovicestatus;
+  
+   @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :' GRN Upload Plan Time' }]
+  @EndUserText.label: ' GRN Upload Plan Time'
+  grnuplantime;
+  
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :' GRN Upload Date & Time' }]
+  @EndUserText.label: ' GRN Upload Date & Time'
+  grnuplddtetim;
+   @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :' GRN No' }]
+  @EndUserText.label: ' GRN No'
+  grnno;
+  
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'GRN Date' }]
+  @EndUserText.label: ' GRN Date'
+  grndt;
+  
+   @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Status' }]
+  @EndUserText.label: 'Status'
+  grnstatus;
+  
+   @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Payment Receipt Plan Time' }]
+  @EndUserText.label: 'Payment Receipt Plan Time'
+   PAYMENTRECIPTPLNTIME;
+   
+   @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Payment Receipt Uploading Time' }]
+  @EndUserText.label: 'Payment Receipt Uploading Time'
+   CreationDateTime;
+   
+    @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Paid Amount ' }]
+  @EndUserText.label: 'Paid Amount '
+   paidamt;
+   
+    @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label :'Balanced Amount' }]
+  @EndUserText.label: 'Balanced Amount '
+    BalanceAmt;
+     @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Status' }]
+  @EndUserText.label: 'Status '
+    PaymentStatus;
+//  @UI.lineItem: [{ position : 250 }]
+//  @UI.identification: [{ position : 250, label :'Del Note Qty' }]
+//  @EndUserText.label: 'Del Note Qty'
+//  delivernotqty;
+//  
+//  @UI.lineItem: [{ position : 260 }]
+//  @UI.identification: [{ position : 260, label :'Del Note Qty Amount' }]
+//  @EndUserText.label: 'Del Note Qty Amount'
+//  deliamt;
+//  
+//  @UI.lineItem: [{ position : 270 }]
+//  @UI.identification: [{ position : 270, label :'Actual Qty' }]
+//  @EndUserText.label: 'Actual Qty'
+//  actuqty;
+//  
+//  @UI.lineItem: [{ position : 280 }]
+//  @UI.identification: [{ position : 280, label :'Actual Qty' }]
+//  @EndUserText.label: 'Actual Qty'
+//  actdelamt;
+//  
+//  
+//  @UI.lineItem: [{ position : 290 }]
+//  @UI.identification: [{ position : 290, label :'Shortage Qty' }]
+//  @EndUserText.label: 'Shortage Qty'
+//  shortageqty;
+//  
+//  @UI.lineItem: [{ position : 300 }]
+//  @UI.identification: [{ position : 300, label :'Shortage Qty Amount' }]
+//  @EndUserText.label: 'Shortage Qty Amount'
+//  shortamt;
+//  
+//   
+//  @UI.lineItem: [{ position : 310 }]
+//  @UI.identification: [{ position : 310, label :'Quality GIN Actual TIme' }]
+//  @EndUserText.label: 'Quality GIN Actual TIme'
+//  qltygintime;
+//  
+//  @UI.lineItem: [{ position : 320 }]
+//  @UI.identification: [{ position : 320, label :'Quality GIN Created by' }]
+//  @EndUserText.label: 'Quality GIN Created by'
+//   inscretdby;
+//   
+//  @UI.lineItem: [{ position : 330 }]
+//  @UI.identification: [{ position : 330, label :'Quality Acceptance Status' }]
+//  @EndUserText.label: 'Quality Acceptance Status'  
+//   qltyaccstatus;
+//   
+//  @UI.lineItem: [{ position : 340 }]
+//  @UI.identification: [{ position : 340, label :'Quality Rejection Qty' }]
+//  @EndUserText.label: 'Quality Rejection Qty'   
+//   qltyrejeqty;
+//   
+//  @UI.lineItem: [{ position : 350 }]
+//  @UI.identification: [{ position : 350, label :'Rejection Amount' }]
+//  @EndUserText.label: 'Rejection Amount'    
+//  rejamt; 
+//  
+//  @UI.lineItem: [{ position : 360 }]
+//  @UI.identification: [{ position : 360, label :'Quality Accepted Qty' }]
+//  @EndUserText.label: 'Quality Accepted Qty'    
+//  qltyaccqty;
+//   
+//  @UI.lineItem: [{ position : 370 }]
+//  @UI.identification: [{ position : 370, label :'Quality Accepted Qty Amount' }]
+//  @EndUserText.label: 'Quality Accepted Qty Amount'     
+//   qltyaccamt;
+//   
+//  @UI.lineItem: [{ position : 380 }]
+//  @UI.identification: [{ position : 380, label :'Insp Lot No' }]
+//  @EndUserText.label: 'Insp Lot No'   
+//   inspectionlot;
+    
+}

@@ -282,6 +282,7 @@ CLASS ZCL_SCHA_SYNC IMPLEMENTATION.
           FOR ALL ENTRIES IN @keys
           WHERE ponum EQ @keys-ponum
             AND poitem EQ @keys-poitem
+*           // and sap_uuid eq @keys-sap_uuid
             INTO TABLE @DATA(it_temp).            "#EC CI_ALL_FIELDS_NEEDED
 
         CALL METHOD lo_post->sync_schd
@@ -398,6 +399,7 @@ CLASS ZCL_SCHA_SYNC IMPLEMENTATION.
              FOR ALL ENTRIES IN @keys
            WHERE ponum EQ @keys-ponum
              AND poitem EQ @keys-poitem
+*             and sap_uuid eq @keys-sap_uuid
             INTO TABLE @DATA(it_temp).
 
         result = CORRESPONDING #( it_temp ).

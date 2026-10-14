@@ -6,6 +6,7 @@ define root view entity ZC_SUPP_SYNC
   as projection on ZI_SUPP_SYNC
 {
   key Supplier,
+ //key sap_uuid,
       SupplierName,
       SupplierAccountGroup,
       Customer,

@@ -2,12 +2,26 @@
 @EndUserText.label: 'Interface View for Debit Note Item'
 @Metadata.ignorePropagatedAnnotations: true
 define root view entity ZI_AP_DEBIT_NOTE_ITEM
-  as select from I_AccountingDocumentJournal( P_Language : $session.system_language ) as _head
-   left outer join I_JournalEntryItem             as _jent2      on  _head.AccountingDocument = _jent2.AccountingDocument
-                                                                 and _head.CompanyCode        = _jent2.CompanyCode
-                                                                 and _head.FiscalYear         = _jent2.FiscalYear
-                                                                 and _jent2.Ledger            = '0L'
-                                                                 and _jent2.LedgerGLLineItem  = '000002'
+  as select from    I_AccountingDocumentJournal( P_Language : $session.system_language ) as _head
+    left outer join I_JournalEntryItem                                                   as _jent2 on  _head.AccountingDocument = _jent2.AccountingDocument
+                                                                                                   and _head.CompanyCode        = _jent2.CompanyCode
+                                                                                                   and _head.FiscalYear         = _jent2.FiscalYear
+                                                                                                   and _jent2.Ledger            = '0L'
+                                                                                                   and _jent2.LedgerGLLineItem  = '000002'
+    left outer join I_JournalEntryItem                                                   as _item2 on  _head.AccountingDocument = _item2.AccountingDocument
+                                                                                                   and _head.CompanyCode        = _item2.CompanyCode
+                                                                                                   and _head.FiscalYear         = _item2.FiscalYear
+                                                                                                   and _item2.Ledger            = '0L'
+                                                                                                   and _item2.LedgerGLLineItem  = '000002'
+    left outer join ZI_JournalRefSplit                                                       as _jhead on  _head.AccountingDocument = _jhead.AccountingDocument
+                                                                                                   and _head.CompanyCode        = _jhead.CompanyCode
+                                                                                                   and _head.FiscalYear         = _jhead.FiscalYear
+
+   left outer join I_SuplrInvcItemPurOrdRefAPI01 as _quant
+  on _jhead.SupplierInvoice           = _quant.SupplierInvoice
+ and _jhead.SupplierInvoiceFiscalYear = _quant.FiscalYear
+ and _head.PurchasingDocumentItem = _quant.PurchaseOrderItem
+
   association [0..1] to I_JournalEntryItem          as _jent   on  $projection.AccountingDocument = _jent.AccountingDocument
                                                                and $projection.CompanyCode        = _jent.CompanyCode
                                                                and $projection.FiscalYear         = _jent.FiscalYear
@@ -30,36 +44,37 @@ define root view entity ZI_AP_DEBIT_NOTE_ITEM
       _head.AccountingDocumentType,
       _head.PostingDate,
       _head.Supplier,
+      
       @Semantics.quantity.unitOfMeasure: 'BaseUnit'
-      _jent2.Quantity,
-      _jent2.ReferenceQuantityUnit,
+      _quant.QuantityInPurchaseOrderUnit as Quantity,
+      _quant.PurchaseOrderPriceUnit as ReferenceQuantityUnit,
       @Semantics.amount.currencyCode: 'TransactionCurrency'
-      case 
+      case
       when  _jent.AmountInTransactionCurrency < 0
-      then - _jent.AmountInTransactionCurrency 
+      then - _jent.AmountInTransactionCurrency
       else  _jent.AmountInTransactionCurrency
-      end as rate,
+      end                                as rate,
       _head.TransactionCurrency,
       _jent2.BaseUnit,
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       _jent.DebitAmountInCoCodeCrcy,
-       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
-      case 
-      when  _head.DebitAmountInCoCodeCrcy < 0
-      then  _head.DebitAmountInCoCodeCrcy
-      
-      else  _head.DebitAmountInCoCodeCrcy
-      end as amount,
-     
-     
+      @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
+      case
+      when  _head.CreditAmountInCoCodeCrcy < 0
+      then - _head.CreditAmountInCoCodeCrcy
+      else  _head.CreditAmountInCoCodeCrcy
+      end                                as amount,
+
+
       _jent.CompanyCodeCurrency,
       _Acc.GLAccountName,
-      cast(_tax.cgst as abap.dec(16,2)) as Cgst_per,
-      cast(_tax.sgst as abap.dec(16,2)) as Sgst_per,
-      cast(_tax.igst as abap.dec(16,2)) as Igst_per
+      cast(_tax.cgst as abap.dec(16,2))  as Cgst_per,
+      cast(_tax.sgst as abap.dec(16,2))  as Sgst_per,
+      cast(_tax.igst as abap.dec(16,2))  as Igst_per
 
 
 
 }
-where
-      _head.LedgerGLLineItem = '000002'
+where _head.Ledger                       = '0L'
+and _head.TransactionTypeDetermination = ' '
+ // _head.LedgerGLLineItem = '000002'

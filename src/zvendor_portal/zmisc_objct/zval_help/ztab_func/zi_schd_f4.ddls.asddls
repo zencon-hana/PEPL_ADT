@@ -5,9 +5,9 @@
 /*+[hideWarning] { "IDS" : [ "CARDINALITY_CHECK" ]  } */
 define root view entity ZI_SCHD_F4
   as select from I_SchedgagrmthdrApi01
-  association [1..1] to I_SchedgAgrmtItmApi01 as _item on I_SchedgagrmthdrApi01.SchedulingAgreement = _item.SchedulingAgreement
-                                                      and _item.Material != ' '
-  association [1..1] to I_Supplier            as _vend on I_SchedgagrmthdrApi01.Supplier = _vend.Supplier
+  association [1..1] to I_SchedgAgrmtItmApi01 as _item on  I_SchedgagrmthdrApi01.SchedulingAgreement =  _item.SchedulingAgreement
+                                                       and _item.Material                            != ' '
+  association [1..1] to I_Supplier            as _vend on  I_SchedgagrmthdrApi01.Supplier = _vend.Supplier
 {
       @EndUserText.label: 'Order No'
   key SchedulingAgreement                                       as orderno,
@@ -31,16 +31,19 @@ define root view entity ZI_SCHD_F4
       case when _item.OrderPriceUnit = _item.OrderQuantityUnit then _item.OrderPriceUnit
            when _item.OrderPriceUnit <> _item.OrderQuantityUnit then _item.OrderQuantityUnit
            else _item.OrderQuantityUnit
-      end as unit,
-//      cast ( _item.OrderPriceUnit as meins preserving type )    as unit,
+      end                                                       as unit,
+      //      cast ( _item.OrderPriceUnit as meins preserving type )    as unit,
       @EndUserText.label: 'Currency'
-      cast( DocumentCurrency as waers preserving type ) as currency,
+      cast( DocumentCurrency as waers preserving type )         as currency,
       @EndUserText.label: 'Net Price'
       @Semantics: { amount: { currencyCode: 'currency' } }
-      _item.NetPriceAmount as netprice,
+      _item.NetPriceAmount                                      as netprice,
+      @EndUserText.label: 'Net Price Qty'
+      _item.NetPriceQuantity                                    as netqty,
       @EndUserText.label: 'Vendor'
       cast ( Supplier as lifnr preserving type )                as supplier,
       @EndUserText.label: 'Name'
-      _vend.SupplierName                                        as Name
+      _vend.SupplierName                                        as Name,
+      _item.YY1_PSTYP2_PDI                                      as po_cat //Added by sukhwinder on 21.07.2026
 
 }

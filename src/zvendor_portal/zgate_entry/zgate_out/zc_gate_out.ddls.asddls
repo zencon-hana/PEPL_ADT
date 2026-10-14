@@ -28,6 +28,7 @@ define root view entity ZC_GATE_OUT
     Quantity,
     Unit,
     NetAmount,
+    TaxAmount,
     TotalAmount,
     CustMatCode,
     MatdocNo,

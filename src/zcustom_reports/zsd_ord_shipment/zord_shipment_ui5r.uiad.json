@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "{{appDescription}}",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Order vs. Shipment Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zsdordshipment"
+  },
+  "navigation": {
+    "targetMappingId": "ZORD_SHIPMENT_UI5R_TM",
+    "semanticObject": "zsd_ord_shipment",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZORD_SHIPMENT_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Order vs. Shipment Report"
+      }
+    }
+  ]
+}

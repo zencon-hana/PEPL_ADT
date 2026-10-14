@@ -40,41 +40,58 @@ annotate entity ZC_IMS with
   @UI.identification: [{ position : 70, label :'Current Stock' }]
   @EndUserText.label: 'Current Stock'
   CurrentStock;
-
+  
   @UI.lineItem: [{ position : 80 }]
-  @UI.identification: [{ position : 80, label :'Current Date' }]
+  @UI.identification: [{ position : 80, label :'Current stock value' }]
+  @EndUserText.label: 'Current stock value'
+  Currentstockvalue;
+
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'Current Date' }]
   @UI.selectionField: [{ position : 30 }]
   @Consumption.filter.mandatory: true
   @EndUserText.label: 'Current Date'
   CurrentDate;
 
-  @UI.identification: [{ position : 90, label :'Product Group' }]
+  @UI.identification: [{ position : 100, label :'Product Group' }]
   @UI.selectionField: [{ position : 40 }]
   @Consumption.valueHelpDefinition: [{ entity: { name: 'ZPROD_GROUPF4', element: 'ProductGroup' }}]
   @EndUserText.label: 'Product Group'
   ProductGroup;
 
-  @UI.lineItem: [{ position : 100 }]
-  @UI.identification: [{ position : 100, label :'Max stock' }]
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Max stock' }]
   @EndUserText.label: 'Max stock'
   Maxstock;
+  
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Max stock value' }]
+  @EndUserText.label: 'Max stock value'
+  Maxstockvalue;
 
-  @UI.lineItem: [{ position : 110 }]
-  @UI.identification: [{ position : 110, label :'Percentage' }]
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Percentage' }]
   @EndUserText.label: 'Percentage'
   Percentage;
 
-  @UI.lineItem: [{ position : 120 }]
+  @UI.lineItem: [{ position : 140 }]
   @UI.selectionField: [{ position : 50 }]
   @Consumption.valueHelpDefinition: [{ entity: { name: 'ZSTOCKSTATUS_F4', element: 'StockStaus' }}]
-  @UI.identification: [{ position : 120, label :'Stock Status' }]
+  @UI.identification: [{ position : 140, label :'Stock Status' }]
   @EndUserText.label: 'Stock Status'
   StockStatus;
   
-  @UI.lineItem: [{ position : 130 }]
-  @UI.identification: [{ position : 130, label :'Stock Status' }]
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'IMS Status' }]
   @EndUserText.label: 'IMS Status'
   IMSStatus;
+  
+  @UI.lineItem: [{ position : 160 }]
+  @UI.selectionField: [{ position : 60 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZBUYERNAME_F4', element: 'BuyerName' }}]
+  @UI.identification: [{ position : 160, label :'Buyer Name' }]
+  @EndUserText.label: 'Buyer Name'
+  BuyerName;
 
   @UI.hidden: true
   Criticality;

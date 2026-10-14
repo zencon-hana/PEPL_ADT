@@ -22,4 +22,5 @@ define root view entity ZI_AR_DBNT_ITEM1 as select from I_AccountingDocumentJour
       cast(_tax.igst as abap.dec(16,2)) as Igst_per
 }
 where
-  _head.LedgerGLLineItem = '000002'
+   _head.Ledger           = '0L'
+ and _head.TransactionTypeDetermination = ' '

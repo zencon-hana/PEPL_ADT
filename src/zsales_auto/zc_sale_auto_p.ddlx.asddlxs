@@ -12,8 +12,8 @@ annotate entity ZC_SALE_AUTO_P with
   @UI: { lineItem: [{ position: 10, importance: #HIGH },
                     { type: #FOR_ACTION, position: 10, dataAction: 'CreateSuccessorDocs', label:'Create Successors', invocationGrouping: #CHANGE_SET },
                     { type: #FOR_ACTION, position: 20, dataAction: 'GenerateEinvoice', label:'Generate EInvoice', invocationGrouping: #CHANGE_SET }
- //                   { type: #FOR_ACTION, position: 30, dataAction: 'GenerateEwayBill', label:'Generate EwayBill', invocationGrouping: #CHANGE_SET },
-//                    { type: #FOR_ACTION, position: 40, dataAction: 'CancelEinvoice', label:'Cancel Einvoice', invocationGrouping: #CHANGE_SET }
+  //                   { type: #FOR_ACTION, position: 30, dataAction: 'GenerateEwayBill', label:'Generate EwayBill', invocationGrouping: #CHANGE_SET },
+  //                    { type: #FOR_ACTION, position: 40, dataAction: 'CancelEinvoice', label:'Cancel Einvoice', invocationGrouping: #CHANGE_SET }
                 //    { type: #FOR_ACTION, position: 50, dataAction: 'DownloadEinvoice', label:'Download Einvoice', invocationGrouping: #CHANGE_SET }
                    ],
   //       identification: [{ position: 10, label: 'Sales order' }],
@@ -102,9 +102,12 @@ annotate entity ZC_SALE_AUTO_P with
           identification: [{ position: 186, label: 'Forwarding Agent' }] }
 
   ForwadingAgent;
+  //  @UI: { lineItem: [{ position: 187, importance: #HIGH }],
+  //          identification: [{ position: 187, label: 'Packing Details' }] }
+  //  PackingDetails;
   @UI: { lineItem: [{ position: 187, importance: #HIGH }],
-          identification: [{ position: 187, label: 'Packing Details' }] }
-  PackingDetails;
+          identification: [{ position: 187, label: 'Number of Packages' }] }
+  NumberOfPackages;
   @UI: { lineItem: [{ position: 190, importance: #HIGH }],
           identification: [{ position: 190, label: 'Sales Organization' }] }
   SalesOrganization;
@@ -115,7 +118,8 @@ annotate entity ZC_SALE_AUTO_P with
           identification: [{ position: 210, label: 'Division' }] }
   Division;
   @UI: { lineItem: [{ position: 220, importance: #HIGH }],
-          identification: [{ position: 220, label: 'Plant' }] }
+          identification: [{ position: 220, label: 'Plant' }],
+          selectionField: [{ position: 60 }] }
   Plant;
   @UI: { lineItem: [{ position: 230, importance: #HIGH }] }
   //          identification: [{ position: 230, label: 'Storage Location' }] }

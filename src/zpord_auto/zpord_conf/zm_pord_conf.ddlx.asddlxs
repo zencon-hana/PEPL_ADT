@@ -22,48 +22,48 @@ annotate entity ZC_PORD_CONF with
               { id: 'Scrpcode', label: 'Scrap Code', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'ScrapCode', parentId: 'ColScrap', position: 10 },
               { id: 'Scrpqty', label: 'Scrap Qty', purpose: #STANDARD, type : #FIELDGROUP_REFERENCE, targetQualifier: 'ScrapQty', parentId: 'ColScrap', position: 20 },
               { label: 'Goods Movement Details', id: 'BOM', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 70, targetElement: '_item' }]
-  
-  
+
+
   @UI.lineItem: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]
   @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #WITH_ICON, label :'ID' }]
-  @EndUserText.label: 'ID'                
+  @EndUserText.label: 'ID'
   xicon;
   @UI.lineItem: [{ position : 20 }]
   @UI.identification: [{ position : 20, label :'Message' }]
-  @EndUserText.label: 'Message' 
+  @EndUserText.label: 'Message'
   Message;
   @UI.hidden: true
   @UI.lineItem: [{ position : 30 }]
   @UI.identification: [{ position : 30, label :'SapID' }]
-  @EndUserText.label: 'SapID' 
+  @EndUserText.label: 'SapID'
   SapUuid;
   @UI.lineItem: [{ position : 40 }]
   @UI.identification: [{ position : 40, label :'Confirmation Group' }]
-  @EndUserText.label: 'Confirmation Group' 
+  @EndUserText.label: 'Confirmation Group'
   Confirmationgroup;
   @UI.lineItem: [{ position : 50 }]
   @UI.identification: [{ position : 50, label :'Order No' }]
-  @EndUserText.label: 'Order No' 
+  @EndUserText.label: 'Order No'
   Orderid;
   @UI.lineItem: [{ position : 60 }]
   @UI.identification: [{ position : 60, label :'Material' }]
-  @EndUserText.label: 'Material' 
+  @EndUserText.label: 'Material'
   Material;
   @UI.lineItem: [{ position : 70 }]
   @UI.identification: [{ position : 70, label :'Description' }]
-  @EndUserText.label: 'Description' 
+  @EndUserText.label: 'Description'
   Description;
   @UI.lineItem: [{ position : 80 }]
   @UI.identification: [{ position : 80, label :'Conf UoM' }]
-  @EndUserText.label: 'Conf UoM' 
+  @EndUserText.label: 'Conf UoM'
   Confirmationunit;
   @UI.lineItem: [{ position : 90 }]
   @UI.identification: [{ position : 90, label :'UoM' }]
-  @EndUserText.label: 'UoM' 
+  @EndUserText.label: 'UoM'
   Productionunit;
   @UI.lineItem: [{ position : 100 }]
   @UI.identification: [{ position : 100, label :'Created On' }]
-  @EndUserText.label: 'Text' 
+  @EndUserText.label: 'Text'
   Confirmationentrydate;
   @UI.lineItem: [{ position : 110 }]
   @UI.identification: [{ position : 110, label :'Created at' }]
@@ -108,7 +108,7 @@ annotate entity ZC_PORD_CONF with
   Orderoperationinternalid;
   @UI.lineItem: [{ position : 210 }]
   @UI.identification: [{ position : 210, label :'Text' }]
-  @EndUserText.label: 'Text' 
+  @EndUserText.label: 'Text'
   Confirmationtext;
   @UI.hidden: true
   @UI.lineItem: [{ position : 220 }]
@@ -474,4 +474,8 @@ annotate entity ZC_PORD_CONF with
   @UI.lineItem: [{ position : 1060 }]
   @UI.fieldGroup: [{ qualifier: 'ScrapQty', position: 140, label: 'Scrap Qty 7 UoM' }]
   Yy1ScrapQuantity7Cfmu;
+  @UI.lineItem: [{ position : 1070 }]
+  @UI.identification: [{ position : 1070, label :'Manufacturing Date' }]
+  @EndUserText.label: 'Date'
+  YY1_Date_CFM;
 }

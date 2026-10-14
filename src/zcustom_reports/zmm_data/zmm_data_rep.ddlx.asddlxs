@@ -27,62 +27,64 @@ annotate entity ZMM_DATA_REP with
   Division;
   @UI.lineItem: [{ position: 140 , label: 'Division Description' }]
   DivisionName;
-  @UI.lineItem: [{ position: 150 , label: 'Base Unit of Measure' }]
+  @UI.lineItem: [{ position: 150 , label: 'Product Distribution Chnl' }]
+  ProductDistributionChnl;
+  @UI.lineItem: [{ position: 160 , label: 'Base Unit of Measure' }]
   meins;
-  @UI.lineItem: [{ position: 160 , label: 'Purchasing Group' }]
+  @UI.lineItem: [{ position: 170 , label: 'Purchasing Group' }]
   @UI.selectionField: [{ position: 50 }]
   PurchasingGroup;
-  @UI.lineItem: [{ position: 170 , label: 'MRP Type' }]
+  @UI.lineItem: [{ position: 180 , label: 'MRP Type' }]
   MRPType;
-  @UI.lineItem: [{ position: 180 , label: 'Procurement Type' }]
+  @UI.lineItem: [{ position: 190 , label: 'Procurement Type' }]
   ProcurementType;
-  @UI.lineItem: [{ position: 190 , label: 'MRP Controller' }]
+  @UI.lineItem: [{ position: 200 , label: 'MRP Controller' }]
   MRPController;
-  @UI.lineItem: [{ position: 200 , label: 'Rounding Profile' }]
+  @UI.lineItem: [{ position: 210 , label: 'Rounding Profile' }]
   RoundingProfile;
-  @UI.lineItem: [{ position: 210 , label: 'JIT Indicator' }]
+  @UI.lineItem: [{ position: 220 , label: 'JIT Indicator' }]
   JITDelivery;
-  @UI.lineItem: [{ position: 220 , label: 'Safety Stock' }]
+  @UI.lineItem: [{ position: 230 , label: 'Safety Stock' }]
   SafetyStock;
-  @UI.lineItem: [{ position: 230 , label: 'Production Version' }]
+  @UI.lineItem: [{ position: 240 , label: 'Production Version' }]
   ProductionVersion;
-  @UI.lineItem: [{ position: 240 , label: 'Production Version Text' }]
+  @UI.lineItem: [{ position: 250 , label: 'Production Version Text' }]
   ProductionVersionText;
-  @UI.lineItem: [{ position: 250 , label: 'Special Procurement' }]
+  @UI.lineItem: [{ position: 260 , label: 'Special Procurement' }]
   SpecialProcurement;
-  @UI.lineItem: [{ position: 260 , label: 'Minimum Lot Size' }]
+  @UI.lineItem: [{ position: 270 , label: 'Minimum Lot Size' }]
   MinimumLotSize;
-  @UI.lineItem: [{ position: 270 , label: 'Maximum Lot Size' }]
+  @UI.lineItem: [{ position: 280 , label: 'Maximum Lot Size' }]
   MaximumLotSize;
-  @UI.lineItem: [{ position: 280 , label: 'GR processing time' }]
+  @UI.lineItem: [{ position: 290 , label: 'GR processing time' }]
   GRprocessingtime;
-  @UI.lineItem: [{ position: 290 , label: 'Version Indicator' }]
+  @UI.lineItem: [{ position: 300 , label: 'Version Indicator' }]
   VersionIndicator;
-  @UI.lineItem: [{ position: 300 , label: 'Old Material Number' }]
+  @UI.lineItem: [{ position: 310 , label: 'Old Material Number' }]
   OldProductNumber;
-  @UI.lineItem: [{ position: 310 , label: 'Gross Weight' }]
+  @UI.lineItem: [{ position: 320 , label: 'Gross Weight' }]
   GrossWeight;
-  @UI.lineItem: [{ position: 320 , label: 'Net Weight' }]
+  @UI.lineItem: [{ position: 330 , label: 'Net Weight' }]
   NetWeight;
-  @UI.lineItem: [{ position: 330 , label: 'Weight Unit' }]
+  @UI.lineItem: [{ position: 340 , label: 'Weight Unit' }]
   WeightUnit;
-  @UI.lineItem: [{ position: 340 , label: 'General Item Category Group' }]
+  @UI.lineItem: [{ position: 350 , label: 'General Item Category Group' }]
   ItemCategoryGroup;
-  @UI.lineItem: [{ position: 350 , label: 'Transportation Group' }]
+  @UI.lineItem: [{ position: 360 , label: 'Transportation Group' }]
   TransportationGroup;
-  @UI.lineItem: [{ position: 360 , label: 'HSN Code' }]
+  @UI.lineItem: [{ position: 370 , label: 'HSN Code' }]
   ControlCode;
-  @UI.lineItem: [{ position: 370 , label: 'Order Unit' }]
+  @UI.lineItem: [{ position: 380 , label: 'Order Unit' }]
   OrderUnit;
-  @UI.lineItem: [{ position: 380 , label: 'Automatic PO' }]
+  @UI.lineItem: [{ position: 390 , label: 'Automatic PO' }]
   AutomaticPO;
-  @UI.lineItem: [{ position: 390 , label: 'Storage Conditions' }]
+  @UI.lineItem: [{ position: 400 , label: 'Storage Conditions' }]
   StorageConditions;
-  @UI.lineItem: [{ position: 400 , label: 'MRP Group' }]
+  @UI.lineItem: [{ position: 410 , label: 'MRP Group' }]
   MRPGroup;
-  @UI.lineItem: [{ position: 410 , label: 'Reorder Point' }]
+  @UI.lineItem: [{ position: 420 , label: 'Reorder Point' }]
   ReorderPoint;
-  @UI.lineItem: [{ position: 420 , label: 'ABC Indicator' }]
+  @UI.lineItem: [{ position: 430 , label: 'ABC Indicator' }]
   ABCIndicator;
   @UI.lineItem: [{ position: 440 , label: 'Storage Location' }]
   StorageLocation;

@@ -24,11 +24,13 @@ define view entity ZI_PP_SUB_CON_MATDOC
   key MatDoc.MaterialDocument,
 //  key MatDoc.MaterialDocumentItem,
   key MatDoc.BOMComponent,
+  key  MatDoc.Batch,
       MatDoc.GoodsMovementType,
       @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
       MatDoc.QuantityInBaseUnit,
       MatDoc.MaterialBaseUnit,
       MatDoc.PurchaseOrder,
+     
 //      MatDoc.PurchaseOrderItem,
 //      _billItem.BillingDocument,
 //      _billItem.BillingDocumentItem,
@@ -44,9 +46,11 @@ group by
       MatDoc.MaterialDocument,
       MatDoc.GoodsMovementType,
       MatDoc.BOMComponent,
+      MatDoc.Batch,
       MatDoc.QuantityInBaseUnit,
       MatDoc.MaterialBaseUnit,
       MatDoc.PurchaseOrder,
+
 //      MatDoc.PurchaseOrderItem,
 //      _billItem.BillingDocument,
 //      _billItem.BillingDocumentItem,

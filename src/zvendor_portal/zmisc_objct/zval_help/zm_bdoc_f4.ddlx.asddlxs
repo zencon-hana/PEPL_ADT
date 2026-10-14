@@ -9,15 +9,18 @@ annotate entity ZI_BDOC_F4
     @EndUserText: { label: 'Doc Type', quickInfo: 'Doc Type' }
     BillingDocumentType;
     @UI.lineItem: [{ position : 30 }]
+    @EndUserText: { label: 'Invoice No', quickInfo: 'Invoice No' }
+    DocumentReferenceID;
+    @UI.lineItem: [{ position : 40 }]
     @EndUserText: { label: 'Sales Org', quickInfo: 'Sales Org' }
     SalesOrganization;
-    @UI.lineItem: [{ position : 40 }]
+    @UI.lineItem: [{ position : 50 }]
     @EndUserText: { label: 'Dist. Chnl', quickInfo: 'Dist. Chnl' }
     DistributionChannel;
-    @UI.lineItem: [{ position : 50 }]
+    @UI.lineItem: [{ position : 60 }]
     @EndUserText: { label: 'Div', quickInfo: 'Div' }
     Division;
-    @UI.lineItem: [{ position : 60 }]
+    @UI.lineItem: [{ position : 70 }]
     @EndUserText: { label: 'Sold-To Party', quickInfo: 'Sold-To Party' }
     SoldToParty;   
 }

@@ -14,11 +14,13 @@ define root view entity ZI_MDOC_SYNC
   association [1..1] to zdt_gr_sync                as tabl   on  $projection.MaterialDocument     = tabl.materialdocument
                                                              and $projection.MaterialDocumentItem = tabl.materialdocumentitem
                                                              and $projection.MaterialDocumentYear = tabl.materialdocumentyear
+                                                             and tabl.userid = $session.user
   association [1..1] to I_ProductDescription       as desc   on  $projection.Material = desc.Product
 {
   key grItem.MaterialDocument,
   key grItem.MaterialDocumentYear,
   key grItem.MaterialDocumentItem,
+// key tabl.sap_uuid,
       grHead.InventoryTransactionType,
       grItem.GoodsMovementType,
       grItem.Material,

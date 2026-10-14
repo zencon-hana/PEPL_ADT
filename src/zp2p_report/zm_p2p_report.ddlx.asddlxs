@@ -1,0 +1,391 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_P2P_REPORT
+    with 
+{
+  @UI.facet: [{ id: 'Packinghead', purpose: #STANDARD, position:10, importance:#HIGH,label: 'Procure to Pay Report',type:#IDENTIFICATION_REFERENCE }]
+
+  @UI.lineItem: [{ position : 10 }]
+  @UI.identification: [{ position : 10, label :'Gate Entry Creation Timestamp' }]
+  @EndUserText.label: 'Gate Entry Creation Timestamp'
+  
+  CreatedAt;
+  
+  @UI.lineItem: [ { position: 40 , hidden: true } ]
+  @UI.identification: [{ position: 40 , hidden: true }]
+  @UI.selectionField: [{ position: 40 }]
+  CreatedDate;
+  @UI.lineItem: [{ position :20 }]
+  @UI.identification: [{ position : 20, label :'PO Number / PSA No' }]
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'ZI_P2P_REPORT', element: 'PurordNo' } }] }
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'PO Number / PSA No'
+  PurordNo;
+  
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'Item No' }]
+  @EndUserText.label: 'Item No'
+  PurordItem;
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'ZI_GATE_F4', element: 'Gate Entry No' } }] }
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position:40 , label: 'Gate Entry Number' }]
+  @UI.lineItem: [{ position: 40, label: 'Gate Entry Number' }]
+   GateNo;
+   
+  @UI.lineItem: [{ position : 50 }]
+  @UI.identification: [{ position : 50, label :'Part Code' }]
+  @EndUserText.label: 'Part Code'
+  Material;
+  @UI.lineItem: [{ position : 60 }]
+  @UI.identification: [{ position : 60, label :'Part Description' }]
+  @EndUserText.label: 'Part Description'
+  MatText;
+  
+  @UI.lineItem: [{ position : 70 }]
+  @UI.identification: [{ position : 70, label :'Material Group / Product Group' }]
+  @EndUserText.label: 'Material Group / Product Group'
+  materialgrp;
+   
+  @UI.lineItem: [{ position : 80 }]
+  @UI.identification: [{ position : 80, label :'Ext Material Group' }]
+  @EndUserText.label: 'Ext Material Group'  
+  extprdgrp;  
+    
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'Received Qty ( Del Note Qty)' }]
+  @EndUserText.label: 'Received Qty ( Del Note Qty)'  
+  DelNoteQty;  
+  
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'Rate' }]
+  @EndUserText.label: 'Rate'  
+  PerPieceprice;
+  
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Amount' }]
+  @EndUserText.label: 'Amount'
+  Amount;
+  
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Gate Enrty Created by' }]
+  @EndUserText.label: 'Gate Enrty Created by'
+  CreatedBy;
+  
+   @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'Vendor Code' }]
+  @UI.selectionField: [{ position : 30 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_VENDNO_F4', element: 'Vendor' }}]
+  @EndUserText.label: 'Vendor Code'
+  VendNo;
+  
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'Vendor Name' }]
+  @EndUserText.label: 'Vendor Name'
+  VendName;
+  
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'Supplier Invoice Number' }]
+  @EndUserText.label: 'Supplier Invoice Number'
+  VendInvNo;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Supplier Invoice Date' }]
+  @EndUserText.label: 'Supplier Invoice Date'
+  VendInvDt;
+  
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'Invoice Tracking Delay' }]
+  @EndUserText.label: 'Invoice Tracking Delay'
+  InvTrackDelay;
+  
+  
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Plant' }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Plant'
+  Plant;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'GRN Planned Date' }]
+  @EndUserText.label: 'GRN Planned Date'
+  grnplanneddate;
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'GRN Planned Time' }]
+  @EndUserText.label: 'GRN Planned Time'
+  grnplannedtime;
+  
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'GRN Actual Date' }]
+  @EndUserText.label: 'GRN Actual Date'
+  GRNDATE;
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'GRN Actual Time' }]
+  @EndUserText.label: 'GRN Actual Time'
+  grnacttimedisp;
+  
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'GRN Created by' }]
+  @EndUserText.label: 'GRN Created by'
+  grncreby;
+  
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'GRN Time Delay' }]
+  @EndUserText.label: 'GRN Time Delay'
+  grntimedely;
+  
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'GRN Status' }]
+  @EndUserText.label: 'GRN Status'
+  Status;
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'GRN Number' }]
+  @EndUserText.label: 'GRN Number'
+  MatdocNo;
+  
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Del Note Qty' }]
+  @EndUserText.label: 'Del Note Qty'
+  delivernotqty;
+  
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :'Del Note Qty Amount' }]
+  @EndUserText.label: 'Del Note Qty Amount'
+  deliamt;
+  
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'Actual Qty' }]
+  @EndUserText.label: 'Actual Qty'
+  actuqty;
+  
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :'Actual Qty Amount' }]
+  @EndUserText.label: 'Actual Qty Amount'
+  actdelamt;
+  
+  
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'Shortage Qty' }]
+  @EndUserText.label: 'Shortage Qty'
+  shortageqty;
+  
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Shortage Qty Amount' }]
+  @EndUserText.label: 'Shortage Qty Amount'
+  shortamt;
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Quality GIN Planned Time' }]
+  @EndUserText.label: 'Quality GIN Planned Time'
+  qtyginplntime;
+   
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Quality GIN Actual TIme' }]
+  @EndUserText.label: 'Quality GIN Actual TIme'
+  QLTYGINTIME;
+  
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Quality GIN Time Delay' }]
+  @EndUserText.label: 'Quality GIN Time Delay'
+  qltygintimediff;
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label :'Quality GIN Created by' }]
+  @EndUserText.label: 'Quality GIN Created by'
+   inscretdby;
+   
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Quality Acceptance Status' }]
+  @EndUserText.label: 'Quality Acceptance Status'  
+   qltyaccstatus;
+   
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label :'Quality Rejection Qty' }]
+  @EndUserText.label: 'Quality Rejection Qty'   
+   qltyrejeqty;
+   
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label :'Rejection Amount' }]
+  @EndUserText.label: 'Rejection Amount'    
+  rejamt; 
+  
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 400, label :'Quality Accepted Qty' }]
+  @EndUserText.label: 'Quality Accepted Qty'    
+  qltyaccqty;
+   
+  @UI.lineItem: [{ position : 410 }]
+  @UI.identification: [{ position : 410, label :'Quality Accepted Qty Amount' }]
+  @EndUserText.label: 'Quality Accepted Qty Amount'     
+   qltyaccamt;
+   
+  @UI.lineItem: [{ position : 420 }]
+  @UI.identification: [{ position : 420, label :'Insp Lot No' }]
+  @EndUserText.label: 'Insp Lot No'   
+   InspectionLot;
+   
+  @UI.lineItem: [{ position : 430 }]
+  @UI.identification: [{ position : 430, label :'Debit Note Planned Time ' }]
+  @EndUserText.label: 'Debit Note Planned Time '
+  debitntePLTTIME; 
+  
+   @UI.lineItem: [{ position : 440 }]
+  @UI.identification: [{ position : 440, label :'Debit Note  Actual TIme ' }]
+  @EndUserText.label: 'Debit Note  Actual TIme '
+  debitnoteacttime; 
+  
+  @UI.lineItem: [{ position : 450 }]
+  @UI.identification: [{ position : 450, label :'Debit Note Time Delay ' }]
+  @EndUserText.label: 'Debit Note Time Delay'
+  debitnotedelayhrs;
+  
+   @UI.lineItem: [{ position : 460 }]
+  @UI.identification: [{ position : 460, label :'Debit Note Status ' }]
+  @EndUserText.label: 'Debit Note Status'
+  debitnotestatus;
+  
+   @UI.lineItem: [{ position : 470 }]
+  @UI.identification: [{ position : 470, label :'MRN Returned Qty' }]
+  @EndUserText.label: 'MRN Returned Qty'
+  mrnretuqty;
+  
+  @UI.lineItem: [{ position : 480 }]
+  @UI.identification: [{ position : 480, label :'MRN Returned Qty Amount' }]
+  @EndUserText.label: 'MRN Returned Qty Amount'
+  mrnretqtyamt;
+  
+  @UI.lineItem: [{ position : 490 }]
+  @UI.identification: [{ position : 490, label :'MRN Pending Qty' }]
+  @EndUserText.label: 'MRN Pending Qty'
+  mrnpendqty;
+  
+   @UI.lineItem: [{ position : 500 }]
+  @UI.identification: [{ position : 500, label :'MRN Pending Qty Amount' }]
+  @EndUserText.label: 'MRN Pending Qty Amount'
+  mrnpendqtyamt;
+  
+   @UI.lineItem: [{ position : 510 }]
+  @UI.identification: [{ position : 510, label :'MRN Created By' }]
+  @EndUserText.label: 'MRN Created By'
+  mrncretedby;
+  
+  @UI.lineItem: [{ position : 520 }]
+  @UI.identification: [{ position : 530, label :'Debit Note Number' }]
+  @EndUserText.label: 'Debit Note Number'
+  debitnotnum;
+  
+  @UI.lineItem: [{ position : 520 }]
+  @UI.identification: [{ position : 520, label :'Return Delivery No' }]
+  @EndUserText.label: 'Return Delivery No'
+  returndeliveryno;
+  
+  @UI.lineItem: [{ position : 530 }]
+  @UI.identification: [{ position : 530, label :'Return Delivery POD Planned Time' }]
+  @EndUserText.label: 'Return Delivery POD Planned Time'
+  returndelipodpln;
+  
+   @UI.lineItem: [{ position : 540 }]
+  @UI.identification: [{ position : 540, label :'Supplier Inv No Booking Planned Time' }]
+  @EndUserText.label: 'Supplier Inv No Booking Planned Time'
+  SUPPINVNOBOOKPLATIME;
+  
+  @UI.lineItem: [{ position : 550 }]
+  @UI.identification: [{ position : 550, label :'Supplier Inv No Booking Actual Time' }]
+  @EndUserText.label: 'Supplier Inv No Booking Actual Time'
+  SUPPINVNOBOOKACTTIME;
+  
+  @UI.lineItem: [{ position : 560 }]
+  @UI.identification: [{ position : 560, label :'Supplier Inv No Booking Time Delay' }]
+  @EndUserText.label: 'Supplier Inv No Booking Time Delay'
+  SuppInvTimeDiff;
+  
+   @UI.lineItem: [{ position : 570 }]
+  @UI.identification: [{ position : 570, label :'Supplier Inv No Booking Approved by' }]
+  @EndUserText.label: 'Supplier Inv No Booking Approved by'
+  suppinvnobookapprby;
+  
+   @UI.lineItem: [{ position : 580 }]
+  @UI.identification: [{ position : 580, label :'Supplier Inv No Booking Number' }]
+  @EndUserText.label: 'Supplier Inv No Booking Number'
+  suppinvbookno;
+  
+   @UI.lineItem: [{ position : 590 }]
+  @UI.identification: [{ position : 590, label :'Supplier Inv Journal entry no' }]
+  @EndUserText.label: 'Supplier Inv Journal entry no'
+  suppinvjounno;
+  
+  @UI.lineItem: [{ position : 600 }]
+  @UI.identification: [{ position : 600, label :'Supplier Inv No Booking Status' }]
+  @EndUserText.label: 'Supplier Inv No Booking Status'
+  suppinvstatus;
+  @UI.lineItem: [{ position : 610 }]
+  @UI.identification: [{ position : 610, label :'Invoice Amount' }]
+  @EndUserText.label: 'Invoice Amount'
+  invamt;
+  @UI.lineItem: [{ position : 620 }]
+  @UI.identification: [{ position : 620, label :'Is Short Qty Debit Booked ?' }]
+  @EndUserText.label: 'Is Short Qty Debit Booked ?'
+  shortqtydebtbook;
+ 
+   @UI.lineItem: [{ position : 630 }]
+  @UI.identification: [{ position : 630, label :' Short QtyDebit Note Number' }]
+  @EndUserText.label: ' Short QtyDebit Note Number'
+  shortqtydebnum;
+  
+  @UI.lineItem: [{ position : 640 }]
+  @UI.identification: [{ position : 640, label :'Debit Amount Related to Short Qty' }]
+  @EndUserText.label: 'Debit Amount Related to Short Qty'
+   DEBITshortGEamt ;
+   
+     @UI.lineItem: [{ position : 650 }]
+  @UI.identification: [{ position : 650, label :'Payments Planned Time ' }]
+  @EndUserText.label: 'Payments Planned Time '
+   GrnDuePlusDays;
+   
+    @UI.lineItem: [{ position : 660 }]
+  @UI.identification: [{ position : 660, label :'Payments Actual Time ' }]
+  @EndUserText.label: 'Payments Actual Time'
+   PAYMENTACTTIME;
+   
+    @UI.lineItem: [{ position : 670 }]
+  @UI.identification: [{ position : 670, label :'Payments Time Delay' }]
+  @EndUserText.label: 'Payments Time Delay'
+   PaymentDiffDays;
+   
+    @UI.lineItem: [{ position : 680 }]
+  @UI.identification: [{ position : 680, label :'Payment Released by' }]
+  @EndUserText.label: 'Payment Released by'
+   PaymenRELESBY;
+   
+   @UI.lineItem: [{ position : 690 }]
+  @UI.identification: [{ position : 690, label :'Payment Release Amount' }]
+  @EndUserText.label: 'Payment Release Amount'
+    PAYMRELAmount;
+//    
+   @UI.lineItem: [{ position : 700 }]
+  @UI.identification: [{ position : 700, label :'Balance Payment Amount' }]
+  @EndUserText.label: 'Balance Payment Amount' 
+    blpayamt;
+     @UI.lineItem: [{ position : 710 }]
+  @UI.identification: [{ position : 710, label :'Payment Terms in Days' }]
+  @EndUserText.label: 'Payment Terms in Days'
+    PAYTERMDY;
+    
+     @UI.lineItem: [{ position : 720 }]
+  @UI.identification: [{ position : 720, label :'Payment Terms' }]
+  @EndUserText.label: 'Payment Terms'
+    PaymentTerms;
+    
+    
+    @UI.lineItem: [{ position : 730 }]
+  @UI.identification: [{ position : 730, label :'Is Invoice clear against Payment?' }]
+  @EndUserText.label: 'Is Invoice clear against Payment?'
+    isinvoiceclear;
+    
+        
+    @UI.lineItem: [{ position : 740 }]
+  @UI.identification: [{ position : 740, label :'Is There any Open Advances against PO?' }]
+  @EndUserText.label: 'Is There any Open Advances against PO?'
+    opnadvpo;
+    
+    @UI.lineItem: [{ position : 750 }]
+  @UI.identification: [{ position : 750, label :'Advance Amounts / Down Payments Amount' }]
+  @EndUserText.label: 'Advance Amounts / Down Payments Amount'
+    ADVNCEAMT;
+}

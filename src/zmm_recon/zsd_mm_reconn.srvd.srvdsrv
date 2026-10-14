@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination For MM Reconnsilation'
+define service ZSD_MM_RECONN {
+  expose ZCE_MM_RECONN;
+}

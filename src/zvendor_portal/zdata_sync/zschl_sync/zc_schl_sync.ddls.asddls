@@ -8,6 +8,7 @@ define root view entity ZC_SCHL_SYNC provider contract transactional_query
    key ebeln,
   key ebelp,
   key etenr,
+  //key sap_uuid,
       DelivDateCategory,
       ScheduleLineDeliveryDate,
       SchedLineStscDeliveryDate,

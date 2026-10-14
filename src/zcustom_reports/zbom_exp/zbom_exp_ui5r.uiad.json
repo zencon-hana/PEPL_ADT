@@ -8,7 +8,7 @@
   "generalInformation": {
     "appType": "ui5",
     "catalogId": "SAP_TC_UI5_REPO_UIAD",
-    "targetMappingTitle": "BOM Explosion Report"
+    "targetMappingTitle": "Landed Cost Report"
   },
   "ui5AppDetails": {
     "appId": "zbomexp"
@@ -27,7 +27,7 @@
       "tileType": "static",
       "isDefault": true,
       "standard": {
-        "title": "BOM Explosion Report"
+        "title": "Landed Cost Report"
       }
     }
   ]

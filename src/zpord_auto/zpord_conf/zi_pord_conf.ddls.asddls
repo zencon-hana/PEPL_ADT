@@ -3,6 +3,8 @@
 @Metadata.ignorePropagatedAnnotations: true
 define root view entity ZI_PORD_CONF
   as select from zdt_pord_cf_head
+  
+  association [1..1] to I_MfgOrderConfirmation as _mfg on _mfg.ManufacturingOrder = $projection.Orderid //Added by Sukhwinder on 08.10.2026
 //  association [1..*] to ZI_PORD_CONF_ITEM as _item on $projection.SapUuid = _item.FgUuid
 //                                                   and $projection.Orderid = _item.Orderid
 //                                                   and $projection.Material = _item.Fgmaterial
@@ -120,7 +122,9 @@ define root view entity ZI_PORD_CONF
            when confirmationgroup is not initial then 3
            else 2
        end                           as criticality,
+       _mfg.YY1_Date_CFM,
        
       /* Association */
+      _mfg,
       _item
 }

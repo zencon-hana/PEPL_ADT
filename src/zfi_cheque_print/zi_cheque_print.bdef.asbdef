@@ -1,0 +1,16 @@
+unmanaged implementation in class zbp_i_cheque_print unique;
+strict ( 2 );
+
+define behavior for ZI_CHEQUE_PRINT //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create ( authorization : global );
+//  update;
+//  delete;
+  field ( readonly ) CompanyCode, AccountingDocument, FiscalYear;
+  action zip result [0..*] zst_payment_voucher;
+  action priview result [1] zst_payment_voucher;
+}

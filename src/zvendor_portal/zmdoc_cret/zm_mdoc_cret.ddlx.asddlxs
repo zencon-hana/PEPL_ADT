@@ -80,117 +80,158 @@ annotate entity ZC_MDOC_CRET with
   @EndUserText.label: 'Item Catg'
   ItemCat;
   @UI.lineItem: [{ position : 180 }]
-  @UI.identification: [{ position : 180, label : 'Batch' }]
+  @UI.identification: [{ position : 180, label : 'HSN Code' }]
+  @EndUserText.label: 'HSN Code'
+  HsnCode;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label : 'Batch' }]
   @EndUserText.label: 'Batch'
   Batch;
-  @UI.lineItem: [{ position : 190 }]
-  @UI.identification: [{ position : 190, label : 'Pur. Doc No' }]
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label : 'Pur. Doc No' }]
   @EndUserText.label: 'Pur. Doc No'
   PurordNo;
-  @UI.lineItem: [{ position : 200 }]
-  @UI.identification: [{ position : 200, label : 'Pur. Doc Item' }]
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label : 'Pur. Doc Item' }]
   @EndUserText.label: 'Pur. Doc Item'
   PurordItem;
-  @UI.lineItem: [{ position : 210 }]
-  @UI.identification: [{ position : 210, label : 'Comp Code' }]
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label : 'Comp Code' }]
   @EndUserText.label: 'Comp Code'
   CompCode;
-  @UI.lineItem: [{ position : 220 }]
-  @UI.identification: [{ position : 220, label : 'Plant' }]
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label : 'Plant' }]
   @EndUserText.label: 'Plant'
   Plant;
-  @UI.lineItem: [{ position : 230 }]
-  @UI.identification: [{ position : 230, label : 'Str Loc' }]
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label : 'Str Loc' }]
   @EndUserText.label: 'Str Loc'
   StrLoc;
-  @UI.lineItem: [{ position : 240 }]
-  @UI.identification: [{ position : 240, label : 'Sch Open Qty' }]
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label : 'Sch Open Qty' }]
   @EndUserText.label: 'Sch Open Qty'
   SchOpenQty;
-  @UI.lineItem: [{ position : 250 }]
-  @UI.identification: [{ position : 250, label : 'Actual Qty' }]
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label : 'Actual Qty' }]
   @EndUserText.label: 'Actual Qty'
   ActualQty;
-  @UI.lineItem: [{ position : 260 }]
-  @UI.identification: [{ position : 260, label : 'Quantity' }]
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label : 'Quantity' }]
   @EndUserText.label: 'Quantity'
   Quantity;
-  @UI.lineItem: [{ position : 270 }]
-  @UI.identification: [{ position : 270, label : 'UoM' }]
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label : 'UoM' }]
   @EndUserText.label: 'UoM'
   Unit;
-  @UI.lineItem: [{ position : 280 }]
-  @UI.identification: [{ position : 280, label : 'Qty in Alt Unit' }]
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label : 'Qty in Alt Unit' }]
   @EndUserText.label: 'Qty in Alt Unit'
   QtyAltUnit;
-  @UI.lineItem: [{ position : 290 }]
-  @UI.identification: [{ position : 290, label : 'Alt UoM' }]
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label : 'Alt UoM' }]
   @EndUserText.label: 'Alt UoM'
   AltUnit;
-  @UI.lineItem: [{ position : 300 }]
-  @UI.identification: [{ position : 300, label : 'Del Note Qty' }]
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label : 'Del Note Qty' }]
   @EndUserText.label: 'Del Note Qty'
   DelNoteQty;
-  @UI.lineItem: [{ position : 310 }]
-  @UI.identification: [{ position : 310, label : 'UoM' }]
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label : 'UoM' }]
   @EndUserText.label: 'UoM'
   DelNoteUnit;
-  @UI.lineItem: [{ position :320 }]
-  @UI.identification: [{ position : 320, label : 'Dir Ind' }]
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label : 'Net Amount' }]
+  @EndUserText.label: 'Net Amount'
+  NetAmount;
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Per Piece Price' }]
+  @EndUserText.label: 'Per Piece Price'
+  PerPieceprice;
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label : 'Qty Per' }]
+  @EndUserText.label: 'Qty Per'
+  QtyPer;
+  
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label : 'CGST Amt' }]
+  @EndUserText.label: 'CGST Amt'
+  CgstAmt;
+  
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label : 'SGST Amt' }]
+  @EndUserText.label: 'SGST Amt'
+  SgstAmt;
+  
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label : 'IGST Amt' }]
+  @EndUserText.label: 'IGST Amt'
+  IgstAmt;
+  
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label : 'Total Amt' }]
+  @EndUserText.label: 'Total Amt'
+  TotalAmount;
+  
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 410, label : 'Currency' }]
+  @EndUserText.label: 'Currency'
+  DocCurr;
+  @UI.lineItem: [{ position :420 }]
+  @UI.identification: [{ position : 420, label : 'Dir Ind' }]
   @EndUserText.label: 'Dir Ind'
   DirInd;
-  @UI.lineItem: [{ position : 330 }]
-  @UI.identification: [{ position : 330, label : 'Supp Inv No' }]
+  @UI.lineItem: [{ position : 430 }]
+  @UI.identification: [{ position : 430, label : 'Supp Inv No' }]
   @EndUserText.label: 'Supp Inv No'
   VendInvNo;
-  @UI.lineItem: [{ position : 340 }]
-  @UI.identification: [{ position : 340, label : 'Supp Inv Dt' }]
+  @UI.lineItem: [{ position : 440 }]
+  @UI.identification: [{ position : 440, label : 'Supp Inv Dt' }]
   @EndUserText.label: 'Supp Inv Dt'
   VendInvDate;
-  @UI.lineItem: [{ position : 350 }]
-  @UI.identification: [{ position : 350, label : 'Vehicle No.' }]
+  @UI.lineItem: [{ position : 450 }]
+  @UI.identification: [{ position : 450, label : 'Vehicle No.' }]
   @EndUserText.label: 'Vehicle No.'
   VehicleNo;
-  @UI.lineItem: [{ position : 360 }]
-  @UI.identification: [{ position : 360, label : 'Cust Mat Code' }]
+  @UI.lineItem: [{ position : 460 }]
+  @UI.identification: [{ position : 460, label : 'Cust Mat Code' }]
   @EndUserText.label: 'Cust Mat Code'
   CustMatCode;
-  @UI.lineItem: [{ position : 370 }]
-  @UI.identification: [{ position : 370, label : 'Supp Name' }]
+  @UI.lineItem: [{ position : 470 }]
+  @UI.identification: [{ position : 470, label : 'Supp Name' }]
   @EndUserText.label: 'Supp Name'
   VendName;
-  @UI.lineItem: [{ position : 380 }]
-  @UI.identification: [{ position : 380, label : 'Status' }]
+  @UI.lineItem: [{ position : 480 }]
+  @UI.identification: [{ position : 480, label : 'Status' }]
   @EndUserText.label: 'Status'
   StatInd;
-  @UI.lineItem: [{ position : 390 }]
-  @UI.identification: [{ position : 390, label : 'Reason Code' }]
+  @UI.lineItem: [{ position : 490 }]
+  @UI.identification: [{ position : 490, label : 'Reason Code' }]
   @EndUserText.label: 'Reason code'
   ReasonCode;
-  @UI.lineItem: [{ position : 400 }]
-  @UI.identification: [{ position : 400, label : 'Category' }]
+  @UI.lineItem: [{ position : 500 }]
+  @UI.identification: [{ position : 500, label : 'Category' }]
   @EndUserText.label: 'Category'
   Category;
-  @UI.lineItem: [{ position : 410 }]
-  @UI.identification: [{ position : 410, label : 'Confirmation ID' }]
+  @UI.lineItem: [{ position : 510 }]
+  @UI.identification: [{ position : 510, label : 'Confirmation ID' }]
   @EndUserText.label: 'Conf ID'
   ConfId;
   @UI.hidden: true
-  @UI.lineItem: [{ position : 420 }]
-  @UI.identification: [{ position : 420, label : 'Confirmation ID' }]
+  @UI.lineItem: [{ position : 520 }]
+  @UI.identification: [{ position : 520, label : 'Confirmation ID' }]
   @EndUserText.label: 'Conf ID'
   Factor;
   @UI.hidden: true
-  @UI.lineItem: [{ position : 430 },
+  @UI.lineItem: [{ position : 530 },
                  { importance: #HIGH, type :#FOR_ACTION, dataAction: 'getmdn',label:'Enter MDN/Gate Entry No.', invocationGrouping: #CHANGE_SET },
                  { importance: #HIGH, type :#FOR_ACTION, dataAction: 'postgr',label:'Post Goods Reciept', invocationGrouping: #CHANGE_SET } ]
-  @UI.identification: [{ position : 430, label : 'Action' },
+  @UI.identification: [{ position : 530, label : 'Action' },
                        { importance: #HIGH, type :#FOR_ACTION, dataAction: 'postgr',label:'Post Goods Reciept', invocationGrouping: #CHANGE_SET } ]
   @EndUserText.label: 'Action'
   action;
   @UI.hidden: true
-  @UI.lineItem: [{ position : 440 }]
-  @UI.identification: [{ position : 440, label : 'criticality' }]
+  @UI.lineItem: [{ position : 540 }]
+  @UI.identification: [{ position : 540, label : 'criticality' }]
   @EndUserText.label: 'criticality'
   criticality;
 }

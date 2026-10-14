@@ -47,6 +47,8 @@ define root view entity ZC_PURCHASE_VCHER_HEAD
 //      ZI_PURCHASE_VCHR_HEAD.Supinvdte,
       ZI_PURCHASE_VCHR_HEAD.duedte,
       ZI_PURCHASE_VCHR_HEAD.suppacccde,
+      GLAccountName,
+      ZI_PURCHASE_VCHR_HEAD.DocumentDate,
       ZI_PURCHASE_VCHR_HEAD.Headnarr,
       ZI_PURCHASE_VCHR_HEAD.cretedby,
       ZI_PURCHASE_VCHR_HEAD.creatdte,

@@ -11,6 +11,9 @@ define root view entity ZI_AP_CRNT_HEAD
                                                                       and _head.CompanyCode        = _jhead.CompanyCode
                                                                       and _head.FiscalYear         = _jhead.FiscalYear
     left outer join I_BusinessUser                         as _usenme on _jhead.AccountingDocCreatedByUser = _usenme.UserID
+    left outer join zvendor_cr_note                        as _note   on  _head.AccountingDocument = _note.accountingdocument
+                                                                      and _head.CompanyCode        = _note.companycode
+                                                                      and _head.FiscalYear         = _note.fiscalyear
   association [0..1] to I_CompanyCode      as _comp  on  $projection.CompanyCode = _comp.CompanyCode
   association [0..1] to I_Supplier         as _supp  on  $projection.Supplier = _supp.Supplier
   association [0..1] to I_JournalEntryItem as _jitem on  $projection.FiscalYear         = _jitem.FiscalYear
@@ -30,6 +33,7 @@ define root view entity ZI_AP_CRNT_HEAD
       _head.DocumentDate,
       _head.Supplier,
       _head.Plant,
+      _note.note,
       _supp.AuthorizationGroup,
       _supp.BusinessPartnerFormOfAddress,
       _head.CompanyCodeCurrency,
@@ -58,10 +62,12 @@ define root view entity ZI_AP_CRNT_HEAD
         else 'Export Currency'
       end                                   as Trasctype,
       _jhead.TransactionCurrency,
+      _note.note as Remarks,
       cast( '' as abap.char(3) )            as priview,
       cast( '' as abap.char(3) )            as ZIP,
       abap.string' '                        as pdf_url,
       abap.string' '                        as status,
+      abap.string''                         as Remark,
       abap.string' '                        as message
 }
 where

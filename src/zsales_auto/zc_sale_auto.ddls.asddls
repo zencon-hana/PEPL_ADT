@@ -73,6 +73,8 @@ define root view entity ZC_SALE_AUTO
       DriverLicenceNo,
       @EndUserText.label: 'Packing Details'
       PackingDetails,
+      @EndUserText.label: 'Number Of Packages'
+      NumberOfPackages,
       @EndUserText.label: 'Forwading Agent'
       @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_BusinessPartnerIndustryVH', element: 'BusinessPartner' } }]
       ForwadingAgent,
@@ -133,6 +135,7 @@ group by
   DriverName,
   DriverLicenceNo,
   PackingDetails,
+  NumberOfPackages,
   ForwadingAgent,
   GoodsMovementStatus,
 //  YY1_ablad_SDI,//commeneted by trupti

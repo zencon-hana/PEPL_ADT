@@ -1,0 +1,4 @@
+@EndUserText.label: 'Z_UI_CUSTOMERAGEING_SRV service'
+define service Z_UI_CUSTOMERAGEING_SRV {
+  expose Z_C_CustomerAgeingReport as CustomerAgeingReport;
+}

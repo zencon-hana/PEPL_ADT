@@ -20,6 +20,8 @@ authorization master ( instance )
                               Confirmationentrydate, Confirmationentrytime, Enteredbyuser, action,
                               xicon, Message, criticality;
 
+  field ( mandatory ) YY1_Date_CFM;
+
   field ( features : instance ) Postingdate, Confirmationreworkquantity, Yy1AttendedByatnbyCfm,
                                 Yy1AttendedByatnprCfm, Yy1ShiftCodeshfcdCfm,
                                 Yy1ShiftCodeshftmCfm, Yy1ShiftCodestrtmCfm, Yy1ShiftCodeendtmCfm,
@@ -44,7 +46,7 @@ authorization master ( instance )
                                 Yy1Scrapcode7plantCfm, Yy1ScrapQty1Cfm, Yy1ScrapQty1Cfmu, Yy1ScrapQty2Cfm,
                                 Yy1ScrapQty2Cfmu, Yy1ScrapQty3Cfm, Yy1ScrapQty3Cfmu, Yy1ScrapQty4Cfm,
                                 Yy1ScrapQty4Cfmu, Yy1ScrapQty5Cfm, Yy1ScrapQty5Cfmu, Yy1ScrapQuantity6Cfm,
-                                Yy1ScrapQuantity6Cfmu, Yy1ScrapQuantity7Cfm, Yy1ScrapQuantity7Cfmu;
+                                Yy1ScrapQuantity6Cfmu, Yy1ScrapQuantity7Cfm, Yy1ScrapQuantity7Cfmu, YY1_Date_CFM;
 
   action getf4data;
 
@@ -69,9 +71,9 @@ authorization dependent by _head
                               Manufacturedate, Storagetype, Storagebin, Ewmwarehouse, Ewmstoragebin,
                               Entryunitisocode, Entryunitsapcode, Ordertype, Confirmationgroup,
                               Manufacturingordercategory, FgUuid, Fgmaterial, xicon, message, criticality,
-                              Qtyunit, Quantityinentryunit, Availableqty , Storagelocation, Userid;
+                              Qtyunit, Quantityinentryunit, Availableqty , Userid;
 
-//  field ( features : instance ) Storagelocation;
+  field ( features : instance ) Storagelocation;
 
   action updtquan;
 

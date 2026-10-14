@@ -61,7 +61,7 @@ etag master LocalLastChangedAt
   field ( readonly ) SapUuid;
   field ( readonly ) VendNo, PurordNo, PurordItem, HeadUuid;
   field ( readonly : update ) CompCode, CreatedAt, CreatedBy, DelNoteUnit, MatText, GateCat,
-  Material, NetAmount, Plant, SchOpenQty, SchOqtyUnit, TotalAmount, StrLoc, VenName;
+  Material, NetAmount, Plant, SchOpenQty, SchOqtyUnit, TotalAmount, StrLoc, VenName, QtyPer, PerPieceRate;
 
   side effects { field DelNoteQty affects field TotalAmount; }
   association __head; //{ with draft; }

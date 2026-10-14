@@ -3,10 +3,14 @@
 {
 "FROM":
 [
+"I_MATERIALDOCUMENTITEM_2",
+"ZI_PDET_ITEM",
 "ZDT_GATE_ENTRY"
 ],
 "ASSOCIATED":
-[],
+[
+"ZI_PDET_ITEM"
+],
 "BASE":
 [],
 "ANNO_REF":

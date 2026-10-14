@@ -6,6 +6,7 @@ define root view entity ZC_MAT_SYNC
 {
     key Product,
     key Plant,
+   // key sap_uuid,
     Description,
     TotalStock,
     MaximumStockQuantity,

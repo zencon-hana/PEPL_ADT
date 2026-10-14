@@ -116,6 +116,12 @@
      <MSGNR>018</MSGNR>
      <TEXT>Order &amp;1 is already in Process.</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CONF</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Order - &amp;1 is Technically completed.</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

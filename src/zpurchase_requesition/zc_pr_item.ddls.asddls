@@ -12,7 +12,7 @@ as projection on  ZI_PR_ITEM
     key PurchaseRequisitionItem,
     MaterialCode,
     Description,
-    
+    ITEMTEXT,
     RequirementDate,
     UOM,
     @Semantics.quantity.unitOfMeasure: 'UOM'

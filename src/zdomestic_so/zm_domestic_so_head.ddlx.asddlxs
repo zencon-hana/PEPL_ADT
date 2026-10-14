@@ -175,35 +175,43 @@ annotate entity ZC_DOMESTIC_SO_ITEM with
   @UI.lineItem: [ { position: 340 , label : 'Ship-to GSTIN'} ]
   @UI.identification: [ { position: 340, label : 'Ship-to GSTIN' } ]
   shipto_gstin;
-
-  @UI.lineItem: [{ position : 350, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview', invocationGrouping: #CHANGE_SET,hidden: true}]
+  
+  @UI.lineItem: [ { position: 350 , label : 'Remark'} ]
+  @UI.identification: [ { position: 350, label : 'Remark' } ]
+  Remark;
+  
+   @UI.lineItem: [ { position: 360 , label : 'Comment'} ]
+  @UI.identification: [ { position: 360, label : 'Comment' } ]
+  Comments;
+  
+  @UI.lineItem: [{ position : 370, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview', invocationGrouping: #CHANGE_SET,hidden: true}]
   //@UI.identification: [{ position : 300, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview' }]
   @EndUserText.label: 'Priview'
   priview;
 
 
-  @UI.lineItem: [{ position : 360, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET ,hidden: true }]
+  @UI.lineItem: [{ position : 380, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET ,hidden: true }]
   //@UI.identification: [{ position : 360, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip' }]
   @EndUserText.label: 'Download ZIP'
   ZIP;
 
   
-  @UI.identification: [{ position: 370 , label: 'pdf_url' }]
+  @UI.identification: [{ position: 390 , label: 'pdf_url' }]
   @EndUserText.label: 'pdf_url,'
   pdf_url;
 
   @UI.hidden: true
-  @UI.identification: [{ position: 380 , label: 'message' }]
+  @UI.identification: [{ position: 400 , label: 'message' }]
   @EndUserText.label: 'message'
   message;
 
   @UI.hidden: true
-  @UI.identification: [{ position: 390 , label: 'status' }]
+  @UI.identification: [{ position: 410 , label: 'status' }]
   @EndUserText.label: 'status'
   status;
   
-    @UI.lineItem: [ { position: 400 , label : 'Currency'} ]
-  @UI.identification: [ { position: 400, label : 'Currency' } ]
+    @UI.lineItem: [ { position: 420 , label : 'Currency'} ]
+  @UI.identification: [ { position: 420, label : 'Currency' } ]
   TransactionCurrency;
 
 }

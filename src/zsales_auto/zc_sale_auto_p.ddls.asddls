@@ -25,6 +25,7 @@ define root view entity ZC_SALE_AUTO_P
           SalesOrderType,
           ShipToParty,
           ShipToPartyName,
+          @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Customer_VH', element: 'Customer' }}] //Added by SR on 17.07.2026
           SoldToParty,
           SoldToPartyName,
           Batch,
@@ -41,6 +42,7 @@ define root view entity ZC_SALE_AUTO_P
           SalesOrganization,
           DistributionChannel,
           Division,
+          @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PlantStdVH', element: 'Plant' }}] //Added by SR on 17.07.2026
           Plant,
           StorageLocation,
           StorageLocationName,
@@ -78,6 +80,7 @@ define root view entity ZC_SALE_AUTO_P
           DriverName,
           DriverLicenceNo,
           PackingDetails,
+          NumberOfPackages,
           @EndUserText.label: 'Forwarding agent'
           @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_BusinessPartnerIndustryVH', element: 'BusinessPartner' } }]
           ForwadingAgent,

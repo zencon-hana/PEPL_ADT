@@ -1,0 +1,49 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_JOURNAL_VOUCHER_HEAD with
+{
+  @UI.facet: [{ label: 'Journal Voucher', id: 'AP_print', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 },
+      { label: 'Journal Voucher Item', id: 'APitem', purpose: #STANDARD, type: #LINEITEM_REFERENCE, position : 20, targetElement: '_item' } ]
+  @UI.lineItem: [ { position: 10 , label : 'Voucher Number'} ]
+  @UI.identification: [ { position: 10, label : 'Voucher Number' } ]
+  @Consumption.filter.multipleSelections: true
+  @Consumption :  { valueHelpDefinition: [{ entity: { name: 'ZVH_AP_DBNT', element: 'AccountingDocument'},
+                                            additionalBinding: [
+                                            { element: 'CompanyCode', localElement: 'CompanyCode' },
+                                            { element: 'FiscalYear', localElement: 'FiscalYear' }
+                                           ] }] }
+  @UI.selectionField: [ { position : 10 } ]
+  AccountingDocument;
+
+  @UI.lineItem: [ { position : 20 , label : 'Fiscal Year' } ]
+  @UI.identification: [ { position : 20 , label:  'Fiscal Year' } ]
+  @UI.selectionField: [ { position : 20 } ]
+  FiscalYear;
+
+  @UI.lineItem: [ { position : 30 , label : 'Company Code' } ]
+  @UI.identification: [{ position : 30 , label : 'Company Code' }]
+  @UI.selectionField : [ { position : 30 } ]
+  CompanyCode;
+
+  @UI.lineItem: [ { position : 40 , label : 'Posting Date' } ]
+  @UI.identification: [{ position : 40 , label : 'Posting Date' }]
+  PostingDate;
+
+  @UI.lineItem: [ { position : 50 , label : 'Narration' } ]
+  @UI.identification: [{ position : 50 , label : 'Narration' }]
+  AccountingDocumentHeaderText;
+
+  @UI.lineItem: [ { position : 60 , label : 'Document Reference Number' } ]
+  @UI.identification: [{ position : 60 , label : 'Document Reference Number' }]
+  ReferenceDocument;
+  
+  @UI.lineItem: [{ position : 70, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview', invocationGrouping: #CHANGE_SET,hidden: true}]
+  @UI.identification: [{ position : 70, importance: #HIGH, type :#FOR_ACTION, dataAction: 'priview',label:'Print Priview' }]
+  @EndUserText.label: 'Priview'
+  priview;
+
+  
+  @UI.lineItem: [{ position : 80, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip', invocationGrouping: #CHANGE_SET,hidden: true  }]
+  @UI.identification: [{ position : 80, importance: #HIGH, type :#FOR_ACTION, dataAction: 'ZIP',label:'Download Zip' }]
+  @EndUserText.label: 'Download ZIP'
+  ZIP;
+}

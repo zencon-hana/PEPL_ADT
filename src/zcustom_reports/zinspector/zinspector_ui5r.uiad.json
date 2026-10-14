@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Inspection Lot Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zinspector"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_72952ADF40830DB0C82882072BCD680D2CD7D94C_TM",
+    "semanticObject": "zinspector",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_72952ADF40830DB0C82882072BCD680D2CD7D94C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Inspection Lot Report"
+      }
+    }
+  ]
+}

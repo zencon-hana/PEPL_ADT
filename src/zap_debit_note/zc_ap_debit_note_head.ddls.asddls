@@ -45,11 +45,13 @@ define root view entity ZC_AP_DEBIT_NOTE_HEAD
       AccountingDocumentHeaderText,
       NetDueDate,
       Trasctype,
+       Remarks,
       TransactionCurrency,
       priview,
       ZIP,
       pdf_url,
       status,
+       Remark,
       message,
     
       /*Association*/

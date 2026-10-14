@@ -16,8 +16,13 @@ define root view entity ZC_AP_crnt_ITEM
   key Ledger,
   key LedgerGLLineItem,
       GLAccount,
+      PostingDate,
+      glcode,
+      CostCenter,
       @Semantics.quantity.unitOfMeasure: 'BaseUnit'
       Quantity,
+      @Semantics.amount.currencyCode: 'TransactionCurrency'
+      roundoff,
       ReferenceQuantityUnit,
       @Semantics.amount.currencyCode: 'TransactionCurrency'
       rate,

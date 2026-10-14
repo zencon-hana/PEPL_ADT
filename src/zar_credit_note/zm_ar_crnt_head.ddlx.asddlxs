@@ -29,10 +29,13 @@ annotate entity ZC_AR_CRNT_HEAD with
   @UI.identification: [ { position: 40, label : 'Ledger' } ]
   Ledger;
 
-  @UI.lineItem: [ { position: 50 , label : 'Ledger GL Line Item'} ]
-  @UI.identification: [ { position: 50, label : 'Ledger GL Line Item' } ]
-  LedgerGLLineItem;
+  @UI.lineItem: [ { position: 50 , label : 'Creation Date'} ]
+  @UI.identification: [ { position: 50, label : 'Creation Date' } ]
+  @UI.selectionField: [{ position: 40 }]
+  CreationDate;
 
+
+  
   @UI.lineItem: [ { position: 60 , label : 'Plant'} ]
   @UI.identification: [ { position: 60, label : 'Plant' } ]
   Plant;

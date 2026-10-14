@@ -190,8 +190,12 @@ METHOD if_oo_adt_classrun~main.
             DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_lang )->if_message~get_longtext( ).
       ENDTRY.
 
+      data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
+
       select *
-        from zi_pord_bom
+        from zi_pord_cret
+       where Ernam eq @lv_user
+         and Autyp eq 'SCRP'
         into table @data(lt_table). "#EC CI_NOWHERE
 
       SELECT
@@ -211,6 +215,22 @@ METHOD if_oo_adt_classrun~main.
           INTO @DATA(ls_plnt).
       ENDIF.
 
+      if ls_mat is not initial.
+         select
+         single Material,
+                Plant,
+                StorageLocation,
+                sum( MatlWrhsStkQtyInMatlBaseUnit ) as TotalStock
+           from I_MaterialStock_2
+          where Material eq @ls_keys-%param-product
+            and Plant eq @ls_keys-%param-matplnt
+            and StorageLocation eq @ls_keys-%param-strloc
+          group by Material,
+                   Plant,
+                   StorageLocation
+           into @data(ls_unrs_stk).
+      endif.
+
       read table lt_table into data(ls_table) index 1."#EC CI_NOORDER
 
       ls_enty_bom-Compo = ls_keys-%param-product.
@@ -219,16 +239,18 @@ METHOD if_oo_adt_classrun~main.
       ls_enty_bom-Cmclu = ls_keys-%param-qunit.
       ls_enty_bom-Stloc = ls_keys-%param-strloc.
       ls_enty_bom-Plant = ls_keys-%param-matplnt.
-      ls_enty_bom-Cmpqt = ( ls_enty_bom-Cmclq / ls_table-Fquan ).
+      ls_enty_bom-Cmpqt = ls_keys-%param-quant.
       ls_enty_bom-Cmput = ls_keys-%param-qunit.
-      ls_enty_bom-Fg_Uuid = ls_table-Fg_Uuid.
+      ls_enty_bom-Fg_Uuid = ls_table-Sap_Uuid.
       ls_enty_bom-Matnr = ls_table-Matnr.
       ls_enty_bom-Maktx = ls_table-Maktx.
       ls_enty_bom-Prver = ls_table-Prver.
-      ls_enty_bom-Fquan = ls_table-Fquan.
-      ls_enty_bom-Funit = ls_table-Funit.
+      ls_enty_bom-Fquan = ls_table-Menge.
+      ls_enty_bom-Funit = ls_table-meins.
       ls_enty_bom-Ernam = ls_table-Ernam.
-      ls_enty_bom-Ortyp = ls_table-Ortyp.
+      ls_enty_bom-Ortyp = ls_table-Autyp.
+      ls_enty_bom-Unrst = ls_unrs_stk-totalstock.
+      ls_enty_bom-Stuom = ls_keys-%param-qunit.
       ls_enty_bom-Crflg = 'X'.
 
       DATA(getprd_uuid) = cl_uuid_factory=>create_system_uuid( ).
@@ -251,7 +273,7 @@ METHOD if_oo_adt_classrun~main.
       MODIFY ENTITIES OF zi_pord_bom
       ENTITY zi_pord_bom
       CREATE FIELDS ( Sap_Uuid Compo Cptxt Cmpqt Cmput Cmclq
-                      Cmclu Fg_Uuid Matnr Maktx Plant Stloc Prver
+                      Cmclu Unrst Stuom Fg_Uuid Matnr Maktx Plant Stloc Prver
                       Fquan Funit  Crflg Upflg Dlflg Ernam Ortyp   )
       AUTO FILL CID WITH VALUE #( FOR ls_enty_b IN lt_enty_bom (  Sap_Uuid = ls_enty_b-Sap_Uuid
                                                                   Compo = ls_enty_b-Compo
@@ -260,6 +282,8 @@ METHOD if_oo_adt_classrun~main.
                                                                   Cmput = ls_enty_b-Cmput
                                                                   Cmclq = ls_enty_b-Cmclq
                                                                   Cmclu = ls_enty_b-Cmclu
+                                                                  Unrst = ls_enty_b-Unrst
+                                                                  Stuom = ls_enty_b-Stuom
                                                                   Fg_Uuid = ls_enty_b-Fg_Uuid
                                                                   Matnr = ls_enty_b-Matnr
                                                                   Maktx = ls_enty_b-Maktx
@@ -289,6 +313,8 @@ METHOD if_oo_adt_classrun~main.
                                                                   %control-Cmput = if_abap_behv=>mk-on
                                                                   %control-Cmclq = if_abap_behv=>mk-on
                                                                   %control-Cmclu = if_abap_behv=>mk-on
+                                                                  %control-Unrst = if_abap_behv=>mk-on
+                                                                  %control-Stuom = if_abap_behv=>mk-on
                                                                   %control-Crflg = if_abap_behv=>mk-on
                                                                   %control-Upflg = if_abap_behv=>mk-off
                                                                   %control-Dlflg = if_abap_behv=>mk-off

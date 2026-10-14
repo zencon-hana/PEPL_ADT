@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Business User Category"
+  },
+  "ui5AppDetails": {
+    "appId": "zbusinessuser"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_E84428CE7E6DDBF078307DBCC0C19B3CA522516B_TM",
+    "semanticObject": "zbusiness_user",
+    "action": "REPORT",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_E84428CE7E6DDBF078307DBCC0C19B3CA522516B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Business User Category"
+      }
+    }
+  ]
+}

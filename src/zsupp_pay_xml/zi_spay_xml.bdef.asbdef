@@ -1,0 +1,23 @@
+unmanaged implementation in class zbp_i_spay_xml unique;
+strict ( 2 );
+
+define behavior for ZI_SPAY_XML //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create ( authorization : global );
+  //update;
+  //delete;
+  field ( readonly ) CompanyCode, AccountingDocument, FiscalYear, AccountingDocumentItem, Supplier,
+                     SystemUser, NetAmountInTransCurrency, Currency, WTHTaxCode, TotalWithholdingTaxAmount,
+                     TotalWithholdingBaseAmount, BusinessPlace, d_CustomerbyHB, d_BankAccount, d_SwiftCode,
+                     d_StreetName, d_PostalCode, d_CityName, d_Region, d_Country, d_GSTIN,
+                     c_SupplierName, c_StreetName, c_PostalCode, c_CityName, c_Region, c_Country,
+                     c_GSTIN, c_BankName, c_SWIFTCode, c_BankCityName,c_BankAccount;
+
+  action(features : instance,precheck ) createBulkXml result[1] $self;
+  action(features : instance,precheck ) createBulkCSV result[1] $self;
+
+}

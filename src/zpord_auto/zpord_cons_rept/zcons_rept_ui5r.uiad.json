@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Production Consumption Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zpordconsrept"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_A3DE6E2F18C855E60191B9B7DAF032CF79BCABCC_TM",
+    "semanticObject": "ZCONS_REPT",
+    "action": "Manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_A3DE6E2F18C855E60191B9B7DAF032CF79BCABCC_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Production Consumption Report"
+      }
+    }
+  ]
+}

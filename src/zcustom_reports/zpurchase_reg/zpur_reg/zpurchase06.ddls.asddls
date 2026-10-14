@@ -58,6 +58,8 @@ define view entity ZPURCHASE06
       a.IR,
       @Semantics.amount.currencyCode:'waers'
       case when a.TaxAmount is not initial then a.TaxAmount else p.TaxAmount end                            as TaxAmount,
+      @Semantics.amount.currencyCode:'waers'
+      case when a.AssessableValue is not initial then a.AssessableValue else p.AssessableValue end          as AssessableValue,
       case when a.HSNCode is not initial then a.HSNCode else p.HSNCode end                                  as HSNCode,
       a.Vendor,
       a.VendorName,
@@ -84,7 +86,12 @@ define view entity ZPURCHASE06
       a.Materialgroupdesc,
       @Semantics.amount.currencyCode:'waers'
       //      case when a.Total is not initial then a.Total else p.Total end                                        as Total,
-      case when p.Total is not initial then p.Total else a.Total end                                        as Total,
+      //      case when p.Total is not initial then p.Total else a.Total end                                        as Total,
+      case when (p.Total + p.AssessableValue) <> 0
+      then (p.Total + p.AssessableValue)
+      else
+      (a.Total + a.AssessableValue)
+      end                                                                                                   as Total,
       //      case when a.Total is not initial
       //      then a.Total
       //      when p.Total is not initial

@@ -122,6 +122,36 @@
      <MSGNR>019</MSGNR>
      <TEXT>Production Order &amp;1 Successfully Created from Planned Order &amp;2</TEXT>
     </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CRET</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>Add Item is not allowed for Order Type - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CRET</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Production Order is Already Created.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CRET</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>&amp;1 Str Loc is not allowed in Add Item for Scrap. Select from F4 Help.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CRET</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>Material Type of &amp;1 is not Scrap (ZSCR).</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZMCL_PORD_CRET</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>&amp;1 Plant is not equal to &amp;2 Plant in Header Info.</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

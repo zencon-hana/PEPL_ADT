@@ -1,0 +1,34 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_ORD_SHIPMENT with
+{
+  @UI.lineItem: [{ position: 10 , label: 'Plant' }]
+  @UI.selectionField: [{ position: 10 }]
+  Plant;
+  @UI.lineItem: [{ position: 20 , label: 'Sales Order Number' }]
+  @UI.selectionField: [{ position: 20 }]
+  SalesOrder;
+  @UI.lineItem: [{ position: 30 , label: 'Sales Order Description' }]
+  salesorder_desc;
+  @UI.lineItem: [{ position: 40 , label: 'Sales Order Date' }]
+  salesorderdate;
+  @UI.lineItem: [{ position: 50 , label: 'Party Code'}]
+  partycode;
+  @UI.lineItem: [{ position: 60 , label: 'Party Description'}]
+  party_desc;
+  @UI.lineItem: [{ position: 70 , label: 'Material'}]
+  Material;
+  @UI.lineItem: [{ position: 80 , label: 'Sales Item Quantity'}]
+  item_qty;
+  @UI.lineItem: [{ position: 90 , label: 'Item Sales UOM'}]
+  uom;
+  @UI.lineItem: [{ position: 100 , label: 'Item Shipped Qty'}]
+  shipped_qty;
+  @UI.lineItem: [{ position: 110 , label: 'Pending Sales Qty'}]
+  sales_qty;
+  @UI.lineItem: [{ position: 120 , label: 'Item Rate'}]
+  itemrate;
+  @UI.lineItem: [{ position: 130 , label: 'Item Amount'}]
+  itemamount;
+
+
+}

@@ -82,11 +82,11 @@ annotate view ZC_PCKING_LIST_HEAD with
   @EndUserText.label: 'Port Seal No'
   PortSealNo;
 
-  @UI: {
-    identification: [{ position: 100 }]
-  }
-  @EndUserText.label: 'Port Seal Description'
-  portsealnotxt;
+//  @UI: {
+//    identification: [{ position: 100 }]
+//  }
+//  @EndUserText.label: 'Port Seal Description'
+//  portsealnotxt;
 
   @UI: {
     identification: [{ position: 110 }]
@@ -109,17 +109,17 @@ annotate view ZC_PCKING_LIST_HEAD with
   }
   @EndUserText.label: 'Container No'
   continerno;
-  @UI: {
-    identification: [{ position: 150, hidden: true }],
-    lineItem:       [{ position: 60 }]
-  }
-  @EndUserText.label: 'Created By'
-  createdby;
+//  @UI: {
+//    identification: [{ position: 150, hidden: true }],
+//    lineItem:       [{ position: 60 }]
+//  }
+//  @EndUserText.label: 'Created By'
+//  createdby;
 
-  @UI: {
-    identification: [{ position: 160, hidden: true }],
-    lineItem:       [{ position: 70 }]
-  }
-  @EndUserText.label: 'Created At'
-  createdat;
+//  @UI: {
+//    identification: [{ position: 160, hidden: true }],
+//    lineItem:       [{ position: 70 }]
+//  }
+//  @EndUserText.label: 'Created At'
+//  createdat;
 }

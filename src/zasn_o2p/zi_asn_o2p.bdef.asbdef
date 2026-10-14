@@ -1,0 +1,22 @@
+managed implementation in class zbp_i_asn_o2p unique;
+strict ( 2 );
+
+define behavior for ZI_ASN_O2P //alias <alias_name>
+persistent table zasn_o2p
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly : update ) invoiceno, item;
+
+  mapping for zasn_o2p
+  {
+    InvoiceNo = invoiceno;
+    Item      = item;
+    AsnNo     = asnno;
+    AsnDate   = asndate;
+  }
+}

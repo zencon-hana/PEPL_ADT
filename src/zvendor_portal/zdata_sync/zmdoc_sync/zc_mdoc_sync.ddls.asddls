@@ -8,6 +8,7 @@ define root view entity ZC_MDOC_SYNC provider contract transactional_query
     key MaterialDocument,
     key MaterialDocumentYear,
     key MaterialDocumentItem,
+ //   key sap_uuid,
     InventoryTransactionType,
     GoodsMovementType,
     Material,

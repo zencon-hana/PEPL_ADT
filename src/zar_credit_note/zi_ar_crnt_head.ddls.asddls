@@ -21,14 +21,21 @@ define root view entity ZI_AR_CRNT_HEAD
   association [0..1] to I_Customer                as _custmer on  $projection.Customer = _custmer.Customer
   association [0..1] to I_IN_ElectronicDocInvoice as _einv    on  $projection.AccountingDocument = _einv.IN_EDocEInvcExtNmbr
                                                               and $projection.CompanyCode        = _einv.ElectronicDocCompanyCode
-  association [0..1] to ZZEINV_COCKPIT_I          as _zeinv   on  $projection.AccountingDocument = _zeinv.Docno
+  association [0..1] to I_OperationalAcctgDocItem as _iopacc on  $projection.AccountingDocument     = _iopacc.AccountingDocument
+                                                             and $projection.CompanyCode            = _iopacc.CompanyCode
+                                                             and $projection.FiscalYear             = _iopacc.FiscalYear
+                                                             and $projection.AccountingDocumentItem = _iopacc.AccountingDocumentItem
+  association [0..1] to zzeinv_cockpit          as _zeinv   on  $projection.AccountingDocument = _zeinv.docno
 {
   key _head.AccountingDocument,
   key _head.CompanyCode,
   key _head.FiscalYear,
       _head.Ledger,
       _head.LedgerGLLineItem,
-      _head2.Plant,
+      _head.AccountingDocumentItem,
+      _head.CreationDate,
+      _head.AccountingDocumentType as doctype,
+      _iopacc.BusinessPlace as Plant,
       _einv.IN_ElectronicDocInvcRefNmbr,
       _einv.IN_ElectronicDocAcknNmbr,
       _einv.IN_ElectronicDocAcknDate,
@@ -92,10 +99,10 @@ define root view entity ZI_AR_CRNT_HEAD
       _jritem.ReferenceDocument  as aginvno,
       _jrhed.AccountingDocumentHeaderText   as narration,
       _jrhed.DocumentReferenceID,
-      _zeinv.AckDate,
-      _zeinv.AckNo,
-      _zeinv.Irn,
-      _zeinv.SignedQrcode,
+      _zeinv.ack_date as AckDate,
+      _zeinv.ack_no as AckNo,
+      _zeinv.irn,
+      _zeinv.signed_qrcode as SignedQrcode,
       cast( '' as abap.char(3) ) as priview,
       cast( '' as abap.char(3) ) as ZIP,
       abap.string' '             as pdf_url,
@@ -106,3 +113,5 @@ define root view entity ZI_AR_CRNT_HEAD
 where
       _head.Ledger           = '0L'
   and _head.LedgerGLLineItem = '000001'
+   and ( _head.AccountingDocumentType = 'DG'
+    or _head.AccountingDocumentType = 'ZC' )

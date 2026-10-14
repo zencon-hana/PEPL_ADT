@@ -96,81 +96,6 @@ CLASS ZCL_QLTY_SYNC IMPLEMENTATION.
   ENDMETHOD.
 
 
-  METHOD conv_data.
-    DATA: wa_idat TYPE ty_ent_data,
-          it_idat TYPE gt_ent_data,
-          wa_odat TYPE ty_data.
-
-    DATA: lv_vldfm TYPE string,
-          lv_vldto TYPE string,
-          lv_date  TYPE d,
-          lv_count TYPE i.
-
-
-    FREE : it_idat, wa_idat, wa_odat, wa_jdat, it_jdat.
-
-    it_idat[] = ip_data.
-
-    LOOP AT it_idat INTO wa_idat.
-
-        select
-        single *
-          from  I_ChgMstrObMgReMaterialTP_2
-         where Material = @wa_idat-Material
-           and ObjMgmtRecdObjRevisionLevel = @wa_idat-Materialrevisionlevel
-          into @data(ls_mat).
-
-        if ls_mat is not initial.
-            READ ENTITIES OF I_CHANGEMASTERTP_2
-            ENTITY ChangeMaster
-            ALL FIELDS WITH VALUE #( ( ChangeNumber = ls_mat-ChangeNumber ) )
-            RESULT DATA(lt_result_mat)
-            FAILED DATA(lt_failed_mat)
-            REPORTED DATA(lt_reported_mat) ##EML_IN_LOOP_OK.
-        endif.
-
-      read table lt_result_mat into data(ls_result_mat) index 1.
-
-      wa_jdat-matnr  = wa_idat-material .
-      wa_jdat-matid  = wa_idat-qltyinprocmtintid   .
-      wa_jdat-lifnr  = wa_idat-supplier .
-      wa_jdat-werks  = wa_idat-plant .
-      wa_jdat-rvlvl  = wa_idat-materialrevisionlevel.
-*      wa_jdat-vldfm  = ls_result_mat-ChangeNumberValidFromDate. "wa_idat-CreationDate.
-*      wa_jdat-vldto  = wa_idat-QltyInProcmtReleaseValidTo .
-      wa_jdat-vldfm = |{ ls_result_mat-ChangeNumberValidFromDate+0(4) }-{ ls_result_mat-ChangeNumberValidFromDate+4(2) }-{ ls_result_mat-ChangeNumberValidFromDate+6(2) }|.
-      wa_jdat-vldto = |{ wa_idat-QltyInProcmtReleaseValidTo+0(4) }-{ wa_idat-QltyInProcmtReleaseValidTo+4(2) }-{ wa_idat-QltyInProcmtReleaseValidTo+6(2) }|.
-
-*      IF wa_idat-creationdate IS NOT INITIAL.
-*        lv_vldfm = |{ wa_idat-creationdate+0(4) }-{ wa_idat-creationdate+4(2) }-{ wa_idat-creationdate+6(2) }|.
-*      ENDIF.
-*
-*      IF wa_idat-qltyinprocmtreleasevalidto IS NOT INITIAL.
-*        lv_vldto = |{ wa_idat-qltyinprocmtreleasevalidto+0(4) }-{ wa_idat-qltyinprocmtreleasevalidto+4(2) }-{ wa_idat-qltyinprocmtreleasevalidto+6(2) }|.
-*      ENDIF.
-
-*      wa_jdat-vldfm = lv_vldfm.
-*      wa_jdat-vldto = lv_vldto.
-      wa_jdat-block  = wa_idat-procurementblock .
-
-
-      APPEND : wa_jdat TO it_jdat.
-      CLEAR : wa_jdat,lv_vldfm,lv_vldto, ls_result_mat.
-      free : lt_result_mat, lt_failed_mat, lt_reported_mat.
-    ENDLOOP.
-
-
-    IF it_jdat IS NOT INITIAL.
-      wa_odat-token = zif_cons_var=>portal_tkn.
-      wa_odat-data = it_jdat.
-    ENDIF.
-
-    IF wa_odat IS NOT INITIAL.
-      rt_data = wa_odat.
-    ENDIF.
-  ENDMETHOD.
-
-
   METHOD data_json.
     rt_json = /ui2/cl_json=>serialize(  data = wa_data
                                              compress = abap_false
@@ -345,5 +270,80 @@ CLASS ZCL_QLTY_SYNC IMPLEMENTATION.
     /ui2/cl_json=>deserialize(  EXPORTING   json = ip_json
                                                  pretty_name = /ui2/cl_json=>pretty_mode-user_low_case
                                      CHANGING    data = ep_data ).
+  ENDMETHOD.
+
+
+  METHOD conv_data.
+    DATA: wa_idat TYPE ty_ent_data,
+          it_idat TYPE gt_ent_data,
+          wa_odat TYPE ty_data.
+
+    DATA: lv_vldfm TYPE string,
+          lv_vldto TYPE string,
+          lv_date  TYPE d,
+          lv_count TYPE i.
+
+
+    FREE : it_idat, wa_idat, wa_odat, wa_jdat, it_jdat.
+
+    it_idat[] = ip_data.
+
+    LOOP AT it_idat INTO wa_idat.
+
+        select
+        single *
+          from  I_ChgMstrObMgReMaterialTP_2
+         where Material = @wa_idat-Material
+           and ObjMgmtRecdObjRevisionLevel = @wa_idat-Materialrevisionlevel
+          into @data(ls_mat).
+
+        if ls_mat is not initial.
+            READ ENTITIES OF I_CHANGEMASTERTP_2
+            ENTITY ChangeMaster
+            ALL FIELDS WITH VALUE #( ( ChangeNumber = ls_mat-ChangeNumber ) )
+            RESULT DATA(lt_result_mat)
+            FAILED DATA(lt_failed_mat)
+            REPORTED DATA(lt_reported_mat) ##EML_IN_LOOP_OK.
+        endif.
+
+      read table lt_result_mat into data(ls_result_mat) index 1.
+
+      wa_jdat-matnr  = wa_idat-material .
+      wa_jdat-matid  = wa_idat-qltyinprocmtintid   .
+      wa_jdat-lifnr  = wa_idat-supplier .
+      wa_jdat-werks  = wa_idat-plant .
+      wa_jdat-rvlvl  = wa_idat-materialrevisionlevel.
+*      wa_jdat-vldfm  = ls_result_mat-ChangeNumberValidFromDate. "wa_idat-CreationDate.
+*      wa_jdat-vldto  = wa_idat-QltyInProcmtReleaseValidTo .
+      wa_jdat-vldfm = |{ ls_result_mat-ChangeNumberValidFromDate+0(4) }-{ ls_result_mat-ChangeNumberValidFromDate+4(2) }-{ ls_result_mat-ChangeNumberValidFromDate+6(2) }|.
+      wa_jdat-vldto = |{ wa_idat-QltyInProcmtReleaseValidTo+0(4) }-{ wa_idat-QltyInProcmtReleaseValidTo+4(2) }-{ wa_idat-QltyInProcmtReleaseValidTo+6(2) }|.
+
+*      IF wa_idat-creationdate IS NOT INITIAL.
+*        lv_vldfm = |{ wa_idat-creationdate+0(4) }-{ wa_idat-creationdate+4(2) }-{ wa_idat-creationdate+6(2) }|.
+*      ENDIF.
+*
+*      IF wa_idat-qltyinprocmtreleasevalidto IS NOT INITIAL.
+*        lv_vldto = |{ wa_idat-qltyinprocmtreleasevalidto+0(4) }-{ wa_idat-qltyinprocmtreleasevalidto+4(2) }-{ wa_idat-qltyinprocmtreleasevalidto+6(2) }|.
+*      ENDIF.
+
+*      wa_jdat-vldfm = lv_vldfm.
+*      wa_jdat-vldto = lv_vldto.
+      wa_jdat-block  = wa_idat-procurementblock .
+
+
+      APPEND : wa_jdat TO it_jdat.
+      CLEAR : wa_jdat,lv_vldfm,lv_vldto, ls_result_mat.
+      free : lt_result_mat, lt_failed_mat, lt_reported_mat.
+    ENDLOOP.
+
+
+    IF it_jdat IS NOT INITIAL.
+      wa_odat-token = zif_cons_var=>portal_tkn.
+      wa_odat-data = it_jdat.
+    ENDIF.
+
+    IF wa_odat IS NOT INITIAL.
+      rt_data = wa_odat.
+    ENDIF.
   ENDMETHOD.
 ENDCLASS.

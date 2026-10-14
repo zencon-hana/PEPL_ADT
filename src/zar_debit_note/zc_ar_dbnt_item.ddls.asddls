@@ -14,11 +14,15 @@ define root view entity ZC_AR_DBNT_ITEM
     key LedgerGLLineItem,
     TaxCode,
     ProductName,
+    GLAccount,
+    GLAccountName,
     CompanyCodeCurrency,
+    IN_HSNOrSACCode,
     @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
     amount,
     BaseUnit,
     ConsumptionTaxCtrlCode,
+    DocumentItemText,
     @Semantics.quantity.unitOfMeasure: 'BaseUnit'
     Quantity,
     Cgst_per,

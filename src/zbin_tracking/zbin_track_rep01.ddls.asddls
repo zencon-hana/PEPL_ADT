@@ -38,7 +38,7 @@ define view entity ZBIN_TRACK_REP01
       _delidoc.YY1_TransporterName_DLH,
 //      _delidoc.YY1_VEHICLE_NUMBER_DLH,
       _delidoc.YY1_VehicleNumber_DLH,
-      _delidoc.YY1_PackingDetails_DLH,
+      //_delidoc.YY1_PackingDetails_DLH,
       cast(_bin.total_ref_qty as abap.dec(16,3))       as ReceivedQty,
       cast(_bin1.matdocquan as abap.dec(16,3))         as Received,
       _bill.DocumentReferenceID

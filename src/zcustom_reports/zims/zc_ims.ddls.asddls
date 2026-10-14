@@ -19,5 +19,8 @@ define root view entity ZC_IMS
       Percentage,
       StockStatus,
       IMSStatus,
-      Criticality
+      Criticality,
+      Currentstockvalue,
+      Maxstockvalue,
+      BuyerName
 }

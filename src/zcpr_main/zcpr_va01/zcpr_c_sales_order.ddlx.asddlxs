@@ -79,17 +79,17 @@ annotate entity zcpr_c_sales_order
   @UI.lineItem:       [ { position: 210 , label: 'Stor. Location' } ]
   lgort;
 
-  @UI.lineItem:       [ { position: 220 , label: 'netpr' } ]
+  @UI.lineItem:       [ { position: 220 , label: 'Rate Difference' } ]
   netpr;
 
-  @UI.lineItem:       [ { position: 230 , label: 'Kunwe' } ]
+  @UI.lineItem:       [ { position: 230 , label: 'Condition Record' } ]
   kunwe;
 
-  @UI.lineItem:       [ { position: 240 , label: 'Sdate' } ]
+  @UI.lineItem:       [ { position: 240 , label: 'End date' } ]
   sdate;
 
-  @UI.lineItem:       [ { position: 250  } ]
-  ntrac;
+//  @UI.lineItem:       [ { position: 250  } ]
+//  ntrac;
   
   @UI.lineItem:       [ { position: 260 , label: 'Xref Quantity' } ]
   fking;

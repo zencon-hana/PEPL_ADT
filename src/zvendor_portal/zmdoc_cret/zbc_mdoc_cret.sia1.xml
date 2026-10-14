@@ -23,6 +23,11 @@
     <AGR_NAME>ZBC_MDOC_CRET</AGR_NAME>
     <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
     <PUBLISH_STATUS>u</PUBLISH_STATUS>
+    <PLUGIN_CONFIG>
+     <item>
+      <UI_OBJECT>ext_app_rtypes_available</UI_OBJECT>
+     </item>
+    </PLUGIN_CONFIG>
    </SIA1>
   </asx:values>
  </asx:abap>

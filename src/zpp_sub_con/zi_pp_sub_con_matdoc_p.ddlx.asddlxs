@@ -30,6 +30,9 @@ annotate entity ZI_PP_SUB_CON_MATDOC_P with
   @UI: { lineItem: [{ position: 60, importance: #HIGH }],
          identification: [{ position: 60, label: 'Quantity' }] }
   QuantityInBaseUnit;
+    @UI: { lineItem: [{ position: 70, importance: #HIGH }],
+         identification: [{ position: 70, label: 'Batch' }] }
+  Batch;
 //  @UI: { lineItem: [{ position: 61, importance: #HIGH }],
 //         identification: [{ position: 61, label: 'Billing document' }] }
 //  BillingDocument;

@@ -4,274 +4,275 @@ CLASS zcl_pord_conf DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES : tt_head type standard table of zdt_pord_cf_head with default key,
-            tt_item type standard table of zdt_pord_cf_item with default key,
+    TYPES : tt_head      TYPE STANDARD TABLE OF zdt_pord_cf_head WITH DEFAULT KEY,
+            tt_item      TYPE STANDARD TABLE OF zdt_pord_cf_item WITH DEFAULT KEY,
             ty_deep_head TYPE zsc_pord_conf_utl=>tys_prodn_ord_conf_2_type,
-            ty_deep_item type zsc_pord_conf_utl=>tys_prodn_ord_conf_matl_doc__2,
-            tt_deep_item type standard table of zsc_pord_conf_utl=>tys_prodn_ord_conf_matl_doc__2 with default key.
+            ty_deep_item TYPE zsc_pord_conf_utl=>tys_prodn_ord_conf_matl_doc__2,
+            tt_deep_item TYPE STANDARD TABLE OF zsc_pord_conf_utl=>tys_prodn_ord_conf_matl_doc__2 WITH DEFAULT KEY.
 
-    TYPES : tt_read_keys type table for read import zi_pord_conf,
-            tt_read_rslt type table for read result zi_pord_conf,
-            tt_gdat_keys type table for action import zi_pord_conf~getprddata,
-            tt_cret_keys type table for action import zi_pord_conf~crtprdordconf,
-            tt_cret_rslt type table for action result zi_pord_conf~crtprdordconf.
+    TYPES : tt_read_keys TYPE TABLE FOR READ IMPORT zi_pord_conf,
+            tt_read_rslt TYPE TABLE FOR READ RESULT zi_pord_conf,
+            tt_gdat_keys TYPE TABLE FOR ACTION IMPORT zi_pord_conf~getprddata,
+            tt_cret_keys TYPE TABLE FOR ACTION IMPORT zi_pord_conf~crtprdordconf,
+            tt_cret_rslt TYPE TABLE FOR ACTION RESULT zi_pord_conf~crtprdordconf.
 
-    TYPES : tt_map_early type response for mapped early zi_pord_conf,
-            tt_fail_early type response for failed early zi_pord_conf,
-            tt_rept_early type response for reported early zi_pord_conf.
+    TYPES : tt_map_early  TYPE RESPONSE FOR MAPPED EARLY zi_pord_conf,
+            tt_fail_early TYPE RESPONSE FOR FAILED EARLY zi_pord_conf,
+            tt_rept_early TYPE RESPONSE FOR REPORTED EARLY zi_pord_conf.
 
-    types : tt_mvt_result type standard table of d_prodnordconfgetgdsmvtprpslr with default key,
-            ty_mvt_result type d_prodnordconfgetgdsmvtprpslr,
-            lt_itm TYPE STANDARD table of zdt_pord_cf_item .
+    TYPES : tt_mvt_result TYPE STANDARD TABLE OF d_prodnordconfgetgdsmvtprpslr WITH DEFAULT KEY,
+            ty_mvt_result TYPE d_prodnordconfgetgdsmvtprpslr,
+            lt_itm        TYPE STANDARD TABLE OF zdt_pord_cf_item.
 
-    types : begin of ty_message,
-                msgid type sy-msgid,
-                msgno type sy-msgno,
-                msgty type sy-msgty,
-                msgv1 type sy-msgv1,
-                msgv2 type sy-msgv2,
-                msgv3 type sy-msgv3,
-                msgv4 type sy-msgv4,
-                mesag type string,
-            end of ty_message,
-            tt_message type standard table of ty_message with default key.
+    TYPES : BEGIN OF ty_message,
+              msgid TYPE sy-msgid,
+              msgno TYPE sy-msgno,
+              msgty TYPE sy-msgty,
+              msgv1 TYPE sy-msgv1,
+              msgv2 TYPE sy-msgv2,
+              msgv3 TYPE sy-msgv3,
+              msgv4 TYPE sy-msgv4,
+              mesag TYPE string,
+            END OF ty_message,
+            tt_message TYPE STANDARD TABLE OF ty_message WITH DEFAULT KEY.
 
-    TYPES : begin of ty_results,
-                OrderType                              type string,
-                OrderID                                type string,
-                OrderItem                              type string,
-                Material                               type string,
-                Plant                                  type string,
-                Batch                                  type string,
-                Reservation                            type string,
-                ReservationItem                        type string,
-                StorageLocation                        type string,
-                GoodsMovementType                      type string,
+    TYPES : BEGIN OF ty_results,
+              ordertype                  TYPE string,
+              orderid                    TYPE string,
+              orderitem                  TYPE string,
+              material                   TYPE string,
+              plant                      TYPE string,
+              batch                      TYPE string,
+              reservation                TYPE string,
+              reservationitem            TYPE string,
+              storagelocation            TYPE string,
+              goodsmovementtype          TYPE string,
 *                GoodsMovementReasonCode                type string,
-                GoodsMovementRefDocType                type string,
-                ReservationIsFinallyIssued             type xsdboolean, "abap_boolean,
-                IsCompletelyDelivered                  type xsdboolean,"abap_boolean,
-                MaterialDocumentItemText               type string,
-                EntryUnit                              type string,
-                QuantityInEntryUnit                    type string,
-            end of ty_results,
-            tt_results type standard table of ty_results with default key.
+              goodsmovementrefdoctype    TYPE string,
+              reservationisfinallyissued TYPE xsdboolean, "abap_boolean,
+              iscompletelydelivered      TYPE xsdboolean, "abap_boolean,
+              materialdocumentitemtext   TYPE string,
+              entryunit                  TYPE string,
+              quantityinentryunit        TYPE string,
+            END OF ty_results,
+            tt_results TYPE STANDARD TABLE OF ty_results WITH DEFAULT KEY.
 
-     TYPES : begin of ty_item,
-                results type tt_results,
-             end of ty_item.
+    TYPES : BEGIN OF ty_item,
+              results TYPE tt_results,
+            END OF ty_item.
 
-     TYPES : begin of ty_head,
-               OrderID                                  type string,
-               Sequence                                 type string,
-               OrderOperation                           type string,
-               OrderType                                type string,
+    TYPES : BEGIN OF ty_head,
+              orderid                       TYPE string,
+              sequence                      TYPE string,
+              orderoperation                TYPE string,
+              ordertype                     TYPE string,
 *               ConfirmationText                         type string,
-               Material                                 type string,
+              material                      TYPE string,
 *               OrderPlannedTotalQty                     type string,
-               ProductionUnit                           type string,
-               FinalConfirmationType                    type string,
-               IsFinalConfirmation                      type xsdboolean, "abap_boolean,
-               APIConfHasNoGoodsMovements               type xsdboolean, "abap_boolean,
-               ConfirmationExternalEntryDate            type string,
-               ConfirmationExternalEntryTime            type string,
-               EnteredByExternalUser                    type string,
-               Plant                                    type string,
-               PostingDate                              type string,
-               ConfirmationUnit                         type string,
-               ConfirmationYieldQuantity                type string,
-               ConfirmationScrapQuantity                type string,
-               ConfirmationReworkQuantity               type string,
-               YY1_ATTENDED_BYATNBY_CFM                 type string,
-               YY1_ATTENDED_BYATNPR_CFM                 type string,
-               YY1_DOWNTIME1_CFM                        type string,
-               YY1_DOWNTIME2_CFM                        type string,
-               YY1_DOWNTIME3_CFM                        type string,
-               YY1_DOWNTIME4_CFM                        type string,
-               YY1_DOWNTIME5_CFM                        type string,
-               YY1_DOWNTIME_CD2DNCD2_CFM                type string,
-               YY1_DOWNTIME_CD2PLNT2_CFM                type string,
-               YY1_downtime_cd3dncd3_CFM                type string,
-               YY1_downtime_cd3plnt3_CFM                type string,
-               YY1_Downtime_Cd4dncd4_CFM                type string,
-               YY1_Downtime_Cd4plnt4_CFM                type string,
-               YY1_Downtime_Cd5dncd5_CFM                type string,
-               YY1_Downtime_Cd5plnt5_CFM                type string,
-               YY1_downtime_codedncd1_CFM               type string,
-               YY1_downtime_codewerks_CFM               type string,
-               YY1_reworkcode1plant_CFM                 type string,
-               YY1_reworkcode1reson_CFM                 type string,
-               YY1_REWORKCODE2PLANT_CFM                 type string,
-               YY1_REWORKCODE2RESON_CFM                 type string,
-               YY1_REWORKCODE3PLANT_CFM                 type string,
-               YY1_REWORKCODE3RESON_CFM                 type string,
-               YY1_REWORKCODE4PLANT_CFM                 type string,
-               YY1_REWORKCODE4RESON_CFM                 type string,
-               YY1_REWORKCODE5PLANT_CFM                 type string,
-               YY1_REWORKCODE5RESON_CFM                 type string,
-               YY1_REWORKCODE6PLANT_CFM                 type string,
-               YY1_REWORKCODE6RESON_CFM                 type string,
-               YY1_REWORKCODE7PLANT_CFM                 type string,
-               YY1_REWORKCODE7RESON_CFM                 type string,
-               YY1_rework_quanity1_CFM                  type string,
-               YY1_rework_quanity1_CFMU                 type string,
-               YY1_rework_quantity2_CFM                 type string,
-               YY1_rework_quantity2_CFMU                type string,
-               YY1_rework_quantity3_CFM                 type string,
-               YY1_rework_quantity3_CFMU                type string,
-               YY1_rework_quantity4_CFM                 type string,
-               YY1_rework_quantity4_CFMU                type string,
-               YY1_rework_quantity5_CFM                 type string,
-               YY1_rework_quantity5_CFMU                type string,
-               YY1_REWORK_QUANTITY6_CFM                 type string,
-               YY1_REWORK_QUANTITY6_CFMU                type string,
-               YY1_REWORK_QUANTITY7_CFM                 type string,
-               YY1_REWORK_QUANTITY7_CFMU                type string,
-               YY1_SCRAPCODE1PLANT_CFM                  type string,
-               YY1_SCRAPCODE1SCRAP_CFM                  type string,
-               YY1_SCRAPCODE2PLANT_CFM                  type string,
-               YY1_SCRAPCODE2SCRAP_CFM                  type string,
-               YY1_SCRAPCODE3PLANT_CFM                  type string,
-               YY1_SCRAPCODE3SCRAP_CFM                  type string,
-               YY1_SCRAPCODE4PLANT_CFM                  type string,
-               YY1_SCRAPCODE4SCRAP_CFM                  type string,
-               YY1_SCRAPCODE5PLANT_CFM                  type string,
-               YY1_SCRAPCODE5SCRAP_CFM                  type string,
-               YY1_SCRAPCODE6PLANT_CFM                  type string,
-               YY1_SCRAPCODE6SCRAP_CFM                  type string,
-               YY1_SCRAPCODE7PLANT_CFM                  type string,
-               YY1_SCRAPCODE7SCRAP_CFM                  type string,
-               YY1_SCRAP_QTY1_CFM                       type string,
-               YY1_SCRAP_QTY1_CFMU                      type string,
-               YY1_SCRAP_QTY2_CFM                       type string,
-               YY1_SCRAP_QTY2_CFMU                      type string,
-               YY1_SCRAP_QTY3_CFM                       type string,
-               YY1_SCRAP_QTY3_CFMU                      type string,
-               YY1_SCRAP_QTY4_CFM                       type string,
-               YY1_SCRAP_QTY4_CFMU                      type string,
-               YY1_SCAP_QTY5_CFM                        type string,
-               YY1_SCAP_QTY5_CFMU                       type string,
-               YY1_SCRAP_QUANTITY6_CFM                  type string,
-               YY1_SCRAP_QUANTITY6_CFMU                 type string,
-               YY1_SCRAP_QUANTITY7_CFM                  type string,
-               YY1_SCRAP_QUANTITY7_CFMU                 type string,
-               YY1_SHIFT_CODEENDTM_CFM                  type string,
-               YY1_SHIFT_CODESHFCD_CFM                  type string,
-               YY1_SHIFT_CODESHFTM_CFM                  type string,
-               YY1_SHIFT_CODESTRTM_CFM                  type string,
-             end of ty_head.
+              productionunit                TYPE string,
+              finalconfirmationtype         TYPE string,
+              isfinalconfirmation           TYPE xsdboolean, "abap_boolean,
+              apiconfhasnogoodsmovements    TYPE xsdboolean, "abap_boolean,
+              confirmationexternalentrydate TYPE string,
+              confirmationexternalentrytime TYPE string,
+              enteredbyexternaluser         TYPE string,
+              plant                         TYPE string,
+              postingdate                   TYPE string,
+              confirmationunit              TYPE string,
+              confirmationyieldquantity     TYPE string,
+              confirmationscrapquantity     TYPE string,
+              confirmationreworkquantity    TYPE string,
+              yy1_attended_byatnby_cfm      TYPE string,
+              yy1_attended_byatnpr_cfm      TYPE string,
+              yy1_downtime1_cfm             TYPE string,
+              yy1_downtime2_cfm             TYPE string,
+              yy1_downtime3_cfm             TYPE string,
+              yy1_downtime4_cfm             TYPE string,
+              yy1_downtime5_cfm             TYPE string,
+              yy1_downtime_cd2dncd2_cfm     TYPE string,
+              yy1_downtime_cd2plnt2_cfm     TYPE string,
+              yy1_downtime_cd3dncd3_cfm     TYPE string,
+              yy1_downtime_cd3plnt3_cfm     TYPE string,
+              yy1_downtime_cd4dncd4_cfm     TYPE string,
+              yy1_downtime_cd4plnt4_cfm     TYPE string,
+              yy1_downtime_cd5dncd5_cfm     TYPE string,
+              yy1_downtime_cd5plnt5_cfm     TYPE string,
+              yy1_downtime_codedncd1_cfm    TYPE string,
+              yy1_downtime_codewerks_cfm    TYPE string,
+              yy1_reworkcode1plant_cfm      TYPE string,
+              yy1_reworkcode1reson_cfm      TYPE string,
+              yy1_reworkcode2plant_cfm      TYPE string,
+              yy1_reworkcode2reson_cfm      TYPE string,
+              yy1_reworkcode3plant_cfm      TYPE string,
+              yy1_reworkcode3reson_cfm      TYPE string,
+              yy1_reworkcode4plant_cfm      TYPE string,
+              yy1_reworkcode4reson_cfm      TYPE string,
+              yy1_reworkcode5plant_cfm      TYPE string,
+              yy1_reworkcode5reson_cfm      TYPE string,
+              yy1_reworkcode6plant_cfm      TYPE string,
+              yy1_reworkcode6reson_cfm      TYPE string,
+              yy1_reworkcode7plant_cfm      TYPE string,
+              yy1_reworkcode7reson_cfm      TYPE string,
+              yy1_rework_quanity1_cfm       TYPE string,
+              yy1_rework_quanity1_cfmu      TYPE string,
+              yy1_rework_quantity2_cfm      TYPE string,
+              yy1_rework_quantity2_cfmu     TYPE string,
+              yy1_rework_quantity3_cfm      TYPE string,
+              yy1_rework_quantity3_cfmu     TYPE string,
+              yy1_rework_quantity4_cfm      TYPE string,
+              yy1_rework_quantity4_cfmu     TYPE string,
+              yy1_rework_quantity5_cfm      TYPE string,
+              yy1_rework_quantity5_cfmu     TYPE string,
+              yy1_rework_quantity6_cfm      TYPE string,
+              yy1_rework_quantity6_cfmu     TYPE string,
+              yy1_rework_quantity7_cfm      TYPE string,
+              yy1_rework_quantity7_cfmu     TYPE string,
+              yy1_scrapcode1plant_cfm       TYPE string,
+              yy1_scrapcode1scrap_cfm       TYPE string,
+              yy1_scrapcode2plant_cfm       TYPE string,
+              yy1_scrapcode2scrap_cfm       TYPE string,
+              yy1_scrapcode3plant_cfm       TYPE string,
+              yy1_scrapcode3scrap_cfm       TYPE string,
+              yy1_scrapcode4plant_cfm       TYPE string,
+              yy1_scrapcode4scrap_cfm       TYPE string,
+              yy1_scrapcode5plant_cfm       TYPE string,
+              yy1_scrapcode5scrap_cfm       TYPE string,
+              yy1_scrapcode6plant_cfm       TYPE string,
+              yy1_scrapcode6scrap_cfm       TYPE string,
+              yy1_scrapcode7plant_cfm       TYPE string,
+              yy1_scrapcode7scrap_cfm       TYPE string,
+              yy1_scrap_qty1_cfm            TYPE string,
+              yy1_scrap_qty1_cfmu           TYPE string,
+              yy1_scrap_qty2_cfm            TYPE string,
+              yy1_scrap_qty2_cfmu           TYPE string,
+              yy1_scrap_qty3_cfm            TYPE string,
+              yy1_scrap_qty3_cfmu           TYPE string,
+              yy1_scrap_qty4_cfm            TYPE string,
+              yy1_scrap_qty4_cfmu           TYPE string,
+              yy1_scap_qty5_cfm             TYPE string,
+              yy1_scap_qty5_cfmu            TYPE string,
+              yy1_scrap_quantity6_cfm       TYPE string,
+              yy1_scrap_quantity6_cfmu      TYPE string,
+              yy1_scrap_quantity7_cfm       TYPE string,
+              yy1_scrap_quantity7_cfmu      TYPE string,
+              yy1_shift_codeendtm_cfm       TYPE string,
+              yy1_shift_codeshfcd_cfm       TYPE string,
+              yy1_shift_codeshftm_cfm       TYPE string,
+              yy1_shift_codestrtm_cfm       TYPE string,
+              yy1_date_cfm                  TYPE string,
+            END OF ty_head.
 
     TYPES : BEGIN OF ty_deep_conf_api.
-                INCLUDE TYPE ty_head.
-    TYPES : to_ProdnOrdConfMatlDocItm type ty_item,
+              INCLUDE TYPE ty_head.
+    TYPES :   to_prodnordconfmatldocitm TYPE ty_item,
             END OF ty_deep_conf_api.
 
     TYPES : BEGIN OF ty_metadata,
-                id type string,
-                uri type string,
-                type type string,
+              id   TYPE string,
+              uri  TYPE string,
+              type TYPE string,
             END OF ty_metadata.
 
-    types : BEGIN OF ty_resp.
-    TYPES : confirmationgroup type string,
-            confirmationcount type string,
-            __metadata TYPE ty_metadata.
-                INCLUDE TYPE ty_head.
-    TYPES : to_ProdnOrdConfMatlDocItm type ty_item,
+    TYPES : BEGIN OF ty_resp.
+    TYPES : confirmationgroup         TYPE string,
+            confirmationcount         TYPE string,
+            __metadata                TYPE ty_metadata.
+            INCLUDE TYPE ty_head.
+    TYPES : to_prodnordconfmatldocitm TYPE ty_item,
             END OF ty_resp.
 
-    types : begin of ty_conf_resp,
-                d type ty_resp,
-            end of ty_conf_resp.
+    TYPES : BEGIN OF ty_conf_resp,
+              d TYPE ty_resp,
+            END OF ty_conf_resp.
 
     TYPES : BEGIN OF ty_deep_conf.
               INCLUDE TYPE zsc_pord_conf_utl=>tys_prodn_ord_conf_2_type AS header.
-    TYPES :   to_prodn_ord_conf_matl_doc TYPE STANDARD TABLE OF zsc_pord_conf_utl=>tys_prodn_ord_conf_matl_doc__2 WITH NON-UNIQUE DEFAULT KEY ,
+    TYPES :   to_prodn_ord_conf_matl_doc TYPE STANDARD TABLE OF zsc_pord_conf_utl=>tys_prodn_ord_conf_matl_doc__2 WITH NON-UNIQUE DEFAULT KEY,
             END OF ty_deep_conf.
 
-    TYPES : tt_tabl_read_item type standard table of zc_pord_conf_item with default key.
+    TYPES : tt_tabl_read_item TYPE STANDARD TABLE OF zc_pord_conf_item WITH DEFAULT KEY.
 
-    types : begin of ty_check_mat,
-                stats type c length 1,
-                compo type matnr,
-            end of ty_check_mat,
-            tt_check_mat type standard table of ty_check_mat with default key.
+    TYPES : BEGIN OF ty_check_mat,
+              stats TYPE c LENGTH 1,
+              compo TYPE matnr,
+            END OF ty_check_mat,
+            tt_check_mat TYPE STANDARD TABLE OF ty_check_mat WITH DEFAULT KEY.
 
-    types : ty_item_btch type zdt_pord_cf_btch,
-            tt_item_btch type standard table of zdt_pord_cf_btch with default key.
+    TYPES : ty_item_btch TYPE zdt_pord_cf_btch,
+            tt_item_btch TYPE STANDARD TABLE OF zdt_pord_cf_btch WITH DEFAULT KEY.
 
-    DATA : lt_head type tt_head,
-           ls_head type zdt_pord_cf_head,
-           lt_item type tt_item,
-           ls_item type zdt_pord_cf_item,
-           lt_item_btch type tt_item_btch,
-           ls_item_btch type ty_item_btch,
-           ls_deep_conf type ty_deep_conf,
-           ls_deep_head type ty_deep_head,
-           ls_deep_item type ty_deep_item,
-           lt_deep_item type tt_deep_item,
-           ls_deep_conf_api type ty_deep_conf_api,
-           ls_resp type ty_conf_resp.
+    DATA : lt_head          TYPE tt_head,
+           ls_head          TYPE zdt_pord_cf_head,
+           lt_item          TYPE tt_item,
+           ls_item          TYPE zdt_pord_cf_item,
+           lt_item_btch     TYPE tt_item_btch,
+           ls_item_btch     TYPE ty_item_btch,
+           ls_deep_conf     TYPE ty_deep_conf,
+           ls_deep_head     TYPE ty_deep_head,
+           ls_deep_item     TYPE ty_deep_item,
+           lt_deep_item     TYPE tt_deep_item,
+           ls_deep_conf_api TYPE ty_deep_conf_api,
+           ls_resp          TYPE ty_conf_resp.
 
     METHODS :
-                read    importing   keys        type tt_read_keys
-                        changing    result      type tt_read_rslt
-                                    failed      type tt_fail_early
-                                    reported    type tt_rept_early,
+      read    IMPORTING keys     TYPE tt_read_keys
+              CHANGING  result   TYPE tt_read_rslt
+                        failed   TYPE tt_fail_early
+                        reported TYPE tt_rept_early,
 
-                getprddata  importing   keys        type tt_gdat_keys
-                            exporting   ep_head     type tt_head
-                                        ep_item     type tt_item
-                                        ep_btch     type tt_item_btch
-                            changing    mapped      type tt_map_early
-                                        failed      type tt_fail_early
-                                        reported    type tt_rept_early,
+      getprddata  IMPORTING keys     TYPE tt_gdat_keys
+                  EXPORTING ep_head  TYPE tt_head
+                            ep_item  TYPE tt_item
+                            ep_btch  TYPE tt_item_btch
+                  CHANGING  mapped   TYPE tt_map_early
+                            failed   TYPE tt_fail_early
+                            reported TYPE tt_rept_early,
 
-                crtprdordconf   importing   keys        type tt_cret_keys
-                                exporting   ep_head     type tt_head
-                                            ep_err_tab  type tt_message
-                                            ep_error    type string_table
-                                changing    result      type tt_cret_rslt
-                                            mapped      type tt_map_early
-                                            failed      type tt_fail_early
-                                            reported    type tt_rept_early.
+      crtprdordconf   IMPORTING keys       TYPE tt_cret_keys
+                      EXPORTING ep_head    TYPE tt_head
+                                ep_err_tab TYPE tt_message
+                                ep_error   TYPE string_table
+                      CHANGING  result     TYPE tt_cret_rslt
+                                mapped     TYPE tt_map_early
+                                failed     TYPE tt_fail_early
+                                reported   TYPE tt_rept_early.
 
-    CLASS-METHODS : time_out importing  ip_gdate type d
-                                        ip_gtime type t
-                             returning value(rt_flag) type string,
-                    updt_prop importing ip_head type zdt_pord_cf_head
-                              exporting ep_item type tt_item
-                                        ep_btch type tt_item_btch,
-                    updt_quan importing ip_item type tt_item
-                              returning value(rt_item) type tt_item,
-                    chck_comp importing ip_aufnr type aufnr
-                              returning value(rt_comp) type tt_check_mat,
-                    get_batch importing ip_data TYPE tt_mvt_result
-                              RETURNING value(rt_batch) TYPE tt_mvt_result.
+    CLASS-METHODS : time_out IMPORTING ip_gdate       TYPE d
+                                       ip_gtime       TYPE t
+                             RETURNING VALUE(rt_flag) TYPE string,
+      updt_prop IMPORTING ip_head TYPE zdt_pord_cf_head
+                EXPORTING ep_item TYPE tt_item
+                          ep_btch TYPE tt_item_btch,
+      updt_quan IMPORTING ip_item        TYPE tt_item
+                RETURNING VALUE(rt_item) TYPE tt_item,
+      chck_comp IMPORTING ip_aufnr       TYPE aufnr
+                RETURNING VALUE(rt_comp) TYPE tt_check_mat,
+      get_batch IMPORTING ip_data         TYPE tt_mvt_result
+                RETURNING VALUE(rt_batch) TYPE tt_mvt_result.
     INTERFACES : if_oo_adt_classrun,
-                 if_sadl_exit_calc_element_read.
+      if_sadl_exit_calc_element_read.
   PROTECTED SECTION.
   PRIVATE SECTION.
-    CLASS-METHODS : get_date_time importing ip_date type d optional
-                                            ip_time type t optional
-                                  exporting ep_pdate type string
-                                            ep_edate type string
-                                            ep_time type string
-                                            ep_user type string,
-                        conv_date importing ip_date type d
-                                  exporting ep_pdate type string
-                                            ep_ptime type string,
-                        conv_time importing ip_time type t
-                                  returning value(rt_time) type string,
-                        data_json IMPORTING ip_data        TYPE ty_deep_conf_api
-                                  RETURNING VALUE(rt_json) TYPE string,
-                        json_data IMPORTING ip_json TYPE string
-                                  CHANGING  ep_data TYPE ty_conf_resp.
+    CLASS-METHODS : get_date_time IMPORTING ip_date  TYPE d OPTIONAL
+                                            ip_time  TYPE t OPTIONAL
+                                  EXPORTING ep_pdate TYPE string
+                                            ep_edate TYPE string
+                                            ep_time  TYPE string
+                                            ep_user  TYPE string,
+      conv_date IMPORTING ip_date  TYPE d
+                EXPORTING ep_pdate TYPE string
+                          ep_ptime TYPE string,
+      conv_time IMPORTING ip_time        TYPE t
+                RETURNING VALUE(rt_time) TYPE string,
+      data_json IMPORTING ip_data        TYPE ty_deep_conf_api
+                RETURNING VALUE(rt_json) TYPE string,
+      json_data IMPORTING ip_json TYPE string
+                CHANGING  ep_data TYPE ty_conf_resp.
 ENDCLASS.
 
 
 
-CLASS ZCL_PORD_CONF IMPLEMENTATION.
+CLASS zcl_pord_conf IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.
@@ -280,892 +281,984 @@ CLASS ZCL_PORD_CONF IMPLEMENTATION.
 
 
   METHOD getprddata.
-    types : tt_mvt_result type standard table of d_prodnordconfgetgdsmvtprpslr with default key,
-            ty_mvt_result type d_prodnordconfgetgdsmvtprpslr.
+    TYPES : tt_mvt_result TYPE STANDARD TABLE OF d_prodnordconfgetgdsmvtprpslr WITH DEFAULT KEY,
+            ty_mvt_result TYPE d_prodnordconfgetgdsmvtprpslr.
 
-    data : lv_aufnr type aufnr,
-           lv_count type i,
-           lt_mvt_result type tt_mvt_result,
-           ls_mvt_result type ty_mvt_result,
-           ls_mvt_tmp_result type ty_mvt_result,
-           lt_mvt_tmp_result type tt_mvt_result,
-           lv_confgrp type n length 10.
+    TYPES : ty_mblb TYPE i_stockquantitycurrentvalue_2,
+            tt_mblb TYPE STANDARD TABLE OF i_stockquantitycurrentvalue_2 WITH EMPTY KEY.
+
+    DATA : lv_aufnr          TYPE aufnr,
+           lv_count          TYPE i,
+           lv_batch          TYPE charg_d,
+           lv_matnr          TYPE matnr,
+           lv_stock          TYPE p LENGTH 13 DECIMALS 3,
+           lt_mvt_result     TYPE tt_mvt_result,
+           ls_mvt_result     TYPE ty_mvt_result,
+           ls_mvt_tmp_result TYPE ty_mvt_result,
+           lt_mvt_tmp_result TYPE tt_mvt_result,
+           ls_mblb_item      TYPE ty_mblb,
+           lt_mblb_item      TYPE tt_mblb,
+           ls_mblb           TYPE ty_mblb,
+           lt_mblb           TYPE tt_mblb,
+           lv_confgrp        TYPE n LENGTH 10.
 
     DATA(getprd_uuid) = cl_uuid_factory=>create_system_uuid( ).
 
     TRY.
-        data(lv_sylang) = cl_abap_context_info=>get_user_language_abap_format( ).
-        data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
-    CATCH CX_ABAP_CONTEXT_INFO_ERROR into data(lx_lang).
-        data(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_lang )->if_message~get_longtext( ).
+        DATA(lv_sylang) = cl_abap_context_info=>get_user_language_abap_format( ).
+        DATA(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
+      CATCH cx_abap_context_info_error INTO DATA(lx_lang).
+        DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_lang )->if_message~get_longtext( ).
     ENDTRY.
 
-    if keys is not initial.
-        lv_aufnr = keys[ 1 ]-%param-prodorder.
+    IF keys IS NOT INITIAL.
+      lv_aufnr = keys[ 1 ]-%param-prodorder.
 
-        MODIFY ENTITIES OF ZI_PORD_CONF ##EML_FAILED_MISSING_OK
-        ENTITY zi_pord_conf
-        EXECUTE getf4data
-        FROM VALUE #( ( Orderid = lv_aufnr ) ).
+      MODIFY ENTITIES OF zi_pord_conf ##EML_FAILED_MISSING_OK
+      ENTITY zi_pord_conf
+      EXECUTE getf4data
+      FROM VALUE #( ( orderid = lv_aufnr ) ).
 
-        if lv_aufnr is not initial.
-            select *
-              from I_ProductionOrderItem as a
-             inner join I_ProductionOrder as b
-                on b~ProductionOrder eq a~ProductionOrder
-             where b~ProductionOrder eq @lv_aufnr
-              into table @data(lt_pord_dat).
+      IF lv_aufnr IS NOT INITIAL.
+        SELECT *
+          FROM i_productionorderitem AS a
+         INNER JOIN i_productionorder AS b
+            ON b~productionorder EQ a~productionorder
+         WHERE b~productionorder EQ @lv_aufnr
+          INTO TABLE @DATA(lt_pord_dat).
 
-            if lt_pord_dat is not initial.
-                select *
-                  from I_Product as a
-                 inner join I_ProductDescription as b
-                    on b~Product eq a~Product
-                   and b~Language eq @lv_sylang
-                   for all entries in @lt_pord_dat
-                 where a~Product eq @lt_pord_dat-a-Product
-                  into table @data(lt_mat).
-            endif.
+        IF lt_pord_dat IS NOT INITIAL.
+          SELECT *
+            FROM i_product AS a
+           INNER JOIN i_productdescription AS b
+              ON b~product EQ a~product
+             AND b~language EQ @lv_sylang
+             FOR ALL ENTRIES IN @lt_pord_dat
+           WHERE a~product EQ @lt_pord_dat-a-product
+            INTO TABLE @DATA(lt_mat).
+        ENDIF.
 
-            READ ENTITIES OF i_productionordertp
-            ENTITY ProductionOrder
-            BY \_Component
-            ALL FIELDS WITH VALUE #( ( %key-ProductionOrder = lv_aufnr ) )
-            RESULT DATA(lt_comp_result)
-            FAILED DATA(lt_comp_failed)
-            REPORTED DATA(lt_comp_reported).
+        READ ENTITIES OF i_productionordertp
+        ENTITY productionorder
+        BY \_component
+        ALL FIELDS WITH VALUE #( ( %key-productionorder = lv_aufnr ) )
+        RESULT DATA(lt_comp_result)
+        FAILED DATA(lt_comp_failed)
+        REPORTED DATA(lt_comp_reported).
 
-            READ ENTITIES OF i_productionordertp
-            ENTITY ProductionOrder
-            BY \_Operation
-            ALL FIELDS WITH VALUE #( ( ProductionOrder = lv_aufnr ) )
-            RESULT   DATA(lt_opr_result)
-            FAILED   DATA(lt_opr_failed)
-            REPORTED DATA(lt_opr_reported).
+        READ ENTITIES OF i_productionordertp
+        ENTITY productionorder
+        BY \_operation
+        ALL FIELDS WITH VALUE #( ( productionorder = lv_aufnr ) )
+        RESULT   DATA(lt_opr_result)
+        FAILED   DATA(lt_opr_failed)
+        REPORTED DATA(lt_opr_reported).
 
-            sort lt_opr_result DESCENDING by ProductionOrderOperation.
-            read table lt_opr_result into data(ls_opr_result) index 1.
-            delete lt_opr_result where ProductionOrderOperation ne ls_opr_result-ProductionOrderOperation.
+        SORT lt_opr_result DESCENDING BY productionorderoperation.
+        READ TABLE lt_opr_result INTO DATA(ls_opr_result) INDEX 1.
+        DELETE lt_opr_result WHERE productionorderoperation NE ls_opr_result-productionorderoperation.
 
-            READ ENTITIES OF i_ProductionOrdConfirmationTP
-            ENTITY ProductionOrderConfirmation
-            EXECUTE GetConfProposal
-            FROM VALUE #( ( %param-OrderID = lt_opr_result[ 1 ]-ProductionOrder %param-OrderOperation = lt_opr_result[ 1 ]-ProductionOrderOperation %param-Sequence = lt_opr_result[ 1 ]-ProductionOrderSequence ) )
-            RESULT DATA(res_confprop)
-            FAILED DATA(fail_confprop)
-            REPORTED DATA(rpt_confprop).
+        READ ENTITIES OF i_productionordconfirmationtp
+        ENTITY productionorderconfirmation
+        EXECUTE getconfproposal
+        FROM VALUE #( ( %param-orderid = lt_opr_result[ 1 ]-productionorder %param-orderoperation = lt_opr_result[ 1 ]-productionorderoperation %param-sequence = lt_opr_result[ 1 ]-productionordersequence ) )
+        RESULT DATA(res_confprop)
+        FAILED DATA(fail_confprop)
+        REPORTED DATA(rpt_confprop).
 
-            if res_confprop is not initial.
-                loop at res_confprop into data(ls_confprop).
-                    read table lt_pord_dat into data(ls_pord_dat) with key b-ProductionOrder = ls_confprop-%param-OrderID.
-                    read table lt_mat into data(ls_mat) with key a-Product = ls_pord_dat-a-Product.
-                    read table lt_opr_result into ls_opr_result with key ProductionOrder = ls_confprop-%param-OrderID.
+        IF res_confprop IS NOT INITIAL.
+          LOOP AT res_confprop INTO DATA(ls_confprop).
+            READ TABLE lt_pord_dat INTO DATA(ls_pord_dat) WITH KEY b-productionorder = ls_confprop-%param-orderid.
+            READ TABLE lt_mat INTO DATA(ls_mat) WITH KEY a-product = ls_pord_dat-a-product.
+            READ TABLE lt_opr_result INTO ls_opr_result WITH KEY productionorder = ls_confprop-%param-orderid.
 
-                    ls_head = CORRESPONDING #( ls_confprop-%param ).
-                    ls_head-material = ls_mat-a-Product.
-                    ls_head-description = ls_mat-b-ProductDescription.
-                    ls_head-ordertype = ls_confprop-%param-OrderType.
-                    ls_head-ernam = cl_abap_context_info=>get_user_technical_name( ).
-                    ls_head-ezeit = cl_abap_context_info=>get_system_time( ).
-                    ls_head-postingdate = cl_abap_context_info=>get_system_date( ).
+            ls_head = CORRESPONDING #( ls_confprop-%param ).
+            ls_head-material = ls_mat-a-product.
+            ls_head-description = ls_mat-b-productdescription.
+            ls_head-ordertype = ls_confprop-%param-ordertype.
+            ls_head-ernam = cl_abap_context_info=>get_user_technical_name( ).
+            ls_head-ezeit = cl_abap_context_info=>get_system_time( ).
+            ls_head-postingdate = cl_abap_context_info=>get_system_date( ).
 
-                    TRY.
-                      ls_head-sap_uuid    = getprd_uuid->create_uuid_x16( ).
-                      CATCH cx_uuid_error into data(lx_uuid) .
-                        exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
-                        ##NO_HANDLER
-                    ENDTRY.
+            TRY.
+                ls_head-sap_uuid    = getprd_uuid->create_uuid_x16( ).
+              CATCH cx_uuid_error INTO DATA(lx_uuid) .
+                exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
+                ##NO_HANDLER
+            ENDTRY.
 
-                    ls_head-apiconfhasnogoodsmovements = abap_false.
-                    ls_head-confirmationquantity = ls_confprop-%param-ConfirmationYieldQuantity.
-                    if ls_head-orderplannedtotalqty eq 0.
-                        ls_head-orderplannedtotalqty = ls_confprop-%param-ConfirmationYieldQuantity.
-                    endif.
-                    ls_head-ordertype = ls_pord_dat-a-ProductionOrderType.
-                    if ls_head-sequence is initial.
-                        ls_head-sequence = '000000'.
-                    endif.
+            ls_head-apiconfhasnogoodsmovements = abap_false.
+            ls_head-confirmationquantity = ls_confprop-%param-confirmationyieldquantity.
+            IF ls_head-orderplannedtotalqty EQ 0.
+              ls_head-orderplannedtotalqty = ls_confprop-%param-confirmationyieldquantity.
+            ENDIF.
+            ls_head-ordertype = ls_pord_dat-a-productionordertype.
+            IF ls_head-sequence IS INITIAL.
+              ls_head-sequence = '000000'.
+            ENDIF.
 
-                    if ls_head-productionunit is initial.
-                        ls_head-productionunit = ls_head-confirmationunit.
-                    endif.
+            IF ls_head-productionunit IS INITIAL.
+              ls_head-productionunit = ls_head-confirmationunit.
+            ENDIF.
 
-                    if ls_head-confirmationgroup is not initial.
-                        lv_confgrp = ls_head-confirmationgroup.
-                        ls_head-confirmationgroup = space.
-                    endif.
+            IF ls_head-confirmationgroup IS NOT INITIAL.
+              lv_confgrp = ls_head-confirmationgroup.
+              ls_head-confirmationgroup = space.
+            ENDIF.
 
-                    case ls_head-ordertype.
-                        WHEN 'DISM'.
-                            READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                            ENTITY ProductionOrderConfirmation
-                            EXECUTE GetGdsMvtProposal
-                            FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                            %param-ConfirmationReworkQuantity = ls_confprop-%param-ConfirmationYieldQuantity    ) )
-                            RESULT DATA(lt_movement_result)
-                            FAILED DATA(lt_movement_failed)
-                            REPORTED DATA(lt_movement_reported).
+            CASE ls_head-ordertype.
+              WHEN 'DISM'.
+                READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+                ENTITY productionorderconfirmation
+                EXECUTE getgdsmvtproposal
+                FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                                %param-confirmationreworkquantity = ls_confprop-%param-confirmationyieldquantity    ) )
+                RESULT DATA(lt_movement_result)
+                FAILED DATA(lt_movement_failed)
+                REPORTED DATA(lt_movement_reported).
 
-                            if lt_movement_result is not initial.
-                                delete lt_movement_result where %param-GoodsMovementType eq '101'.
-                            endif.
-                        WHEN 'REWK'.
-                            READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                            ENTITY ProductionOrderConfirmation
-                            EXECUTE GetGdsMvtProposal
-                            FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                            %param-ConfirmationYieldQuantity = ls_confprop-%param-ConfirmationYieldQuantity  ) )
-                            RESULT lt_movement_result
-                            FAILED lt_movement_failed
-                            REPORTED lt_movement_reported.
-                        WHEN others.
-                            if ls_confprop-%param-ConfirmationReworkQuantity gt 0.
-                                READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                                ENTITY ProductionOrderConfirmation
-                                EXECUTE GetGdsMvtProposal
-                                FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                                %param-ConfirmationYieldQuantity = ls_confprop-%param-ConfirmationYieldQuantity
-                                                %param-ConfirmationReworkQuantity = ls_confprop-%param-ConfirmationReworkQuantity    ) )
-                                RESULT lt_movement_result
-                                FAILED lt_movement_failed
-                                REPORTED lt_movement_reported.
-                            elseif ls_confprop-%param-ConfirmationReworkQuantity eq 0.
-                                READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                                ENTITY ProductionOrderConfirmation
-                                EXECUTE GetGdsMvtProposal
-                                FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                                %param-ConfirmationYieldQuantity = ls_confprop-%param-ConfirmationYieldQuantity    ) )
-                                RESULT lt_movement_result
-                                FAILED lt_movement_failed
-                                REPORTED lt_movement_reported.
-                            endif.
-                    endcase.
+                IF lt_movement_result IS NOT INITIAL.
+                  DELETE lt_movement_result WHERE %param-goodsmovementtype EQ '101'.
+                ENDIF.
+              WHEN 'REWK'.
+                READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+                ENTITY productionorderconfirmation
+                EXECUTE getgdsmvtproposal
+                FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                                %param-confirmationyieldquantity = ls_confprop-%param-confirmationyieldquantity  ) )
+                RESULT lt_movement_result
+                FAILED lt_movement_failed
+                REPORTED lt_movement_reported.
+              WHEN OTHERS.
+                IF ls_confprop-%param-confirmationreworkquantity GT 0.
+                  READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+                  ENTITY productionorderconfirmation
+                  EXECUTE getgdsmvtproposal
+                  FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                                  %param-confirmationyieldquantity = ls_confprop-%param-confirmationyieldquantity
+                                  %param-confirmationreworkquantity = ls_confprop-%param-confirmationreworkquantity    ) )
+                  RESULT lt_movement_result
+                  FAILED lt_movement_failed
+                  REPORTED lt_movement_reported.
+                ELSEIF ls_confprop-%param-confirmationreworkquantity EQ 0.
+                  READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+                  ENTITY productionorderconfirmation
+                  EXECUTE getgdsmvtproposal
+                  FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                                  %param-confirmationyieldquantity = ls_confprop-%param-confirmationyieldquantity    ) )
+                  RESULT lt_movement_result
+                  FAILED lt_movement_failed
+                  REPORTED lt_movement_reported.
+                ENDIF.
+            ENDCASE.
 
-                    if lt_movement_result is not initial.
-                        loop at lt_movement_result into data(ls_movement_result).
-                            if ls_movement_result-%param-GoodsMovementType eq '101'.
-                               ls_mvt_result = CORRESPONDING #( ls_movement_result-%param ).
-                                append : ls_mvt_result to lt_mvt_result.
-                            elseif ls_movement_result-%param-GoodsMovementType eq '261' or ls_movement_result-%param-GoodsMovementType eq '531'.
-                                 ls_mvt_tmp_result = CORRESPONDING #( ls_movement_result-%param ).
-                                append : ls_mvt_tmp_result to lt_mvt_tmp_result.
-                            endif.
+            IF lt_movement_result IS NOT INITIAL.
+              LOOP AT lt_movement_result INTO DATA(ls_movement_result).
+                IF ls_movement_result-%param-goodsmovementtype EQ '101'.
+                  ls_mvt_result = CORRESPONDING #( ls_movement_result-%param ).
+                  APPEND : ls_mvt_result TO lt_mvt_result.
+                ELSEIF ls_movement_result-%param-goodsmovementtype EQ '261' OR ls_movement_result-%param-goodsmovementtype EQ '531'.
+                  ls_mvt_tmp_result = CORRESPONDING #( ls_movement_result-%param ).
+                  APPEND : ls_mvt_tmp_result TO lt_mvt_tmp_result.
+                ENDIF.
 
-                             clear : ls_mvt_result, ls_movement_result,ls_mvt_tmp_result.
-                        endloop.
+                CLEAR : ls_mvt_result, ls_movement_result,ls_mvt_tmp_result.
+              ENDLOOP.
 
-                        if lt_mvt_tmp_result is not initial.
-                            data(lt_btch) = zcl_pord_conf=>get_batch( ip_data = lt_mvt_tmp_result ).
-                            append lines of lt_mvt_tmp_result to lt_mvt_result.
-                        endif.
+              IF lt_mvt_tmp_result IS NOT INITIAL.
+                DATA(lt_btch) = zcl_pord_conf=>get_batch( ip_data = lt_mvt_tmp_result ).
+                APPEND LINES OF lt_mvt_tmp_result TO lt_mvt_result.
+              ENDIF.
 
-                        if lt_btch is not initial.
+              IF lt_btch IS NOT INITIAL.
 *                           append lines of lt_btch to lt_mvt_result.
-                            select *
-                              from I_Product as a
-                             inner join I_ProductDescription as b
-                                on b~Product eq a~Product
-                               and b~Language eq @lv_sylang
-                               for all entries in @lt_btch "@lt_movement_result
-                             where a~Product eq @lt_btch-Material "@lt_movement_result-%param-Material
-                              into table @data(lt_mat_item_btch).
+                SELECT *
+                  FROM i_product AS a
+                 INNER JOIN i_productdescription AS b
+                    ON b~product EQ a~product
+                   AND b~language EQ @lv_sylang
+                   FOR ALL ENTRIES IN @lt_btch "@lt_movement_result
+                 WHERE a~product EQ @lt_btch-material "@lt_movement_result-%param-Material
+                  INTO TABLE @DATA(lt_mat_item_btch).
 
+                SELECT *
+                  FROM i_stockquantitycurrentvalue_2( p_displaycurrency = 'INR' ) "#EC CI_ALL_FIELDS_NEEDED
+                   FOR ALL ENTRIES IN @lt_btch
+                 WHERE product EQ @lt_btch-material
+                   AND plant EQ @lt_btch-plant
+                   AND storagelocation EQ @lt_btch-storagelocation
+                   AND batch EQ @lt_btch-batch
+                   AND supplier EQ ''
+                   AND inventorystocktype EQ '01'
+                   AND valuationareatype EQ '1'
+                  INTO TABLE @lt_mblb_item.
+
+*                             select *
+*                               from zi_pord_mat_stock
+*                                for all entries in @lt_btch
+*                              where Product eq @lt_btch-Material
+*                                and Plant eq @lt_btch-Plant
+*                                and StorageLocation eq @lt_btch-StorageLocation
+*                                and Batch eq @lt_btch-Batch
+*                               into table @data(lt_mblb_total).
+
+                IF lt_mblb_item IS NOT INITIAL.
+                  lt_mblb = CORRESPONDING #( lt_mblb_item ).
+                ENDIF.
 *                            free : lt_mvt_tmp_result,lt_btch.
-                        endif.
+              ENDIF.
 
-                        if lt_mvt_result is not initial.
+              IF lt_mvt_result IS NOT INITIAL.
 
-                            select *
-                              from I_Product as a"#EC CI_FAE_LINES_ENSURED
-                             inner join I_ProductDescription as b
-                                on b~Product eq a~Product
-                               and b~Language eq @lv_sylang
-                               for all entries in @lt_mvt_result "@lt_movement_result
-                             where a~Product eq @lt_mvt_result-Material "@lt_movement_result-%param-Material
-                              into table @data(lt_mat_item).
+                SELECT *
+                  FROM zi_pord_mat_stock
+                   FOR ALL ENTRIES IN @lt_mvt_result
+                 WHERE material EQ @lt_mvt_result-material
+                   AND plant EQ @lt_mvt_result-plant
+                   AND storagelocation EQ @lt_mvt_result-storagelocation
+                  INTO TABLE @DATA(lt_mblb_total).
 
-                            select Product,
-                                   Plant,
-                                   IsBatchManagementRequired
-                              from I_ProductPlantBasic
-                               FOR ALL ENTRIES IN @lt_mvt_result
-                             where Product eq @lt_mvt_result-Material
-                               and Plant   eq @lt_mvt_result-Plant
-                               and IsMarkedForDeletion eq ''
-                              into table @data(lt_marc).
+                SELECT *
+                  FROM i_product AS a         "#EC CI_FAE_LINES_ENSURED
+                 INNER JOIN i_productdescription AS b
+                    ON b~product EQ a~product
+                   AND b~language EQ @lv_sylang
+                   FOR ALL ENTRIES IN @lt_mvt_result "@lt_movement_result
+                 WHERE a~product EQ @lt_mvt_result-material "@lt_movement_result-%param-Material
+                  INTO TABLE @DATA(lt_mat_item).
 
-                        endif.
+                SELECT product,
+                       plant,
+                       isbatchmanagementrequired
+                  FROM i_productplantbasic
+                   FOR ALL ENTRIES IN @lt_mvt_result
+                 WHERE product EQ @lt_mvt_result-material
+                   AND plant   EQ @lt_mvt_result-plant
+                   AND ismarkedfordeletion EQ ''
+                  INTO TABLE @DATA(lt_marc).
 
-                        lv_count = 0.
+              ENDIF.
 
-                        loop at lt_mvt_result into ls_mvt_result.
-                            read table lt_comp_result into data(ls_comp_result) with key Material = ls_mvt_result-Material.
-                            read table lt_mat_item into data(ls_mat_item) with key a-Product = ls_mvt_result-Material. "ls_mvt_result-%param-Material.
-                            read table lt_marc into data(ls_marc) with key Product = ls_mvt_result-Material
-                                                                           Plant = ls_mvt_result-Plant.
+              lv_count = 0.
 
-                            loop at lt_btch into data(ls_btch) where Material eq ls_mvt_result-Material
-                                                                 and Plant    eq ls_mvt_result-Plant
-                                                                 and StorageLocation eq ls_mvt_result-StorageLocation.
-                                select
-                                single *
-                                  from I_StockQuantityCurrentValue_2( P_DISPLAYCURRENCY = 'INR' )"#EC CI_ALL_FIELDS_NEEDED
-                                 where Product eq @ls_btch-Material
-                                   and Plant eq @ls_btch-Plant
-                                   and StorageLocation eq @ls_btch-StorageLocation
-                                   and batch eq @ls_btch-Batch
-                                   and Supplier eq ''
-                                   and InventoryStockType eq '01'
-                                   and ValuationAreaType eq '1'
-                                  into @data(ls_mblb_item).
+              LOOP AT lt_mvt_result INTO ls_mvt_result.
+                READ TABLE lt_comp_result INTO DATA(ls_comp_result) WITH KEY material = ls_mvt_result-material.
+                READ TABLE lt_mat_item INTO DATA(ls_mat_item) WITH KEY a-product = ls_mvt_result-material. "ls_mvt_result-%param-Material.
+                READ TABLE lt_marc INTO DATA(ls_marc) WITH KEY product = ls_mvt_result-material
+                                                               plant = ls_mvt_result-plant.
 
-                                ls_item-availableqty = ls_item-availableqty + ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit.
-                                ls_item-qtyunit = ls_mblb_item-MaterialBaseUnit.
 
-                                clear : ls_btch, ls_mblb_item.
-                            endloop.
+                LOOP AT lt_mblb_total INTO DATA(ls_mblb_total) WHERE material        EQ ls_mvt_result-material
+                                                                 AND plant           EQ ls_mvt_result-plant
+                                                                 AND storagelocation EQ ls_mvt_result-storagelocation.
 
-*                            select
-*                            single *
-*                              from I_StockQuantityValueByType "#EC CI_ALL_FIELDS_NEEDED
-*                             where Material eq @ls_mvt_result-Material
-*                               and Plant eq @ls_mvt_result-Plant
-*                               and StorageLocation eq @ls_mvt_result-StorageLocation
-*                               and InventoryStockType eq '01'
-*                               and ValuationAreaType eq '1'
-*                              into @data(ls_mblb_item).
+                  IF ls_mblb_total-totalstock GT 0.
+                    LOOP AT lt_btch INTO DATA(ls_btch) WHERE material EQ ls_mvt_result-material
+                                                         AND plant    EQ ls_mvt_result-plant
+                                                         AND storagelocation EQ ls_mvt_result-storagelocation
+                                                         AND reservation EQ ls_mvt_result-reservation
+                                                         AND reservationitem EQ ls_mvt_result-reservationitem.
 
-                            lv_count = lv_count + 1.
-                            ls_item-sr_no = lv_count.
-                            ls_item-userid = ls_head-ernam.
-                            ls_item-batch  = COND #( WHEN ls_mvt_result-GoodsMovementType eq '261' and ls_marc-IsBatchManagementRequired eq 'X' THEN 'X'
-                                                     ELSE '' ).
-                            ls_item-confirmationgroup = ls_mvt_result-ConfirmationGroup.
-                            ls_item-customer = ls_mvt_result-Customer.
-                            ls_item-description = ls_mat_item-b-ProductDescription.
-                            ls_item-entryunit = ls_mvt_result-EntryUnit.
-                            ls_item-entryunitisocode = ls_mvt_result-EntryUnitISOCode.
-                            ls_item-entryunitsapcode = ls_mvt_result-EntryUnitSAPCode.
-                            ls_item-ewmstoragebin = ls_mvt_result-EWMStorageBin.
-                            ls_item-ewmwarehouse = ls_mvt_result-EWMWarehouse.
-                            ls_item-fgmaterial = ls_head-material.
-                            ls_item-fg_uuid = ls_head-sap_uuid.
-                            ls_item-goodsmovementreasoncode = ls_mvt_result-GoodsMovementReasonCode.
-                            ls_item-goodsmovementrefdoctype = ls_mvt_result-GoodsMovementRefDocType.
-                            ls_item-goodsmovementtype = ls_mvt_result-GoodsMovementType.
-                            ls_item-inventoryspecialstocktype = ls_mvt_result-InventorySpecialStockType.
-                            ls_item-inventoryusabilitycode = ls_mvt_result-InventoryUsabilityCode.
-                            ls_item-inventoryvaluationtype = ls_mvt_result-InventoryValuationType.
-                            ls_item-iscompletelydelivered = ls_mvt_result-IsCompletelyDelivered.
-                            ls_item-manufacturedate = ls_mvt_result-ManufactureDate.
-                            ls_item-manufacturingordercategory = ls_mvt_result-ManufacturingOrderCategory.
-                            ls_item-material = ls_mvt_result-Material.
-                            ls_item-orderid = ls_mvt_result-OrderID.
-                            ls_item-orderitem = ls_mvt_result-OrderItem.
-                            ls_item-ordertype = ls_head-ordertype.
-                            ls_item-plant = ls_mvt_result-Plant.
-                            ls_item-quantityinentryunit = COND #( WHEN  ls_head-ordertype eq 'DISM' and
-                                                                        ls_item-material ne ls_head-material
-                                                                  THEN ( ls_mvt_result-QuantityInEntryUnit * -1 )
-                                                                  ELSE ls_mvt_result-QuantityInEntryUnit ).
-                            ls_item-reservation = ls_mvt_result-Reservation.
-                            ls_item-reservationisfinallyissued = ls_mvt_result-ReservationIsFinallyIssued.
-                            ls_item-reservationitem = ls_mvt_result-ReservationItem.
-                            ls_item-salesorder = ls_mvt_result-SalesOrder.
-                            ls_item-salesorderitem = ls_mvt_result-SalesOrderItem.
-                            TRY.
-                              ls_item-sap_uuid    = getprd_uuid->create_uuid_x16( ).
-                              CATCH cx_uuid_error into lx_uuid .
-                                exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
-                                ##NO_HANDLER
-                            ENDTRY.
-                            ls_item-shelflifeexpirationdate = ls_mvt_result-ShelfLifeExpirationDate.
-                            ls_item-storagebin = ls_mvt_result-StorageBin.
-                            ls_item-storagelocation = ls_mvt_result-StorageLocation.
-                            ls_item-storagetype = ls_mvt_result-StorageType.
-                            ls_item-supplier = ls_mvt_result-Supplier.
-                            ls_item-wbselementexternalid = ls_mvt_result-WBSElementExternalID.
+                      lv_stock = lv_stock + ls_btch-quantityinentryunit.
 
-                            append : ls_item to lt_item.
-                             clear : ls_item, ls_mvt_result, ls_comp_result, ls_mblb_item.
-                        endloop.
+*                                            loop at lt_mblb_item into ls_mblb_item where Product eq ls_btch-Material
+*                                                                                     and Plant    eq ls_btch-Plant
+*                                                                                     and StorageLocation eq ls_btch-StorageLocation
+*                                                                                     and Batch eq ls_btch-Batch.
+*
+*                                                ls_item-availableqty = ls_item-availableqty + COND #( WHEN lv_stock lt ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit THEN lv_stock
+*                                                                                                      ELSE ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit ).
+*
+*        *                                        ls_item-availableqty = ls_item-availableqty + ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit.
+*                                                ls_item-qtyunit = ls_mblb_item-MaterialBaseUnit.
+*
+*                                                ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit = ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit - lv_stock.
+*
+*                                                modify : lt_mblb_item from ls_mblb_item.
+*
+*                                                if lv_stock lt ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit.
+*                                                    clear : ls_mblb_item.
+*                                                    exit.
+*                                                else.
+*                                                    clear : ls_mblb_item.
+*                                                endif.
+*                                            endloop.
+                      CLEAR : ls_btch.
+                    ENDLOOP.
+                  ENDIF.
 
-                        loop at lt_btch into ls_btch.
-                            read table lt_comp_result into ls_comp_result with key Material = ls_btch-Material.
-                            read table lt_mat_item_btch into data(ls_mat_item_btch) with key a-Product = ls_btch-Material. "ls_btch-%param-Material.
+                  ls_item-availableqty = ls_mblb_total-totalstock.
+                  ls_item-qtyunit = ls_mblb_total-materialbaseunit.
 
-                            select
-                            single *
-                              from I_StockQuantityCurrentValue_2( P_DISPLAYCURRENCY = 'INR' )"#EC CI_ALL_FIELDS_NEEDED
-                             where Product eq @ls_btch-Material
-                               and Plant eq @ls_btch-Plant
-                               and StorageLocation eq @ls_btch-StorageLocation
-                               and batch eq @ls_btch-Batch
-                               and Supplier eq ''
-                               and InventoryStockType eq '01'
-                               and ValuationAreaType eq '1'
-                              into @data(ls_mblb).
+                  IF lv_stock LT 0.
+                    lv_stock = lv_stock * -1.
+                  ENDIF.
 
-                            lv_count = lv_count + 1.
-                            ls_item_btch-sr_no = lv_count.
-                            ls_item_btch-userid = ls_head-ernam.
-                            ls_item_btch-batch  = ls_btch-batch.
-                            ls_item_btch-availableqty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
-                            ls_item_btch-qtyunit = ls_mblb-MaterialBaseUnit.
-                            ls_item_btch-confirmationgroup = ls_btch-ConfirmationGroup.
-                            ls_item_btch-customer = ls_btch-Customer.
-                            ls_item_btch-description = ls_mat_item_btch-b-ProductDescription.
-                            ls_item_btch-entryunit = ls_btch-EntryUnit.
-                            ls_item_btch-entryunitisocode = ls_btch-EntryUnitISOCode.
-                            ls_item_btch-entryunitsapcode = ls_btch-EntryUnitSAPCode.
-                            ls_item_btch-ewmstoragebin = ls_btch-EWMStorageBin.
-                            ls_item_btch-ewmwarehouse = ls_btch-EWMWarehouse.
-                            ls_item_btch-fgmaterial = ls_head-material.
-                            ls_item_btch-fg_uuid = ls_head-sap_uuid.
-                            ls_item_btch-goodsmovementreasoncode = ls_btch-GoodsMovementReasonCode.
-                            ls_item_btch-goodsmovementrefdoctype = ls_btch-GoodsMovementRefDocType.
-                            ls_item_btch-goodsmovementtype = ls_btch-GoodsMovementType.
-                            ls_item_btch-inventoryspecialstocktype = ls_btch-InventorySpecialStockType.
-                            ls_item_btch-inventoryusabilitycode = ls_btch-InventoryUsabilityCode.
-                            ls_item_btch-inventoryvaluationtype = ls_btch-InventoryValuationType.
-                            ls_item_btch-iscompletelydelivered = ls_btch-IsCompletelyDelivered.
-                            ls_item_btch-manufacturedate = ls_btch-ManufactureDate.
-                            ls_item_btch-manufacturingordercategory = ls_btch-ManufacturingOrderCategory.
-                            ls_item_btch-material = ls_btch-Material.
-                            ls_item_btch-orderid = ls_btch-OrderID.
-                            ls_item_btch-orderitem = ls_btch-OrderItem.
-                            ls_item_btch-ordertype = ls_head-ordertype.
-                            ls_item_btch-plant = ls_btch-Plant.
-                            ls_item_btch-quantityinentryunit = COND #( WHEN  ls_head-ordertype eq 'DISM' and
-                                                                        ls_item_btch-material ne ls_head-material
-                                                                  THEN ( ls_btch-QuantityInEntryUnit * -1 )
-                                                                  ELSE ls_btch-QuantityInEntryUnit ).
-                            ls_item_btch-reservation = ls_btch-Reservation.
-                            ls_item_btch-reservationisfinallyissued = ls_btch-ReservationIsFinallyIssued.
-                            ls_item_btch-reservationitem = ls_btch-ReservationItem.
-                            ls_item_btch-salesorder = ls_btch-SalesOrder.
-                            ls_item_btch-salesorderitem = ls_btch-SalesOrderItem.
-                            TRY.
-                              ls_item_btch-sap_uuid    = getprd_uuid->create_uuid_x16( ).
-                              CATCH cx_uuid_error into lx_uuid .
-                                exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
-                                ##NO_HANDLER
-                            ENDTRY.
-                            ls_item_btch-shelflifeexpirationdate = ls_btch-ShelfLifeExpirationDate.
-                            ls_item_btch-storagebin = ls_btch-StorageBin.
-                            ls_item_btch-storagelocation = ls_btch-StorageLocation.
-                            ls_item_btch-storagetype = ls_btch-StorageType.
-                            ls_item_btch-supplier = ls_btch-Supplier.
-                            ls_item_btch-wbselementexternalid = ls_btch-WBSElementExternalID.
+                  ls_mblb_total-totalstock = ls_mblb_total-totalstock - lv_stock.
 
-                            append : ls_item_btch to lt_item_btch.
-                             clear : ls_item_btch, ls_btch, ls_comp_result, ls_mblb, ls_mat_item_btch.
-                        endloop.
-                        free : lt_mat_item, lt_mat_item_btch, lt_mvt_result, lt_mvt_tmp_result, lt_btch, lt_movement_result.
-                    endif.
+                  MODIFY : lt_mblb_total FROM ls_mblb_total.
+                  CLEAR : ls_mblb_total, lv_stock.
+                ENDLOOP.
 
-                    append : ls_head to lt_head.
-                     clear : ls_head, ls_confprop, ls_pord_dat, ls_mat.
-                endloop.
+                lv_count = lv_count + 1.
+                ls_item-sr_no = lv_count.
+                ls_item-userid = ls_head-ernam.
+                ls_item-batch  = COND #( WHEN ls_mvt_result-goodsmovementtype EQ '261' AND ls_marc-isbatchmanagementrequired EQ 'X' THEN 'X'
+                                         ELSE '' ).
+                ls_item-confirmationgroup = ls_mvt_result-confirmationgroup.
+                ls_item-customer = ls_mvt_result-customer.
+                ls_item-description = ls_mat_item-b-productdescription.
+                ls_item-entryunit = ls_mvt_result-entryunit.
+                ls_item-entryunitisocode = ls_mvt_result-entryunitisocode.
+                ls_item-entryunitsapcode = ls_mvt_result-entryunitsapcode.
+                ls_item-ewmstoragebin = ls_mvt_result-ewmstoragebin.
+                ls_item-ewmwarehouse = ls_mvt_result-ewmwarehouse.
+                ls_item-fgmaterial = ls_head-material.
+                ls_item-fg_uuid = ls_head-sap_uuid.
+                ls_item-goodsmovementreasoncode = ls_mvt_result-goodsmovementreasoncode.
+                ls_item-goodsmovementrefdoctype = ls_mvt_result-goodsmovementrefdoctype.
+                ls_item-goodsmovementtype = ls_mvt_result-goodsmovementtype.
+                ls_item-inventoryspecialstocktype = ls_mvt_result-inventoryspecialstocktype.
+                ls_item-inventoryusabilitycode = ls_mvt_result-inventoryusabilitycode.
+                ls_item-inventoryvaluationtype = ls_mvt_result-inventoryvaluationtype.
+                ls_item-iscompletelydelivered = ls_mvt_result-iscompletelydelivered.
+                ls_item-manufacturedate = ls_mvt_result-manufacturedate.
+                ls_item-manufacturingordercategory = ls_mvt_result-manufacturingordercategory.
+                ls_item-material = ls_mvt_result-material.
+                ls_item-orderid = ls_mvt_result-orderid.
+                ls_item-orderitem = ls_mvt_result-orderitem.
+                ls_item-ordertype = ls_head-ordertype.
+                ls_item-plant = ls_mvt_result-plant.
+                ls_item-quantityinentryunit = COND #( WHEN  ls_head-ordertype EQ 'DISM' AND
+                                                            ls_item-material NE ls_head-material
+                                                      THEN ( ls_mvt_result-quantityinentryunit * -1 )
+                                                      ELSE ls_mvt_result-quantityinentryunit ).
+                ls_item-reservation = ls_mvt_result-reservation.
+                ls_item-reservationisfinallyissued = ls_mvt_result-reservationisfinallyissued.
+                ls_item-reservationitem = ls_mvt_result-reservationitem.
+                ls_item-salesorder = ls_mvt_result-salesorder.
+                ls_item-salesorderitem = ls_mvt_result-salesorderitem.
+                TRY.
+                    ls_item-sap_uuid    = getprd_uuid->create_uuid_x16( ).
+                  CATCH cx_uuid_error INTO lx_uuid .
+                    exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
+                    ##NO_HANDLER
+                ENDTRY.
+                ls_item-shelflifeexpirationdate = ls_mvt_result-shelflifeexpirationdate.
+                ls_item-storagebin = ls_mvt_result-storagebin.
+                ls_item-storagelocation = ls_mvt_result-storagelocation.
+                ls_item-storagetype = ls_mvt_result-storagetype.
+                ls_item-supplier = ls_mvt_result-supplier.
+                ls_item-wbselementexternalid = ls_mvt_result-wbselementexternalid.
 
-                if lt_head is not initial.
-                    ep_head = CORRESPONDING #( lt_head ).
-                endif.
+                APPEND : ls_item TO lt_item.
+                CLEAR : ls_item, ls_mvt_result, ls_comp_result, ls_mblb_item.
+              ENDLOOP.
 
-                if lt_item is not initial.
-                    ep_item = CORRESPONDING #( lt_item ).
-                endif.
+              LOOP AT lt_btch INTO ls_btch.
+                LOOP AT lt_mblb INTO ls_mblb WHERE product EQ ls_btch-material
+                                               AND plant    EQ ls_btch-plant
+                                               AND storagelocation EQ ls_btch-storagelocation
+                                               AND batch EQ ls_btch-batch.
+                  READ TABLE lt_comp_result INTO ls_comp_result WITH KEY material = ls_btch-material.
+                  READ TABLE lt_mat_item_btch INTO DATA(ls_mat_item_btch) WITH KEY a-product = ls_btch-material. "ls_btch-%param-Material.
 
-                if lt_item_btch is not initial.
-                    ep_btch = CORRESPONDING #( lt_item_btch ).
-                endif.
-            endif.
-        endif.
-    endif.
 
-    free : lt_head, lt_item, lt_pord_dat, lt_mat, ls_mblb, lv_confgrp.
+
+                  lv_count = lv_count + 1.
+                  ls_item_btch-sr_no = lv_count.
+                  ls_item_btch-userid = ls_head-ernam.
+                  ls_item_btch-batch  = ls_btch-batch.
+
+                  ls_item_btch-availableqty = ls_mblb-matlwrhsstkqtyinmatlbaseunit.
+                  ls_mblb-matlwrhsstkqtyinmatlbaseunit = ls_mblb-matlwrhsstkqtyinmatlbaseunit - ls_btch-quantityinentryunit.
+
+                  ls_item_btch-qtyunit = ls_mblb-materialbaseunit.
+                  ls_item_btch-confirmationgroup = ls_btch-confirmationgroup.
+                  ls_item_btch-customer = ls_btch-customer.
+                  ls_item_btch-description = ls_mat_item_btch-b-productdescription.
+                  ls_item_btch-entryunit = ls_btch-entryunit.
+                  ls_item_btch-entryunitisocode = ls_btch-entryunitisocode.
+                  ls_item_btch-entryunitsapcode = ls_btch-entryunitsapcode.
+                  ls_item_btch-ewmstoragebin = ls_btch-ewmstoragebin.
+                  ls_item_btch-ewmwarehouse = ls_btch-ewmwarehouse.
+                  ls_item_btch-fgmaterial = ls_head-material.
+                  ls_item_btch-fg_uuid = ls_head-sap_uuid.
+                  ls_item_btch-goodsmovementreasoncode = ls_btch-goodsmovementreasoncode.
+                  ls_item_btch-goodsmovementrefdoctype = ls_btch-goodsmovementrefdoctype.
+                  ls_item_btch-goodsmovementtype = ls_btch-goodsmovementtype.
+                  ls_item_btch-inventoryspecialstocktype = ls_btch-inventoryspecialstocktype.
+                  ls_item_btch-inventoryusabilitycode = ls_btch-inventoryusabilitycode.
+                  ls_item_btch-inventoryvaluationtype = ls_btch-inventoryvaluationtype.
+                  ls_item_btch-iscompletelydelivered = ls_btch-iscompletelydelivered.
+                  ls_item_btch-manufacturedate = ls_btch-manufacturedate.
+                  ls_item_btch-manufacturingordercategory = ls_btch-manufacturingordercategory.
+                  ls_item_btch-material = ls_btch-material.
+                  ls_item_btch-orderid = ls_btch-orderid.
+                  ls_item_btch-orderitem = ls_btch-orderitem.
+                  ls_item_btch-ordertype = ls_head-ordertype.
+                  ls_item_btch-plant = ls_btch-plant.
+                  ls_item_btch-quantityinentryunit = COND #( WHEN  ls_head-ordertype EQ 'DISM' AND
+                                                              ls_item_btch-material NE ls_head-material
+                                                        THEN ( ls_btch-quantityinentryunit * -1 )
+                                                        ELSE ls_btch-quantityinentryunit ).
+                  ls_item_btch-reservation = ls_btch-reservation.
+                  ls_item_btch-reservationisfinallyissued = ls_btch-reservationisfinallyissued.
+                  ls_item_btch-reservationitem = ls_btch-reservationitem.
+                  ls_item_btch-salesorder = ls_btch-salesorder.
+                  ls_item_btch-salesorderitem = ls_btch-salesorderitem.
+                  TRY.
+                      ls_item_btch-sap_uuid    = getprd_uuid->create_uuid_x16( ).
+                    CATCH cx_uuid_error INTO lx_uuid .
+                      exception_message = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
+                      ##NO_HANDLER
+                  ENDTRY.
+                  ls_item_btch-shelflifeexpirationdate = ls_btch-shelflifeexpirationdate.
+                  ls_item_btch-storagebin = ls_btch-storagebin.
+                  ls_item_btch-storagelocation = ls_btch-storagelocation.
+                  ls_item_btch-storagetype = ls_btch-storagetype.
+                  ls_item_btch-supplier = ls_btch-supplier.
+                  ls_item_btch-wbselementexternalid = ls_btch-wbselementexternalid.
+
+                  APPEND : ls_item_btch TO lt_item_btch.
+                  MODIFY : lt_mblb FROM ls_mblb.
+                  CLEAR : ls_item_btch, ls_btch, ls_comp_result, ls_mblb, ls_mat_item_btch,ls_mblb.
+                ENDLOOP.
+              ENDLOOP.
+              FREE : lt_mat_item, lt_mat_item_btch, lt_mvt_result, lt_mvt_tmp_result, lt_btch, lt_movement_result.
+            ENDIF.
+
+            APPEND : ls_head TO lt_head.
+            CLEAR : ls_head, ls_confprop, ls_pord_dat, ls_mat.
+          ENDLOOP.
+
+          IF lt_head IS NOT INITIAL.
+            ep_head = CORRESPONDING #( lt_head ).
+          ENDIF.
+
+          IF lt_item IS NOT INITIAL.
+            ep_item = CORRESPONDING #( lt_item ).
+          ENDIF.
+
+          IF lt_item_btch IS NOT INITIAL.
+            ep_btch = CORRESPONDING #( lt_item_btch ).
+          ENDIF.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+
+    FREE : lt_head, lt_item, lt_pord_dat, lt_mat, ls_mblb, lv_confgrp, lt_mblb_item, lt_mblb, lt_mblb_total.
   ENDMETHOD.
 
 
   METHOD crtprdordconf.
-    data : ls_head_data type zdt_pord_cf_head,
-           lt_head_data type standard table of zdt_pord_cf_head,
-           ls_item_data type zdt_pord_cf_item,
-           lt_item_data type standard table of zdt_pord_cf_item,
-           ls_btch_data type zdt_pord_cf_btch,
-           lt_btch_data type standard table of zdt_pord_cf_btch,
-           ls_item_api type ty_item,
-           lt_item type tt_results,
-           ls_item type ty_results.
+    DATA : ls_head_data TYPE zdt_pord_cf_head,
+           lt_head_data TYPE STANDARD TABLE OF zdt_pord_cf_head,
+           ls_item_data TYPE zdt_pord_cf_item,
+           lt_item_data TYPE STANDARD TABLE OF zdt_pord_cf_item,
+           ls_btch_data TYPE zdt_pord_cf_btch,
+           lt_btch_data TYPE STANDARD TABLE OF zdt_pord_cf_btch,
+           ls_item_api  TYPE ty_item,
+           lt_item      TYPE tt_results,
+           ls_item      TYPE ty_results.
 
-    if keys is not initial.
-        select *
-          from zdt_pord_cf_head
-           for all entries in @keys
-         where sap_uuid eq @keys-SapUuid
-           and orderid eq @keys-Orderid
-          into table @lt_head_data.
+    IF keys IS NOT INITIAL.
+      DATA(lv_data_user) = cl_abap_context_info=>get_user_technical_name( ).
 
-        if lt_head_data is not initial.
-            select *
-              from zdt_pord_cf_item"#EC CI_NO_TRANSFORM
-               for all entries in @lt_head_data
-             where fg_uuid eq @lt_head_data-sap_uuid
-               and orderid eq @lt_head_data-orderid
-               and fgmaterial eq @lt_head_data-material
-              into table @lt_item_data.
+      SELECT *
+        FROM zdt_pord_cf_head
+         FOR ALL ENTRIES IN @keys
+       WHERE sap_uuid EQ @keys-sapuuid
+         AND orderid EQ @keys-orderid
+         AND ernam EQ @lv_data_user
+        INTO TABLE @lt_head_data.
 
-            if lt_item_data is not initial.
-                select *
-                  from zdt_pord_cf_btch"#EC CI_NO_TRANSFORM
-                   for all entries in @lt_item_data
-                 where material eq @lt_item_data-material
-                   and plant eq @lt_item_data-plant
-                   and storagelocation eq @lt_item_data-storagelocation
-                   and orderid eq @lt_item_data-orderid
-                   and orderitem eq @lt_item_data-orderitem
-                  into table @lt_btch_data.
+      IF lt_head_data IS NOT INITIAL.
+        SELECT *
+          FROM zdt_pord_cf_item                    "#EC CI_NO_TRANSFORM
+           FOR ALL ENTRIES IN @lt_head_data
+         WHERE fg_uuid EQ @lt_head_data-sap_uuid
+           AND orderid EQ @lt_head_data-orderid
+           AND fgmaterial EQ @lt_head_data-material
+           AND userid EQ @lv_data_user
+          INTO TABLE @lt_item_data.
 
-               call method zcl_pord_conf=>get_date_time
-                 IMPORTING
-                   ep_pdate = data(lv_date)
-                   ep_edate = data(lv_date_e)
-                   ep_time = data(lv_time)
-                   ep_user = data(lv_user).
+        IF lt_item_data IS NOT INITIAL.
+          SELECT *
+            FROM zdt_pord_cf_btch                  "#EC CI_NO_TRANSFORM
+             FOR ALL ENTRIES IN @lt_item_data
+           WHERE material EQ @lt_item_data-material
+             AND plant EQ @lt_item_data-plant
+             AND storagelocation EQ @lt_item_data-storagelocation
+             AND orderid EQ @lt_item_data-orderid
+             AND orderitem EQ @lt_item_data-orderitem
+             AND userid EQ @lv_data_user
+            INTO TABLE @lt_btch_data.
 
-               loop at lt_head_data into ls_head_data.
-                  select
-                  single COUNT(*)
-                    from I_PRODUCTIONORDERCONFIRMATION
-                   where ProductionOrder eq @ls_head_data-orderid
-                    into @data(ls_conf_cnt).
+          SORT lt_item_data ASCENDING BY reservation reservationitem.
+          SORT lt_btch_data ASCENDING BY reservation reservationitem.
 
-                    loop at lt_item_data into ls_item_data where fg_uuid = ls_head_data-sap_uuid
-                                                             and fgmaterial = ls_head_data-material
-                                                             and orderid = ls_head_data-orderid.
-                      if ls_item_data-batch is initial.
-                      ls_item-ordertype = ls_head_data-ordertype.
-                      ls_item-orderid = ls_item_data-orderid.
-                      ls_item-orderitem = COND #( WHEN ls_item_data-orderitem gt 0 THEN CONV i( ls_item_data-orderitem )
+          CALL METHOD zcl_pord_conf=>get_date_time
+            IMPORTING
+              ep_pdate = DATA(lv_date)
+              ep_edate = DATA(lv_date_e)
+              ep_time  = DATA(lv_time)
+              ep_user  = DATA(lv_user).
+
+          LOOP AT lt_head_data INTO ls_head_data.
+            SELECT
+            SINGLE COUNT(*)
+              FROM i_productionorderconfirmation
+             WHERE productionorder EQ @ls_head_data-orderid
+              INTO @DATA(ls_conf_cnt).
+
+            LOOP AT lt_item_data INTO ls_item_data WHERE fg_uuid = ls_head_data-sap_uuid
+                                                     AND fgmaterial = ls_head_data-material
+                                                     AND orderid = ls_head_data-orderid
+                                                     AND batch = ''.
+              IF ls_item_data-batch IS INITIAL.
+                ls_item-ordertype = ls_head_data-ordertype.
+                ls_item-orderid = ls_item_data-orderid.
+                ls_item-orderitem = COND #( WHEN ls_item_data-orderitem GT 0 THEN CONV i( ls_item_data-orderitem )
+                                            ELSE '' ).
+                ls_item-material = ls_item_data-material.
+                ls_item-plant = ls_item_data-plant.
+                ls_item-reservation = COND #( WHEN ls_item_data-reservation GT 0  THEN ls_item_data-reservation
+                                              ELSE '' ) .
+                ls_item-reservationitem = COND #( WHEN ls_item_data-reservationitem GT 0 THEN ls_item_data-reservationitem
                                                   ELSE '' ).
-                      ls_item-material = ls_item_data-material.
-                      ls_item-plant = ls_item_data-plant.
-                      ls_item-reservation = COND #( WHEN ls_item_data-reservation gt 0  THEN ls_item_data-reservation
-                                                    ELSE '' ) .
-                      ls_item-reservationitem = COND #( WHEN ls_item_data-reservationitem gt 0 THEN ls_item_data-reservationitem
-                                                        ELSE '' ).
-                      ls_item-storagelocation = ls_item_data-storagelocation.
-                      ls_item-goodsmovementtype = ls_item_data-goodsmovementtype.
-*                      ls_item-goodsmovementreasoncode = ls_item_data-goodsmovementreasoncode.
-                      ls_item-goodsmovementrefdoctype = COND #( WHEN ls_item_data-goodsmovementrefdoctype is not initial THEN ls_item_data-goodsmovementrefdoctype
-                                                                ELSE '' ).
-                      ls_item-reservationisfinallyissued = ls_item_data-reservationisfinallyissued.
-                      ls_item-iscompletelydelivered = ls_item_data-iscompletelydelivered.
-*                      ls_item-materialdocumentitemtext = |{ ls_item-orderid } - { ls_item-orderitem }|.
-                      ls_item-entryunit = ls_item_data-entryunit.
-                      ls_item-quantityinentryunit = COND #( WHEN ls_item_data-quantityinentryunit lt 0
-                                                            THEN ( ls_item_data-quantityinentryunit * -1 )
-                                                            ELSE ls_item_data-quantityinentryunit ).
-                      ls_item-materialdocumentitemtext = |{ ls_item_data-confirmationgroup }-{ ls_conf_cnt + 1 }|.
-                      append : ls_item to lt_item.
-                       clear : ls_item, ls_item_data.
-                      endif.
-                    endloop.
-
-                    loop at lt_item_data into ls_item_data where fg_uuid = ls_head_data-sap_uuid
-                                                             and fgmaterial = ls_head_data-material
-                                                             and orderid = ls_head_data-orderid
-                                                             and batch = 'X'.
-
-                        loop at lt_btch_data into ls_btch_data where material = ls_item_data-material
-                                                                 and plant = ls_item_data-plant
-                                                                 and storagelocation = ls_item_data-storagelocation.
-
-                          ls_item-ordertype = ls_head_data-ordertype.
-                          ls_item-orderid = ls_btch_data-orderid.
-                          ls_item-orderitem = COND #( WHEN ls_btch_data-orderitem gt 0 THEN CONV i( ls_btch_data-orderitem )
-                                                      ELSE '' ).
-                          ls_item-material = ls_btch_data-material.
-                          ls_item-plant = ls_btch_data-plant.
-                          if ls_item-goodsmovementtype ne '101'.
-                            ls_item-batch = ls_btch_data-batch.
-                          endif.
-                          ls_item-reservation = COND #( WHEN ls_btch_data-reservation gt 0  THEN ls_btch_data-reservation
-                                                        ELSE '' ) .
-                          ls_item-reservationitem = COND #( WHEN ls_btch_data-reservationitem gt 0 THEN ls_btch_data-reservationitem
-                                                            ELSE '' ).
-                          ls_item-storagelocation = ls_btch_data-storagelocation.
-                          ls_item-goodsmovementtype = ls_btch_data-goodsmovementtype.
+                ls_item-storagelocation = ls_item_data-storagelocation.
+                ls_item-goodsmovementtype = ls_item_data-goodsmovementtype.
 *                          ls_item-goodsmovementreasoncode = ls_item_data-goodsmovementreasoncode.
-                          ls_item-goodsmovementrefdoctype = COND #( WHEN ls_btch_data-goodsmovementrefdoctype is not initial THEN ls_btch_data-goodsmovementrefdoctype
-                                                                    ELSE '' ).
-                          ls_item-reservationisfinallyissued = ls_btch_data-reservationisfinallyissued.
-                          ls_item-iscompletelydelivered = ls_btch_data-iscompletelydelivered.
+                ls_item-goodsmovementrefdoctype = COND #( WHEN ls_item_data-goodsmovementrefdoctype IS NOT INITIAL THEN ls_item_data-goodsmovementrefdoctype
+                                                          ELSE '' ).
+                ls_item-reservationisfinallyissued = ls_item_data-reservationisfinallyissued.
+                ls_item-iscompletelydelivered = ls_item_data-iscompletelydelivered.
 *                          ls_item-materialdocumentitemtext = |{ ls_item-orderid } - { ls_item-orderitem }|.
-                          ls_item-entryunit = ls_btch_data-entryunit.
-                          ls_item-quantityinentryunit = COND #( WHEN ls_btch_data-quantityinentryunit lt 0
-                                                                THEN ( ls_btch_data-quantityinentryunit * -1 )
-                                                                ELSE ls_btch_data-quantityinentryunit ).
-                          ls_item-materialdocumentitemtext = |{ ls_btch_data-confirmationgroup }-{ ls_conf_cnt + 1 }|.
-                          append : ls_item to lt_item.
-                           clear : ls_item, ls_btch_data.
-                        endloop.
-                    endloop.
+                ls_item-entryunit = ls_item_data-entryunit.
+                ls_item-quantityinentryunit = COND #( WHEN ls_item_data-quantityinentryunit LT 0
+                                                      THEN ( ls_item_data-quantityinentryunit * -1 )
+                                                      ELSE ls_item_data-quantityinentryunit ).
+                ls_item-materialdocumentitemtext = |{ ls_item_data-confirmationgroup }-{ ls_conf_cnt + 1 }|.
+                APPEND : ls_item TO lt_item.
+                CLEAR : ls_item, ls_item_data.
+              ENDIF.
+            ENDLOOP.
 
-                    if lt_item is not initial.
-                        ls_item_api-results = CORRESPONDING #( lt_item ).
-                    endif.
+            LOOP AT lt_item_data INTO ls_item_data WHERE fg_uuid = ls_head_data-sap_uuid
+                                                     AND fgmaterial = ls_head_data-material
+                                                     AND orderid = ls_head_data-orderid
+                                                     AND batch = 'X'.
 
-                    ls_deep_conf_api-orderid = ls_head_data-orderid.
-                    ls_deep_conf_api-sequence = ls_head_data-sequence.
-                    ls_deep_conf_api-orderoperation = ls_head_data-orderoperation.
-                    ls_deep_conf_api-ordertype = ls_head_data-ordertype.
+              LOOP AT lt_btch_data INTO ls_btch_data WHERE material = ls_item_data-material
+                                                       AND plant = ls_item_data-plant
+                                                       AND storagelocation = ls_item_data-storagelocation
+                                                       AND reservation = ls_item_data-reservation
+                                                       AND reservationitem = ls_item_data-reservationitem.
+
+                ls_item-ordertype = ls_head_data-ordertype.
+                ls_item-orderid = ls_btch_data-orderid.
+                ls_item-orderitem = COND #( WHEN ls_btch_data-orderitem GT 0 THEN CONV i( ls_btch_data-orderitem )
+                                            ELSE '' ).
+                ls_item-material = ls_btch_data-material.
+                ls_item-plant = ls_btch_data-plant.
+                IF ls_item-goodsmovementtype NE '101'.
+                  ls_item-batch = ls_btch_data-batch.
+                ENDIF.
+                ls_item-reservation = COND #( WHEN ls_btch_data-reservation GT 0  THEN ls_btch_data-reservation
+                                              ELSE '' ) .
+                ls_item-reservationitem = COND #( WHEN ls_btch_data-reservationitem GT 0 THEN ls_btch_data-reservationitem
+                                                  ELSE '' ).
+                ls_item-storagelocation = ls_btch_data-storagelocation.
+                ls_item-goodsmovementtype = ls_btch_data-goodsmovementtype.
+*                          ls_item-goodsmovementreasoncode = ls_item_data-goodsmovementreasoncode.
+                ls_item-goodsmovementrefdoctype = COND #( WHEN ls_btch_data-goodsmovementrefdoctype IS NOT INITIAL THEN ls_btch_data-goodsmovementrefdoctype
+                                                          ELSE '' ).
+                ls_item-reservationisfinallyissued = ls_btch_data-reservationisfinallyissued.
+                ls_item-iscompletelydelivered = ls_btch_data-iscompletelydelivered.
+*                          ls_item-materialdocumentitemtext = |{ ls_item-orderid } - { ls_item-orderitem }|.
+                ls_item-entryunit = ls_btch_data-entryunit.
+                ls_item-quantityinentryunit = COND #( WHEN ls_btch_data-quantityinentryunit LT 0
+                                                      THEN ( ls_btch_data-quantityinentryunit * -1 )
+                                                      ELSE ls_btch_data-quantityinentryunit ).
+                ls_item-materialdocumentitemtext = |{ ls_btch_data-confirmationgroup }-{ ls_conf_cnt + 1 }|.
+                APPEND : ls_item TO lt_item.
+                CLEAR : ls_item, ls_btch_data.
+              ENDLOOP.
+            ENDLOOP.
+
+            IF lt_item IS NOT INITIAL.
+              ls_item_api-results = CORRESPONDING #( lt_item ).
+            ENDIF.
+
+            ls_deep_conf_api-orderid = ls_head_data-orderid.
+            ls_deep_conf_api-sequence = ls_head_data-sequence.
+            ls_deep_conf_api-orderoperation = ls_head_data-orderoperation.
+            ls_deep_conf_api-ordertype = ls_head_data-ordertype.
 *                    ls_deep_conf_api-confirmationtext = ls_head_data-confirmationtext.
-                    ls_deep_conf_api-material = ls_head_data-material.
+            ls_deep_conf_api-material = ls_head_data-material.
 *                    ls_deep_conf_api-orderplannedtotalqty = COND #( WHEN ls_head_data-orderplannedtotalqty gt 0 THEN ls_head_data-orderplannedtotalqty
 *                                                                    ELSE |0| ).
-                    ls_deep_conf_api-productionunit = ls_head_data-productionunit.
-                    ls_deep_conf_api-finalconfirmationtype = COND #(    WHEN ls_head_data-orderplannedtotalqty eq ls_head_data-confirmationquantity THEN 'X'
-                                                                        ELSE '' ).
-                    ls_deep_conf_api-isfinalconfirmation = COND #(  WHEN ls_head_data-orderplannedtotalqty eq ls_head_data-confirmationquantity THEN abap_true
-                                                                    ELSE abap_false ).
-                    ls_deep_conf_api-apiconfhasnogoodsmovements = abap_false.
-                    ls_deep_conf_api-confirmationexternalentrydate = lv_date_e.
-                    ls_deep_conf_api-confirmationexternalentrytime = lv_time.
-                    ls_deep_conf_api-enteredbyexternaluser = lv_user.
-                    ls_deep_conf_api-plant = ls_head_data-plant.
+            ls_deep_conf_api-productionunit = ls_head_data-productionunit.
+            ls_deep_conf_api-finalconfirmationtype = COND #(    WHEN ls_head_data-orderplannedtotalqty EQ ls_head_data-confirmationquantity THEN 'X'
+                                                                ELSE '' ).
+            ls_deep_conf_api-isfinalconfirmation = COND #(  WHEN ls_head_data-orderplannedtotalqty EQ ls_head_data-confirmationquantity THEN abap_true
+                                                            ELSE abap_false ).
+            ls_deep_conf_api-apiconfhasnogoodsmovements = abap_false.
+            ls_deep_conf_api-confirmationexternalentrydate = lv_date_e.
+            ls_deep_conf_api-confirmationexternalentrytime = lv_time.
+            ls_deep_conf_api-enteredbyexternaluser = lv_user.
+            ls_deep_conf_api-plant = ls_head_data-plant.
 
-                    call method zcl_pord_conf=>conv_date
+            CALL METHOD zcl_pord_conf=>conv_date
+              EXPORTING
+                ip_date  = ls_head_data-postingdate
+              IMPORTING
+                ep_pdate = ls_deep_conf_api-postingdate.
+
+            ls_deep_conf_api-confirmationunit = ls_head_data-confirmationunit.
+            ls_deep_conf_api-confirmationyieldquantity   = COND #(  WHEN    ls_head_data-ordertype EQ 'SORD' OR
+                                                                            ls_head_data-ordertype EQ 'ZJBW' OR
+                                                                            ls_head_data-ordertype EQ 'REWK' AND
+                                                                            ls_head_data-confirmationquantity GT 0 THEN ls_head_data-confirmationquantity
+                                                                    ELSE |0| ).
+            ls_deep_conf_api-confirmationreworkquantity   = COND #( WHEN ls_head_data-ordertype EQ 'DISM' AND
+                                                                         ls_head_data-confirmationquantity GT 0 THEN ls_head_data-confirmationquantity
+                                                                    WHEN ls_head_data-confirmationreworkquantity GT 0 THEN ls_head_data-confirmationreworkquantity
+                                                                    ELSE |0| ).
+            ls_deep_conf_api-confirmationscrapquantity    = 0.
+            ls_deep_conf_api-yy1_attended_byatnby_cfm     = ls_head_data-yy1_attended_byatnby_cfm.
+            ls_deep_conf_api-yy1_attended_byatnpr_cfm     = ls_head_data-yy1_attended_byatnpr_cfm.
+            ls_deep_conf_api-yy1_shift_codeshfcd_cfm      = ls_head_data-yy1_shift_codeshfcd_cfm.
+            ls_deep_conf_api-yy1_shift_codeshftm_cfm      = ls_head_data-yy1_shift_codeshftm_cfm.
+            ls_deep_conf_api-yy1_shift_codestrtm_cfm      = zcl_pord_conf=>conv_time( ip_time = ls_head_data-yy1_shift_codestrtm_cfm ).
+            ls_deep_conf_api-yy1_shift_codeendtm_cfm      = zcl_pord_conf=>conv_time( ip_time = ls_head_data-yy1_shift_codeendtm_cfm ).
+            ls_deep_conf_api-yy1_downtime_codedncd1_cfm   = ls_head_data-yy1_downtime_codedncd1_cfm.
+            ls_deep_conf_api-yy1_downtime_codewerks_cfm   = ls_head_data-yy1_downtime_codewerks_cfm.
+            ls_deep_conf_api-yy1_downtime_cd2dncd2_cfm    = ls_head_data-yy1_downtime_cd2dncd2_cfm.
+            ls_deep_conf_api-yy1_downtime_cd2plnt2_cfm    = ls_head_data-yy1_downtime_cd2plnt2_cfm.
+            ls_deep_conf_api-yy1_downtime_cd3dncd3_cfm    = ls_head_data-yy1_downtime_cd3dncd3_cfm.
+            ls_deep_conf_api-yy1_downtime_cd3plnt3_cfm    = ls_head_data-yy1_downtime_cd3plnt3_cfm.
+            ls_deep_conf_api-yy1_downtime_cd4dncd4_cfm    = ls_head_data-yy1_downtime_cd4dncd4_cfm.
+            ls_deep_conf_api-yy1_downtime_cd4plnt4_cfm    = ls_head_data-yy1_downtime_cd4plnt4_cfm.
+            ls_deep_conf_api-yy1_downtime_cd5dncd5_cfm    = ls_head_data-yy1_downtime_cd5dncd5_cfm.
+            ls_deep_conf_api-yy1_downtime_cd5plnt5_cfm    = ls_head_data-yy1_downtime_cd5plnt5_cfm.
+            ls_deep_conf_api-yy1_downtime1_cfm            = COND #( WHEN ls_head_data-yy1_downtime1_cfm GT 0 THEN ls_head_data-yy1_downtime1_cfm
+                                                                    ELSE '0' ).
+            ls_deep_conf_api-yy1_downtime2_cfm            = COND #( WHEN ls_head_data-yy1_downtime2_cfm GT 0 THEN ls_head_data-yy1_downtime2_cfm
+                                                                    ELSE '0' ).
+            ls_deep_conf_api-yy1_downtime3_cfm            = COND #( WHEN ls_head_data-yy1_downtime3_cfm GT 0 THEN ls_head_data-yy1_downtime3_cfm
+                                                                    ELSE '0' ).
+            ls_deep_conf_api-yy1_downtime4_cfm            = COND #( WHEN ls_head_data-yy1_downtime4_cfm GT 0 THEN ls_head_data-yy1_downtime4_cfm
+                                                                    ELSE '0' ).
+            ls_deep_conf_api-yy1_downtime5_cfm            = COND #( WHEN ls_head_data-yy1_downtime5_cfm GT 0 THEN ls_head_data-yy1_downtime5_cfm
+                                                                    ELSE '0' ).
+            ls_deep_conf_api-yy1_reworkcode1reson_cfm     = ls_head_data-yy1_reworkcode1reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode1plant_cfm     = ls_head_data-yy1_reworkcode1plant_cfm.
+            ls_deep_conf_api-yy1_reworkcode2reson_cfm     = ls_head_data-yy1_reworkcode2reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode2plant_cfm     = ls_head_data-yy1_reworkcode2plant_cfm.
+            ls_deep_conf_api-yy1_reworkcode3reson_cfm     = ls_head_data-yy1_reworkcode3reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode3plant_cfm     = ls_head_data-yy1_reworkcode3plant_cfm.
+            ls_deep_conf_api-yy1_reworkcode4reson_cfm     = ls_head_data-yy1_reworkcode4reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode4plant_cfm     = ls_head_data-yy1_reworkcode4plant_cfm.
+            ls_deep_conf_api-yy1_reworkcode5reson_cfm     = ls_head_data-yy1_reworkcode5reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode5plant_cfm     = ls_head_data-yy1_reworkcode5plant_cfm.
+            ls_deep_conf_api-yy1_reworkcode6reson_cfm     = ls_head_data-yy1_reworkcode6reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode6plant_cfm     = ls_head_data-yy1_reworkcode6plant_cfm.
+            ls_deep_conf_api-yy1_reworkcode7reson_cfm     = ls_head_data-yy1_reworkcode7reson_cfm.
+            ls_deep_conf_api-yy1_reworkcode7plant_cfm     = ls_head_data-yy1_reworkcode7plant_cfm.
+            ls_deep_conf_api-yy1_rework_quanity1_cfm      = COND #( WHEN ls_head_data-yy1_rework_quanity1_cfm GT 0 THEN ls_head_data-yy1_rework_quanity1_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quanity1_cfmu     = ls_head_data-yy1_rework_quanity1_cfmu.
+            ls_deep_conf_api-yy1_rework_quantity2_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity2_cfm GT 0 THEN ls_head_data-yy1_rework_quantity2_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quantity2_cfmu    = ls_head_data-yy1_rework_quantity2_cfmu.
+            ls_deep_conf_api-yy1_rework_quantity3_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity3_cfm GT 0 THEN ls_head_data-yy1_rework_quantity3_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quantity3_cfmu    = ls_head_data-yy1_rework_quantity3_cfmu.
+            ls_deep_conf_api-yy1_rework_quantity4_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity4_cfm GT 0 THEN ls_head_data-yy1_rework_quantity4_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quantity4_cfmu    = ls_head_data-yy1_rework_quantity4_cfmu.
+            ls_deep_conf_api-yy1_rework_quantity5_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity5_cfm GT 0 THEN ls_head_data-yy1_rework_quantity5_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quantity5_cfmu    = ls_head_data-yy1_rework_quantity5_cfmu.
+            ls_deep_conf_api-yy1_rework_quantity6_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity6_cfm GT 0 THEN ls_head_data-yy1_rework_quantity6_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quantity6_cfmu    = ls_head_data-yy1_rework_quantity6_cfmu.
+            ls_deep_conf_api-yy1_rework_quantity7_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity7_cfm GT 0 THEN ls_head_data-yy1_rework_quantity7_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_rework_quantity7_cfmu    = ls_head_data-yy1_rework_quantity7_cfmu.
+            ls_deep_conf_api-yy1_scrapcode1scrap_cfm      = ls_head_data-yy1_scrapcode1scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode1plant_cfm      = ls_head_data-yy1_scrapcode1plant_cfm.
+            ls_deep_conf_api-yy1_scrapcode2scrap_cfm      = ls_head_data-yy1_scrapcode2scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode2plant_cfm      = ls_head_data-yy1_scrapcode2plant_cfm.
+            ls_deep_conf_api-yy1_scrapcode3scrap_cfm      = ls_head_data-yy1_scrapcode3scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode3plant_cfm      = ls_head_data-yy1_scrapcode3plant_cfm.
+            ls_deep_conf_api-yy1_scrapcode4scrap_cfm      = ls_head_data-yy1_scrapcode4scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode4plant_cfm      = ls_head_data-yy1_scrapcode4plant_cfm.
+            ls_deep_conf_api-yy1_scrapcode5scrap_cfm      = ls_head_data-yy1_scrapcode5scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode5plant_cfm      = ls_head_data-yy1_scrapcode5plant_cfm.
+            ls_deep_conf_api-yy1_scrapcode6scrap_cfm      = ls_head_data-yy1_scrapcode6scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode6plant_cfm      = ls_head_data-yy1_scrapcode6plant_cfm.
+            ls_deep_conf_api-yy1_scrapcode7scrap_cfm      = ls_head_data-yy1_scrapcode7scrap_cfm.
+            ls_deep_conf_api-yy1_scrapcode7plant_cfm      = ls_head_data-yy1_scrapcode7plant_cfm.
+            ls_deep_conf_api-yy1_scrap_qty1_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty1_cfm GT 0 THEN ls_head_data-yy1_scrap_qty1_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scrap_qty1_cfmu          = ls_head_data-yy1_scrap_qty1_cfmu.
+            ls_deep_conf_api-yy1_scrap_qty2_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty2_cfm GT 0 THEN ls_head_data-yy1_scrap_qty2_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scrap_qty2_cfmu          = ls_head_data-yy1_scrap_qty2_cfmu.
+            ls_deep_conf_api-yy1_scrap_qty3_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty3_cfm GT 0 THEN ls_head_data-yy1_scrap_qty3_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scrap_qty3_cfmu          = ls_head_data-yy1_scrap_qty3_cfmu.
+            ls_deep_conf_api-yy1_scrap_qty4_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty4_cfm GT 0 THEN ls_head_data-yy1_scrap_qty4_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scrap_qty4_cfmu          = ls_head_data-yy1_scrap_qty4_cfmu.
+            ls_deep_conf_api-yy1_scap_qty5_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty5_cfm GT 0 THEN ls_head_data-yy1_scrap_qty5_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scap_qty5_cfmu          = ls_head_data-yy1_scrap_qty5_cfmu.
+            ls_deep_conf_api-yy1_scrap_quantity6_cfm      = COND #( WHEN ls_head_data-yy1_scrap_quantity6_cfm GT 0 THEN ls_head_data-yy1_scrap_quantity6_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scrap_quantity6_cfmu     = ls_head_data-yy1_scrap_quantity6_cfmu.
+            ls_deep_conf_api-yy1_scrap_quantity7_cfm      = COND #( WHEN ls_head_data-yy1_scrap_quantity7_cfm GT 0 THEN ls_head_data-yy1_scrap_quantity7_cfm
+                                                                    ELSE '0.00' ).
+            ls_deep_conf_api-yy1_scrap_quantity7_cfmu     = ls_head_data-yy1_scrap_quantity7_cfmu.
+*            ls_deep_conf_api-yy1_date_cfm                 = ls_head_data-yy1_date_cfm.
+*            CALL METHOD zcl_pord_conf=>conv_date
+*              EXPORTING
+*                ip_date  = ls_head_data-yy1_date_cfm
+*              IMPORTING
+*                ep_pdate = ls_deep_conf_api-yy1_date_cfm.
+
+            IF ls_head_data-yy1_date_cfm IS NOT INITIAL.
+              DATA(lv_date_days) = CONV int8( CONV d( ls_head_data-yy1_date_cfm ) - CONV d( '19700101' ) ).
+              ls_deep_conf_api-yy1_date_cfm = |/Date({ lv_date_days * 86400000 })/|.
+            ELSE.
+              " Fallback so the API never receives an empty date: use the posting date
+              DATA(lv_post_days) = CONV int8( CONV d( ls_head_data-postingdate ) - CONV d( '19700101' ) ).
+              ls_deep_conf_api-yy1_date_cfm = |/Date({ lv_post_days * 86400000 })/|.
+            ENDIF.
+
+            ls_deep_conf_api-to_prodnordconfmatldocitm-results    = CORRESPONDING #( ls_item_api-results ).
+
+            CLEAR : ls_head_data, ls_item, ls_conf_cnt.
+            FREE : lt_item, ls_item_api-results.
+          ENDLOOP.
+
+          IF ls_deep_conf_api IS NOT INITIAL.
+            DATA(lv_json) = zcl_pord_conf=>data_json( ip_data = ls_deep_conf_api ).
+            CONDENSE lv_json NO-GAPS.
+
+            IF lv_json IS NOT INITIAL.
+              TRY.
+                  CALL METHOD zcl_pord_doc_cret=>post_conf_api
+                    EXPORTING
+                      ip_data    = lv_json
+                    IMPORTING
+                      ep_err_tab = DATA(lt_error)
+                      ep_eror    = DATA(lt_err_msg)
+                    RECEIVING
+                      rt_resp    = DATA(lv_resp).
+
+                  IF lt_error IS INITIAL AND lt_err_msg IS INITIAL AND lv_resp IS NOT INITIAL.
+                    CALL METHOD zcl_pord_conf=>json_data
                       EXPORTING
-                        ip_date  = ls_head_data-postingdate
-                      IMPORTING
-                        ep_pdate = ls_deep_conf_api-postingdate.
+                        ip_json = lv_resp-text
+                      CHANGING
+                        ep_data = ls_resp.
 
-                    ls_deep_conf_api-confirmationunit = ls_head_data-confirmationunit.
-                    ls_deep_conf_api-confirmationyieldquantity   = COND #(  WHEN    ls_head_data-ordertype eq 'SORD' or
-                                                                                    ls_head_data-ordertype eq 'ZJBW' or
-                                                                                    ls_head_data-ordertype eq 'REWK' and
-                                                                                    ls_head_data-confirmationquantity gt 0 THEN ls_head_data-confirmationquantity
-                                                                            ELSE |0| ).
-                    ls_deep_conf_api-confirmationreworkquantity   = COND #( WHEN ls_head_data-ordertype eq 'DISM' and
-                                                                                 ls_head_data-confirmationquantity gt 0 THEN ls_head_data-confirmationquantity
-                                                                            WHEN ls_head_data-confirmationreworkquantity gt 0 THEN ls_head_data-confirmationreworkquantity
-                                                                            ELSE |0| ).
-                    ls_deep_conf_api-confirmationscrapquantity    = 0.
-                    ls_deep_conf_api-yy1_attended_byatnby_cfm     = ls_head_data-yy1_attended_byatnby_cfm.
-                    ls_deep_conf_api-yy1_attended_byatnpr_cfm     = ls_head_data-yy1_attended_byatnpr_cfm.
-                    ls_deep_conf_api-yy1_shift_codeshfcd_cfm      = ls_head_data-yy1_shift_codeshfcd_cfm.
-                    ls_deep_conf_api-yy1_shift_codeshftm_cfm      = ls_head_data-yy1_shift_codeshftm_cfm.
-                    ls_deep_conf_api-yy1_shift_codestrtm_cfm      = zcl_pord_conf=>conv_time( ip_time = ls_head_data-yy1_shift_codestrtm_cfm ).
-                    ls_deep_conf_api-yy1_shift_codeendtm_cfm      = zcl_pord_conf=>conv_time( ip_time = ls_head_data-yy1_shift_codeendtm_cfm ).
-                    ls_deep_conf_api-yy1_downtime_codedncd1_cfm   = ls_head_data-yy1_downtime_codedncd1_cfm.
-                    ls_deep_conf_api-yy1_downtime_codewerks_cfm   = ls_head_data-yy1_downtime_codewerks_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd2dncd2_cfm    = ls_head_data-yy1_downtime_cd2dncd2_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd2plnt2_cfm    = ls_head_data-yy1_downtime_cd2plnt2_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd3dncd3_cfm    = ls_head_data-yy1_downtime_cd3dncd3_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd3plnt3_cfm    = ls_head_data-yy1_downtime_cd3plnt3_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd4dncd4_cfm    = ls_head_data-yy1_downtime_cd4dncd4_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd4plnt4_cfm    = ls_head_data-yy1_downtime_cd4plnt4_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd5dncd5_cfm    = ls_head_data-yy1_downtime_cd5dncd5_cfm.
-                    ls_deep_conf_api-yy1_downtime_cd5plnt5_cfm    = ls_head_data-yy1_downtime_cd5plnt5_cfm.
-                    ls_deep_conf_api-yy1_downtime1_cfm            = COND #( WHEN ls_head_data-yy1_downtime1_cfm gt 0 THEN ls_head_data-yy1_downtime1_cfm
-                                                                            ELSE '0' ).
-                    ls_deep_conf_api-yy1_downtime2_cfm            = COND #( WHEN ls_head_data-yy1_downtime2_cfm gt 0 THEN ls_head_data-yy1_downtime2_cfm
-                                                                            ELSE '0' ).
-                    ls_deep_conf_api-yy1_downtime3_cfm            = COND #( WHEN ls_head_data-yy1_downtime3_cfm gt 0 THEN ls_head_data-yy1_downtime3_cfm
-                                                                            ELSE '0' ).
-                    ls_deep_conf_api-yy1_downtime4_cfm            = COND #( WHEN ls_head_data-yy1_downtime4_cfm gt 0 THEN ls_head_data-yy1_downtime4_cfm
-                                                                            ELSE '0' ).
-                    ls_deep_conf_api-yy1_downtime5_cfm            = COND #( WHEN ls_head_data-yy1_downtime5_cfm gt 0 THEN ls_head_data-yy1_downtime5_cfm
-                                                                            ELSE '0' ).
-                    ls_deep_conf_api-yy1_reworkcode1reson_cfm     = ls_head_data-yy1_reworkcode1reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode1plant_cfm     = ls_head_data-yy1_reworkcode1plant_cfm.
-                    ls_deep_conf_api-yy1_reworkcode2reson_cfm     = ls_head_data-yy1_reworkcode2reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode2plant_cfm     = ls_head_data-yy1_reworkcode2plant_cfm.
-                    ls_deep_conf_api-yy1_reworkcode3reson_cfm     = ls_head_data-yy1_reworkcode3reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode3plant_cfm     = ls_head_data-yy1_reworkcode3plant_cfm.
-                    ls_deep_conf_api-yy1_reworkcode4reson_cfm     = ls_head_data-yy1_reworkcode4reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode4plant_cfm     = ls_head_data-yy1_reworkcode4plant_cfm.
-                    ls_deep_conf_api-yy1_reworkcode5reson_cfm     = ls_head_data-yy1_reworkcode5reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode5plant_cfm     = ls_head_data-yy1_reworkcode5plant_cfm.
-                    ls_deep_conf_api-yy1_reworkcode6reson_cfm     = ls_head_data-yy1_reworkcode6reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode6plant_cfm     = ls_head_data-yy1_reworkcode6plant_cfm.
-                    ls_deep_conf_api-yy1_reworkcode7reson_cfm     = ls_head_data-yy1_reworkcode7reson_cfm.
-                    ls_deep_conf_api-yy1_reworkcode7plant_cfm     = ls_head_data-yy1_reworkcode7plant_cfm.
-                    ls_deep_conf_api-yy1_rework_quanity1_cfm      = COND #( WHEN ls_head_data-yy1_rework_quanity1_cfm gt 0 THEN ls_head_data-yy1_rework_quanity1_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quanity1_cfmu     = ls_head_data-yy1_rework_quanity1_cfmu.
-                    ls_deep_conf_api-yy1_rework_quantity2_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity2_cfm gt 0 THEN ls_head_data-yy1_rework_quantity2_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quantity2_cfmu    = ls_head_data-yy1_rework_quantity2_cfmu.
-                    ls_deep_conf_api-yy1_rework_quantity3_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity3_cfm gt 0 THEN ls_head_data-yy1_rework_quantity3_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quantity3_cfmu    = ls_head_data-yy1_rework_quantity3_cfmu.
-                    ls_deep_conf_api-yy1_rework_quantity4_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity4_cfm gt 0 THEN ls_head_data-yy1_rework_quantity4_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quantity4_cfmu    = ls_head_data-yy1_rework_quantity4_cfmu.
-                    ls_deep_conf_api-yy1_rework_quantity5_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity5_cfm gt 0 THEN ls_head_data-yy1_rework_quantity5_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quantity5_cfmu    = ls_head_data-yy1_rework_quantity5_cfmu.
-                    ls_deep_conf_api-yy1_rework_quantity6_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity6_cfm gt 0 THEN ls_head_data-yy1_rework_quantity6_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quantity6_cfmu    = ls_head_data-yy1_rework_quantity6_cfmu.
-                    ls_deep_conf_api-yy1_rework_quantity7_cfm     = COND #( WHEN ls_head_data-yy1_rework_quantity7_cfm gt 0 THEN ls_head_data-yy1_rework_quantity7_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_rework_quantity7_cfmu    = ls_head_data-yy1_rework_quantity7_cfmu.
-                    ls_deep_conf_api-yy1_scrapcode1scrap_cfm      = ls_head_data-yy1_scrapcode1scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode1plant_cfm      = ls_head_data-yy1_scrapcode1plant_cfm.
-                    ls_deep_conf_api-yy1_scrapcode2scrap_cfm      = ls_head_data-yy1_scrapcode2scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode2plant_cfm      = ls_head_data-yy1_scrapcode2plant_cfm.
-                    ls_deep_conf_api-yy1_scrapcode3scrap_cfm      = ls_head_data-yy1_scrapcode3scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode3plant_cfm      = ls_head_data-yy1_scrapcode3plant_cfm.
-                    ls_deep_conf_api-yy1_scrapcode4scrap_cfm      = ls_head_data-yy1_scrapcode4scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode4plant_cfm      = ls_head_data-yy1_scrapcode4plant_cfm.
-                    ls_deep_conf_api-yy1_scrapcode5scrap_cfm      = ls_head_data-yy1_scrapcode5scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode5plant_cfm      = ls_head_data-yy1_scrapcode5plant_cfm.
-                    ls_deep_conf_api-yy1_scrapcode6scrap_cfm      = ls_head_data-yy1_scrapcode6scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode6plant_cfm      = ls_head_data-yy1_scrapcode6plant_cfm.
-                    ls_deep_conf_api-yy1_scrapcode7scrap_cfm      = ls_head_data-yy1_scrapcode7scrap_cfm.
-                    ls_deep_conf_api-yy1_scrapcode7plant_cfm      = ls_head_data-yy1_scrapcode7plant_cfm.
-                    ls_deep_conf_api-yy1_scrap_qty1_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty1_cfm gt 0 THEN ls_head_data-yy1_scrap_qty1_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scrap_qty1_cfmu          = ls_head_data-yy1_scrap_qty1_cfmu.
-                    ls_deep_conf_api-yy1_scrap_qty2_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty2_cfm gt 0 THEN ls_head_data-yy1_scrap_qty2_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scrap_qty2_cfmu          = ls_head_data-yy1_scrap_qty2_cfmu.
-                    ls_deep_conf_api-yy1_scrap_qty3_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty3_cfm gt 0 THEN ls_head_data-yy1_scrap_qty3_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scrap_qty3_cfmu          = ls_head_data-yy1_scrap_qty3_cfmu.
-                    ls_deep_conf_api-yy1_scrap_qty4_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty4_cfm gt 0 THEN ls_head_data-yy1_scrap_qty4_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scrap_qty4_cfmu          = ls_head_data-yy1_scrap_qty4_cfmu.
-                    ls_deep_conf_api-yy1_scap_qty5_cfm           = COND #( WHEN ls_head_data-yy1_scrap_qty5_cfm gt 0 THEN ls_head_data-yy1_scrap_qty5_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scap_qty5_cfmu          = ls_head_data-yy1_scrap_qty5_cfmu.
-                    ls_deep_conf_api-yy1_scrap_quantity6_cfm      = COND #( WHEN ls_head_data-yy1_scrap_quantity6_cfm gt 0 THEN ls_head_data-yy1_scrap_quantity6_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scrap_quantity6_cfmu     = ls_head_data-yy1_scrap_quantity6_cfmu.
-                    ls_deep_conf_api-yy1_scrap_quantity7_cfm      = COND #( WHEN ls_head_data-yy1_scrap_quantity7_cfm gt 0 THEN ls_head_data-yy1_scrap_quantity7_cfm
-                                                                            ELSE '0.00' ).
-                    ls_deep_conf_api-yy1_scrap_quantity7_cfmu     = ls_head_data-yy1_scrap_quantity7_cfmu.
-                    ls_deep_conf_api-to_prodnordconfmatldocitm-results    = CORRESPONDING #( ls_item_api-results ).
-                    clear : ls_head_data, ls_item, ls_conf_cnt.
-                    free : lt_item, ls_item_api-results.
-               endloop.
+                    IF ls_resp IS NOT INITIAL.
+                      LOOP AT lt_head_data INTO ls_head_data.
+                        ls_head_data-confirmationgroup = ls_resp-d-confirmationgroup.
+                        MODIFY : lt_head_data FROM ls_head_data.
+                        CLEAR : ls_head_data.
+                      ENDLOOP.
 
-               if ls_deep_conf_api is not initial.
-                   data(lv_json) = zcl_pord_conf=>data_json( ip_data = ls_deep_conf_api ).
-                   CONDENSE lv_json NO-GAPS.
-
-                   if lv_json is not initial.
-                        TRY.
-                            call method zcl_pord_doc_cret=>post_conf_api
-                              EXPORTING
-                                ip_data    = lv_json
-                              IMPORTING
-                                ep_err_tab = data(lt_error)
-                                ep_eror    = data(lt_err_msg)
-                              RECEIVING
-                                rt_resp    = data(lv_resp).
-
-                             if lt_error is initial and lt_err_msg is initial and lv_resp is not initial.
-                                call method zcl_pord_conf=>json_data
-                                  EXPORTING
-                                    ip_json = lv_resp-text
-                                  CHANGING
-                                    ep_data = ls_resp.
-
-                                if ls_resp is not initial.
-                                   loop at lt_head_data into ls_head_data.
-                                        ls_head_data-confirmationgroup = ls_resp-d-confirmationgroup.
-                                        modify : lt_head_data from ls_head_data.
-                                         clear : ls_head_data.
-                                   endloop.
-
-                                   ep_head = CORRESPONDING #( lt_head_data ).
-                                endif.
-                             elseif lt_error is not initial or lt_err_msg is not initial.
-                                ep_err_tab = CORRESPONDING #( lt_error ).
-                                ep_error = CORRESPONDING #( lt_err_msg ).
-                             endif.
+                      ep_head = CORRESPONDING #( lt_head_data ).
+                    ENDIF.
+                  ELSEIF lt_error IS NOT INITIAL OR lt_err_msg IS NOT INITIAL.
+                    ep_err_tab = CORRESPONDING #( lt_error ).
+                    ep_error = CORRESPONDING #( lt_err_msg ).
+                  ENDIF.
 *                            CATCH cx_web_http_client_error.
 
-                            CATCH cx_web_http_client_error into data(lx_web_error).
-                                DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_web_error )->if_message~get_longtext( ).
-                        ENDTRY.
-                   endif.
-               endif.
-            endif.
-        endif.
+                CATCH cx_web_http_client_error INTO DATA(lx_web_error).
+                  DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_web_error )->if_message~get_longtext( ).
+              ENDTRY.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+      ENDIF.
 
-        read table keys into data(ls_key) index 1.
+      READ TABLE keys INTO DATA(ls_key) INDEX 1.
 
-        READ ENTITIES OF ZI_PORD_CONF
-        ENTITY zi_pord_conf
-        ALL FIELDS WITH CORRESPONDING #( keys )
-        RESULT DATA(lt_result)
-        FAILED DATA(lt_failed)
-        REPORTED DATA(lt_reported).
+      READ ENTITIES OF zi_pord_conf
+      ENTITY zi_pord_conf
+      ALL FIELDS WITH CORRESPONDING #( keys )
+      RESULT DATA(lt_result)
+      FAILED DATA(lt_failed)
+      REPORTED DATA(lt_reported).
 
-        result = VALUE #( for ls_rslt_data in lt_head_data (    %key-SapUuid = ls_rslt_data-sap_uuid
-                                                                %key-Orderid = ls_rslt_data-orderid
-                                                                %param-SapUuid                         = ls_rslt_data-sap_uuid
-                                                                %param-Orderid                          = ls_rslt_data-orderid
-                                                                %param-Confirmationgroup                = ls_rslt_data-confirmationgroup
-                                                                %param-Orderoperation                   = ls_rslt_data-orderoperation
-                                                                %param-Ordertype                        = ls_rslt_data-ordertype
-                                                                %param-Orderoperationinternalid         = ls_rslt_data-orderoperationinternalid
-                                                                %param-Confirmationtext                 = ls_rslt_data-confirmationtext
-                                                                %param-Material                         = ls_rslt_data-material
-                                                                %param-Description                      = ls_rslt_data-description
-                                                                %param-Postingdate                      = ls_rslt_data-postingdate
-                                                                %param-Confirmationunit                 = ls_rslt_data-confirmationunit
-                                                                %param-Productionunit                   = ls_rslt_data-productionunit
-                                                                %param-Confirmationquantity             = ls_rslt_data-confirmationquantity
-                                                                %param-Confirmationyieldquantity        = ls_rslt_data-confirmationyieldquantity
-                                                                %param-Confirmationscrapquantity        = ls_rslt_data-confirmationscrapquantity
-                                                                %param-Confirmationreworkquantity       = ls_rslt_data-confirmationreworkquantity
-                                                                %param-Orderplannedtotalqty             = ls_rslt_data-orderplannedtotalqty
-                                                                %param-Plant                            = ls_rslt_data-plant
-                                                                %param-Workcenter                       = ls_rslt_data-workcenter
-                                                                %param-Apiconfhasnogoodsmovements       = ls_rslt_data-apiconfhasnogoodsmovements
-                                                                %param-Orderconfirmationrecordtype      = ls_rslt_data-orderconfirmationrecordtype
-                                                                %param-Confirmationentrydate            = ls_rslt_data-confirmationentrydate
-                                                                %param-Confirmationentrytime            = ls_rslt_data-confirmationentrytime
-                                                                %param-Enteredbyuser                    = ls_rslt_data-enteredbyuser
-                                                                %param-Yy1AttendedByatnbyCfm            = ls_rslt_data-yy1_attended_byatnby_cfm
-                                                                %param-Yy1AttendedByatnprCfm            = ls_rslt_data-yy1_attended_byatnpr_cfm
-                                                                %param-Yy1ShiftCodeshfcdCfm             = ls_rslt_data-yy1_shift_codeshfcd_cfm
-                                                                %param-Yy1ShiftCodeshftmCfm             = ls_rslt_data-yy1_shift_codeshftm_cfm
-                                                                %param-Yy1ShiftCodestrtmCfm             = ls_rslt_data-yy1_shift_codestrtm_cfm
-                                                                %param-Yy1ShiftCodeendtmCfm             = ls_rslt_data-yy1_shift_codeendtm_cfm
-                                                                %param-Yy1DowntimeCodedncd1Cfm          = ls_rslt_data-yy1_downtime_codedncd1_cfm
-                                                                %param-Yy1DowntimeCodewerksCfm          = ls_rslt_data-yy1_downtime_codewerks_cfm
-                                                                %param-Yy1DowntimeCd2dncd2Cfm           = ls_rslt_data-yy1_downtime_cd2dncd2_cfm
-                                                                %param-Yy1DowntimeCd2plnt2Cfm           = ls_rslt_data-yy1_downtime_cd2plnt2_cfm
-                                                                %param-Yy1DowntimeCd3dncd3Cfm           = ls_rslt_data-yy1_downtime_cd3dncd3_cfm
-                                                                %param-Yy1DowntimeCd3plnt3Cfm           = ls_rslt_data-yy1_downtime_cd3plnt3_cfm
-                                                                %param-Yy1DowntimeCd4dncd4Cfm           = ls_rslt_data-yy1_downtime_cd4dncd4_cfm
-                                                                %param-Yy1DowntimeCd4plnt4Cfm           = ls_rslt_data-yy1_downtime_cd4plnt4_cfm
-                                                                %param-Yy1DowntimeCd5dncd5Cfm           = ls_rslt_data-yy1_downtime_cd5dncd5_cfm
-                                                                %param-Yy1DowntimeCd5plnt5Cfm           = ls_rslt_data-yy1_downtime_cd5plnt5_cfm
-                                                                %param-Yy1Downtime1Cfm                  = ls_rslt_data-yy1_downtime1_cfm
-                                                                %param-Yy1Downtime2Cfm                  = ls_rslt_data-yy1_downtime2_cfm
-                                                                %param-Yy1Downtime3Cfm                  = ls_rslt_data-yy1_downtime3_cfm
-                                                                %param-Yy1Downtime4Cfm                  = ls_rslt_data-yy1_downtime4_cfm
-                                                                %param-Yy1Downtime5Cfm                  = ls_rslt_data-yy1_downtime5_cfm
-                                                                %param-Yy1Reworkcode1resonCfm           = ls_rslt_data-yy1_reworkcode1reson_cfm
-                                                                %param-Yy1Reworkcode1plantCfm           = ls_rslt_data-yy1_reworkcode1plant_cfm
-                                                                %param-Yy1Reworkcode2resonCfm           = ls_rslt_data-yy1_reworkcode2reson_cfm
-                                                                %param-Yy1Reworkcode2plantCfm           = ls_rslt_data-yy1_reworkcode2plant_cfm
-                                                                %param-Yy1Reworkcode3resonCfm           = ls_rslt_data-yy1_reworkcode3reson_cfm
-                                                                %param-Yy1Reworkcode3plantCfm           = ls_rslt_data-yy1_reworkcode3plant_cfm
-                                                                %param-Yy1Reworkcode4resonCfm           = ls_rslt_data-yy1_reworkcode4reson_cfm
-                                                                %param-Yy1Reworkcode4plantCfm           = ls_rslt_data-yy1_reworkcode4plant_cfm
-                                                                %param-Yy1Reworkcode5resonCfm           = ls_rslt_data-yy1_reworkcode5reson_cfm
-                                                                %param-Yy1Reworkcode5plantCfm           = ls_rslt_data-yy1_reworkcode5plant_cfm
-                                                                %param-Yy1Reworkcode6resonCfm           = ls_rslt_data-yy1_reworkcode6reson_cfm
-                                                                %param-Yy1Reworkcode6plantCfm           = ls_rslt_data-yy1_reworkcode6plant_cfm
-                                                                %param-Yy1Reworkcode7resonCfm           = ls_rslt_data-yy1_reworkcode7reson_cfm
-                                                                %param-Yy1Reworkcode7plantCfm           = ls_rslt_data-yy1_reworkcode7plant_cfm
-                                                                %param-Yy1ReworkQuanity1Cfm             = ls_rslt_data-yy1_rework_quanity1_cfm
-                                                                %param-Yy1ReworkQuanity1Cfmu            = ls_rslt_data-yy1_rework_quanity1_cfmu
-                                                                %param-Yy1ReworkQuantity2Cfm            = ls_rslt_data-yy1_rework_quantity2_cfm
-                                                                %param-Yy1ReworkQuantity2Cfmu           = ls_rslt_data-yy1_rework_quantity2_cfmu
-                                                                %param-Yy1ReworkQuantity3Cfm            = ls_rslt_data-yy1_rework_quantity3_cfm
-                                                                %param-Yy1ReworkQuantity3Cfmu           = ls_rslt_data-yy1_rework_quantity3_cfmu
-                                                                %param-Yy1ReworkQuantity4Cfm            = ls_rslt_data-yy1_rework_quantity4_cfm
-                                                                %param-Yy1ReworkQuantity4Cfmu           = ls_rslt_data-yy1_rework_quantity4_cfmu
-                                                                %param-Yy1ReworkQuantity5Cfm            = ls_rslt_data-yy1_rework_quantity5_cfm
-                                                                %param-Yy1ReworkQuantity5Cfmu           = ls_rslt_data-yy1_rework_quantity5_cfmu
-                                                                %param-Yy1ReworkQuantity6Cfm            = ls_rslt_data-yy1_rework_quantity6_cfm
-                                                                %param-Yy1ReworkQuantity6Cfmu           = ls_rslt_data-yy1_rework_quantity6_cfmu
-                                                                %param-Yy1ReworkQuantity7Cfm            = ls_rslt_data-yy1_rework_quantity7_cfm
-                                                                %param-Yy1ReworkQuantity7Cfmu           = ls_rslt_data-yy1_rework_quantity7_cfmu
-                                                                %param-Yy1Scrapcode1scrapCfm            = ls_rslt_data-yy1_scrapcode1scrap_cfm
-                                                                %param-Yy1Scrapcode1plantCfm            = ls_rslt_data-yy1_scrapcode1plant_cfm
-                                                                %param-Yy1Scrapcode2scrapCfm            = ls_rslt_data-yy1_scrapcode2scrap_cfm
-                                                                %param-Yy1Scrapcode2plantCfm            = ls_rslt_data-yy1_scrapcode2plant_cfm
-                                                                %param-Yy1Scrapcode3scrapCfm            = ls_rslt_data-yy1_scrapcode3scrap_cfm
-                                                                %param-Yy1Scrapcode3plantCfm            = ls_rslt_data-yy1_scrapcode3plant_cfm
-                                                                %param-Yy1Scrapcode4scrapCfm            = ls_rslt_data-yy1_scrapcode4scrap_cfm
-                                                                %param-Yy1Scrapcode4plantCfm            = ls_rslt_data-yy1_scrapcode4plant_cfm
-                                                                %param-Yy1Scrapcode5scrapCfm            = ls_rslt_data-yy1_scrapcode5scrap_cfm
-                                                                %param-Yy1Scrapcode5plantCfm            = ls_rslt_data-yy1_scrapcode5plant_cfm
-                                                                %param-Yy1Scrapcode6scrapCfm            = ls_rslt_data-yy1_scrapcode6scrap_cfm
-                                                                %param-Yy1Scrapcode6plantCfm            = ls_rslt_data-yy1_scrapcode6plant_cfm
-                                                                %param-Yy1Scrapcode7scrapCfm            = ls_rslt_data-yy1_scrapcode7scrap_cfm
-                                                                %param-Yy1Scrapcode7plantCfm            = ls_rslt_data-yy1_scrapcode7plant_cfm
-                                                                %param-Yy1ScrapQty1Cfm                  = ls_rslt_data-yy1_scrap_qty1_cfm
-                                                                %param-Yy1ScrapQty1Cfmu                 = ls_rslt_data-yy1_scrap_qty1_cfmu
-                                                                %param-Yy1ScrapQty2Cfm                  = ls_rslt_data-yy1_scrap_qty2_cfm
-                                                                %param-Yy1ScrapQty2Cfmu                 = ls_rslt_data-yy1_scrap_qty2_cfmu
-                                                                %param-Yy1ScrapQty3Cfm                  = ls_rslt_data-yy1_scrap_qty3_cfm
-                                                                %param-Yy1ScrapQty3Cfmu                 = ls_rslt_data-yy1_scrap_qty3_cfmu
-                                                                %param-Yy1ScrapQty4Cfm                  = ls_rslt_data-yy1_scrap_qty4_cfm
-                                                                %param-Yy1ScrapQty4Cfmu                 = ls_rslt_data-yy1_scrap_qty4_cfmu
-                                                                %param-Yy1ScrapQty5Cfm                  = ls_rslt_data-yy1_scrap_qty5_cfm
-                                                                %param-Yy1ScrapQty5Cfmu                 = ls_rslt_data-yy1_scrap_qty5_cfmu
-                                                                %param-Yy1ScrapQuantity6Cfm             = ls_rslt_data-yy1_scrap_quantity6_cfm
-                                                                %param-Yy1ScrapQuantity6Cfmu            = ls_rslt_data-yy1_scrap_quantity6_cfmu
-                                                                %param-Yy1ScrapQuantity7Cfm             = ls_rslt_data-yy1_scrap_quantity7_cfm
-                                                                %param-Yy1ScrapQuantity7Cfmu            = ls_rslt_data-yy1_scrap_quantity7_cfmu ) ).
+      result = VALUE #( FOR ls_rslt_data IN lt_head_data (    %key-sapuuid = ls_rslt_data-sap_uuid
+                                                              %key-orderid = ls_rslt_data-orderid
+                                                              %param-sapuuid                         = ls_rslt_data-sap_uuid
+                                                              %param-orderid                          = ls_rslt_data-orderid
+                                                              %param-confirmationgroup                = ls_rslt_data-confirmationgroup
+                                                              %param-orderoperation                   = ls_rslt_data-orderoperation
+                                                              %param-ordertype                        = ls_rslt_data-ordertype
+                                                              %param-orderoperationinternalid         = ls_rslt_data-orderoperationinternalid
+                                                              %param-confirmationtext                 = ls_rslt_data-confirmationtext
+                                                              %param-material                         = ls_rslt_data-material
+                                                              %param-description                      = ls_rslt_data-description
+                                                              %param-postingdate                      = ls_rslt_data-postingdate
+                                                              %param-confirmationunit                 = ls_rslt_data-confirmationunit
+                                                              %param-productionunit                   = ls_rslt_data-productionunit
+                                                              %param-confirmationquantity             = ls_rslt_data-confirmationquantity
+                                                              %param-confirmationyieldquantity        = ls_rslt_data-confirmationyieldquantity
+                                                              %param-confirmationscrapquantity        = ls_rslt_data-confirmationscrapquantity
+                                                              %param-confirmationreworkquantity       = ls_rslt_data-confirmationreworkquantity
+                                                              %param-orderplannedtotalqty             = ls_rslt_data-orderplannedtotalqty
+                                                              %param-plant                            = ls_rslt_data-plant
+                                                              %param-workcenter                       = ls_rslt_data-workcenter
+                                                              %param-apiconfhasnogoodsmovements       = ls_rslt_data-apiconfhasnogoodsmovements
+                                                              %param-orderconfirmationrecordtype      = ls_rslt_data-orderconfirmationrecordtype
+                                                              %param-confirmationentrydate            = ls_rslt_data-confirmationentrydate
+                                                              %param-confirmationentrytime            = ls_rslt_data-confirmationentrytime
+                                                              %param-enteredbyuser                    = ls_rslt_data-enteredbyuser
+                                                              %param-yy1attendedbyatnbycfm            = ls_rslt_data-yy1_attended_byatnby_cfm
+                                                              %param-yy1attendedbyatnprcfm            = ls_rslt_data-yy1_attended_byatnpr_cfm
+                                                              %param-yy1shiftcodeshfcdcfm             = ls_rslt_data-yy1_shift_codeshfcd_cfm
+                                                              %param-yy1shiftcodeshftmcfm             = ls_rslt_data-yy1_shift_codeshftm_cfm
+                                                              %param-yy1shiftcodestrtmcfm             = ls_rslt_data-yy1_shift_codestrtm_cfm
+                                                              %param-yy1shiftcodeendtmcfm             = ls_rslt_data-yy1_shift_codeendtm_cfm
+                                                              %param-yy1downtimecodedncd1cfm          = ls_rslt_data-yy1_downtime_codedncd1_cfm
+                                                              %param-yy1downtimecodewerkscfm          = ls_rslt_data-yy1_downtime_codewerks_cfm
+                                                              %param-yy1downtimecd2dncd2cfm           = ls_rslt_data-yy1_downtime_cd2dncd2_cfm
+                                                              %param-yy1downtimecd2plnt2cfm           = ls_rslt_data-yy1_downtime_cd2plnt2_cfm
+                                                              %param-yy1downtimecd3dncd3cfm           = ls_rslt_data-yy1_downtime_cd3dncd3_cfm
+                                                              %param-yy1downtimecd3plnt3cfm           = ls_rslt_data-yy1_downtime_cd3plnt3_cfm
+                                                              %param-yy1downtimecd4dncd4cfm           = ls_rslt_data-yy1_downtime_cd4dncd4_cfm
+                                                              %param-yy1downtimecd4plnt4cfm           = ls_rslt_data-yy1_downtime_cd4plnt4_cfm
+                                                              %param-yy1downtimecd5dncd5cfm           = ls_rslt_data-yy1_downtime_cd5dncd5_cfm
+                                                              %param-yy1downtimecd5plnt5cfm           = ls_rslt_data-yy1_downtime_cd5plnt5_cfm
+                                                              %param-yy1downtime1cfm                  = ls_rslt_data-yy1_downtime1_cfm
+                                                              %param-yy1downtime2cfm                  = ls_rslt_data-yy1_downtime2_cfm
+                                                              %param-yy1downtime3cfm                  = ls_rslt_data-yy1_downtime3_cfm
+                                                              %param-yy1downtime4cfm                  = ls_rslt_data-yy1_downtime4_cfm
+                                                              %param-yy1downtime5cfm                  = ls_rslt_data-yy1_downtime5_cfm
+                                                              %param-yy1reworkcode1resoncfm           = ls_rslt_data-yy1_reworkcode1reson_cfm
+                                                              %param-yy1reworkcode1plantcfm           = ls_rslt_data-yy1_reworkcode1plant_cfm
+                                                              %param-yy1reworkcode2resoncfm           = ls_rslt_data-yy1_reworkcode2reson_cfm
+                                                              %param-yy1reworkcode2plantcfm           = ls_rslt_data-yy1_reworkcode2plant_cfm
+                                                              %param-yy1reworkcode3resoncfm           = ls_rslt_data-yy1_reworkcode3reson_cfm
+                                                              %param-yy1reworkcode3plantcfm           = ls_rslt_data-yy1_reworkcode3plant_cfm
+                                                              %param-yy1reworkcode4resoncfm           = ls_rslt_data-yy1_reworkcode4reson_cfm
+                                                              %param-yy1reworkcode4plantcfm           = ls_rslt_data-yy1_reworkcode4plant_cfm
+                                                              %param-yy1reworkcode5resoncfm           = ls_rslt_data-yy1_reworkcode5reson_cfm
+                                                              %param-yy1reworkcode5plantcfm           = ls_rslt_data-yy1_reworkcode5plant_cfm
+                                                              %param-yy1reworkcode6resoncfm           = ls_rslt_data-yy1_reworkcode6reson_cfm
+                                                              %param-yy1reworkcode6plantcfm           = ls_rslt_data-yy1_reworkcode6plant_cfm
+                                                              %param-yy1reworkcode7resoncfm           = ls_rslt_data-yy1_reworkcode7reson_cfm
+                                                              %param-yy1reworkcode7plantcfm           = ls_rslt_data-yy1_reworkcode7plant_cfm
+                                                              %param-yy1reworkquanity1cfm             = ls_rslt_data-yy1_rework_quanity1_cfm
+                                                              %param-yy1reworkquanity1cfmu            = ls_rslt_data-yy1_rework_quanity1_cfmu
+                                                              %param-yy1reworkquantity2cfm            = ls_rslt_data-yy1_rework_quantity2_cfm
+                                                              %param-yy1reworkquantity2cfmu           = ls_rslt_data-yy1_rework_quantity2_cfmu
+                                                              %param-yy1reworkquantity3cfm            = ls_rslt_data-yy1_rework_quantity3_cfm
+                                                              %param-yy1reworkquantity3cfmu           = ls_rslt_data-yy1_rework_quantity3_cfmu
+                                                              %param-yy1reworkquantity4cfm            = ls_rslt_data-yy1_rework_quantity4_cfm
+                                                              %param-yy1reworkquantity4cfmu           = ls_rslt_data-yy1_rework_quantity4_cfmu
+                                                              %param-yy1reworkquantity5cfm            = ls_rslt_data-yy1_rework_quantity5_cfm
+                                                              %param-yy1reworkquantity5cfmu           = ls_rslt_data-yy1_rework_quantity5_cfmu
+                                                              %param-yy1reworkquantity6cfm            = ls_rslt_data-yy1_rework_quantity6_cfm
+                                                              %param-yy1reworkquantity6cfmu           = ls_rslt_data-yy1_rework_quantity6_cfmu
+                                                              %param-yy1reworkquantity7cfm            = ls_rslt_data-yy1_rework_quantity7_cfm
+                                                              %param-yy1reworkquantity7cfmu           = ls_rslt_data-yy1_rework_quantity7_cfmu
+                                                              %param-yy1scrapcode1scrapcfm            = ls_rslt_data-yy1_scrapcode1scrap_cfm
+                                                              %param-yy1scrapcode1plantcfm            = ls_rslt_data-yy1_scrapcode1plant_cfm
+                                                              %param-yy1scrapcode2scrapcfm            = ls_rslt_data-yy1_scrapcode2scrap_cfm
+                                                              %param-yy1scrapcode2plantcfm            = ls_rslt_data-yy1_scrapcode2plant_cfm
+                                                              %param-yy1scrapcode3scrapcfm            = ls_rslt_data-yy1_scrapcode3scrap_cfm
+                                                              %param-yy1scrapcode3plantcfm            = ls_rslt_data-yy1_scrapcode3plant_cfm
+                                                              %param-yy1scrapcode4scrapcfm            = ls_rslt_data-yy1_scrapcode4scrap_cfm
+                                                              %param-yy1scrapcode4plantcfm            = ls_rslt_data-yy1_scrapcode4plant_cfm
+                                                              %param-yy1scrapcode5scrapcfm            = ls_rslt_data-yy1_scrapcode5scrap_cfm
+                                                              %param-yy1scrapcode5plantcfm            = ls_rslt_data-yy1_scrapcode5plant_cfm
+                                                              %param-yy1scrapcode6scrapcfm            = ls_rslt_data-yy1_scrapcode6scrap_cfm
+                                                              %param-yy1scrapcode6plantcfm            = ls_rslt_data-yy1_scrapcode6plant_cfm
+                                                              %param-yy1scrapcode7scrapcfm            = ls_rslt_data-yy1_scrapcode7scrap_cfm
+                                                              %param-yy1scrapcode7plantcfm            = ls_rslt_data-yy1_scrapcode7plant_cfm
+                                                              %param-yy1scrapqty1cfm                  = ls_rslt_data-yy1_scrap_qty1_cfm
+                                                              %param-yy1scrapqty1cfmu                 = ls_rslt_data-yy1_scrap_qty1_cfmu
+                                                              %param-yy1scrapqty2cfm                  = ls_rslt_data-yy1_scrap_qty2_cfm
+                                                              %param-yy1scrapqty2cfmu                 = ls_rslt_data-yy1_scrap_qty2_cfmu
+                                                              %param-yy1scrapqty3cfm                  = ls_rslt_data-yy1_scrap_qty3_cfm
+                                                              %param-yy1scrapqty3cfmu                 = ls_rslt_data-yy1_scrap_qty3_cfmu
+                                                              %param-yy1scrapqty4cfm                  = ls_rslt_data-yy1_scrap_qty4_cfm
+                                                              %param-yy1scrapqty4cfmu                 = ls_rslt_data-yy1_scrap_qty4_cfmu
+                                                              %param-yy1scrapqty5cfm                  = ls_rslt_data-yy1_scrap_qty5_cfm
+                                                              %param-yy1scrapqty5cfmu                 = ls_rslt_data-yy1_scrap_qty5_cfmu
+                                                              %param-yy1scrapquantity6cfm             = ls_rslt_data-yy1_scrap_quantity6_cfm
+                                                              %param-yy1scrapquantity6cfmu            = ls_rslt_data-yy1_scrap_quantity6_cfmu
+                                                              %param-yy1scrapquantity7cfm             = ls_rslt_data-yy1_scrap_quantity7_cfm
+                                                              %param-yy1scrapquantity7cfmu            = ls_rslt_data-yy1_scrap_quantity7_cfmu
+                                                              %param-yy1_date_cfm                     = ls_rslt_data-yy1_date_cfm ) ).
 
 
-    endif.
+    ENDIF.
 
-    free : lt_head_data, ls_head_data, lt_item_data, ls_item_data, ls_deep_conf,
-           ls_deep_head, lt_deep_item, ls_deep_item, ls_item, lt_item, ls_item_api.
+    FREE : lt_head_data, ls_head_data, lt_item_data, ls_item_data, ls_deep_conf,
+           ls_deep_head, lt_deep_item, ls_deep_item, ls_item, lt_item, ls_item_api, lv_data_user.
   ENDMETHOD.
 
 
   METHOD time_out.
-    data:  lv_tims type timestamp,
-           lv_sec1 TYPE i,
-           lv_sec2 TYPE i,
-           lv_diff_sec TYPE i,
-           lv_diff_min TYPE i.
+    DATA: lv_tims     TYPE timestamp,
+          lv_sec1     TYPE i,
+          lv_sec2     TYPE i,
+          lv_diff_sec TYPE i,
+          lv_diff_min TYPE i.
 
     GET TIME STAMP FIELD lv_tims.
 
-    try.
-        convert time stamp lv_tims
-                time zone cl_abap_context_info=>get_user_time_zone( )
-                into date data(lv_date)
-                     time data(lv_time).
+    TRY.
+        CONVERT TIME STAMP lv_tims
+                TIME ZONE cl_abap_context_info=>get_user_time_zone( )
+                INTO DATE DATA(lv_date)
+                     TIME DATA(lv_time).
 
-      catch cx_abap_context_info_error into data(lx_error).
-        data(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_error )->if_message~get_longtext( ).
+      CATCH cx_abap_context_info_error INTO DATA(lx_error).
+        DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_error )->if_message~get_longtext( ).
         "handle exception
-    endtry.
+    ENDTRY.
 
-    if lv_date eq ip_gdate.
+    IF lv_date EQ ip_gdate.
 
-        lv_sec1 = ( lv_time(2) * 3600 ) + ( lv_time+2(2) * 60 ) + ( lv_time+4(2) ).
+      lv_sec1 = ( lv_time(2) * 3600 ) + ( lv_time+2(2) * 60 ) + ( lv_time+4(2) ).
 
-        lv_sec2 = ( ip_gtime(2) * 3600 ) + ( ip_gtime+2(2) * 60 ) + ( ip_gtime+4(2) ).
+      lv_sec2 = ( ip_gtime(2) * 3600 ) + ( ip_gtime+2(2) * 60 ) + ( ip_gtime+4(2) ).
 
-        data(lv_btime) = lv_sec1 - lv_sec2.
+      DATA(lv_btime) = lv_sec1 - lv_sec2.
 
-        lv_diff_min = lv_btime / 60 .
+      lv_diff_min = lv_btime / 60 .
 
-        if lv_diff_min lt 7.
-            rt_flag = 'X'.
-        endif.
-    elseif lv_date lt ip_gdate.
+      IF lv_diff_min LT 7.
         rt_flag = 'X'.
-    elseif lv_date gt ip_gdate.
-        rt_flag = space.
-    endif.
+      ENDIF.
+    ELSEIF lv_date LT ip_gdate.
+      rt_flag = 'X'.
+    ELSEIF lv_date GT ip_gdate.
+      rt_flag = space.
+    ENDIF.
 
-    clear : lv_tims, lv_sec1, lv_sec2, lv_btime, lv_diff_min.
+    CLEAR : lv_tims, lv_sec1, lv_sec2, lv_btime, lv_diff_min.
   ENDMETHOD.
 
 
   METHOD get_date_time.
-    data:  lv_tims type timestamp,
-           lv_epoch_ms_p TYPE p length 16 decimals 0,
-           lv_epoch_ms_e TYPE p length 16 decimals 0.
+    DATA: lv_tims       TYPE timestamp,
+          lv_epoch_ms_p TYPE p LENGTH 16 DECIMALS 0,
+          lv_epoch_ms_e TYPE p LENGTH 16 DECIMALS 0.
 
     ep_user = cl_abap_context_info=>get_user_technical_name( ).
 
@@ -1176,33 +1269,33 @@ CLASS ZCL_PORD_CONF IMPLEMENTATION.
                 INTO DATE DATA(lv_cnv_date)
                      TIME DATA(lv_cnv_time).
 
-        call method cl_abap_tstmp=>systemtstmp_syst2utc
+        CALL METHOD cl_abap_tstmp=>systemtstmp_syst2utc
           EXPORTING
-            syst_date       = lv_cnv_date
-            syst_time       = lv_cnv_time
-*            pendantic_check = ' '
+            syst_date = lv_cnv_date
+            syst_time = lv_cnv_time
+*           pendantic_check = ' '
           IMPORTING
-            utc_tstmp       = data(lv_utc_tims).
+            utc_tstmp = DATA(lv_utc_tims).
 
-        call method cl_abap_tstmp=>subtract
+        CALL METHOD cl_abap_tstmp=>subtract
           EXPORTING
             tstmp1 = lv_utc_tims
             tstmp2 = cl_abap_tstmp=>unix_zero
           RECEIVING
-            r_secs = data(lv_msec_e).
+            r_secs = DATA(lv_msec_e).
 
-        call method cl_abap_tstmp=>subtract
+        CALL METHOD cl_abap_tstmp=>subtract
           EXPORTING
             tstmp1 = lv_tims
             tstmp2 = cl_abap_tstmp=>unix_zero
           RECEIVING
-            r_secs = data(lv_msec_p).
+            r_secs = DATA(lv_msec_p).
 
-      CATCH cx_parameter_invalid_type into data(lx_invalid_type).
-        data(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_invalid_type )->if_message~get_longtext( ).
-      CATCH cx_parameter_invalid_range into data(lx_invalid_range).
+      CATCH cx_parameter_invalid_type INTO DATA(lx_invalid_type).
+        DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_invalid_type )->if_message~get_longtext( ).
+      CATCH cx_parameter_invalid_range INTO DATA(lx_invalid_range).
         exception_message = cl_message_helper=>get_latest_t100_exception( lx_invalid_range )->if_message~get_longtext( ).
-      CATCH cx_abap_context_info_error into data(lx_info_error).
+      CATCH cx_abap_context_info_error INTO DATA(lx_info_error).
         exception_message = cl_message_helper=>get_latest_t100_exception( lx_info_error )->if_message~get_longtext( ).
         "handle exception
     ENDTRY.
@@ -1217,13 +1310,13 @@ CLASS ZCL_PORD_CONF IMPLEMENTATION.
 
     ep_time = |PT{ lv_cnv_time(2) }H{ lv_cnv_time+2(2) }M{ lv_cnv_time+4(2) }S|.
 
-    clear : lv_tims, lv_cnv_date, lv_cnv_time, lv_utc_tims, lv_epoch_ms_e, lv_epoch_ms_p.
+    CLEAR : lv_tims, lv_cnv_date, lv_cnv_time, lv_utc_tims, lv_epoch_ms_e, lv_epoch_ms_p.
 
   ENDMETHOD.
 
 
   METHOD conv_time.
-     rt_time = |PT{ ip_time(2) }H{ ip_time+2(2) }M{ ip_time+4(2) }S|.
+    rt_time = |PT{ ip_time(2) }H{ ip_time+2(2) }M{ ip_time+4(2) }S|.
   ENDMETHOD.
 
 
@@ -1231,118 +1324,119 @@ CLASS ZCL_PORD_CONF IMPLEMENTATION.
 
     DATA : lt_name_map TYPE /ui2/cl_json=>name_mappings.
 
-lt_name_map = VALUE #(  ( abap = 'ORDERID'                          json = 'OrderID'                          )
-                            ( abap = 'SEQUENCE'                         json = 'Sequence'                         ) ##NO_TEXT
-                            ( abap = 'ORDEROPERATION'                   json = 'OrderOperation'                   )
-                            ( abap = 'ORDERTYPE'                        json = 'OrderType'                        )
-                            ( abap = 'CONFIRMATIONTEXT'                 json = 'ConfirmationText'                 )
-                            ( abap = 'MATERIAL'                         json = 'Material'                         ) ##NO_TEXT
-                            ( abap = 'ORDERPLANNEDTOTALQTY'             json = 'OrderPlannedTotalQty'             )
-                            ( abap = 'PRODUCTIONUNIT'                   json = 'ProductionUnit'                   )
-                            ( abap = 'FINALCONFIRMATIONTYPE'            json = 'FinalConfirmationType'            )
-                            ( abap = 'ISFINALCONFIRMATION'              json = 'IsFinalConfirmation'              )
-                            ( abap = 'APICONFHASNOGOODSMOVEMENTS'       json = 'APIConfHasNoGoodsMovements'       )
-                            ( abap = 'CONFIRMATIONEXTERNALENTRYDATE'    json = 'ConfirmationExternalEntryDate'    )
-                            ( abap = 'CONFIRMATIONEXTERNALENTRYTIME'    json = 'ConfirmationExternalEntryTime'    )
-                            ( abap = 'ENTEREDBYEXTERNALUSER'            json = 'EnteredByExternalUser'            )
-                            ( abap = 'PLANT'                            json = 'Plant'                            ) ##NO_TEXT
-                            ( abap = 'POSTINGDATE'                      json = 'PostingDate'                      )
-                            ( abap = 'CONFIRMATIONUNIT'                 json = 'ConfirmationUnit'                 )
-                            ( abap = 'CONFIRMATIONYIELDQUANTITY'        json = 'ConfirmationYieldQuantity'        )
-                            ( abap = 'CONFIRMATIONSCRAPQUANTITY'        json = 'ConfirmationScrapQuantity'        )
-                            ( abap = 'CONFIRMATIONREWORKQUANTITY'       json = 'ConfirmationReworkQuantity'       )
-                            ( abap = 'YY1_ATTENDED_BYATNBY_CFM'         json = 'YY1_ATTENDED_BYATNBY_CFM'         )
-                            ( abap = 'YY1_ATTENDED_BYATNPR_CFM'         json = 'YY1_ATTENDED_BYATNPR_CFM'         )
-                            ( abap = 'YY1_DOWNTIME1_CFM'                json = 'YY1_DOWNTIME_01_CFM'                )
-                            ( abap = 'YY1_DOWNTIME2_CFM'                json = 'YY1_DOWNTIME_02_CFM'                )
-                            ( abap = 'YY1_DOWNTIME3_CFM'                json = 'YY1_DOWNTIME_03_CFM'                )
-                            ( abap = 'YY1_DOWNTIME4_CFM'                json = 'YY1_DOWNTIME_04_CFM'                )
-                            ( abap = 'YY1_DOWNTIME5_CFM'                json = 'YY1_DOWNTIME_05_CFM'                )
-                            ( abap = 'YY1_DOWNTIME_CD2DNCD2_CFM'        json = 'YY1_DOWNTIME_CD2DNCD2_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD2PLNT2_CFM'        json = 'YY1_DOWNTIME_CD2PLNT2_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD3DNCD3_CFM'        json = 'YY1_DOWNTIME_CD3dncd3_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD3PLNT3_CFM'        json = 'YY1_DOWNTIME_CD3plnt3_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD4DNCD4_CFM'        json = 'YY1_DOWNTIME_CD4dncd4_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD4PLNT4_CFM'        json = 'YY1_DOWNTIME_CD4plnt4_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD5DNCD5_CFM'        json = 'YY1_DOWNTIME_CD5dncd5_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CD5PLNT5_CFM'        json = 'YY1_DOWNTIME_CD5plnt5_CFM'        )
-                            ( abap = 'YY1_DOWNTIME_CODEDNCD1_CFM'       json = 'YY1_DOWNTIME_CODEdncd1_CFM'       )
-                            ( abap = 'YY1_DOWNTIME_CODEWERKS_CFM'       json = 'YY1_DOWNTIME_CODEwerks_CFM'       )
-                            ( abap = 'YY1_REWORKCODE1PLANT_CFM'         json = 'YY1_REWORKCODE1plant_CFM'         )
-                            ( abap = 'YY1_REWORKCODE1RESON_CFM'         json = 'YY1_REWORKCODE1reson_CFM'         )
-                            ( abap = 'YY1_REWORKCODE2PLANT_CFM'         json = 'YY1_REWORKCODE2PLANT_CFM'         )
-                            ( abap = 'YY1_REWORKCODE2RESON_CFM'         json = 'YY1_REWORKCODE2RESON_CFM'         )
-                            ( abap = 'YY1_REWORKCODE3PLANT_CFM'         json = 'YY1_REWORKCODE3PLANT_CFM'         )
-                            ( abap = 'YY1_REWORKCODE3RESON_CFM'         json = 'YY1_REWORKCODE3RESON_CFM'         )
-                            ( abap = 'YY1_REWORKCODE4PLANT_CFM'         json = 'YY1_REWORKCODE4PLANT_CFM'         )
-                            ( abap = 'YY1_REWORKCODE4RESON_CFM'         json = 'YY1_REWORKCODE4RESON_CFM'         )
-                            ( abap = 'YY1_REWORKCODE5PLANT_CFM'         json = 'YY1_REWORKCODE5PLANT_CFM'         )
-                            ( abap = 'YY1_REWORKCODE5RESON_CFM'         json = 'YY1_REWORKCODE5RESON_CFM'         )
-                            ( abap = 'YY1_REWORKCODE6PLANT_CFM'         json = 'YY1_REWORKCODE6PLANT_CFM'         )
-                            ( abap = 'YY1_REWORKCODE6RESON_CFM'         json = 'YY1_REWORKCODE6RESON_CFM'         )
-                            ( abap = 'YY1_REWORKCODE7PLANT_CFM'         json = 'YY1_REWORKCODE7PLANT_CFM'         )
-                            ( abap = 'YY1_REWORKCODE7RESON_CFM'         json = 'YY1_REWORKCODE7RESON_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANITY1_CFM '         json = 'YY1_REWORKQUANTITY1_CFM'          )
-                            ( abap = 'YY1_REWORK_QUANITY1_CFMU'         json = 'YY1_REWORKQUANTITY1_CFMU'         )
-                            ( abap = 'YY1_REWORK_QUANTITY2_CFM'         json = 'YY1_REWORKQUANTITY2_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANTITY2_CFMU'        json = 'YY1_REWORKQUANTITY2_CFMU'        )
-                            ( abap = 'YY1_REWORK_QUANTITY3_CFM'         json = 'YY1_REWORKQUANTITY3_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANTITY3_CFMU'        json = 'YY1_REWORKQUANTITY3_CFMU'        )
-                            ( abap = 'YY1_REWORK_QUANTITY4_CFM'         json = 'YY1_REWORKQUANTITY4_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANTITY4_CFMU'        json = 'YY1_REWORKQUANTITY4_CFMU'        )
-                            ( abap = 'YY1_REWORK_QUANTITY5_CFM'         json = 'YY1_REWORKQUANTITY5_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANTITY5_CFMU'        json = 'YY1_REWORKQUANTITY5_CFMU'        )
-                            ( abap = 'YY1_REWORK_QUANTITY6_CFM'         json = 'YY1_REWORKQUANTITY6_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANTITY6_CFMU'        json = 'YY1_REWORKQUANTITY6_CFMU'        )
-                            ( abap = 'YY1_REWORK_QUANTITY7_CFM'         json = 'YY1_REWORKQUANTITY7_CFM'         )
-                            ( abap = 'YY1_REWORK_QUANTITY7_CFMU'        json = 'YY1_REWORKQUANTITY7_CFMU'        )
-                            ( abap = 'YY1_SCRAPCODE1PLANT_CFM'          json = 'YY1_SCRAPCODE1PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE1SCRAP_CFM'          json = 'YY1_SCRAPCODE1SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE2PLANT_CFM'          json = 'YY1_SCRAPCODE2PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE2SCRAP_CFM'          json = 'YY1_SCRAPCODE2SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE3PLANT_CFM'          json = 'YY1_SCRAPCODE3PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE3SCRAP_CFM'          json = 'YY1_SCRAPCODE3SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE4PLANT_CFM'          json = 'YY1_SCRAPCODE4PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE4SCRAP_CFM'          json = 'YY1_SCRAPCODE4SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE5PLANT_CFM'          json = 'YY1_SCRAPCODE5PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE5SCRAP_CFM'          json = 'YY1_SCRAPCODE5SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE6PLANT_CFM'          json = 'YY1_SCRAPCODE6PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE6SCRAP_CFM'          json = 'YY1_SCRAPCODE6SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE7PLANT_CFM'          json = 'YY1_SCRAPCODE7PLANT_CFM'          )
-                            ( abap = 'YY1_SCRAPCODE7SCRAP_CFM'          json = 'YY1_SCRAPCODE7SCRAP_CFM'          )
-                            ( abap = 'YY1_SCRAP_QTY1_CFM'               json = 'YY1_SCRAPQUANTITY_CFM'               )
-                            ( abap = 'YY1_SCRAP_QTY1_CFMU'              json = 'YY1_SCRAPQUANTITY_CFMU'              )
-                            ( abap = 'YY1_SCRAP_QTY2_CFM'               json = 'YY1_SCRAPQUANTITY2_CFM'               )
-                            ( abap = 'YY1_SCRAP_QTY2_CFMU'              json = 'YY1_SCRAPQUANTITY2_CFMU'              )
-                            ( abap = 'YY1_SCRAP_QTY3_CFM'               json = 'YY1_SCRAPQUANTITY3_CFM'               )
-                            ( abap = 'YY1_SCRAP_QTY3_CFMU'              json = 'YY1_SCRAPQUANTITY3_CFMU'              )
-                            ( abap = 'YY1_SCRAP_QTY4_CFM'               json = 'YY1_SCRAPQUANTITY4_CFM'               )
-                            ( abap = 'YY1_SCRAP_QTY4_CFMU'              json = 'YY1_SCRAPQUANTITY4_CFMU'              )
-                            ( abap = 'YY1_SCAP_QTY5_CFM'                json = 'YY1_SCRAPQUANTITY5_CFM'                )
-                            ( abap = 'YY1_SCAP_QTY5_CFMU'               json = 'YY1_SCRAPQUANTITY5_CFMU'               )
-                            ( abap = 'YY1_SCRAP_QUANTITY6_CFM'          json = 'YY1_SCRAPQUANTITY6_CFM'          )
-                            ( abap = 'YY1_SCRAP_QUANTITY6_CFMU'         json = 'YY1_SCRAPQUANTITY6_CFMU'         )
-                            ( abap = 'YY1_SCRAP_QUANTITY7_CFM'          json = 'YY1_SCRAPQUANTITY7_CFM'          )
-                            ( abap = 'YY1_SCRAP_QUANTITY7_CFMU'         json = 'YY1_SCRAPQUANTITY7_CFMU'         )
-                            ( abap = 'YY1_SHIFT_CODEENDTM_CFM'          json = 'YY1_SHIFT_CODEENDTM_CFM'          )
-                            ( abap = 'YY1_SHIFT_CODESHFCD_CFM'          json = 'YY1_SHIFT_CODESHFCD_CFM'          )
-                            ( abap = 'YY1_SHIFT_CODESHFTM_CFM'          json = 'YY1_SHIFT_CODESHFTM_CFM'          )
-                            ( abap = 'YY1_SHIFT_CODESTRTM_CFM'          json = 'YY1_SHIFT_CODESTRTM_CFM'          )
-                            ( abap = 'TO_PRODNORDCONFMATLDOCITM'        json = 'to_ProdnOrdConfMatlDocItm'        )
-                            ( abap = 'RESULTS'                          json = 'results'                          )
-                            ( abap = 'ORDERITEM'                        json = 'OrderItem'                        )
-                            ( abap = 'RESERVATION'                      json = 'Reservation'                      ) ##NO_TEXT
-                            ( abap = 'RESERVATIONITEM'                  json = 'ReservationItem'                  )
-                            ( abap = 'STORAGELOCATION'                  json = 'StorageLocation'                  )
-                            ( abap = 'BATCH'                            json = 'Batch'                            )
-                            ( abap = 'GOODSMOVEMENTTYPE'                json = 'GoodsMovementType'                )
-                            ( abap = 'GOODSMOVEMENTREASONCODE'          json = 'GoodsMovementReasonCode'          )
-                            ( abap = 'GOODSMOVEMENTREFDOCTYPE'          json = 'GoodsMovementRefDocType'          )
-                            ( abap = 'RESERVATIONISFINALLYISSUED'       json = 'ReservationIsFinallyIssued'       )
-                            ( abap = 'ISCOMPLETELYDELIVERED'            json = 'IsCompletelyDelivered'            )
-                            ( abap = 'MATERIALDOCUMENTITEMTEXT'         json = 'MaterialDocumentItemText'         )
-                            ( abap = 'ENTRYUNIT'                        json = 'EntryUnit'                        )
-                            ( abap = 'QUANTITYINENTRYUNIT'              json = 'QuantityInEntryUnit'     ) ).
+    lt_name_map = VALUE #(  ( abap = 'ORDERID'                          json = 'OrderID'                          )
+                                ( abap = 'SEQUENCE'                         json = 'Sequence'                         ) ##NO_TEXT
+                                ( abap = 'ORDEROPERATION'                   json = 'OrderOperation'                   )
+                                ( abap = 'ORDERTYPE'                        json = 'OrderType'                        )
+                                ( abap = 'CONFIRMATIONTEXT'                 json = 'ConfirmationText'                 )
+                                ( abap = 'MATERIAL'                         json = 'Material'                         ) ##NO_TEXT
+                                ( abap = 'ORDERPLANNEDTOTALQTY'             json = 'OrderPlannedTotalQty'             )
+                                ( abap = 'PRODUCTIONUNIT'                   json = 'ProductionUnit'                   )
+                                ( abap = 'FINALCONFIRMATIONTYPE'            json = 'FinalConfirmationType'            )
+                                ( abap = 'ISFINALCONFIRMATION'              json = 'IsFinalConfirmation'              )
+                                ( abap = 'APICONFHASNOGOODSMOVEMENTS'       json = 'APIConfHasNoGoodsMovements'       )
+                                ( abap = 'CONFIRMATIONEXTERNALENTRYDATE'    json = 'ConfirmationExternalEntryDate'    )
+                                ( abap = 'CONFIRMATIONEXTERNALENTRYTIME'    json = 'ConfirmationExternalEntryTime'    )
+                                ( abap = 'ENTEREDBYEXTERNALUSER'            json = 'EnteredByExternalUser'            )
+                                ( abap = 'PLANT'                            json = 'Plant'                            ) ##NO_TEXT
+                                ( abap = 'POSTINGDATE'                      json = 'PostingDate'                      )
+                                ( abap = 'CONFIRMATIONUNIT'                 json = 'ConfirmationUnit'                 )
+                                ( abap = 'CONFIRMATIONYIELDQUANTITY'        json = 'ConfirmationYieldQuantity'        )
+                                ( abap = 'CONFIRMATIONSCRAPQUANTITY'        json = 'ConfirmationScrapQuantity'        )
+                                ( abap = 'CONFIRMATIONREWORKQUANTITY'       json = 'ConfirmationReworkQuantity'       )
+                                ( abap = 'YY1_ATTENDED_BYATNBY_CFM'         json = 'YY1_ATTENDED_BYATNBY_CFM'         )
+                                ( abap = 'YY1_ATTENDED_BYATNPR_CFM'         json = 'YY1_ATTENDED_BYATNPR_CFM'         )
+                                ( abap = 'YY1_DOWNTIME1_CFM'                json = 'YY1_DOWNTIME_01_CFM'                )
+                                ( abap = 'YY1_DOWNTIME2_CFM'                json = 'YY1_DOWNTIME_02_CFM'                )
+                                ( abap = 'YY1_DOWNTIME3_CFM'                json = 'YY1_DOWNTIME_03_CFM'                )
+                                ( abap = 'YY1_DOWNTIME4_CFM'                json = 'YY1_DOWNTIME_04_CFM'                )
+                                ( abap = 'YY1_DOWNTIME5_CFM'                json = 'YY1_DOWNTIME_05_CFM'                )
+                                ( abap = 'YY1_DOWNTIME_CD2DNCD2_CFM'        json = 'YY1_DOWNTIME_CD2DNCD2_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD2PLNT2_CFM'        json = 'YY1_DOWNTIME_CD2PLNT2_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD3DNCD3_CFM'        json = 'YY1_DOWNTIME_CD3dncd3_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD3PLNT3_CFM'        json = 'YY1_DOWNTIME_CD3plnt3_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD4DNCD4_CFM'        json = 'YY1_DOWNTIME_CD4dncd4_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD4PLNT4_CFM'        json = 'YY1_DOWNTIME_CD4plnt4_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD5DNCD5_CFM'        json = 'YY1_DOWNTIME_CD5dncd5_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CD5PLNT5_CFM'        json = 'YY1_DOWNTIME_CD5plnt5_CFM'        )
+                                ( abap = 'YY1_DOWNTIME_CODEDNCD1_CFM'       json = 'YY1_DOWNTIME_CODEdncd1_CFM'       )
+                                ( abap = 'YY1_DOWNTIME_CODEWERKS_CFM'       json = 'YY1_DOWNTIME_CODEwerks_CFM'       )
+                                ( abap = 'YY1_REWORKCODE1PLANT_CFM'         json = 'YY1_REWORKCODE1plant_CFM'         )
+                                ( abap = 'YY1_REWORKCODE1RESON_CFM'         json = 'YY1_REWORKCODE1reson_CFM'         )
+                                ( abap = 'YY1_REWORKCODE2PLANT_CFM'         json = 'YY1_REWORKCODE2PLANT_CFM'         )
+                                ( abap = 'YY1_REWORKCODE2RESON_CFM'         json = 'YY1_REWORKCODE2RESON_CFM'         )
+                                ( abap = 'YY1_REWORKCODE3PLANT_CFM'         json = 'YY1_REWORKCODE3PLANT_CFM'         )
+                                ( abap = 'YY1_REWORKCODE3RESON_CFM'         json = 'YY1_REWORKCODE3RESON_CFM'         )
+                                ( abap = 'YY1_REWORKCODE4PLANT_CFM'         json = 'YY1_REWORKCODE4PLANT_CFM'         )
+                                ( abap = 'YY1_REWORKCODE4RESON_CFM'         json = 'YY1_REWORKCODE4RESON_CFM'         )
+                                ( abap = 'YY1_REWORKCODE5PLANT_CFM'         json = 'YY1_REWORKCODE5PLANT_CFM'         )
+                                ( abap = 'YY1_REWORKCODE5RESON_CFM'         json = 'YY1_REWORKCODE5RESON_CFM'         )
+                                ( abap = 'YY1_REWORKCODE6PLANT_CFM'         json = 'YY1_REWORKCODE6PLANT_CFM'         )
+                                ( abap = 'YY1_REWORKCODE6RESON_CFM'         json = 'YY1_REWORKCODE6RESON_CFM'         )
+                                ( abap = 'YY1_REWORKCODE7PLANT_CFM'         json = 'YY1_REWORKCODE7PLANT_CFM'         )
+                                ( abap = 'YY1_REWORKCODE7RESON_CFM'         json = 'YY1_REWORKCODE7RESON_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANITY1_CFM '         json = 'YY1_REWORKQUANTITY1_CFM'          )
+                                ( abap = 'YY1_REWORK_QUANITY1_CFMU'         json = 'YY1_REWORKQUANTITY1_CFMU'         )
+                                ( abap = 'YY1_REWORK_QUANTITY2_CFM'         json = 'YY1_REWORKQUANTITY2_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANTITY2_CFMU'        json = 'YY1_REWORKQUANTITY2_CFMU'        )
+                                ( abap = 'YY1_REWORK_QUANTITY3_CFM'         json = 'YY1_REWORKQUANTITY3_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANTITY3_CFMU'        json = 'YY1_REWORKQUANTITY3_CFMU'        )
+                                ( abap = 'YY1_REWORK_QUANTITY4_CFM'         json = 'YY1_REWORKQUANTITY4_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANTITY4_CFMU'        json = 'YY1_REWORKQUANTITY4_CFMU'        )
+                                ( abap = 'YY1_REWORK_QUANTITY5_CFM'         json = 'YY1_REWORKQUANTITY5_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANTITY5_CFMU'        json = 'YY1_REWORKQUANTITY5_CFMU'        )
+                                ( abap = 'YY1_REWORK_QUANTITY6_CFM'         json = 'YY1_REWORKQUANTITY6_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANTITY6_CFMU'        json = 'YY1_REWORKQUANTITY6_CFMU'        )
+                                ( abap = 'YY1_REWORK_QUANTITY7_CFM'         json = 'YY1_REWORKQUANTITY7_CFM'         )
+                                ( abap = 'YY1_REWORK_QUANTITY7_CFMU'        json = 'YY1_REWORKQUANTITY7_CFMU'        )
+                                ( abap = 'YY1_SCRAPCODE1PLANT_CFM'          json = 'YY1_SCRAPCODE1PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE1SCRAP_CFM'          json = 'YY1_SCRAPCODE1SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE2PLANT_CFM'          json = 'YY1_SCRAPCODE2PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE2SCRAP_CFM'          json = 'YY1_SCRAPCODE2SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE3PLANT_CFM'          json = 'YY1_SCRAPCODE3PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE3SCRAP_CFM'          json = 'YY1_SCRAPCODE3SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE4PLANT_CFM'          json = 'YY1_SCRAPCODE4PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE4SCRAP_CFM'          json = 'YY1_SCRAPCODE4SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE5PLANT_CFM'          json = 'YY1_SCRAPCODE5PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE5SCRAP_CFM'          json = 'YY1_SCRAPCODE5SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE6PLANT_CFM'          json = 'YY1_SCRAPCODE6PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE6SCRAP_CFM'          json = 'YY1_SCRAPCODE6SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE7PLANT_CFM'          json = 'YY1_SCRAPCODE7PLANT_CFM'          )
+                                ( abap = 'YY1_SCRAPCODE7SCRAP_CFM'          json = 'YY1_SCRAPCODE7SCRAP_CFM'          )
+                                ( abap = 'YY1_SCRAP_QTY1_CFM'               json = 'YY1_SCRAPQUANTITY_CFM'               )
+                                ( abap = 'YY1_SCRAP_QTY1_CFMU'              json = 'YY1_SCRAPQUANTITY_CFMU'              )
+                                ( abap = 'YY1_SCRAP_QTY2_CFM'               json = 'YY1_SCRAPQUANTITY2_CFM'               )
+                                ( abap = 'YY1_SCRAP_QTY2_CFMU'              json = 'YY1_SCRAPQUANTITY2_CFMU'              )
+                                ( abap = 'YY1_SCRAP_QTY3_CFM'               json = 'YY1_SCRAPQUANTITY3_CFM'               )
+                                ( abap = 'YY1_SCRAP_QTY3_CFMU'              json = 'YY1_SCRAPQUANTITY3_CFMU'              )
+                                ( abap = 'YY1_SCRAP_QTY4_CFM'               json = 'YY1_SCRAPQUANTITY4_CFM'               )
+                                ( abap = 'YY1_SCRAP_QTY4_CFMU'              json = 'YY1_SCRAPQUANTITY4_CFMU'              )
+                                ( abap = 'YY1_SCAP_QTY5_CFM'                json = 'YY1_SCRAPQUANTITY5_CFM'                )
+                                ( abap = 'YY1_SCAP_QTY5_CFMU'               json = 'YY1_SCRAPQUANTITY5_CFMU'               )
+                                ( abap = 'YY1_SCRAP_QUANTITY6_CFM'          json = 'YY1_SCRAPQUANTITY6_CFM'          )
+                                ( abap = 'YY1_SCRAP_QUANTITY6_CFMU'         json = 'YY1_SCRAPQUANTITY6_CFMU'         )
+                                ( abap = 'YY1_SCRAP_QUANTITY7_CFM'          json = 'YY1_SCRAPQUANTITY7_CFM'          )
+                                ( abap = 'YY1_SCRAP_QUANTITY7_CFMU'         json = 'YY1_SCRAPQUANTITY7_CFMU'         )
+                                ( abap = 'YY1_SHIFT_CODEENDTM_CFM'          json = 'YY1_SHIFT_CODEENDTM_CFM'          )
+                                ( abap = 'YY1_SHIFT_CODESHFCD_CFM'          json = 'YY1_SHIFT_CODESHFCD_CFM'          )
+                                ( abap = 'YY1_SHIFT_CODESHFTM_CFM'          json = 'YY1_SHIFT_CODESHFTM_CFM'          )
+                                ( abap = 'YY1_SHIFT_CODESTRTM_CFM'          json = 'YY1_SHIFT_CODESTRTM_CFM'          )
+                                ( abap = 'YY1_DATE_CFM'                     json = 'YY1_Date_CFM'                     )
+                                ( abap = 'TO_PRODNORDCONFMATLDOCITM'        json = 'to_ProdnOrdConfMatlDocItm'        )
+                                ( abap = 'RESULTS'                          json = 'results'                          )
+                                ( abap = 'ORDERITEM'                        json = 'OrderItem'                        )
+                                ( abap = 'RESERVATION'                      json = 'Reservation'                      ) ##NO_TEXT
+                                ( abap = 'RESERVATIONITEM'                  json = 'ReservationItem'                  )
+                                ( abap = 'STORAGELOCATION'                  json = 'StorageLocation'                  )
+                                ( abap = 'BATCH'                            json = 'Batch'                            )
+                                ( abap = 'GOODSMOVEMENTTYPE'                json = 'GoodsMovementType'                )
+                                ( abap = 'GOODSMOVEMENTREASONCODE'          json = 'GoodsMovementReasonCode'          )
+                                ( abap = 'GOODSMOVEMENTREFDOCTYPE'          json = 'GoodsMovementRefDocType'          )
+                                ( abap = 'RESERVATIONISFINALLYISSUED'       json = 'ReservationIsFinallyIssued'       )
+                                ( abap = 'ISCOMPLETELYDELIVERED'            json = 'IsCompletelyDelivered'            )
+                                ( abap = 'MATERIALDOCUMENTITEMTEXT'         json = 'MaterialDocumentItemText'         )
+                                ( abap = 'ENTRYUNIT'                        json = 'EntryUnit'                        )
+                                ( abap = 'QUANTITYINENTRYUNIT'              json = 'QuantityInEntryUnit'     ) ).
 
     rt_json = /ui2/cl_json=>serialize(  data = ip_data
                                         compress = abap_false
@@ -1359,304 +1453,457 @@ lt_name_map = VALUE #(  ( abap = 'ORDERID'                          json = 'Orde
 
 
   METHOD read.
-    if keys is not initial.
-        select *
-          from zi_pord_conf
-           for all entries in @keys
-         where SapUuid eq @keys-SapUuid
-           and Orderid eq @keys-Orderid
-          into table @data(lt_head_data).
+    IF keys IS NOT INITIAL.
+      SELECT *
+        FROM zi_pord_conf
+         FOR ALL ENTRIES IN @keys
+       WHERE sapuuid EQ @keys-sapuuid
+         AND orderid EQ @keys-orderid
+        INTO TABLE @DATA(lt_head_data).
 
-        if lt_head_data is not initial.
-            result = CORRESPONDING #( lt_head_data ).
-        endif.
-        free : lt_head_data.
-    endif.
+      IF lt_head_data IS NOT INITIAL.
+        result = CORRESPONDING #( lt_head_data ).
+      ENDIF.
+      FREE : lt_head_data.
+    ENDIF.
   ENDMETHOD.
 
 
-  METHOD UPDT_PROP.
-    types : tt_updt type table for UPDATE zi_pord_conf_item,
-            ty_updt type line of tt_updt.
+  METHOD updt_prop.
+    TYPES : tt_updt TYPE TABLE FOR UPDATE zi_pord_conf_item,
+            ty_updt TYPE LINE OF tt_updt.
 
-    data : lt_mvt_result type tt_mvt_result,
-           ls_mvt_result type ty_mvt_result,
-           ls_mvt_tmp_result type ty_mvt_result,
-           lt_mvt_tmp_result type tt_mvt_result.
+    DATA : lt_mvt_result     TYPE tt_mvt_result,
+           ls_mvt_result     TYPE ty_mvt_result,
+           ls_mvt_tmp_result TYPE ty_mvt_result,
+           lt_mvt_tmp_result TYPE tt_mvt_result.
 
-    data: lt_head type standard table of zdt_pord_cf_head,
-          ls_head type zdt_pord_cf_head,
-          lt_item type standard table of zdt_pord_cf_item,
-          ls_item type zdt_pord_cf_item,
-          lt_item_btch type standard table of zdt_pord_cf_btch,
-          ls_item_btch type zdt_pord_cf_btch,
-          lt_updt type tt_updt,
-          ls_updt type ty_updt.
+    DATA: lt_head          TYPE STANDARD TABLE OF zdt_pord_cf_head,
+          ls_head          TYPE zdt_pord_cf_head,
+          lt_item          TYPE STANDARD TABLE OF zdt_pord_cf_item,
+          ls_item          TYPE zdt_pord_cf_item,
+          lt_item_btch     TYPE STANDARD TABLE OF zdt_pord_cf_btch,
+          ls_item_btch     TYPE zdt_pord_cf_btch,
+          lt_item_btch_tmp TYPE STANDARD TABLE OF zdt_pord_cf_btch,
+          ls_item_btch_tmp TYPE zdt_pord_cf_btch,
+          lt_updt          TYPE tt_updt,
+          ls_updt          TYPE ty_updt,
+          lv_count         TYPE i.
+
+    DATA : lv_stock TYPE p LENGTH 13 DECIMALS 3.
 
     ls_head = ip_head.
 
-    if ls_head is not initial.
-        data(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
+    IF ls_head IS NOT INITIAL.
+      DATA(lv_user) = cl_abap_context_info=>get_user_technical_name( ).
 
-        select *
-          from zdt_pord_cf_item
-         where fg_uuid eq @ls_head-sap_uuid
-           and orderid eq @ls_head-orderid
-           and fgmaterial eq @ls_head-material
-           and userid eq @lv_user
-          into table @lt_item.
+      SELECT *
+        FROM zdt_pord_cf_item
+       WHERE fg_uuid EQ @ls_head-sap_uuid
+         AND orderid EQ @ls_head-orderid
+         AND fgmaterial EQ @ls_head-material
+         AND userid EQ @lv_user
+        INTO TABLE @lt_item.
 
-        if lt_item is not initial.
-            select *
-              from zdt_pord_cf_btch
-               for all entries in @lt_item
-             where material eq @lt_item-material
-               and plant eq @lt_item-plant
-               and storagelocation eq @lt_item-storagelocation
-               and userid eq @lv_user
-              into table @lt_item_btch.
+      IF lt_item IS NOT INITIAL.
+        SELECT *
+          FROM zdt_pord_cf_btch
+           FOR ALL ENTRIES IN @lt_item
+         WHERE material EQ @lt_item-material
+           AND plant EQ @lt_item-plant
+           AND storagelocation EQ @lt_item-storagelocation
+           AND userid EQ @lv_user
+          INTO TABLE @lt_item_btch_tmp.
 
-            read table lt_item into ls_item index 1."#EC CI_NOORDER
+        READ TABLE lt_item INTO ls_item INDEX 1.        "#EC CI_NOORDER
 
-            case ls_head-ordertype.
-                WHEN 'DISM'.
-                    READ ENTITIES OF i_ProductionOrdConfirmationTP
-                    ENTITY ProductionOrderConfirmation
-                    EXECUTE GetGdsMvtProposal
-                    FROM VALUE #( ( ConfirmationGroup = ls_item-confirmationgroup
-                                    %param-ConfirmationReworkQuantity = ls_head-confirmationquantity    ) )
-                    RESULT DATA(lt_movement_result)
-                    FAILED DATA(lt_movement_failed)
-                    REPORTED DATA(lt_movement_reported).
+        CASE ls_head-ordertype.
+          WHEN 'DISM'.
+            READ ENTITIES OF i_productionordconfirmationtp
+            ENTITY productionorderconfirmation
+            EXECUTE getgdsmvtproposal
+            FROM VALUE #( ( confirmationgroup = ls_item-confirmationgroup
+                            %param-confirmationreworkquantity = ls_head-confirmationquantity    ) )
+            RESULT DATA(lt_movement_result)
+            FAILED DATA(lt_movement_failed)
+            REPORTED DATA(lt_movement_reported).
 
-                    if lt_movement_result is not initial.
-                        delete lt_movement_result where %param-GoodsMovementType eq '101'.
-                    endif.
-                WHEN others.
-                    if ls_head-confirmationreworkquantity gt 0.
-                        READ ENTITIES OF i_ProductionOrdConfirmationTP
-                        ENTITY ProductionOrderConfirmation
-                        EXECUTE GetGdsMvtProposal
-                        FROM VALUE #( ( ConfirmationGroup = ls_item-confirmationgroup
-                                        %param-ConfirmationYieldQuantity = ls_head-confirmationquantity
-                                        %param-ConfirmationReworkQuantity = ls_head-confirmationreworkquantity  ) )
-                        RESULT lt_movement_result
-                        FAILED lt_movement_failed
-                        REPORTED lt_movement_reported.
-                    else.
-                        READ ENTITIES OF i_ProductionOrdConfirmationTP
-                        ENTITY ProductionOrderConfirmation
-                        EXECUTE GetGdsMvtProposal
-                        FROM VALUE #( ( ConfirmationGroup = ls_item-confirmationgroup
-                                        %param-ConfirmationYieldQuantity = ls_head-confirmationquantity    ) )
-                        RESULT lt_movement_result
-                        FAILED lt_movement_failed
-                        REPORTED lt_movement_reported.
-                    endif.
-            endcase.
+            IF lt_movement_result IS NOT INITIAL.
+              DELETE lt_movement_result WHERE %param-goodsmovementtype EQ '101'.
+            ENDIF.
+          WHEN OTHERS.
+            IF ls_head-confirmationreworkquantity GT 0.
+              READ ENTITIES OF i_productionordconfirmationtp
+              ENTITY productionorderconfirmation
+              EXECUTE getgdsmvtproposal
+              FROM VALUE #( ( confirmationgroup = ls_item-confirmationgroup
+                              %param-confirmationyieldquantity = ls_head-confirmationquantity
+                              %param-confirmationreworkquantity = ls_head-confirmationreworkquantity  ) )
+              RESULT lt_movement_result
+              FAILED lt_movement_failed
+              REPORTED lt_movement_reported.
+            ELSE.
+              READ ENTITIES OF i_productionordconfirmationtp
+              ENTITY productionorderconfirmation
+              EXECUTE getgdsmvtproposal
+              FROM VALUE #( ( confirmationgroup = ls_item-confirmationgroup
+                              %param-confirmationyieldquantity = ls_head-confirmationquantity    ) )
+              RESULT lt_movement_result
+              FAILED lt_movement_failed
+              REPORTED lt_movement_reported.
+            ENDIF.
+        ENDCASE.
 
-            if lt_movement_result is not initial.
-                loop at lt_movement_result into data(ls_movement_result).
-                    if ls_movement_result-%param-GoodsMovementType eq '101'.
-                       ls_mvt_result = CORRESPONDING #( ls_movement_result-%param ).
-                       append : ls_mvt_result to lt_mvt_result.
-                    elseif ls_movement_result-%param-GoodsMovementType eq '261' or ls_movement_result-%param-GoodsMovementType eq '531'.
-                         ls_mvt_tmp_result = CORRESPONDING #( ls_movement_result-%param ).
-                         append : ls_mvt_tmp_result to lt_mvt_tmp_result.
-                    endif.
+        IF lt_movement_result IS NOT INITIAL.
+          LOOP AT lt_movement_result INTO DATA(ls_movement_result).
+            IF ls_movement_result-%param-goodsmovementtype EQ '101'.
+              ls_mvt_result = CORRESPONDING #( ls_movement_result-%param ).
+              APPEND : ls_mvt_result TO lt_mvt_result.
+            ELSEIF ls_movement_result-%param-goodsmovementtype EQ '261' OR ls_movement_result-%param-goodsmovementtype EQ '531'.
+              ls_mvt_tmp_result = CORRESPONDING #( ls_movement_result-%param ).
+              APPEND : ls_mvt_tmp_result TO lt_mvt_tmp_result.
+            ENDIF.
 
-                    clear : ls_mvt_result, ls_movement_result,ls_mvt_tmp_result.
-                endloop.
+            CLEAR : ls_mvt_result, ls_movement_result,ls_mvt_tmp_result.
+          ENDLOOP.
 
-                if lt_mvt_tmp_result is not initial.
-                    data(lt_btch) = zcl_pord_conf=>get_batch( ip_data = lt_mvt_tmp_result ).
-                    append lines of lt_mvt_tmp_result to lt_mvt_result.
-                endif.
+          IF lt_mvt_tmp_result IS NOT INITIAL.
+            DATA(lt_btch) = zcl_pord_conf=>get_batch( ip_data = lt_mvt_tmp_result ).
+            APPEND LINES OF lt_mvt_tmp_result TO lt_mvt_result.
+          ENDIF.
 
-                loop at lt_mvt_result into ls_mvt_result.
-                    loop at lt_item into ls_item where material = ls_mvt_result-Material
-                                                   and plant    = ls_mvt_result-Plant.
-                        ls_item-quantityinentryunit = COND #( WHEN ls_item-ordertype eq 'DISM' and
-                                                                   ls_item-material ne ls_item-fgmaterial
-                                                              THEN ( ls_mvt_result-QuantityInEntryUnit * -1 )
-                                                              ELSE ls_mvt_result-QuantityInEntryUnit ).
+          IF lt_btch IS NOT INITIAL.
+            SELECT *
+              FROM i_stockquantitycurrentvalue_2( p_displaycurrency = 'INR' ) "#EC CI_ALL_FIELDS_NEEDED
+               FOR ALL ENTRIES IN @lt_btch
+             WHERE product EQ @lt_btch-material
+               AND plant EQ @lt_btch-plant
+               AND storagelocation EQ @lt_btch-storagelocation
+               AND batch EQ @lt_btch-batch
+               AND supplier EQ ''
+               AND inventorystocktype EQ '01'
+               AND valuationareatype EQ '1'
+              INTO TABLE @DATA(lt_mblb).
 
-*                        select
-*                        single *
-*                          from I_StockQuantityValueByType "#EC CI_ALL_FIELDS_NEEDED
-*                         where Material eq @ls_item-material
-*                           and Plant eq @ls_item-plant
-*                           and StorageLocation eq @ls_item-storagelocation
-*                           and InventoryStockType eq '01'
-*                           and ValuationAreaType eq '1'
-*                          into @data(ls_mblb).
+          ENDIF.
 
-                        ls_item-availableqty = 0. "Because Its getting recalculated.
+          IF lt_mvt_result IS NOT INITIAL.
+*                    select *
+*                      from zi_pord_mat_stock
+*                       for all entries in @lt_mvt_result
+*                     where Material eq @lt_mvt_result-Material
+*                       and Plant eq @lt_mvt_result-Plant
+*                       and StorageLocation eq @lt_mvt_result-StorageLocation
+*                      into table @data(lt_mblb_total).
 
-                        loop at lt_btch into data(ls_btch) where Material eq ls_mvt_result-Material
-                                                             and Plant    eq ls_mvt_result-Plant
-                                                             and StorageLocation eq ls_mvt_result-StorageLocation.
-                            select
-                            single *
-                              from I_StockQuantityCurrentValue_2( P_DISPLAYCURRENCY = 'INR' )"#EC CI_ALL_FIELDS_NEEDED
-                             where Product eq @ls_btch-Material
-                               and Plant eq @ls_btch-Plant
-                               and StorageLocation eq @ls_btch-StorageLocation
-                               and batch eq @ls_btch-Batch
-                               and Supplier eq ''
-                               and InventoryStockType eq '01'
-                               and ValuationAreaType eq '1'
-                              into @data(ls_mblb).
+            SELECT *
+              FROM zi_pord_mat_stock
+               FOR ALL ENTRIES IN @lt_item
+             WHERE material EQ @lt_item-material
+               AND plant EQ @lt_item-plant
+               AND storagelocation EQ @lt_item-storagelocation
+              INTO TABLE @DATA(lt_mblb_total).
 
-                            ls_item-availableqty = ls_item-availableqty + ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
-                            ls_item-qtyunit = ls_mblb-MaterialBaseUnit.
+            LOOP AT lt_mvt_result INTO ls_mvt_result.
+              LOOP AT lt_item INTO ls_item WHERE material           EQ ls_mvt_result-material
+                                             AND plant              EQ ls_mvt_result-plant
+*                                                       and StorageLocation    eq ls_mvt_result-StorageLocation
+                                             AND reservation        EQ ls_mvt_result-reservation
+                                             AND reservationitem    EQ ls_mvt_result-reservationitem.
 
-                            clear : ls_btch, ls_mblb.
-                        endloop.
-*                        ls_item-availableqty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
+                ls_item-quantityinentryunit = COND #( WHEN ls_item-ordertype EQ 'DISM' AND
+                                                           ls_item-material NE ls_item-fgmaterial
+                                                      THEN ( ls_mvt_result-quantityinentryunit * -1 )
+                                                      ELSE ls_mvt_result-quantityinentryunit ).
 
-                        modify : lt_item from ls_item.
-                         clear : ls_item, ls_updt, ls_mblb.
-                    endloop.
-                    clear : ls_mvt_result.
-               endloop.
+                " To Modify the Updated Qty for Mvt Typ 101 or Material Which do not have stock.
+                MODIFY : lt_item FROM ls_item.
 
-               loop at lt_item_btch into ls_item_btch.
-                   read table lt_btch into ls_btch with key Material = ls_item_btch-material
-                                                            Plant    = ls_item_btch-plant
-                                                            Batch    = ls_item_btch-batch.
-                   if ls_btch is initial.
-                       delete lt_item_btch where material = ls_item_btch-material
-                                             and Plant    = ls_item_btch-plant
-                                             and Batch    = ls_item_btch-batch.
-                   endif.
-                   clear : ls_btch,ls_item_btch.
-               endloop.
+                "Because availableqty is getting recalculated.
+                ls_item-availableqty = 0.
 
-               loop at lt_btch into ls_btch.
-                    loop at lt_item_btch into ls_item_btch where material = ls_btch-Material
-                                                             and plant    = ls_btch-Plant
-                                                             and storagelocation = ls_btch-StorageLocation
-                                                             and batch = ls_btch-Batch.
-                        ls_item_btch-quantityinentryunit = COND #( WHEN ls_item_btch-ordertype eq 'DISM' and
-                                                                        ls_item_btch-material ne ls_item_btch-fgmaterial
-                                                                   THEN ( ls_btch-QuantityInEntryUnit * -1 )
-                                                                   ELSE ls_btch-QuantityInEntryUnit ).
 
-                        select
-                        single *
-                          from I_StockQuantityCurrentValue_2( P_DISPLAYCURRENCY = 'INR' )"#EC CI_ALL_FIELDS_NEEDED
-                         where Product eq @ls_item_btch-material
-                           and Plant eq @ls_item_btch-plant
-                           and StorageLocation eq @ls_item_btch-storagelocation
-                           and Batch    eq @ls_item_btch-batch
-                           and Supplier eq ''
-                           and InventoryStockType eq '01'
-                           and ValuationAreaType eq '1'
-                          into @data(ls_mblb_btch).
+                LOOP AT lt_mblb_total INTO DATA(ls_mblb_total) WHERE material        EQ ls_item-material
+                                                                 AND plant           EQ ls_item-plant
+                                                                 AND storagelocation EQ ls_item-storagelocation.
 
-                        ls_item_btch-availableqty = ls_mblb_btch-MatlWrhsStkQtyInMatlBaseUnit.
+                  LOOP AT lt_btch INTO DATA(ls_btch) WHERE material           EQ ls_item-material
+                                                       AND plant              EQ ls_item-plant
+                                                       AND storagelocation    EQ ls_item-storagelocation
+                                                       AND reservation        EQ ls_item-reservation
+                                                       AND reservationitem    EQ ls_item-reservationitem.
+*                                    loop at lt_mblb into data(ls_mblb) where Product eq ls_btch-Material
+*                                                                         and Plant    eq ls_btch-Plant
+*                                                                         and StorageLocation eq ls_btch-StorageLocation
+*                                                                         and Batch eq ls_btch-Batch.
 
-                        modify : lt_item_btch from ls_item_btch.
-                         clear : ls_item_btch, ls_mblb_btch.
-                    endloop.
-                    clear : ls_btch.
-                endloop.
-                ep_item = CORRESPONDING #( lt_item ).
-                ep_btch = CORRESPONDING #( lt_item_btch ).
-            endif.
-        endif.
-    endif.
+*                                        ls_item-availableqty = ls_item-availableqty + COND #( WHEN ls_item-quantityinentryunit lt ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit THEN ls_item-quantityinentryunit
+*                                                                                              ELSE ls_mblb_item-MatlWrhsStkQtyInMatlBaseUnit ).
 
-    free : lt_item, ls_item, lt_updt, ls_updt, lt_mvt_result, lt_mvt_tmp_result, lt_btch,
-           lt_item_btch, ls_item_btch,lt_movement_result, lt_movement_failed, lt_movement_reported.
+
+*                                    endloop.
+                    lv_stock = lv_stock + ls_btch-quantityinentryunit.
+
+                    CLEAR : ls_btch.
+                  ENDLOOP.
+*                                ls_item-availableqty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
+                  ls_item-availableqty = ls_mblb_total-totalstock.
+*                                ls_item-qtyunit = ls_mblb_total-MaterialBaseUnit.
+
+                  ls_mblb_total-totalstock = ls_mblb_total-totalstock - lv_stock.
+
+                  MODIFY : lt_mblb_total FROM ls_mblb_total.
+
+                  MODIFY : lt_item FROM ls_item.
+                  CLEAR : ls_updt, ls_mblb_total, lv_stock.
+                ENDLOOP.
+                CLEAR : ls_item.
+              ENDLOOP.
+              CLEAR : ls_mvt_result.
+            ENDLOOP.
+          ENDIF.
+
+          IF lt_item_btch_tmp IS NOT INITIAL.
+            SELECT *
+              FROM i_stockquantitycurrentvalue_2( p_displaycurrency = 'INR' ) "#EC CI_ALL_FIELDS_NEEDED
+               FOR ALL ENTRIES IN @lt_item_btch_tmp "#EC CI_NO_TRANSFORM
+             WHERE product EQ @lt_item_btch_tmp-material
+               AND plant EQ @lt_item_btch_tmp-plant
+               AND storagelocation EQ @lt_item_btch_tmp-storagelocation
+               AND batch    EQ @lt_item_btch_tmp-batch
+               AND supplier EQ ''
+               AND inventorystocktype EQ '01'
+               AND valuationareatype EQ '1'
+              INTO TABLE @DATA(lt_mblb_btch).
+          ENDIF.
+
+***********************************************************************************************
+* To add new Batch Data
+***********************************************************************************************
+          SORT lt_item_btch_tmp ASCENDING BY orderid orderitem material plant storagelocation.
+          DELETE ADJACENT DUPLICATES FROM lt_item_btch_tmp COMPARING orderid
+                                                                     orderitem
+                                                                     material
+                                                                     plant
+                                                                     storagelocation.
+
+          lv_count = 0.
+
+          DATA(getprd_uuid) = cl_uuid_factory=>create_system_uuid( ).
+
+          LOOP AT lt_btch INTO ls_btch.
+            READ TABLE lt_item_btch_tmp INTO ls_item_btch_tmp WITH KEY material = ls_btch-material
+                                                                       plant    = ls_btch-plant
+                                                                       storagelocation = ls_btch-storagelocation.
+            lv_count = lv_count + 1.
+            ls_item_btch-sr_no = lv_count.
+            ls_item_btch-userid = ls_item_btch_tmp-userid.
+            ls_item_btch-batch  = ls_btch-batch.
+            ls_item_btch-availableqty = ls_item_btch_tmp-availableqty.
+            ls_item_btch-qtyunit = ls_item_btch_tmp-qtyunit.
+            ls_item_btch-confirmationgroup = ls_btch-confirmationgroup.
+            ls_item_btch-customer = ls_btch-customer.
+            ls_item_btch-description = ls_item_btch_tmp-description.
+            ls_item_btch-entryunit = ls_item_btch_tmp-entryunit.
+            ls_item_btch-entryunitisocode = ls_btch-entryunitisocode.
+            ls_item_btch-entryunitsapcode = ls_btch-entryunitsapcode.
+            ls_item_btch-ewmstoragebin = ls_btch-ewmstoragebin.
+            ls_item_btch-ewmwarehouse = ls_btch-ewmwarehouse.
+            ls_item_btch-fgmaterial = ls_item_btch_tmp-fgmaterial.
+            ls_item_btch-fg_uuid = ls_item_btch_tmp-fg_uuid.
+            ls_item_btch-goodsmovementreasoncode = ls_btch-goodsmovementreasoncode.
+            ls_item_btch-goodsmovementrefdoctype = ls_btch-goodsmovementrefdoctype.
+            ls_item_btch-goodsmovementtype = ls_btch-goodsmovementtype.
+            ls_item_btch-inventoryspecialstocktype = ls_btch-inventoryspecialstocktype.
+            ls_item_btch-inventoryusabilitycode = ls_btch-inventoryusabilitycode.
+            ls_item_btch-inventoryvaluationtype = ls_btch-inventoryvaluationtype.
+            ls_item_btch-iscompletelydelivered = ls_btch-iscompletelydelivered.
+            ls_item_btch-manufacturedate = ls_btch-manufacturedate.
+            ls_item_btch-manufacturingordercategory = ls_btch-manufacturingordercategory.
+            ls_item_btch-material = ls_btch-material.
+            ls_item_btch-orderid = ls_btch-orderid.
+            ls_item_btch-orderitem = ls_btch-orderitem.
+            ls_item_btch-ordertype = ls_head-ordertype.
+            ls_item_btch-plant = ls_btch-plant.
+            ls_item_btch-quantityinentryunit = ls_item_btch_tmp-quantityinentryunit.
+            ls_item_btch-reservation = ls_btch-reservation.
+            ls_item_btch-reservationisfinallyissued = ls_btch-reservationisfinallyissued.
+            ls_item_btch-reservationitem = ls_btch-reservationitem.
+            ls_item_btch-salesorder = ls_btch-salesorder.
+            ls_item_btch-salesorderitem = ls_btch-salesorderitem.
+            TRY.
+                ls_item_btch-sap_uuid    = getprd_uuid->create_uuid_x16( ).
+              CATCH cx_uuid_error INTO DATA(lx_uuid) .
+                DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_uuid )->if_message~get_longtext( ).
+                ##NO_HANDLER
+            ENDTRY.
+            ls_item_btch-shelflifeexpirationdate = ls_btch-shelflifeexpirationdate.
+            ls_item_btch-storagebin = ls_btch-storagebin.
+            ls_item_btch-storagelocation = ls_btch-storagelocation.
+            ls_item_btch-storagetype = ls_btch-storagetype.
+            ls_item_btch-supplier = ls_btch-supplier.
+            ls_item_btch-wbselementexternalid = ls_btch-wbselementexternalid.
+
+            APPEND : ls_item_btch TO lt_item_btch.
+            CLEAR : ls_item_btch, ls_btch, ls_item_btch_tmp.
+          ENDLOOP.
+
+***********************************************************************************************
+* To remove Unwanted Batch Data
+***********************************************************************************************
+*               loop at lt_item_btch into ls_item_btch.
+*                   read table lt_btch into ls_btch with key Material = ls_item_btch-material
+*                                                            Plant    = ls_item_btch-plant
+*                                                            Batch    = ls_item_btch-batch
+*                                                            Reservation = ls_item_btch-reservation
+*                                                            ReservationItem = ls_item_btch-reservationitem.
+*                   if ls_btch is initial.
+*                       delete lt_item_btch where material = ls_item_btch-material
+*                                             and Plant    = ls_item_btch-plant
+*                                             and Batch    = ls_item_btch-batch.
+*                   endif.
+*                   clear : ls_btch,ls_item_btch.
+*               endloop.
+
+
+
+          LOOP AT lt_btch INTO ls_btch.
+            LOOP AT lt_item_btch INTO ls_item_btch WHERE material           = ls_btch-material
+                                                     AND plant              = ls_btch-plant
+                                                     AND storagelocation    = ls_btch-storagelocation
+                                                     AND batch              = ls_btch-batch
+                                                     AND reservation        = ls_btch-reservation
+                                                     AND reservationitem    = ls_btch-reservationitem.
+              LOOP AT lt_mblb_btch INTO DATA(ls_mblb_btch) WHERE product         EQ ls_btch-material
+                                                             AND plant           EQ ls_btch-plant
+                                                             AND storagelocation EQ ls_btch-storagelocation
+                                                             AND batch           EQ ls_btch-batch.
+                ls_item_btch-quantityinentryunit = COND #( WHEN ls_item_btch-ordertype EQ 'DISM' AND
+                                                                ls_item_btch-material NE ls_item_btch-fgmaterial
+                                                           THEN ( ls_btch-quantityinentryunit * -1 )
+                                                           ELSE ls_btch-quantityinentryunit ).
+
+
+
+                ls_item_btch-availableqty = ls_mblb_btch-matlwrhsstkqtyinmatlbaseunit.
+                ls_mblb_btch-matlwrhsstkqtyinmatlbaseunit = ls_mblb_btch-matlwrhsstkqtyinmatlbaseunit - ls_item_btch-quantityinentryunit.
+                MODIFY : lt_item_btch FROM ls_item_btch,
+                         lt_mblb_btch FROM ls_mblb_btch.
+                CLEAR : ls_item_btch, ls_mblb_btch.
+              ENDLOOP.
+            ENDLOOP.
+            CLEAR : ls_btch.
+          ENDLOOP.
+
+*                loop at lt_item_btch into ls_item_btch.
+*                   read table lt_btch into ls_btch with key Material = ls_item_btch-material
+*                                                            Plant    = ls_item_btch-plant
+*                                                            Batch    = ls_item_btch-batch
+*                                                            Reservation = ls_item_btch-reservation
+*                                                            ReservationItem = ls_item_btch-reservationitem.
+*                   if ls_btch is initial.
+*                       delete lt_item_btch where material = ls_item_btch-material
+*                                             and Plant    = ls_item_btch-plant
+*                                             and Batch    = ls_item_btch-batch.
+*                   endif.
+*                   clear : ls_btch,ls_item_btch.
+*                endloop.
+
+          ep_item = CORRESPONDING #( lt_item ).
+          ep_btch = CORRESPONDING #( lt_item_btch ).
+        ENDIF.
+      ENDIF.
+    ENDIF.
+
+    FREE : lt_item, ls_item, lt_updt, ls_updt, lt_mvt_result, lt_mvt_tmp_result, lt_btch,
+           lt_item_btch, ls_item_btch,lt_item_btch_tmp, lt_movement_result, lt_movement_failed, lt_movement_reported.
 
   ENDMETHOD.
 
 
-  METHOD IF_SADL_EXIT_CALC_ELEMENT_READ~CALCULATE.
-    data : lt_tabl_read_item type tt_tabl_read_item.
+  METHOD if_sadl_exit_calc_element_read~calculate.
+    DATA : lt_tabl_read_item TYPE tt_tabl_read_item.
 
     lt_tabl_read_item = CORRESPONDING #( it_original_data ).
 
-    if lt_tabl_read_item is not initial.
-        loop at lt_tabl_read_item into data(ls_tabl_read_item).
-            select
-            single *
-              from zdt_pord_cf_item "#EC CI_NOORDER
-             where sap_uuid eq @ls_tabl_read_item-SapUuid
-               and sr_no eq @ls_tabl_read_item-SrNo
-               and orderid eq @ls_tabl_read_item-Orderid
-               and orderitem eq @ls_tabl_read_item-Orderitem
-               and material eq @ls_tabl_read_item-Material
-              into @data(ls_item).
+    IF lt_tabl_read_item IS NOT INITIAL.
+      LOOP AT lt_tabl_read_item INTO DATA(ls_tabl_read_item).
+        SELECT
+        SINGLE *
+          FROM zdt_pord_cf_item                         "#EC CI_NOORDER
+         WHERE sap_uuid EQ @ls_tabl_read_item-sapuuid
+           AND sr_no EQ @ls_tabl_read_item-srno
+           AND orderid EQ @ls_tabl_read_item-orderid
+           AND orderitem EQ @ls_tabl_read_item-orderitem
+           AND material EQ @ls_tabl_read_item-material
+          INTO @DATA(ls_item).
 
-            if ls_item is not initial.
-                select
-                single *
-                  from I_StockQuantityCurrentValue_2( P_DISPLAYCURRENCY = 'INR' )
-                 where Product eq @ls_item-material
-                   and Plant eq @ls_item-plant
-                   and StorageLocation eq @ls_item-storagelocation
-                   and Supplier eq ''
-                   and InventoryStockType eq '01'
-                   and ValuationAreaType eq '1'
-                  into @data(ls_mblb).
+        IF ls_item IS NOT INITIAL.
+          SELECT
+          SINGLE *
+            FROM i_stockquantitycurrentvalue_2( p_displaycurrency = 'INR' )
+           WHERE product EQ @ls_item-material
+             AND plant EQ @ls_item-plant
+             AND storagelocation EQ @ls_item-storagelocation
+             AND supplier EQ ''
+             AND inventorystocktype EQ '01'
+             AND valuationareatype EQ '1'
+            INTO @DATA(ls_mblb).
 
-                ls_tabl_read_item-Quantityinentryunit = ls_item-quantityinentryunit.
-                ls_tabl_read_item-CompQty = ls_item-quantityinentryunit.
+          ls_tabl_read_item-quantityinentryunit = ls_item-quantityinentryunit.
+          ls_tabl_read_item-compqty = ls_item-quantityinentryunit.
 
-                if ls_mblb is not initial.
-                    ls_tabl_read_item-Availableqty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
-                    ls_tabl_read_item-UnrsQty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
-                endif.
+          IF ls_mblb IS NOT INITIAL.
+            ls_tabl_read_item-availableqty = ls_mblb-matlwrhsstkqtyinmatlbaseunit.
+            ls_tabl_read_item-unrsqty = ls_mblb-matlwrhsstkqtyinmatlbaseunit.
+          ENDIF.
 
-                modify : lt_tabl_read_item from ls_tabl_read_item.
-                 clear : ls_tabl_read_item.
-            endif.
+          MODIFY : lt_tabl_read_item FROM ls_tabl_read_item.
+          CLEAR : ls_tabl_read_item.
+        ENDIF.
 
-            clear : ls_tabl_read_item, ls_mblb, ls_item.
-        endloop.
+        CLEAR : ls_tabl_read_item, ls_mblb, ls_item.
+      ENDLOOP.
 
-        ct_calculated_data = CORRESPONDING #( lt_tabl_read_item ).
-    endif.
+      ct_calculated_data = CORRESPONDING #( lt_tabl_read_item ).
+    ENDIF.
   ENDMETHOD.
 
 
-  METHOD IF_SADL_EXIT_CALC_ELEMENT_READ~GET_CALCULATION_INFO.
+  METHOD if_sadl_exit_calc_element_read~get_calculation_info.
 
   ENDMETHOD.
 
 
-  METHOD CONV_DATE.
-    data:  lv_tims type timestamp,
-           lv_epoch_ms_p TYPE p length 16 decimals 0,
-           lv_epoch_ms_e TYPE p length 16 decimals 0.
+  METHOD conv_date.
+    DATA: lv_tims       TYPE timestamp,
+          lv_epoch_ms_p TYPE p LENGTH 16 DECIMALS 0,
+          lv_epoch_ms_e TYPE p LENGTH 16 DECIMALS 0.
 
     GET TIME STAMP FIELD lv_tims.
 
     TRY.
 
-        call method cl_abap_tstmp=>systemtstmp_syst2utc
+        CALL METHOD cl_abap_tstmp=>systemtstmp_syst2utc
           EXPORTING
-            syst_date       = ip_date
-            syst_time       = cl_abap_context_info=>get_system_time( )
-*            pendantic_check = ' '
+            syst_date = ip_date
+            syst_time = cl_abap_context_info=>get_system_time( )
+*           pendantic_check = ' '
           IMPORTING
-            utc_tstmp       = data(lv_utc_tims).
+            utc_tstmp = DATA(lv_utc_tims).
 
-        call method cl_abap_tstmp=>subtract
+        CALL METHOD cl_abap_tstmp=>subtract
           EXPORTING
             tstmp1 = lv_utc_tims
             tstmp2 = cl_abap_tstmp=>unix_zero
           RECEIVING
-            r_secs = data(lv_msec_p).
+            r_secs = DATA(lv_msec_p).
 
-      CATCH cx_parameter_invalid_type into data(lx_invalid_type).
-        data(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_invalid_type )->if_message~get_longtext( ).
-      CATCH cx_parameter_invalid_range into data(lx_invalid_range).
+      CATCH cx_parameter_invalid_type INTO DATA(lx_invalid_type).
+        DATA(exception_message) = cl_message_helper=>get_latest_t100_exception( lx_invalid_type )->if_message~get_longtext( ).
+      CATCH cx_parameter_invalid_range INTO DATA(lx_invalid_range).
         exception_message = cl_message_helper=>get_latest_t100_exception( lx_invalid_range )->if_message~get_longtext( ).
-      CATCH cx_abap_context_info_error into data(lx_info_error).
+      CATCH cx_abap_context_info_error INTO DATA(lx_info_error).
         exception_message = cl_message_helper=>get_latest_t100_exception( lx_info_error )->if_message~get_longtext( ).
         "handle exception
     ENDTRY.
@@ -1665,262 +1912,300 @@ lt_name_map = VALUE #(  ( abap = 'ORDERID'                          json = 'Orde
 
     ep_pdate = |/Date({ lv_epoch_ms_p })/|.
 
-    data(lv_cnv_time) = cl_abap_context_info=>get_system_time( ).
+    DATA(lv_cnv_time) = cl_abap_context_info=>get_system_time( ).
 
     ep_ptime = |PT{ lv_cnv_time(2) }H{ lv_cnv_time+2(2) }M{ lv_cnv_time+4(2) }S|.
 
-    clear : lv_tims, lv_cnv_time, lv_utc_tims, lv_epoch_ms_e, lv_epoch_ms_p.
+    CLEAR : lv_tims, lv_cnv_time, lv_utc_tims, lv_epoch_ms_e, lv_epoch_ms_p.
   ENDMETHOD.
 
 
-  METHOD UPDT_QUAN.
-    types : tt_updt type table for UPDATE zi_pord_conf_item,
-            ty_updt type line of tt_updt.
+  METHOD updt_quan.
+    TYPES : tt_updt TYPE TABLE FOR UPDATE zi_pord_conf_item,
+            ty_updt TYPE LINE OF tt_updt.
 
-    data: lt_head type standard table of zdt_pord_cf_head,
-          ls_head type zdt_pord_cf_head,
-          lt_item type standard table of zdt_pord_cf_item,
-          ls_item type zdt_pord_cf_item,
-          lt_updt type tt_updt,
-          ls_updt type ty_updt.
+    DATA: lt_head TYPE STANDARD TABLE OF zdt_pord_cf_head,
+          ls_head TYPE zdt_pord_cf_head,
+          lt_item TYPE STANDARD TABLE OF zdt_pord_cf_item,
+          ls_item TYPE zdt_pord_cf_item,
+          lt_updt TYPE tt_updt,
+          ls_updt TYPE ty_updt.
 
     lt_item = ip_item.
 
-    if lt_item is not initial.
-        loop at lt_item into ls_item.
-            select
-            single *
-              from I_StockQuantityCurrentValue_2( P_DISPLAYCURRENCY = 'INR' )
-             where Product eq @ls_item-material
-               and Plant eq @ls_item-plant
-               and StorageLocation eq @ls_item-storagelocation
-               and Supplier eq ''
-               and InventoryStockType eq '01'
-               and ValuationAreaType eq '1'
-              into @data(ls_mblb).
+    IF lt_item IS NOT INITIAL.
+      LOOP AT lt_item INTO ls_item.
+        SELECT
+        SINGLE *
+          FROM i_stockquantitycurrentvalue_2( p_displaycurrency = 'INR' )
+         WHERE product EQ @ls_item-material
+           AND plant EQ @ls_item-plant
+           AND storagelocation EQ @ls_item-storagelocation
+           AND supplier EQ ''
+           AND inventorystocktype EQ '01'
+           AND valuationareatype EQ '1'
+          INTO @DATA(ls_mblb).
 
-            ls_updt-SapUuid = ls_item-sap_uuid.
-            ls_updt-SrNo = ls_item-sr_no.
-            ls_updt-Orderid = ls_item-orderid.
-            ls_updt-Orderitem = ls_item-orderitem.
-            ls_updt-Material = ls_item-material.
+        ls_updt-sapuuid = ls_item-sap_uuid.
+        ls_updt-srno = ls_item-sr_no.
+        ls_updt-orderid = ls_item-orderid.
+        ls_updt-orderitem = ls_item-orderitem.
+        ls_updt-material = ls_item-material.
 
-            if ls_mblb is not initial.
-                if ls_mblb-MatlWrhsStkQtyInMatlBaseUnit gt 0.
-                    ls_updt-Availableqty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
-                    ls_item-availableqty = ls_mblb-MatlWrhsStkQtyInMatlBaseUnit.
+        IF ls_mblb IS NOT INITIAL.
+          IF ls_mblb-matlwrhsstkqtyinmatlbaseunit GT 0.
+            ls_updt-availableqty = ls_mblb-matlwrhsstkqtyinmatlbaseunit.
+            ls_item-availableqty = ls_mblb-matlwrhsstkqtyinmatlbaseunit.
 
-                    ls_updt-%control-Availableqty = if_abap_behv=>mk-on.
+            ls_updt-%control-availableqty = if_abap_behv=>mk-on.
 
-                    append : ls_updt to lt_updt.
+            APPEND : ls_updt TO lt_updt.
 
-                    MODIFY ENTITIES OF ZI_PORD_CONF ##EML_IN_LOOP_OK
-                    ENTITY zi_pord_conf_item
-                    UPDATE FROM lt_updt
-                    FAILED DATA(lt_updt_failed)
-                    REPORTED DATA(lt_updt_reported).
-                endif.
-            endif.
-            clear : ls_item, ls_mblb, ls_updt.
-             free : lt_updt.
-        endloop.
-    endif.
+            MODIFY ENTITIES OF zi_pord_conf ##EML_IN_LOOP_OK
+            ENTITY zi_pord_conf_item
+            UPDATE FROM lt_updt
+            FAILED DATA(lt_updt_failed)
+            REPORTED DATA(lt_updt_reported).
+          ENDIF.
+        ENDIF.
+        CLEAR : ls_item, ls_mblb, ls_updt.
+        FREE : lt_updt.
+      ENDLOOP.
+    ENDIF.
 
     rt_item = lt_item.
 
-    free : ls_item, ls_mblb, ls_updt, lt_updt, lt_item.
+    FREE : ls_item, ls_mblb, ls_updt, lt_updt, lt_item.
   ENDMETHOD.
 
 
-  METHOD CHCK_COMP.
-    data : lt_check_mat type tt_check_mat.
+  METHOD chck_comp.
+    DATA : lt_check_mat TYPE tt_check_mat.
 
-    select
-    single ProductionOrder,
-           ProductionOrderType
-      from I_ProductionOrder
-     where ProductionOrder eq @ip_aufnr
-      into @data(ls_pord_dat).
+    SELECT
+    SINGLE productionorder,
+           productionordertype
+      FROM i_productionorder
+     WHERE productionorder EQ @ip_aufnr
+      INTO @DATA(ls_pord_dat).
 
     READ ENTITIES OF i_productionordertp
-    ENTITY ProductionOrder
-    BY \_Component
-    ALL FIELDS WITH VALUE #( ( %key-ProductionOrder = ip_aufnr ) )
+    ENTITY productionorder
+    BY \_component
+    ALL FIELDS WITH VALUE #( ( %key-productionorder = ip_aufnr ) )
     RESULT DATA(lt_comp_result)
     FAILED DATA(lt_comp_failed)
     REPORTED DATA(lt_comp_reported).
 
     READ ENTITIES OF i_productionordertp
-    ENTITY ProductionOrder
-    BY \_Operation
-    ALL FIELDS WITH VALUE #( ( ProductionOrder = ip_aufnr ) )
+    ENTITY productionorder
+    BY \_operation
+    ALL FIELDS WITH VALUE #( ( productionorder = ip_aufnr ) )
     RESULT   DATA(lt_opr_result)
     FAILED   DATA(lt_opr_failed)
     REPORTED DATA(lt_opr_reported).
 
-    sort lt_opr_result DESCENDING by ProductionOrderOperation.
-    read table lt_opr_result into data(ls_opr_result) index 1.
-    delete lt_opr_result where ProductionOrderOperation ne ls_opr_result-ProductionOrderOperation.
+    SORT lt_opr_result DESCENDING BY productionorderoperation.
+    READ TABLE lt_opr_result INTO DATA(ls_opr_result) INDEX 1.
+    DELETE lt_opr_result WHERE productionorderoperation NE ls_opr_result-productionorderoperation.
 
-    READ ENTITIES OF i_ProductionOrdConfirmationTP
-    ENTITY ProductionOrderConfirmation
-    EXECUTE GetConfProposal
-    FROM VALUE #( ( %param-OrderID = lt_opr_result[ 1 ]-ProductionOrder %param-OrderOperation = lt_opr_result[ 1 ]-ProductionOrderOperation %param-Sequence = lt_opr_result[ 1 ]-ProductionOrderSequence ) )
+    READ ENTITIES OF i_productionordconfirmationtp
+    ENTITY productionorderconfirmation
+    EXECUTE getconfproposal
+    FROM VALUE #( ( %param-orderid = lt_opr_result[ 1 ]-productionorder %param-orderoperation = lt_opr_result[ 1 ]-productionorderoperation %param-sequence = lt_opr_result[ 1 ]-productionordersequence ) )
     RESULT DATA(res_confprop)
     FAILED DATA(fail_confprop)
     REPORTED DATA(rpt_confprop).
 
-    if res_confprop is not initial.
-        loop at res_confprop into data(ls_confprop).
-            case ls_pord_dat-ProductionOrderType.
-                WHEN 'DISM'.
-                    READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                    ENTITY ProductionOrderConfirmation
-                    EXECUTE GetGdsMvtProposal
-                    FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                    %param-ConfirmationReworkQuantity = ls_confprop-%param-ConfirmationYieldQuantity    ) )
-                    RESULT DATA(lt_movement_result)
-                    FAILED DATA(lt_movement_failed)
-                    REPORTED DATA(lt_movement_reported).
+    IF res_confprop IS NOT INITIAL.
+      LOOP AT res_confprop INTO DATA(ls_confprop).
+        CASE ls_pord_dat-productionordertype.
+          WHEN 'DISM'.
+            READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+            ENTITY productionorderconfirmation
+            EXECUTE getgdsmvtproposal
+            FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                            %param-confirmationreworkquantity = ls_confprop-%param-confirmationyieldquantity    ) )
+            RESULT DATA(lt_movement_result)
+            FAILED DATA(lt_movement_failed)
+            REPORTED DATA(lt_movement_reported).
 
-                    if lt_movement_result is not initial.
-                        delete lt_movement_result where %param-GoodsMovementType eq '101'.
-                    endif.
-                WHEN 'REWK'.
-                    READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                    ENTITY ProductionOrderConfirmation
-                    EXECUTE GetGdsMvtProposal
-                    FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                    %param-ConfirmationYieldQuantity = ls_confprop-%param-ConfirmationYieldQuantity  ) )
-                    RESULT lt_movement_result
-                    FAILED lt_movement_failed
-                    REPORTED lt_movement_reported.
-                WHEN others.
-                    if ls_confprop-%param-ConfirmationReworkQuantity gt 0.
-                        READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                        ENTITY ProductionOrderConfirmation
-                        EXECUTE GetGdsMvtProposal
-                        FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                        %param-ConfirmationYieldQuantity = ls_confprop-%param-ConfirmationYieldQuantity
-                                        %param-ConfirmationReworkQuantity = ls_confprop-%param-ConfirmationReworkQuantity    ) )
-                        RESULT lt_movement_result
-                        FAILED lt_movement_failed
-                        REPORTED lt_movement_reported.
-                    elseif ls_confprop-%param-ConfirmationReworkQuantity eq 0.
-                        READ ENTITIES OF i_ProductionOrdConfirmationTP  ##EML_IN_LOOP_OK
-                        ENTITY ProductionOrderConfirmation
-                        EXECUTE GetGdsMvtProposal
-                        FROM VALUE #( ( ConfirmationGroup = ls_confprop-ConfirmationGroup
-                                        %param-ConfirmationYieldQuantity = ls_confprop-%param-ConfirmationYieldQuantity    ) )
-                        RESULT lt_movement_result
-                        FAILED lt_movement_failed
-                        REPORTED lt_movement_reported.
-                    endif.
-            endcase.
-        endloop.
+            IF lt_movement_result IS NOT INITIAL.
+              DELETE lt_movement_result WHERE %param-goodsmovementtype EQ '101'.
+            ENDIF.
+          WHEN 'REWK'.
+            READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+            ENTITY productionorderconfirmation
+            EXECUTE getgdsmvtproposal
+            FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                            %param-confirmationyieldquantity = ls_confprop-%param-confirmationyieldquantity  ) )
+            RESULT lt_movement_result
+            FAILED lt_movement_failed
+            REPORTED lt_movement_reported.
+          WHEN OTHERS.
+            IF ls_confprop-%param-confirmationreworkquantity GT 0.
+              READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+              ENTITY productionorderconfirmation
+              EXECUTE getgdsmvtproposal
+              FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                              %param-confirmationyieldquantity = ls_confprop-%param-confirmationyieldquantity
+                              %param-confirmationreworkquantity = ls_confprop-%param-confirmationreworkquantity    ) )
+              RESULT lt_movement_result
+              FAILED lt_movement_failed
+              REPORTED lt_movement_reported.
+            ELSEIF ls_confprop-%param-confirmationreworkquantity EQ 0.
+              READ ENTITIES OF i_productionordconfirmationtp  ##EML_IN_LOOP_OK
+              ENTITY productionorderconfirmation
+              EXECUTE getgdsmvtproposal
+              FROM VALUE #( ( confirmationgroup = ls_confprop-confirmationgroup
+                              %param-confirmationyieldquantity = ls_confprop-%param-confirmationyieldquantity    ) )
+              RESULT lt_movement_result
+              FAILED lt_movement_failed
+              REPORTED lt_movement_reported.
+            ENDIF.
+        ENDCASE.
+      ENDLOOP.
 
-        if lt_movement_result is not initial and lt_comp_result is not initial.
-            delete lt_movement_result where %param-GoodsMovementType eq '101'.
+      IF lt_movement_result IS NOT INITIAL AND lt_comp_result IS NOT INITIAL.
+        DELETE lt_movement_result WHERE %param-goodsmovementtype EQ '101'.
 
-            data(lv_comp) = lines( lt_comp_result ).
-            data(lv_gmvt) = lines( lt_movement_result ).
+        DATA(lv_comp) = lines( lt_comp_result ).
+        DATA(lv_gmvt) = lines( lt_movement_result ).
 
-            if lv_comp ne lv_gmvt.
-                loop at lt_comp_result into data(ls_comp_result).
-                    read table lt_movement_result into data(ls_movement_result) with key %param-Material = ls_comp_result-Material.
-                    if ls_movement_result is initial.
-                        rt_comp = VALUE #( ( stats = 'X' compo = ls_comp_result-Material ) ).
-                    endif.
-                    clear : ls_movement_result, ls_comp_result.
-                endloop.
-            endif.
-        endif.
-    endif.
-    free : lv_comp, lv_gmvt, lt_comp_result, lt_movement_result, res_confprop, lt_opr_result.
+        IF lv_comp NE lv_gmvt.
+          LOOP AT lt_comp_result INTO DATA(ls_comp_result).
+            READ TABLE lt_movement_result INTO DATA(ls_movement_result) WITH KEY %param-material = ls_comp_result-material.
+            IF ls_movement_result IS INITIAL.
+              rt_comp = VALUE #( ( stats = 'X' compo = ls_comp_result-material ) ).
+            ENDIF.
+            CLEAR : ls_movement_result, ls_comp_result.
+          ENDLOOP.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+    FREE : lv_comp, lv_gmvt, lt_comp_result, lt_movement_result, res_confprop, lt_opr_result.
   ENDMETHOD.
 
 
-  METHOD GET_BATCH.
-    DATA : ls_data type ty_mvt_result,
-           lt_data type tt_mvt_result,
-           ls_btch type ty_mvt_result,
-           lt_btch type tt_mvt_result.
+  METHOD get_batch.
+    TYPES : BEGIN OF ty_data_indx.
+              INCLUDE TYPE ty_mvt_result.
+    TYPES :   index TYPE i,
+              srnum TYPE i,
+            END OF ty_data_indx,
+            tt_data_indx TYPE STANDARD TABLE OF ty_data_indx WITH EMPTY KEY.
 
-    data : lv_bquan type menge_d,
-           lv_blqty type menge_d,
-           lv_cnqty type menge_d.
+    DATA : ls_data      TYPE ty_data_indx,
+           lt_data      TYPE tt_data_indx,
+           ls_btch      TYPE ty_mvt_result,
+           lt_btch      TYPE tt_mvt_result,
+           ls_data_indx TYPE ty_data_indx,
+           lt_data_indx TYPE tt_data_indx.
 
+    DATA : lv_bquan TYPE menge_d,
+           lv_blqty TYPE menge_d,
+           lv_cnqty TYPE menge_d,
+           lv_matnr TYPE matnr,
+           lv_index TYPE i,
+           lv_srnum TYPE i.
 
     lt_data = CORRESPONDING #( ip_data ).
 
-    if lt_data is not initial.
+    IF lt_data IS NOT INITIAL.
+      SORT lt_data BY material ASCENDING.
 
-        select Product,
-               Plant,
-               IsBatchManagementRequired
-          from I_ProductPlantBasic
-           FOR ALL ENTRIES IN @lt_data
-         where Product eq @lt_data-Material
-           and Plant   eq @lt_data-Plant
-           and IsMarkedForDeletion eq ''
-          into table @data(lt_marc).
+      lv_index = 0.
+      lv_srnum = 0.
 
-        select *
-          from zi_pord_batch_stock
-           for all entries in @lt_data
-         where Material eq @lt_data-Material
-           and Plant    eq @lt_data-Plant
-           and StorageLocation eq @lt_data-StorageLocation
-           and Batch is not initial
-           and TotalStock gt 0
-          into table @data(lt_chrg).
+      LOOP AT lt_data INTO ls_data.
+        IF lv_matnr NE ls_data-material.
+          CLEAR : lv_matnr, lv_srnum.
+          lv_index = lv_index + 1.
+          lv_matnr = ls_data-material.
+        ENDIF.
+        lv_srnum = lv_srnum + 1.
+        ls_data-index = lv_index.
+        ls_data-srnum = lv_srnum.
 
-      sort lt_chrg by Material Plant StorageLocation batch ASCENDING.
+        MODIFY : lt_data FROM ls_data.
+        CLEAR : ls_data.
+      ENDLOOP.
 
-      loop at lt_data into ls_data.
-        read table lt_marc into data(ls_marc) with key Product = ls_data-Material
-                                                       Plant   = ls_data-Plant.
-        read table lt_chrg into data(ls_csloc) with key Material = ls_data-Material
-                                                        Plant = ls_data-Plant
-                                                        StorageLocation = ls_data-StorageLocation.
-          if ls_marc-IsBatchManagementRequired = 'X'.
-             lv_bquan = ls_data-QuantityInEntryUnit.
-              if lt_chrg is not initial.
-                 if ls_csloc is not initial.
-                     if lv_bquan gt 0.
-                        lv_blqty = lv_bquan.
-                        loop at lt_chrg into data(ls_chrg) where Material = ls_data-Material.
-                            if lv_blqty gt 0.
-                               ls_btch       = CORRESPONDING #( ls_data ).
-                               ls_btch-Batch = ls_chrg-Batch.
-                               ls_btch-QuantityInEntryUnit = COND #( WHEN lv_blqty lt ls_chrg-TotalStock THEN lv_blqty
-                                                                     ELSE ls_chrg-TotalStock ).
-                               lv_blqty = lv_blqty - ls_btch-QuantityInEntryUnit.
-                               append : ls_btch to lt_btch.
-                            endif.
-                            clear : ls_chrg,ls_btch.
-                        endloop.
-                      endif.
-                  elseif ls_csloc is initial.
-                    ls_btch  = CORRESPONDING #( ls_data ).
-                    append : ls_btch to lt_btch.
-                  endif.
-              endif.
-          else.
-               ls_btch  = CORRESPONDING #( ls_data ).
-               append : ls_btch to lt_btch.
-          endif.
+      lt_data_indx = CORRESPONDING #( lt_data ).
 
-          clear : ls_data,lv_bquan,lv_blqty,ls_marc, ls_csloc.
-      endloop.
+      DELETE lt_data_indx WHERE srnum NE 1.
 
+      SELECT product,
+             plant,
+             isbatchmanagementrequired
+        FROM i_productplantbasic
+         FOR ALL ENTRIES IN @lt_data
+       WHERE product EQ @lt_data-material
+         AND plant   EQ @lt_data-plant
+         AND ismarkedfordeletion EQ ''
+        INTO TABLE @DATA(lt_marc).
 
+      SELECT *
+        FROM zi_pord_batch_stock
+         FOR ALL ENTRIES IN @lt_data
+       WHERE material EQ @lt_data-material
+         AND plant    EQ @lt_data-plant
+         AND storagelocation EQ @lt_data-storagelocation
+         AND batch IS NOT INITIAL
+         AND totalstock GT 0
+        INTO TABLE @DATA(lt_chrg).
 
+      SORT lt_chrg BY material plant storagelocation batch ASCENDING.
 
-      if lt_btch is not initial.
-         rt_batch = CORRESPONDING #( lt_btch ).
-      endif.
-    endif.
-    free : lt_btch,lt_chrg,lt_data, lt_marc.
+      LOOP AT lt_data_indx INTO ls_data_indx.
+        LOOP AT lt_data INTO ls_data WHERE index EQ ls_data_indx-index.
+          READ TABLE lt_marc INTO DATA(ls_marc) WITH KEY product = ls_data_indx-material
+                                                         plant   = ls_data_indx-plant.
+          READ TABLE lt_chrg INTO DATA(ls_csloc) WITH KEY material = ls_data_indx-material
+                                                          plant = ls_data_indx-plant
+                                                          storagelocation = ls_data_indx-storagelocation.
+          IF ls_marc-isbatchmanagementrequired = 'X'.
+            lv_bquan = ls_data-quantityinentryunit.
+            IF lt_chrg IS NOT INITIAL.
+              IF ls_csloc IS NOT INITIAL.
+                IF lv_bquan GT 0.
+                  lv_blqty = lv_bquan.
+                  LOOP AT lt_chrg INTO DATA(ls_chrg) WHERE material = ls_data-material.
+                    IF lv_blqty GT 0 AND ls_chrg-totalstock GT 0.
+                      ls_btch       = CORRESPONDING #( ls_data ).
+                      ls_btch-batch = ls_chrg-batch.
+                      ls_btch-quantityinentryunit = COND #( WHEN lv_blqty LT ls_chrg-totalstock THEN lv_blqty
+                                                            ELSE ls_chrg-totalstock ).
+                      lv_blqty = lv_blqty - ls_btch-quantityinentryunit.
+                      APPEND : ls_btch TO lt_btch.
+                      ls_chrg-totalstock = ls_chrg-totalstock - ls_btch-quantityinentryunit.
+                      MODIFY : lt_chrg FROM ls_chrg.
+
+                      IF lv_blqty EQ 0.
+                        EXIT.
+                      ENDIF.
+                    ENDIF.
+                    CLEAR : ls_chrg,ls_btch.
+                  ENDLOOP.
+                ENDIF.
+              ELSEIF ls_csloc IS INITIAL.
+                ls_btch  = CORRESPONDING #( ls_data ).
+                APPEND : ls_btch TO lt_btch.
+              ENDIF.
+            ENDIF.
+          ELSE.
+            ls_btch  = CORRESPONDING #( ls_data ).
+            APPEND : ls_btch TO lt_btch.
+          ENDIF.
+          CLEAR : ls_data,lv_bquan,lv_blqty,ls_marc, ls_csloc.
+        ENDLOOP.
+      ENDLOOP.
+
+      IF lt_btch IS NOT INITIAL.
+        SORT lt_btch BY reservation reservationitem ASCENDING.
+        rt_batch = CORRESPONDING #( lt_btch ).
+      ENDIF.
+    ENDIF.
+    FREE : lt_btch,lt_chrg,lt_data, lt_marc.
   ENDMETHOD.
 ENDCLASS.

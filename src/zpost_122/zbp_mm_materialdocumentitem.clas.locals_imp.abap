@@ -277,20 +277,20 @@ CLASS lsc_zmm_materialdocumentitem IMPLEMENTATION.
               lv_check = abap_true.
             ENDIF.
           ENDIF.
-          IF ls_matdoc-inspectionlot IS NOT INITIAL AND
-             ls_matdoc-insplotusagedecisionvaluation NE 'A'.
-            lv_check = abap_true.
-            IF lv_action = 'CR'.
-              APPEND VALUE #( %tky = zmm_cl_creditnotegr=>mt_postcrkeys[ 1 ]-%tky
-              %msg =  new_message( id       = 'ZCRRTDLVR' number   = '001' severity = if_abap_behv_message=>severity-error
-              )   ) TO reported-zmm_materialdocumentitem.
-            ELSE.
-              APPEND VALUE #( %tky = zmm_cl_creditnotegr=>mt_returndeliverykeys[ 1 ]-%tky
-              %msg =  new_message( id       = 'ZCRRTDLVR' number   = '001' severity = if_abap_behv_message=>severity-error
-              )   ) TO reported-zmm_materialdocumentitem.
-            ENDIF.
-
-          ENDIF.
+*          IF ls_matdoc-inspectionlot IS NOT INITIAL AND
+*             ls_matdoc-insplotusagedecisionvaluation NE 'A'.
+*            lv_check = abap_true.
+*            IF lv_action = 'CR'.
+*              APPEND VALUE #( %tky = zmm_cl_creditnotegr=>mt_postcrkeys[ 1 ]-%tky
+*              %msg =  new_message( id       = 'ZCRRTDLVR' number   = '001' severity = if_abap_behv_message=>severity-error
+*              )   ) TO reported-zmm_materialdocumentitem.
+*            ELSE.
+*              APPEND VALUE #( %tky = zmm_cl_creditnotegr=>mt_returndeliverykeys[ 1 ]-%tky
+*              %msg =  new_message( id       = 'ZCRRTDLVR' number   = '001' severity = if_abap_behv_message=>severity-error
+*              )   ) TO reported-zmm_materialdocumentitem.
+*            ENDIF.
+*
+*          ENDIF.
           CHECK lv_check = abap_false.
           SELECT _item~supplierinvoice,_item~fiscalyear,_item~supplierinvoiceitem,
           _item~purchaseorder,_item~purchaseorderitem,
@@ -487,11 +487,13 @@ CLASS lsc_zmm_materialdocumentitem IMPLEMENTATION.
                 AND materialdocumentyear = @tky-materialdocumentyear
                 AND purchaseorder        = @ls_creditnote_quant-purchaseorder
                 AND purchaseorderitem    = @ls_creditnote_quant-purchaseorderitem
+
               INTO TABLE @DATA(lt_matdoc_items).
 
 
             DATA(lv_batch) = VALUE #( lt_matdoc_items[ purchaseorder     = ls_creditnote_quant-purchaseorder
-                                                       purchaseorderitem = ls_creditnote_quant-purchaseorderitem ]-batch OPTIONAL ).
+                                                       purchaseorderitem = ls_creditnote_quant-purchaseorderitem
+                                                       GoodsMovementType = '101' ]-batch OPTIONAL ).
 
 
             DATA(lv_is_subcontracting) = COND abap_bool(

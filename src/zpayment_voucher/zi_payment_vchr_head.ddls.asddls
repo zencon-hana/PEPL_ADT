@@ -13,21 +13,38 @@ define root view entity ZI_PAYMENT_VCHR_HEAD
     left outer join I_BusinessPartnerBank                                               as _bnk    on _jrnlt1.Supplier = _bnk.BusinessPartner
     left outer join I_Businesspartnertaxnumber                                          as _bntx   on _sup.Supplier = _bntx.BusinessPartner
     left outer join I_SupplierCompany                                                   as _scomp  on _sup.Supplier = _scomp.Supplier
-    left outer join I_GLAccountText                                                     as _GLText on  _head.GLAccount  = _GLText.GLAccount
-                                                                                                   and _GLText.Language = $session.system_language
+    left outer join I_GLAccountText                                                     as _GLText on  _jrnlt1.GLAccount = _GLText.GLAccount
+                                                                                                   and _GLText.Language  = $session.system_language
     left outer join I_Housebank                                                         as _ihbnk  on _jrnlt1.HouseBank = _ihbnk.HouseBank
+
     left outer join I_Bank_2                                                            as _ibk    on _ihbnk.BankInternalID = _ibk.BankInternalID
 
     left outer join I_JournalEntry                                                      as _jrnl   on  _head.AccountingDocument = _jrnl.AccountingDocument
                                                                                                    and _head.CompanyCode        = _jrnl.CompanyCode
                                                                                                    and _head.FiscalYear         = _jrnl.FiscalYear
-    left outer join I_BusinessUser                                                      as _usenme on _jrnl.AccountingDocCreatedByUser = _usenme.UserID
+    left outer join I_BusinessUserBasic                                                      as _usenme on _jrnl.AccountingDocCreatedByUser = _usenme.UserID
+    left outer join I_HouseBankBasic                                                    as _bname  on _ihbnk.HouseBank = _bname.HouseBank
+    left outer join I_HouseBankAccountLinkage                                           as _hbacc  on  _jrnlt1.CompanyCode      = _hbacc.CompanyCode
+                                                                                                   and _jrnlt1.HouseBank        = _hbacc.HouseBank
+                                                                                                   and _jrnlt1.HouseBankAccount = _hbacc.HouseBankAccount
+                                                                                                   and _ibk.BankInternalID      = _bname.BankInternalID
+    left outer join I_AccountingDocumentJournal( P_Language : $session.system_language )  as _HEAD2 on _head.AccountingDocument = _HEAD2.AccountingDocument
+                                                     and _head.CompanyCode        = _HEAD2.CompanyCode
+                                                     and _head.FiscalYear         = _HEAD2.FiscalYear
+                                                     and _head.Ledger             = _HEAD2.Ledger
+                                                     and _HEAD2.LedgerGLLineItem   = '000001'
   association [0..1] to I_CompanyCode      as _comp  on  $projection.CompanyCode = _comp.CompanyCode
   association [0..1] to I_JournalEntryItem as _jrnlt on  $projection.AccountingDocument = _jrnlt.AccountingDocument
                                                      and $projection.CompanyCode        = _jrnlt.CompanyCode
                                                      and $projection.FiscalYear         = _jrnlt.FiscalYear
                                                      and $projection.Ledger             = _jrnlt.Ledger
                                                      and $projection.LedgerGLLineItem   = _jrnlt.LedgerGLLineItem
+  
+  
+  
+  // association [0..*] to I_HouseBankAccountLinkage as _bname on  _ihbnk.BankInternalID = _bname.BankInternalID
+  //                                                         and _ihbnk.HouseBank      = _bname.HouseBank
+
 
 {
   key _head.AccountingDocument,
@@ -36,10 +53,10 @@ define root view entity ZI_PAYMENT_VCHR_HEAD
       _head.Ledger,
       _head.LedgerGLLineItem,
       _head.DocumentDate,
-      _head.GLAccount,
-      _GLText.GLAccountName,
+      _HEAD2.GLAccount,
+      _HEAD2.GLAccountName,
       _jrnlt.Plant,
-      _ihbnk.BankInternalID,
+      _bnk.BankNumber                      as BankInternalID,
       _ihbnk.HouseBankChargeAccount        as cobnknme,
       _head.TransactionCurrency,
       _jrnl.AccountingDocumentType,
@@ -104,6 +121,11 @@ define root view entity ZI_PAYMENT_VCHR_HEAD
       _bntx.BPTaxNumber,
       _usenme.PersonFullName               as cretedby,
       _jrnl.AccountingDocumentCreationDate as creatdte,
+      _jrnlt1.FiscalPeriod,
+     
+      //   _bname.BankAccountNumber             as accountnumberbank,
+      _bname.BankName                      as fullnamebank,
+      _hbacc.BankAccountNumber,
       cast( '' as abap.char(3) )           as priview,
       cast( '' as abap.char(3) )           as zip,
       abap.string' '                       as pdf_url,
@@ -112,6 +134,9 @@ define root view entity ZI_PAYMENT_VCHR_HEAD
 
 }
 where
-      _head.Ledger                 = '0L'
-  and _head.LedgerGLLineItem       = '000001'
-  and _head.AccountingDocumentType = 'KZ'
+       _head.Ledger                 = '0L'
+  and  _head.LedgerGLLineItem       = '000002'
+  and(
+       _head.AccountingDocumentType = 'KZ'
+    or _head.AccountingDocumentType = 'ZP'
+  )

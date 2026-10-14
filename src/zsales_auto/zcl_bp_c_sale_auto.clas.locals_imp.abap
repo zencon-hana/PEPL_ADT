@@ -27,7 +27,8 @@ CLASS lsc_zc_sale_auto IMPLEMENTATION.
              DriverName,
              DriverLicenceNo,
              ForwadingAgent,
-             PackingDetails
+             PackingDetails,
+             numberOfPackages
    FROM zc_sale_auto
       FOR ALL ENTRIES IN @update-zc_sale_auto
       WHERE SalesOrder            = @update-zc_sale_auto-%key-SalesOrder
@@ -64,8 +65,10 @@ CLASS lsc_zc_sale_auto IMPLEMENTATION.
                                                     THEN <update_ls_sales_auto>-DriverLicenceNo ELSE <ls_sales_auto>-DriverLicenceNo )
                           ForwadingAgent = COND #( WHEN <update_ls_sales_auto>-%control-ForwadingAgent = '01'
                                                    THEN lv_nchar10 ELSE <ls_sales_auto>-ForwadingAgent )
-                          PackingDetails = COND #( WHEN <update_ls_sales_auto>-%control-PackingDetails = '01'
-                                                   THEN <update_ls_sales_auto>-PackingDetails ELSE <ls_sales_auto>-PackingDetails ) ) TO lt_zsales_auto_inp.
+                          NumberOfPackages = COND #( WHEN <update_ls_sales_auto>-%control-NumberOfPackages = '01'
+                                                   THEN <update_ls_sales_auto>-NumberOfPackages ELSE <ls_sales_auto>-NumberOfPackages ) ) TO lt_zsales_auto_inp.
+*                           PackingDetails = COND #( WHEN <update_ls_sales_auto>-%control-PackingDetails = '01'
+*                           THEN <update_ls_sales_auto>-PackingDetails ELSE <ls_sales_auto>-PackingDetails ) ) TO lt_zsales_auto_inp.
         ENDIF.
 *      lt_zsales_auto_inp = CORRESPONDING #( <update_ls_sales_auto> ).
       ENDLOOP.
@@ -89,10 +92,10 @@ CLASS lhc_ZC_SALE_AUTO DEFINITION INHERITING FROM cl_abap_behavior_handler.
       IMPORTING keys FOR ACTION zc_sale_auto~createsuccessordocs RESULT result.
     METHODS precheck_createsuccessordocs FOR PRECHECK
       IMPORTING keys FOR ACTION zc_sale_auto~createsuccessordocs.
-    METHODS generateeinvoice FOR MODIFY
-      IMPORTING keys FOR ACTION zc_sale_auto~generateeinvoice .
-    METHODS generateewaybill FOR MODIFY
-      IMPORTING keys FOR ACTION zc_sale_auto~generateewaybill .
+*    METHODS generateeinvoice FOR MODIFY
+*      IMPORTING keys FOR ACTION zc_sale_auto~generateeinvoice .
+*    METHODS generateewaybill FOR MODIFY
+*      IMPORTING keys FOR ACTION zc_sale_auto~generateewaybill .
 *    METHODS get_instance_features FOR INSTANCE FEATURES
 *      IMPORTING keys REQUEST requested_features FOR zc_sale_auto RESULT result.
 
@@ -200,8 +203,8 @@ CLASS lhc_ZC_SALE_AUTO IMPLEMENTATION.
         ENDIF.
         IF "<ls_sales_auto>-Route IS INITIAL OR
            <ls_sales_auto>-Quantity IS INITIAL OR
-           <ls_sales_auto>-QuantityUnit IS INITIAL OR
-           <ls_sales_auto>-VehicleNo IS INITIAL.
+           <ls_sales_auto>-QuantityUnit IS INITIAL .
+*           <ls_sales_auto>-VehicleNo IS INITIAL.
 *           <ls_sales_auto>-TransporterName IS INITIAL OR
 *           <ls_sales_auto>-DriverName IS INITIAL OR
 *           <ls_sales_auto>-DriverLicenceNo IS INITIAL OR
@@ -226,21 +229,21 @@ CLASS lhc_ZC_SALE_AUTO IMPLEMENTATION.
                                                                                            iv_division            = <ls_sales_auto>-Division
 *                                                                                           iv_yy1_ablad_sdi       = <ls_sales_auto>-yy1_ablad_sdi
                                                                                             ).
-        IF <ls_sales_auto>-NetPriceAmount <> lv_conditionrecordrate.
-          IF NOT ( <ls_sales_auto>-SalesOrganization = '1000' AND
-                   <ls_sales_auto>-DistributionChannel = '10' AND
-                   <ls_sales_auto>-Division = '90' ).
-            APPEND VALUE #( %key = <ls_key>-%key
-                               %msg = new_message( id       = 'ZO2C_SALES_AUTO'
-                                                   number   = '000'
-                                                   v1       = 'SO rate not matched with condition record rate'
-                                                   severity = if_abap_behv_message=>severity-error ) ) TO reported-zc_sale_auto.
-
-            APPEND VALUE #( %key = <ls_key>-%key
-                            %fail = VALUE #( cause = if_abap_behv=>cause-conflict ) ) TO failed-zc_sale_auto.
-            RETURN.
-          ENDIF.
-        ENDIF.
+*        IF <ls_sales_auto>-NetPriceAmount <> lv_conditionrecordrate.
+*          IF NOT ( <ls_sales_auto>-SalesOrganization = '1000' AND
+*                   <ls_sales_auto>-DistributionChannel = '10' AND
+*                   <ls_sales_auto>-Division = '90' ).
+*            APPEND VALUE #( %key = <ls_key>-%key
+*                               %msg = new_message( id       = 'ZO2C_SALES_AUTO'
+*                                                   number   = '000'
+*                                                   v1       = 'SO rate not matched with condition record rate'
+*                                                   severity = if_abap_behv_message=>severity-error ) ) TO reported-zc_sale_auto.
+*
+*            APPEND VALUE #( %key = <ls_key>-%key
+*                            %fail = VALUE #( cause = if_abap_behv=>cause-conflict ) ) TO failed-zc_sale_auto.
+*            RETURN.
+*          ENDIF.
+*        ENDIF.
 
         IF <ls_sales_auto>-OutboundDelivery IS NOT INITIAL.
           APPEND VALUE #( %key = <ls_key>-%key
@@ -319,155 +322,15 @@ CLASS lhc_ZC_SALE_AUTO IMPLEMENTATION.
       ENDIF.
     ENDLOOP.
   ENDMETHOD.
-
-  METHOD GenerateEinvoice.
-
-    READ ENTITIES OF zc_sale_auto IN LOCAL MODE
-          ENTITY zc_sale_auto
-          ALL FIELDS WITH CORRESPONDING #( keys )
-          RESULT DATA(lt_sales_einvoice)
-          FAILED DATA(lt_failed)
-          REPORTED DATA(lt_reported).
-
-    IF lt_sales_einvoice IS INITIAL.
-      LOOP AT keys ASSIGNING FIELD-SYMBOL(<ls_key>).
-        APPEND VALUE #( %tky = <ls_key>-%tky
-                        %msg = new_message(
-                                 id       = 'ZO2C_SALES_AUTO_MSG'
-                                 number   = '000'
-                                 severity = if_abap_behv_message=>severity-error ) ) TO reported-zc_sale_auto.
-      ENDLOOP.
-    ELSE.
-*      DATA:ls_ewaybill TYPE zzewaybill.commented by trupti7
-
-*      zcl_eway_integration_util=>get_instance(
-*        RECEIVING
-*          ro_eway_util = DATA(lo_eway_util)
-*      ).
 *
-*      lo_eway_util->get_token(
-*        IMPORTING
-*          ev_token  = DATA(lv_token)
-*          et_return = DATA(lt_return)
-*      ).
-
-*      IF lv_token IS NOT INITIAL.
+*  METHOD GenerateEinvoice.
 *
-*        " --- LOOP START ---
-*        LOOP AT lt_sales_einvoice INTO DATA(ls_sales_einvoice).
-*
-*          lo_eway_util->get_einv_data(
-*            EXPORTING
-*              token                  = lv_token
-*              iv_company_code        = '0000'
-*              iv_fiscal_year         = '0000'
-*              iv_billingdocument     = ls_sales_einvoice-BillingDocument
-*            IMPORTING
-*              einv_payload           = DATA(LS_einv_payload)
-*              einv_payload_structure = DATA(LS_einv_payload_structure)
-*              BillingDocument    = DATA(ls_BillingDocument)
-*              et_return              = DATA(lt_report)
-*          ).
-*
-*          IF LS_einv_payload IS NOT INITIAL AND lt_return IS INITIAL.
-*            lo_eway_util->generate_einv(
-*              EXPORTING
-*                einv_payload = LS_einv_payload
-*                einv_payload_structure = LS_einv_payload_structure
-*              IMPORTING
-*                einv_number  = DATA(Ls_einv_number)
-*                et_return    = DATA(LT_einv_return)
-*            ).
-*            APPEND LINES OF LT_einv_return TO lt_return.
-*          ELSE.
-*            LOOP AT lt_return INTO DATA(ls_return).
-*              APPEND VALUE #( %tky = keys[ 1 ]-%tky
-*                              %msg = new_message_with_text(
-*                                       severity = if_abap_behv_message=>severity-error
-*                                       text     = ls_return-message
-*                                     )
-*                            ) TO reported-zc_sale_auto.
-*            ENDLOOP.
-*          ENDIF.
-*
-*          IF Ls_einv_number-results-message-irn IS NOT INITIAL.
-*            " --- Map Response to Compliance Table Structure ---
-*            DATA: ls_compliance TYPE zzeinv_cockpit.
-*            ls_compliance-docno         = ls_sales_einvoice-BillingDocument.
-*            ls_compliance-bukrs         = ls_BillingDocument-CompanyCode.
-*            ls_compliance-doc_year      = ls_BillingDocument-BillingDocumentDate+0(4).
-*            ls_compliance-doc_type      = ls_BillingDocument-BillingDocumentType.
-*            ls_compliance-odn           = ls_BillingDocument-DocumentReferenceID.
-*            ls_compliance-odn_date      = ls_BillingDocument-BillingDocumentDate.
-*            ls_compliance-ack_no        = Ls_einv_number-results-message-AckNo.
-*            ls_compliance-irn           = Ls_einv_number-results-message-Irn.
-*            ls_compliance-irn_status    = Ls_einv_number-results-message-Status.
-*            ls_compliance-signed_inv    = Ls_einv_number-results-message-SignedInvoice.
-*            ls_compliance-signed_qrcode = Ls_einv_number-results-message-SignedQRCode.
-*            ls_compliance-einv_ernam    = sy-uname.
-*            GET TIME STAMP FIELD ls_compliance-einv_erdat.
-*
-*            " Date Conversion: API (YYYY-MM-DD HH:MM:SS) -> SAP (YYYYMMDD)
-*            IF Ls_einv_number-results-message-AckDt IS NOT INITIAL.
-*              DATA(lv_ack_ts) = Ls_einv_number-results-message-AckDt.
-*              REPLACE ALL OCCURRENCES OF '-' IN lv_ack_ts WITH ''.
-*              REPLACE ALL OCCURRENCES OF ':' IN lv_ack_ts WITH ''.
-*              ls_compliance-ack_date = lv_ack_ts(8).
-*            ENDIF.
-*
-*            " E-Way Bill Mapping
-*            IF Ls_einv_number-results-message-EwbNo IS NOT INITIAL.
-*              ls_compliance-eway_bill_no = Ls_einv_number-results-message-EwbNo.
-*              ls_compliance-eway_status  = 'A'. " Active
-*              ls_compliance-eway_ernam   = sy-uname.
-*
-*              " EWB Date Conversion
-*              IF Ls_einv_number-results-message-EwbDt IS NOT INITIAL.
-*                DATA(lv_ewb_ts) = Ls_einv_number-results-message-EwbDt.
-*                REPLACE ALL OCCURRENCES OF '-' IN lv_ewb_ts WITH ''.
-*                ls_compliance-eway_erdat = lv_ewb_ts(8).
-*              ENDIF.
-*
-*              " EWB Validity Date Conversion
-*              IF Ls_einv_number-results-message-EwbValidTill IS NOT INITIAL.
-*                DATA(lv_valid_ts) = Ls_einv_number-results-message-EwbValidTill.
-*                REPLACE ALL OCCURRENCES OF '-' IN lv_valid_ts WITH ''.
-*                ls_compliance-vdtodate = lv_valid_ts(8).
-*              ENDIF.
-*            ENDIF.
-*
-*            APPEND ls_compliance TO zcl_eway_integration_util=>MT_compliance.
-*
-*            APPEND VALUE #( %tky = keys[ 1 ]-%tky
-*                             %msg             = new_message_with_text(
-*                                     text     = Ls_einv_number-results-message-alert
-*                                     severity = if_abap_behv_message=>severity-information
-*                                    )
-*                           ) TO reported-zc_sale_auto.
-*          ELSE.
-*            LOOP AT lt_return INTO ls_return.
-*              APPEND VALUE #( %tky = keys[ 1 ]-%tky
-*                              %msg = new_message_with_text(
-*                                       severity = if_abap_behv_message=>severity-error
-*                                       text     = ls_return-message
-*                                     )
-*                            ) TO reported-zc_sale_auto.
-*            ENDLOOP.
-*          ENDIF.
-*        ENDLOOP. " <--- THIS WAS MISSING
-*        " --- LOOP END ---
-*
-*      ENDIF. " Closes IF lv_token IS NOT INITIAL
-    ENDIF. " Closes IF lt_sales_einvoice IS INITIAL
-  ENDMETHOD.
-
-  METHOD GenerateEwayBill.
 *    READ ENTITIES OF zc_sale_auto IN LOCAL MODE
-*        ENTITY zc_sale_auto
-*        ALL FIELDS WITH CORRESPONDING #( keys )
-*        RESULT DATA(lt_sales_einvoice)
-*        FAILED DATA(lt_failed)
-*        REPORTED DATA(lt_reported).
+*          ENTITY zc_sale_auto
+*          ALL FIELDS WITH CORRESPONDING #( keys )
+*          RESULT DATA(lt_sales_einvoice)
+*          FAILED DATA(lt_failed)
+*          REPORTED DATA(lt_reported).
 *
 *    IF lt_sales_einvoice IS INITIAL.
 *      LOOP AT keys ASSIGNING FIELD-SYMBOL(<ls_key>).
@@ -478,60 +341,61 @@ CLASS lhc_ZC_SALE_AUTO IMPLEMENTATION.
 *                                 severity = if_abap_behv_message=>severity-error ) ) TO reported-zc_sale_auto.
 *      ENDLOOP.
 *    ELSE.
-*      DATA:ls_ewaybill TYPE zzewaybill.
-*      SELECT bukrs,docno,docyear,doctype,irn,ewaybillno,ewaystatus FROM zzeinv_cockpit_i
-*      FOR ALL ENTRIES IN @lt_sales_einvoice
-*      WHERE docno = @lt_sales_einvoice-billingdocument
-*      INTO TABLE @DATA(lt_einv_cockpit).
-*      zcl_eway_integration_util=>get_instance(
-*        RECEIVING
-*          ro_eway_util = DATA(lo_eway_util)
-*      ).
+**      DATA:ls_ewaybill TYPE zzewaybill.commented by trupti7
 *
-*      lo_eway_util->get_token(
-*        IMPORTING
-*          ev_token  = DATA(lv_token)
-*          et_return = DATA(lt_return)
-*      ).
+**      zcl_eway_integration_util=>get_instance(
+**        RECEIVING
+**          ro_eway_util = DATA(lo_eway_util)
+**      ).
+**
+**      lo_eway_util->get_token(
+**        IMPORTING
+**          ev_token  = DATA(lv_token)
+**          et_return = DATA(lt_return)
+**      ).
 *
-*      IF lv_token IS NOT INITIAL.
-*
-*        " --- LOOP START ---
-*        LOOP AT lt_sales_einvoice INTO DATA(ls_sales_einvoice).
-*          READ  TABLE lt_einv_cockpit INTO DATA(ls_cockpit) WITH KEY docno = ls_sales_einvoice-billingdocument.
-*          lo_eway_util->get_ewaybill_by_irn_data(
-*            EXPORTING
-*              iv_billing_doc  = ls_sales_einvoice-BillingDocument
-*              iv_irn          = CONV #( ls_cockpit-irn )
-*              iv_token        = lv_token
-*            IMPORTING
-*              rs_input        = DATA(LS_eway_input)
-*              eway_payload    = DATA(LS_eway_payload)
-*          ).
-*
-*          IF LS_eway_payload IS NOT INITIAL AND lt_return IS INITIAL.
-*            lo_eway_util->generate_ewaybill_by_irn_data(
-*              EXPORTING
-*                ewaybill_by_irn_payload = LS_eway_payload
-*                IMPORTING
-*                einv_number  = DATA(Ls_einv_number)
-*                et_return    = DATA(LT_einv_return)
-*            ).
-*            APPEND LINES OF LT_einv_return TO lt_return.
-*          ELSE.
-*            LOOP AT lt_return INTO DATA(ls_return).
-*              APPEND VALUE #( %tky = keys[ 1 ]-%tky
-*                              %msg = new_message_with_text(
-*                                       severity = if_abap_behv_message=>severity-error
-*                                       text     = ls_return-message
-*                                     )
-*                            ) TO reported-zc_sale_auto.
-*            ENDLOOP.
-*          ENDIF.
-*
-*          IF Ls_einv_number-results-message-irn IS NOT INITIAL.
-*            " --- Map Response to Compliance Table Structure ---
-*            DATA: ls_compliance TYPE zzeinv_cockpit.
+**      IF lv_token IS NOT INITIAL.
+**
+**        " --- LOOP START ---
+**        LOOP AT lt_sales_einvoice INTO DATA(ls_sales_einvoice).
+**
+**          lo_eway_util->get_einv_data(
+**            EXPORTING
+**              token                  = lv_token
+**              iv_company_code        = '0000'
+**              iv_fiscal_year         = '0000'
+**              iv_billingdocument     = ls_sales_einvoice-BillingDocument
+**            IMPORTING
+**              einv_payload           = DATA(LS_einv_payload)
+**              einv_payload_structure = DATA(LS_einv_payload_structure)
+**              BillingDocument    = DATA(ls_BillingDocument)
+**              et_return              = DATA(lt_report)
+**          ).
+**
+**          IF LS_einv_payload IS NOT INITIAL AND lt_return IS INITIAL.
+**            lo_eway_util->generate_einv(
+**              EXPORTING
+**                einv_payload = LS_einv_payload
+**                einv_payload_structure = LS_einv_payload_structure
+**              IMPORTING
+**                einv_number  = DATA(Ls_einv_number)
+**                et_return    = DATA(LT_einv_return)
+**            ).
+**            APPEND LINES OF LT_einv_return TO lt_return.
+**          ELSE.
+**            LOOP AT lt_return INTO DATA(ls_return).
+**              APPEND VALUE #( %tky = keys[ 1 ]-%tky
+**                              %msg = new_message_with_text(
+**                                       severity = if_abap_behv_message=>severity-error
+**                                       text     = ls_return-message
+**                                     )
+**                            ) TO reported-zc_sale_auto.
+**            ENDLOOP.
+**          ENDIF.
+**
+**          IF Ls_einv_number-results-message-irn IS NOT INITIAL.
+**            " --- Map Response to Compliance Table Structure ---
+**            DATA: ls_compliance TYPE zzeinv_cockpit.
 **            ls_compliance-docno         = ls_sales_einvoice-BillingDocument.
 **            ls_compliance-bukrs         = ls_BillingDocument-CompanyCode.
 **            ls_compliance-doc_year      = ls_BillingDocument-BillingDocumentDate+0(4).
@@ -553,60 +417,199 @@ CLASS lhc_ZC_SALE_AUTO IMPLEMENTATION.
 **              REPLACE ALL OCCURRENCES OF ':' IN lv_ack_ts WITH ''.
 **              ls_compliance-ack_date = lv_ack_ts(8).
 **            ENDIF.
-*
-*            " E-Way Bill Mapping
-*            IF Ls_einv_number-results-message-EwbNo IS NOT INITIAL.
-*              ls_compliance-eway_bill_no = Ls_einv_number-results-message-EwbNo.
-*              ls_compliance-eway_status  = 'A'. " Active
-*              ls_compliance-eway_ernam   = sy-uname.
-*
-*              " EWB Date Conversion
-*              IF Ls_einv_number-results-message-EwbDt IS NOT INITIAL.
-*                DATA(lv_ewb_ts) = Ls_einv_number-results-message-EwbDt.
-*                REPLACE ALL OCCURRENCES OF '-' IN lv_ewb_ts WITH ''.
-*                ls_compliance-eway_erdat = lv_ewb_ts(8).
-*              ENDIF.
-*
-*              " EWB Validity Date Conversion
-*              IF Ls_einv_number-results-message-EwbValidTill IS NOT INITIAL.
-*                DATA(lv_valid_ts) = Ls_einv_number-results-message-EwbValidTill.
-*                REPLACE ALL OCCURRENCES OF '-' IN lv_valid_ts WITH ''.
-*                ls_compliance-vdtodate = lv_valid_ts(8).
-*              ENDIF.
-*            ENDIF.
-*
-*            APPEND ls_compliance TO zcl_eway_integration_util=>MT_compliance.
-*
-*            APPEND VALUE #( %tky = keys[ 1 ]-%tky
-*                             %msg             = new_message_with_text(
-*                                     text     = Ls_einv_number-results-message-alert
-*                                     severity = if_abap_behv_message=>severity-information
-*                                    )
-*                           ) TO reported-zc_sale_auto.
-*          ELSE.
-*            LOOP AT lt_return INTO ls_return.
-*              APPEND VALUE #( %tky = keys[ 1 ]-%tky
-*                              %msg = new_message_with_text(
-*                                       severity = if_abap_behv_message=>severity-error
-*                                       text     = ls_return-message
-*                                     )
-*                            ) TO reported-zc_sale_auto.
-*            ENDLOOP.
-*          ENDIF.
-*
-*          IF lt_return[] IS NOT INITIAL.
-*            MOVE-CORRESPONDING lt_return TO zmm_cl_creditnotegr=>mt_return .
-*          ENDIF.
-*
-*        ENDLOOP. " <--- THIS WAS MISSING
-*        " --- LOOP END ---
-*
-*      ENDIF. " Closes IF lv_token IS NOT INITIAL
+**
+**            " E-Way Bill Mapping
+**            IF Ls_einv_number-results-message-EwbNo IS NOT INITIAL.
+**              ls_compliance-eway_bill_no = Ls_einv_number-results-message-EwbNo.
+**              ls_compliance-eway_status  = 'A'. " Active
+**              ls_compliance-eway_ernam   = sy-uname.
+**
+**              " EWB Date Conversion
+**              IF Ls_einv_number-results-message-EwbDt IS NOT INITIAL.
+**                DATA(lv_ewb_ts) = Ls_einv_number-results-message-EwbDt.
+**                REPLACE ALL OCCURRENCES OF '-' IN lv_ewb_ts WITH ''.
+**                ls_compliance-eway_erdat = lv_ewb_ts(8).
+**              ENDIF.
+**
+**              " EWB Validity Date Conversion
+**              IF Ls_einv_number-results-message-EwbValidTill IS NOT INITIAL.
+**                DATA(lv_valid_ts) = Ls_einv_number-results-message-EwbValidTill.
+**                REPLACE ALL OCCURRENCES OF '-' IN lv_valid_ts WITH ''.
+**                ls_compliance-vdtodate = lv_valid_ts(8).
+**              ENDIF.
+**            ENDIF.
+**
+**            APPEND ls_compliance TO zcl_eway_integration_util=>MT_compliance.
+**
+**            APPEND VALUE #( %tky = keys[ 1 ]-%tky
+**                             %msg             = new_message_with_text(
+**                                     text     = Ls_einv_number-results-message-alert
+**                                     severity = if_abap_behv_message=>severity-information
+**                                    )
+**                           ) TO reported-zc_sale_auto.
+**          ELSE.
+**            LOOP AT lt_return INTO ls_return.
+**              APPEND VALUE #( %tky = keys[ 1 ]-%tky
+**                              %msg = new_message_with_text(
+**                                       severity = if_abap_behv_message=>severity-error
+**                                       text     = ls_return-message
+**                                     )
+**                            ) TO reported-zc_sale_auto.
+**            ENDLOOP.
+**          ENDIF.
+**        ENDLOOP. " <--- THIS WAS MISSING
+**        " --- LOOP END ---
+**
+**      ENDIF. " Closes IF lv_token IS NOT INITIAL
 *    ENDIF. " Closes IF lt_sales_einvoice IS INITIAL
 *  ENDMETHOD.
+
+*  METHOD GenerateEwayBill.
+**    READ ENTITIES OF zc_sale_auto IN LOCAL MODE
+**        ENTITY zc_sale_auto
+**        ALL FIELDS WITH CORRESPONDING #( keys )
+**        RESULT DATA(lt_sales_einvoice)
+**        FAILED DATA(lt_failed)
+**        REPORTED DATA(lt_reported).
+**
+**    IF lt_sales_einvoice IS INITIAL.
+**      LOOP AT keys ASSIGNING FIELD-SYMBOL(<ls_key>).
+**        APPEND VALUE #( %tky = <ls_key>-%tky
+**                        %msg = new_message(
+**                                 id       = 'ZO2C_SALES_AUTO_MSG'
+**                                 number   = '000'
+**                                 severity = if_abap_behv_message=>severity-error ) ) TO reported-zc_sale_auto.
+**      ENDLOOP.
+**    ELSE.
+**      DATA:ls_ewaybill TYPE zzewaybill.
+**      SELECT bukrs,docno,docyear,doctype,irn,ewaybillno,ewaystatus FROM zzeinv_cockpit_i
+**      FOR ALL ENTRIES IN @lt_sales_einvoice
+**      WHERE docno = @lt_sales_einvoice-billingdocument
+**      INTO TABLE @DATA(lt_einv_cockpit).
+**      zcl_eway_integration_util=>get_instance(
+**        RECEIVING
+**          ro_eway_util = DATA(lo_eway_util)
+**      ).
+**
+**      lo_eway_util->get_token(
+**        IMPORTING
+**          ev_token  = DATA(lv_token)
+**          et_return = DATA(lt_return)
+**      ).
+**
+**      IF lv_token IS NOT INITIAL.
+**
+**        " --- LOOP START ---
+**        LOOP AT lt_sales_einvoice INTO DATA(ls_sales_einvoice).
+**          READ  TABLE lt_einv_cockpit INTO DATA(ls_cockpit) WITH KEY docno = ls_sales_einvoice-billingdocument.
+**          lo_eway_util->get_ewaybill_by_irn_data(
+**            EXPORTING
+**              iv_billing_doc  = ls_sales_einvoice-BillingDocument
+**              iv_irn          = CONV #( ls_cockpit-irn )
+**              iv_token        = lv_token
+**            IMPORTING
+**              rs_input        = DATA(LS_eway_input)
+**              eway_payload    = DATA(LS_eway_payload)
+**          ).
+**
+**          IF LS_eway_payload IS NOT INITIAL AND lt_return IS INITIAL.
+**            lo_eway_util->generate_ewaybill_by_irn_data(
+**              EXPORTING
+**                ewaybill_by_irn_payload = LS_eway_payload
+**                IMPORTING
+**                einv_number  = DATA(Ls_einv_number)
+**                et_return    = DATA(LT_einv_return)
+**            ).
+**            APPEND LINES OF LT_einv_return TO lt_return.
+**          ELSE.
+**            LOOP AT lt_return INTO DATA(ls_return).
+**              APPEND VALUE #( %tky = keys[ 1 ]-%tky
+**                              %msg = new_message_with_text(
+**                                       severity = if_abap_behv_message=>severity-error
+**                                       text     = ls_return-message
+**                                     )
+**                            ) TO reported-zc_sale_auto.
+**            ENDLOOP.
+**          ENDIF.
+**
+**          IF Ls_einv_number-results-message-irn IS NOT INITIAL.
+**            " --- Map Response to Compliance Table Structure ---
+**            DATA: ls_compliance TYPE zzeinv_cockpit.
+***            ls_compliance-docno         = ls_sales_einvoice-BillingDocument.
+***            ls_compliance-bukrs         = ls_BillingDocument-CompanyCode.
+***            ls_compliance-doc_year      = ls_BillingDocument-BillingDocumentDate+0(4).
+***            ls_compliance-doc_type      = ls_BillingDocument-BillingDocumentType.
+***            ls_compliance-odn           = ls_BillingDocument-DocumentReferenceID.
+***            ls_compliance-odn_date      = ls_BillingDocument-BillingDocumentDate.
+***            ls_compliance-ack_no        = Ls_einv_number-results-message-AckNo.
+***            ls_compliance-irn           = Ls_einv_number-results-message-Irn.
+***            ls_compliance-irn_status    = Ls_einv_number-results-message-Status.
+***            ls_compliance-signed_inv    = Ls_einv_number-results-message-SignedInvoice.
+***            ls_compliance-signed_qrcode = Ls_einv_number-results-message-SignedQRCode.
+***            ls_compliance-einv_ernam    = sy-uname.
+***            GET TIME STAMP FIELD ls_compliance-einv_erdat.
+***
+***            " Date Conversion: API (YYYY-MM-DD HH:MM:SS) -> SAP (YYYYMMDD)
+***            IF Ls_einv_number-results-message-AckDt IS NOT INITIAL.
+***              DATA(lv_ack_ts) = Ls_einv_number-results-message-AckDt.
+***              REPLACE ALL OCCURRENCES OF '-' IN lv_ack_ts WITH ''.
+***              REPLACE ALL OCCURRENCES OF ':' IN lv_ack_ts WITH ''.
+***              ls_compliance-ack_date = lv_ack_ts(8).
+***            ENDIF.
+**
+**            " E-Way Bill Mapping
+**            IF Ls_einv_number-results-message-EwbNo IS NOT INITIAL.
+**              ls_compliance-eway_bill_no = Ls_einv_number-results-message-EwbNo.
+**              ls_compliance-eway_status  = 'A'. " Active
+**              ls_compliance-eway_ernam   = sy-uname.
+**
+**              " EWB Date Conversion
+**              IF Ls_einv_number-results-message-EwbDt IS NOT INITIAL.
+**                DATA(lv_ewb_ts) = Ls_einv_number-results-message-EwbDt.
+**                REPLACE ALL OCCURRENCES OF '-' IN lv_ewb_ts WITH ''.
+**                ls_compliance-eway_erdat = lv_ewb_ts(8).
+**              ENDIF.
+**
+**              " EWB Validity Date Conversion
+**              IF Ls_einv_number-results-message-EwbValidTill IS NOT INITIAL.
+**                DATA(lv_valid_ts) = Ls_einv_number-results-message-EwbValidTill.
+**                REPLACE ALL OCCURRENCES OF '-' IN lv_valid_ts WITH ''.
+**                ls_compliance-vdtodate = lv_valid_ts(8).
+**              ENDIF.
+**            ENDIF.
+**
+**            APPEND ls_compliance TO zcl_eway_integration_util=>MT_compliance.
+**
+**            APPEND VALUE #( %tky = keys[ 1 ]-%tky
+**                             %msg             = new_message_with_text(
+**                                     text     = Ls_einv_number-results-message-alert
+**                                     severity = if_abap_behv_message=>severity-information
+**                                    )
+**                           ) TO reported-zc_sale_auto.
+**          ELSE.
+**            LOOP AT lt_return INTO ls_return.
+**              APPEND VALUE #( %tky = keys[ 1 ]-%tky
+**                              %msg = new_message_with_text(
+**                                       severity = if_abap_behv_message=>severity-error
+**                                       text     = ls_return-message
+**                                     )
+**                            ) TO reported-zc_sale_auto.
+**            ENDLOOP.
+**          ENDIF.
+**
+**          IF lt_return[] IS NOT INITIAL.
+**            MOVE-CORRESPONDING lt_return TO zmm_cl_creditnotegr=>mt_return .
+**          ENDIF.
+**
+**        ENDLOOP. " <--- THIS WAS MISSING
+**        " --- LOOP END ---
+**
+**      ENDIF. " Closes IF lv_token IS NOT INITIAL
+**    ENDIF. " Closes IF lt_sales_einvoice IS INITIAL
+**  ENDMETHOD.
 *
 *  METHOD get_instance_features.
-  ENDMETHOD.
+*  ENDMETHOD.
 
 *  METHOD CancelEinvoice.
 *    READ ENTITIES OF zc_sale_auto IN LOCAL MODE

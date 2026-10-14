@@ -19,7 +19,7 @@ define view entity ZBIN_TRACK_REP as select from ZBIN_TRACK_REP01 as _bin
       _bin.CustomerName,
       _bin.YY1_TransporterName_DLH,
       _bin.YY1_VehicleNumber_DLH,
-      _bin.YY1_PackingDetails_DLH,
+      //_bin.YY1_PackingDetails_DLH,
       _bin.Received,
       _bin.ReceivedQty,
       _bin.DocumentReferenceID,

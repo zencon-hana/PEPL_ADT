@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Journal Voucher Print"
+  },
+  "ui5AppDetails": {
+    "appId": "zjournalvchr"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0562F206F031FDBE6DF15A13C463682BA9C60F5B_TM",
+    "semanticObject": "zjournal_vcher",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0562F206F031FDBE6DF15A13C463682BA9C60F5B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Journal Voucher Print",
+        "subtitle": "App"
+      }
+    }
+  ]
+}

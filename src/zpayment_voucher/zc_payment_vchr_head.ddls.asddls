@@ -6,12 +6,14 @@
 }
 @ObjectModel.supportedCapabilities: [ #OUTPUT_FORM_DATA_PROVIDER ]
 define root view entity ZC_PAYMENT_VCHR_HEAD
+  provider contract transactional_query
   as projection on ZI_PAYMENT_VCHR_HEAD
-  association [0..*] to ZC_PAYMENT_VCHR_ITEM as _item on  $projection.AccountingDocument = _item.AccountingDocument
-                                                      and $projection.CompanyCode        = _item.CompanyCode
-                                                      and $projection.FiscalYear         = _item.FiscalYear
-                                                      and $projection.Ledger             = _item.Ledger
-
+  association [0..*] to ZC_PAYMENT_VCHR_ITEM as _item
+    on  $projection.AccountingDocument = _item.ClearingAccountingDocument
+    and $projection.CompanyCode        = _item.CompanyCode
+    and $projection.FiscalYear         = _item.FiscalYear
+    //and $projection.Ledger             = _item.Ledger
+     //and $projection.LedgerGLLineItem   = _item.LedgerGLLineItem
 {
   key ZI_PAYMENT_VCHR_HEAD.AccountingDocument,
   key ZI_PAYMENT_VCHR_HEAD.CompanyCode,
@@ -45,6 +47,10 @@ define root view entity ZC_PAYMENT_VCHR_HEAD
       ZI_PAYMENT_VCHR_HEAD.BPTaxNumber,
       ZI_PAYMENT_VCHR_HEAD.cretedby,
       ZI_PAYMENT_VCHR_HEAD.creatdte,
+      ZI_PAYMENT_VCHR_HEAD.FiscalPeriod,
+   //   ZI_PAYMENT_VCHR_HEAD.accountnumberbank,
+      ZI_PAYMENT_VCHR_HEAD.fullnamebank,
+      ZI_PAYMENT_VCHR_HEAD.BankAccountNumber,
       ZI_PAYMENT_VCHR_HEAD.priview,
       ZI_PAYMENT_VCHR_HEAD.zip,
       ZI_PAYMENT_VCHR_HEAD.pdf_url,
@@ -52,5 +58,5 @@ define root view entity ZC_PAYMENT_VCHR_HEAD
       ZI_PAYMENT_VCHR_HEAD.message,
       /*Association*/
       _item
-
+ 
 }

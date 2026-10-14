@@ -4,8 +4,11 @@
 define root view entity ZI_SUPP_SYNC
   as select from I_Supplier
   association [1..1] to zdt_vend_sync as _supp on $projection.Supplier = _supp.supplier
+                                          and _supp.userid = $session.user
+                                               
 {
   key Supplier,
+  //key _supp.sap_uuid,
       SupplierName,
       cast ( SupplierAccountGroup as ktokk preserving type ) as SupplierAccountGroup,
       cast ( Customer as kunnr preserving type )             as Customer,

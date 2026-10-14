@@ -1,0 +1,202 @@
+@Metadata.layer: #CUSTOMER
+@UI:{headerInfo: { typeName: 'Accounting Document Detail',
+                   typeNamePlural: 'Accounting Document Details',
+                   title: { type: #STANDARD, value: 'AccountingDocument', label: 'Accounting Document' },
+                   description: { type: #STANDARD, value: 'FiscalYear', label: 'Fiscal Year' } } }
+annotate entity ZC_SPAY_XML with
+{
+  @UI.facet: [{ label: 'Accounting Document Details', id: 'AccDet', purpose: #STANDARD, type : #IDENTIFICATION_REFERENCE, position: 10 } ]
+
+  @UI.lineItem: [{ position : 10 }]
+  @UI.identification: [{ position : 10, label :'Company Code' }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_CompanyCodeVH', element: 'CompanyCode' } }]
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Comp Code'
+  CompanyCode;
+  @UI.lineItem: [{ position : 20 }]
+  @UI.identification: [{ position : 20, label :'Acc Document' }]
+  @UI.selectionField: [{ position: 20 }]
+  @Consumption.valueHelpDefinition: [{  entity: { name: 'ZI_ACCDOC_F4', element: 'AccountingDocument' },
+                                        additionalBinding: [{ element: 'CompanyCode', localElement: 'CompanyCode' },
+                                                            { element: 'FiscalYear', localElement: 'FiscalYear' },
+                                                            { element: 'Supplier', localElement: 'Supplier' }] }]
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Acc Document'
+  AccountingDocument;
+  @UI.lineItem: [{ position : 30 }]
+  @UI.identification: [{ position : 30, label :'Year' }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Year'
+  FiscalYear;
+  @UI.lineItem: [{ position : 40 }]
+  @UI.identification: [{ position : 40, label :'Item' }]
+  @EndUserText.label: 'Item'
+  AccountingDocumentItem;
+  @UI.hidden: true
+//  @UI.lineItem: [{ position : 50, type : #WITH_URL, url: 'DownloadUrl' }]
+//  @UI.identification: [{ position : 50, label :'Download XML', type : #WITH_URL, url: 'DownloadUrl' }]
+//  @EndUserText.label: 'Download XML'
+  DownloadUrl;
+  @UI.lineItem: [{ position : 60, type : #WITH_URL, url: 'DownloadUrl'}]
+  @UI.identification: [{ position : 60, label :'Download XML', type : #WITH_URL, url: 'DownloadUrl' }]
+  @EndUserText.label: 'Download XML'
+  UrlText;
+  @UI.hidden: true
+//  @UI.lineItem: [{ position : 70, type : #WITH_URL, url: 'DownloadUrlCsv' }]
+//  @UI.identification: [{ position : 70, label :'Download TXT', type : #WITH_URL, url: 'DownloadUrlCsv' }]
+//  @EndUserText.label: 'Download TXT'
+  DownloadUrlCsv;
+  @UI.lineItem: [{ position : 80, type : #WITH_URL, url: 'DownloadUrlCsv'}]
+  @UI.identification: [{ position : 80, label :'Download TXT', type : #WITH_URL, url: 'DownloadUrlCsv' }]
+  @EndUserText.label: 'Download TXT'
+  UrlTextCsv;
+  @UI.lineItem: [{ position : 90 }]
+  @UI.identification: [{ position : 90, label :'User' }]
+  @EndUserText.label: 'User'
+  SystemUser;
+  @UI.lineItem: [{ position : 100 }]
+  @UI.identification: [{ position : 100, label :'User' }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'User'
+  PostingDate;
+  @UI.lineItem: [{ position : 110 }]
+  @UI.identification: [{ position : 110, label :'Amount' }]
+  @EndUserText.label: 'Amount'
+  NetAmountInTransCurrency;
+  @UI.lineItem: [{ position : 120 }]
+  @UI.identification: [{ position : 120, label :'Currency' }]
+  @EndUserText.label: 'Currency'
+  Currency;
+  @UI.lineItem: [{ position : 130 }]
+  @UI.identification: [{ position : 130, label :'WTH Tax Code' }]
+  @EndUserText.label: 'WTH Tax Code'
+  WTHTaxCode;
+  @UI.lineItem: [{ position : 140 }]
+  @UI.identification: [{ position : 140, label :'WTH Tax Amount' }]
+  @EndUserText.label: 'WTH Tax Amount'
+  TotalWithholdingTaxAmount;
+  @UI.lineItem: [{ position : 150 }]
+  @UI.identification: [{ position : 150, label :'WTH Base Amount' }]
+  @EndUserText.label: 'WTH Base Amount'
+  TotalWithholdingBaseAmount;
+  @UI.lineItem: [{ position : 160 }]
+  @UI.identification: [{ position : 160, label :'Business Place' }]
+  @EndUserText.label: 'Business Place'
+  BusinessPlace;
+  @UI.lineItem: [{ position : 170 }]
+  @UI.identification: [{ position : 170, label :'Debt. Name' }]
+  @EndUserText.label: 'Debt. Name'
+  d_Name;
+  @UI.lineItem: [{ position : 180 }]
+  @UI.identification: [{ position : 180, label :'Debt. House Bank' }]
+  @EndUserText.label: 'Debt. House Bank'
+  d_HouseBank;
+  @UI.lineItem: [{ position : 190 }]
+  @UI.identification: [{ position : 190, label :'Debt. House Bank Account'  }]
+  @EndUserText.label: 'Debt. House Bank Account'
+  d_HouseBankAccount;
+  @UI.lineItem: [{ position : 200 }]
+  @UI.identification: [{ position : 200, label :'Cust ID by House Bank' }]
+  @EndUserText.label: 'Cust ID by House Bank'
+  d_CustomerbyHB;
+  @UI.lineItem: [{ position : 210 }]
+  @UI.identification: [{ position : 210, label :'Debt. Bank Account' }]
+  @EndUserText.label: 'Debt. Bank Account'
+  d_BankAccount;
+  @UI.lineItem: [{ position : 220 }]
+  @UI.identification: [{ position : 220, label :'Debt. IFSC' }]
+  @EndUserText.label: 'Debt. IFSC'
+  d_BankKey;
+  @UI.lineItem: [{ position : 230 }]
+  @UI.identification: [{ position : 230, label :'Debt. SWIFT / BIC' }]
+  @EndUserText.label: 'Debt. SWIFT / BIC'
+  d_SwiftCode;
+  @UI.lineItem: [{ position : 240 }]
+  @UI.identification: [{ position : 240, label :'Debt. Street Name' }]
+  @EndUserText.label: 'Debt. Street Name'
+  d_StreetName;
+  @UI.lineItem: [{ position : 250 }]
+  @UI.identification: [{ position : 250, label :'Debt. Postal Code' }]
+  @EndUserText.label: 'Debt. Postal Code'
+  d_PostalCode;
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'Debt. City Name' }]
+  @EndUserText.label: 'Debt. City Name'
+  d_CityName;
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Debt. Region' }]
+  @EndUserText.label: 'Debt. Region'
+  d_Region;
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :'Debt. Country' }]
+  @EndUserText.label: 'Debt. Country'
+  d_Country;
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'Debt. GSTIN' }]
+  @EndUserText.label: 'Debt. GSTIN'
+  d_GSTIN;
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :'Supplier' }]
+  @UI.selectionField: [{ position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Supplier', element: 'Supplier' } }]
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Supplier'
+  Supplier;
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'Cdtr. Name' }]
+  @EndUserText.label: 'Cdtr. Name'
+  c_SupplierName;
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Cdtr. Street Name' }]
+  @EndUserText.label: 'Cdtr. Street Name'
+  c_StreetName;
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Cdtr. Postal Code' }]
+  @EndUserText.label: 'Cdtr. Postal Code'
+  c_PostalCode;
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Cdtr. City Name' }]
+  @EndUserText.label: 'Cdtr. City Name'
+  c_CityName;
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Cdtr. Region' }]
+  @EndUserText.label: 'Cdtr. Region'
+  c_Region;
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label :'Cdtr. Country' }]
+  @EndUserText.label: 'Cdtr. Country'
+  c_Country;
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Cdtr. GSTIN' }]
+  @EndUserText.label: 'Cdtr. GSTIN'
+  c_GSTIN;
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label :'Cdtr. Bank Name' }]
+  @EndUserText.label: 'Cdtr. Bank Name'
+  c_BankName;
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label :'Cdtr. SWIFT/BIC' }]
+  @EndUserText.label: 'Cdtr. SWIFT/BIC'
+  c_SWIFTCode;
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 400, label :'Cdtr. City Name' }]
+  @EndUserText.label: 'Cdtr. City Name'
+  c_BankCityName;
+  @UI.lineItem: [{ position : 410 }]
+  @UI.identification: [{ position : 410, label :'Cdtr. Bank Account' }]
+  @EndUserText.label: 'Cdtr. Bank Account'
+  c_BankAccount;
+  @UI.lineItem: [{ position : 420 }]
+  @UI.identification: [{ position : 420, label :'Cdtr. Bank Acc Type' }]
+  @EndUserText.label: 'Cdtr. Bank Acc Type'
+  c_BankAccountType;
+  @UI.hidden: true
+  @UI.lineItem: [{ position : 430, importance: #HIGH, type :#FOR_ACTION, dataAction: 'createBulkXml',label:'Generate XML', invocationGrouping: #CHANGE_SET },
+                 {importance: #HIGH, type :#FOR_ACTION, dataAction: 'createBulkCSV',label:'Generate TSV', invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position : 430, label: 'action'},
+                       { position : 430, importance: #HIGH, type :#FOR_ACTION, dataAction: 'createBulkXml',label:'Generate XML', invocationGrouping: #CHANGE_SET },
+                       { position : 430, importance: #HIGH, type :#FOR_ACTION, dataAction: 'createBulkCSV',label:'Generate TSV', invocationGrouping: #CHANGE_SET }]
+  @EndUserText.label: 'action'
+  action;
+}

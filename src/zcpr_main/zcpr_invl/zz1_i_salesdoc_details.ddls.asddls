@@ -1,9 +1,7 @@
-@AbapCatalog.viewEnhancementCategory: [#NONE]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'Sales Header Item Details'
-@Metadata.ignorePropagatedAnnotations: true
+@EndUserText.label: 'Header Item Table Data'
 define view entity ZZ1_I_SALESDOC_DETAILS
-  as select from I_SalesDocumentItem
+    as select from I_SalesDocumentItem 
 {
   key SalesDocument,
   key SalesDocumentItem,
@@ -14,4 +12,7 @@ define view entity ZZ1_I_SALESDOC_DETAILS
       _SalesDocument.PurchaseOrderByCustomer    as purchaseorderbycustomer,
       _SalesDocument.PurchaseOrderByShipToParty as purchaseorderbyshiptoparty,
       _SalesDocument.SalesDocumentType          as salesdocumenttype
+
+
+
 }

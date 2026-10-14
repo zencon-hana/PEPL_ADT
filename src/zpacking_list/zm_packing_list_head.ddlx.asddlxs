@@ -5,7 +5,7 @@ annotate entity ZC_PACKING_LIST_HEAD with
 
 
   @Consumption.filter.multipleSelections: true
-  @Consumption : { valueHelpDefinition: [{ entity: { name: 'I_DeliveryDocument', element: 'DeliveryDocument' } }] }
+  @Consumption : { valueHelpDefinition: [{ entity: { name: 'ZDELIVERY_LF_F4', element: 'DeliveryDocument' } }] }
   @UI.selectionField: [{ position: 20 }]
   @UI.identification: [{ position:10 , label: 'Delivery Document' }]
   @UI.lineItem: [{ position: 10, label: 'Delivery Document' }]
@@ -24,6 +24,7 @@ annotate entity ZC_PACKING_LIST_HEAD with
 
   @UI.identification: [{ position:30 , label: ' Creation Date' }]
   @UI.lineItem: [{ position: 30, label: ' Creation Date' }]
+  @UI.selectionField: [{ position: 40 }]
   CreationDate;
 
 //  @UI.identification: [{ position: 40, label: 'Delivery Document Item' }]
@@ -212,16 +213,33 @@ annotate entity ZC_PACKING_LIST_HEAD with
   @UI.lineItem: [{ position: 490, label: 'Invoice Date' }]   
    invdte;
    
-   @UI.identification: [{ position: 500, label: 'Remark' }]
-  @UI.lineItem: [{ position: 500, label: 'Remark' }]
+   @UI.identification: [{ position: 500, label: 'No of Container' }]
+  @UI.lineItem: [{ position: 500, label: 'No of Container' }] 
+  noofcontainer;
+  
+  @UI.identification: [{ position: 510, label: 'Marks and id' }]
+  @UI.lineItem: [{ position: 510, label: 'Marks and id' }] 
+  marksid;
+   
+   @UI.identification: [{ position: 510, label: 'Remark' }]
+  @UI.lineItem: [{ position: 510, label: 'Remark' }]
    remark;
-  @UI.lineItem:       [{ position: 510, importance: #HIGH, type: #FOR_ACTION,dataAction: 'SVE', label: 'Create Packing List',invocationGrouping: #CHANGE_SET }]
-  @UI.identification: [{ position: 510, importance: #HIGH, type: #FOR_ACTION,dataAction: 'SVE', label: 'Create Packing List' }]
+   
+   @UI.identification: [{ position: 520, label: 'Container No' }]
+  @UI.lineItem: [{ position: 520, label: 'Container No' }]
+   containerno;
+   
+    @UI.identification: [{ position: 530, label: 'Import Export Code' }]
+  @UI.lineItem: [{ position: 530, label: ' Import Export Code' }]
+   IMPORTEXPORTCODE;
+  @UI.lineItem:       [{ position: 530, importance: #HIGH, type: #FOR_ACTION,dataAction: 'SVE', label: 'Create Packing List',invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position: 530, importance: #HIGH, type: #FOR_ACTION,dataAction: 'SVE', label: 'Create Packing List' }]
   SVE;
 
-  @UI.lineItem:       [{ position: 520, importance: #HIGH, type: #FOR_ACTION,dataAction: 'updateHeaderDetails', label: 'Update Header',invocationGrouping: #CHANGE_SET }]
-  @UI.identification: [{ position: 520, importance: #HIGH, type: #FOR_ACTION,dataAction: 'updateHeaderDetails', label: 'Update Header' }]
+  @UI.lineItem:       [{ position: 540, importance: #HIGH, type: #FOR_ACTION,dataAction: 'updateHeaderDetails', label: 'Update Header',invocationGrouping: #CHANGE_SET }]
+  @UI.identification: [{ position: 540, importance: #HIGH, type: #FOR_ACTION,dataAction: 'updateHeaderDetails', label: 'Update Header' }]
   updateHeaderDetails;
+  
 
 
 }

@@ -58,17 +58,18 @@ annotate entity ZC_GATE_REP with
   @EndUserText.label: 'MDN No'
   MdnNo;
   @UI.lineItem: [{ position : 100 }]
-  @UI.identification: [{ position : 100, label :'Supp Inv No' }]
+  @UI.identification: [{ position : 100, label :'Invoice No' }]
   @EndUserText.label: 'Supp Inv No'
   VendInvNo;
   @UI.lineItem: [{ position : 110 }]
-  @UI.identification: [{ position : 110, label :'Supp Inv Dt' }]
+  @UI.identification: [{ position : 110, label :'Invoice Dt' }]
   @EndUserText.label: 'Supp Inv Dt'
   VendInvDt;
   @UI.lineItem: [{ position : 120 }]
   @UI.identification: [{ position : 120, label :'Supp No' }]
   @UI.selectionField: [{ position : 40 }]
-  @Consumption.valueHelpDefinition: [{  entity: {   name: 'ZI_VEND_F4',   element: 'Supplier' }   }]
+//  @Consumption.valueHelpDefinition: [{  entity: {   name: 'ZI_VEND_F4',   element: 'Supplier' }   }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_VENDNO_F4', element: 'Vendor' }}]
   @EndUserText.label: 'Supp No'
   VendNo;
   @UI.lineItem: [{ position : 130 }]
@@ -119,95 +120,110 @@ annotate entity ZC_GATE_REP with
   @UI.identification: [{ position : 240, label :'UoM' }]
   @EndUserText.label: 'UoM'
   DelNoteUnit;
+//  @UI.lineItem: [{ position : 250 }]
+//  @UI.identification: [{ position : 250, label :'Net Amount' }]
+//  @EndUserText.label: 'Net Amount'
+//  NetAmt;
+//  
+//  @UI.lineItem: [{ position : 260 }]
+//  @UI.identification: [{ position : 260, label :'Qty Per' }]
+//  @EndUserText.label: 'Qty Per'
+//  NetQty;
+  
   @UI.lineItem: [{ position : 250 }]
-  @UI.identification: [{ position : 250, label :'Cust Mat Code' }]
+  @UI.identification: [{ position : 250, label :'Per Piece Price' }]
+  @EndUserText.label: 'Per Piece Price'
+  PerPieceprice;
+  
+  @UI.lineItem: [{ position : 260 }]
+  @UI.identification: [{ position : 260, label :'Cust Mat Code' }]
   @EndUserText.label: 'Cust Mat Code'
   CustMatCode;
-  @UI.lineItem: [{ position : 260 }]
-  @UI.identification: [{ position : 260, label :'Mat Doc No' }]
+  @UI.lineItem: [{ position : 270 }]
+  @UI.identification: [{ position : 270, label :'Mat Doc No' }]
   @EndUserText.label: 'Mat Doc No'
   MatdocNo;
-  @UI.lineItem: [{ position : 270 }]
-  @UI.identification: [{ position : 270, label :'Item' }]
+  @UI.lineItem: [{ position : 280 }]
+  @UI.identification: [{ position : 280, label :'Item' }]
   @EndUserText.label: 'Item'
   MatdocItem;
-  @UI.lineItem: [{ position : 280 }]
-  @UI.identification: [{ position : 280, label :'Year' }]
+  @UI.lineItem: [{ position : 290 }]
+  @UI.identification: [{ position : 290, label :'Year' }]
   @EndUserText.label: 'Year'
   MatdocYr;
-  @UI.lineItem: [{ position : 290 }]
-  @UI.identification: [{ position : 290, label :'Inv Recvd Ind' }]
+  @UI.lineItem: [{ position : 300 }]
+  @UI.identification: [{ position : 300, label :'Inv Recvd Ind' }]
   @EndUserText.label: 'Inv Recvd Ind'
   InvRecvd;
-  @UI.lineItem: [{ position : 300 }]
-  @UI.identification: [{ position : 300, label :'Bill Doc No' }]
+  @UI.lineItem: [{ position : 310 }]
+  @UI.identification: [{ position : 310, label :'Bill Doc No' }]
   @EndUserText.label: 'Bill Doc No'
   BilldocNo;
-  @UI.lineItem: [{ position : 310 }]
-  @UI.identification: [{ position : 310, label :'Item' }]
+  @UI.lineItem: [{ position : 320 }]
+  @UI.identification: [{ position : 320, label :'Item' }]
   @EndUserText.label: 'Item'
   BilldocItem;
-  @UI.lineItem: [{ position : 320 }]
-  @UI.identification: [{ position : 320, label :'Customer No' }]
+  @UI.lineItem: [{ position : 330 }]
+  @UI.identification: [{ position : 330, label :'Customer No' }]
   @UI.selectionField: [{ position : 50 }]
-  @Consumption.valueHelpDefinition: [{  entity: {   name: 'ZI_CUST_F4',   element: 'Customer' }   }]
+  @Consumption.valueHelpDefinition: [{  entity: {   name: 'ZI_CUSTNO_F4',   element: 'Customer' }   }]
   @EndUserText.label: 'Customer No'
   CustNo;
-  @UI.lineItem: [{ position : 330 }]
-  @UI.identification: [{ position : 330, label :'Name' }]
+  @UI.lineItem: [{ position : 340 }]
+  @UI.identification: [{ position : 340, label :'Name' }]
   @EndUserText.label: 'Name'
   CustName;
-  @UI.lineItem: [{ position : 340 }]
-  @UI.identification: [{ position : 340, label :'Confirmation ID' }]
+  @UI.lineItem: [{ position : 350 }]
+  @UI.identification: [{ position : 350, label :'Confirmation ID' }]
   @EndUserText.label: 'Confirmation ID'
   ConfId;
-  @UI.lineItem: [{ position : 350 }]
-  @UI.identification: [{ position : 350, label :'ASN No' }]
+  @UI.lineItem: [{ position : 360 }]
+  @UI.identification: [{ position : 360, label :'ASN No' }]
   @EndUserText.label: 'ASN No'
   AsnNo;
-  @UI.lineItem: [{ position : 360 }]
-  @UI.identification: [{ position : 360, label :'Vehicle No' }]
+  @UI.lineItem: [{ position : 370 }]
+  @UI.identification: [{ position : 370, label :'Vehicle No' }]
   @EndUserText.label: 'Vehicle No'
   VehicleNo;
-  @UI.lineItem: [{ position : 370 }]
-  @UI.identification: [{ position : 370, label :'Reason Code' }]
+  @UI.lineItem: [{ position : 380 }]
+  @UI.identification: [{ position : 380, label :'Reason Code' }]
   @EndUserText.label: 'Reason Code'
   ReasonCode;
-  @UI.lineItem: [{ position : 380 }]
-  @UI.identification: [{ position : 380, label : 'Eway Bill' }]
+  @UI.lineItem: [{ position : 390 }]
+  @UI.identification: [{ position : 390, label : 'Eway Bill' }]
   @EndUserText.label: 'Eway Bill'
   EwbNo;
-  @UI.lineItem: [{ position : 390 }]
-  @UI.identification: [{ position : 390, label : 'Mode Of Transport' }]
+  @UI.lineItem: [{ position : 400 }]
+  @UI.identification: [{ position : 400, label : 'Mode Of Transport' }]
   @EndUserText.label: 'Mode Of Transport'
   ModeOfTrns;
-  @UI.lineItem: [{ position : 400 }]
-  @UI.identification: [{ position : 400, label :'Created By' }]
-  @EndUserText.label: 'Created By'
-  CreatedBy;
   @UI.lineItem: [{ position : 410 }]
   @UI.identification: [{ position : 410, label :'Created By' }]
   @EndUserText.label: 'Created By'
-  DisplayBy;
+  CreatedBy;
   @UI.lineItem: [{ position : 420 }]
-  @UI.identification: [{ position : 420, label :'Created At' }]
+  @UI.identification: [{ position : 420, label :'Created By' }]
+  @EndUserText.label: 'Created By'
+  DisplayBy;
+  @UI.lineItem: [{ position : 430 }]
+  @UI.identification: [{ position : 430, label :'Created At' }]
   @EndUserText.label: 'Created At'
   CreatedAt;
-  @UI.lineItem: [{ position : 430 }]
-  @UI.identification: [{ position : 430, label :'Last Changed By' }]
+  @UI.lineItem: [{ position : 440 }]
+  @UI.identification: [{ position : 440, label :'Last Changed By' }]
   @EndUserText.label: 'Last Changed By'
   LastChangedBy;
-  @UI.lineItem: [{ position : 440 }]
-  @UI.identification: [{ position : 440, label :'Local Last Changed At' }]
+  @UI.lineItem: [{ position : 450 }]
+  @UI.identification: [{ position : 450, label :'Local Last Changed At' }]
   @EndUserText.label: 'Local Last Changed At'
   LocalLastChangedAt;
-  @UI.lineItem: [{ position : 450 }]
-  @UI.identification: [{ position : 450, label :'Last Changed At' }]
+  @UI.lineItem: [{ position : 460 }]
+  @UI.identification: [{ position : 460, label :'Last Changed At' }]
   @EndUserText.label: 'Last Changed At'
   LastChangedAt;
   @UI.hidden: true
-  @UI.lineItem: [{ position : 460 }]
-  @UI.identification: [{ position : 460, label :'Criticality' }]
+  @UI.lineItem: [{ position : 470 }]
+  @UI.identification: [{ position : 470, label :'Criticality' }]
   @EndUserText.label: 'Criticality'
   Criticality;
 

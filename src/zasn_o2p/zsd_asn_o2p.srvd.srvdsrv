@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for ASN O2P'
+define service ZSD_ASN_O2P {
+  expose ZI_ASN_O2P;
+}

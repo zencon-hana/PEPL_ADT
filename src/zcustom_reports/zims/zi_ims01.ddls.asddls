@@ -8,7 +8,7 @@ define root view entity ZI_IMS01
   key Material,
   key CurrentStock,
       MaterialDescription,
-//      StorageLocation,
+      //      StorageLocation,
       ProductGroup,
       Vendor,
       Vendorname,
@@ -20,5 +20,9 @@ define root view entity ZI_IMS01
       then
       cast((CurrentStock / Maxstock) * 100 as abap.dec(13,2))
       else 0
-      end                           as Percentage
+      end                           as Percentage,
+
+      CurrentStock * price          as Currentstockvalue,
+      Maxstock * price              as Maxstockvalue,
+      BuyerName
 }

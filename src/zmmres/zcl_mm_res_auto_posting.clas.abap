@@ -19,7 +19,7 @@ CLASS zcl_mm_res_auto_posting DEFINITION
       tt_batch_splits TYPE STANDARD TABLE OF ty_batch_split WITH DEFAULT KEY.
 
     CONSTANTS:
-      application_log_object_name TYPE if_bali_object_handler=>ty_object VALUE 'ZMM_RES_GEN',
+      application_log_object_name TYPE if_bali_object_handler=>ty_object VALUE 'ZYSNC_ODN',
       mov_type_261                TYPE bwart VALUE '261',
       mov_type_311                TYPE bwart VALUE '311'.
     DATA:lt_item_data TYPE  ty_item_assoc_link.
@@ -267,6 +267,27 @@ CLASS ZCL_MM_RES_AUTO_POSTING IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD if_oo_adt_classrun~main.
+    me->out = out.
+    out->write( 'Starting Reservation Auto Posting via ADT...' ).
+
+    DATA lt_parameters TYPE if_apj_dt_exec_object=>tt_templ_val.
+
+    " --- Test Parameters ---
+    " Uncomment and replace with a real order number in your system for testing via F9
+
+    " APPEND VALUE #( selname = 'P_AUFNR' kind = if_apj_dt_exec_object=>select_option sign = 'I' option = 'EQ' low = '0000000025' ) TO lt_parameters.
+    " APPEND VALUE #( selname = 'P_DATE' kind = if_apj_dt_exec_object=>select_option sign = 'I' option = 'BT' low = '20231001' high = cl_abap_context_info=>get_system_date( ) ) TO lt_parameters.
+
+    TRY.
+        if_apj_rt_exec_object~execute( lt_parameters ).
+        out->write( 'Execution finished. Check logs.' ).
+      CATCH cx_root INTO DATA(lx_error).
+        out->write( |Critical Exception: { lx_error->get_text( ) }| ).
+    ENDTRY.
+  ENDMETHOD.
+
+
   METHOD get_fifo_batches.
     DATA(lv_read_key) = |{ iv_product }-{ iv_plant }-{ iv_sloc }|.
     DATA(lv_remaining_qty) = iv_req_qty.
@@ -331,26 +352,5 @@ CLASS ZCL_MM_RES_AUTO_POSTING IMPLEMENTATION.
 
     ENDLOOP.
 
-  ENDMETHOD.
-
-
-  METHOD if_oo_adt_classrun~main.
-    me->out = out.
-    out->write( 'Starting Reservation Auto Posting via ADT...' ).
-
-    DATA lt_parameters TYPE if_apj_dt_exec_object=>tt_templ_val.
-
-    " --- Test Parameters ---
-    " Uncomment and replace with a real order number in your system for testing via F9
-
-    " APPEND VALUE #( selname = 'P_AUFNR' kind = if_apj_dt_exec_object=>select_option sign = 'I' option = 'EQ' low = '0000000025' ) TO lt_parameters.
-    " APPEND VALUE #( selname = 'P_DATE' kind = if_apj_dt_exec_object=>select_option sign = 'I' option = 'BT' low = '20231001' high = cl_abap_context_info=>get_system_date( ) ) TO lt_parameters.
-
-    TRY.
-        if_apj_rt_exec_object~execute( lt_parameters ).
-        out->write( 'Execution finished. Check logs.' ).
-      CATCH cx_root INTO DATA(lx_error).
-        out->write( |Critical Exception: { lx_error->get_text( ) }| ).
-    ENDTRY.
   ENDMETHOD.
 ENDCLASS.

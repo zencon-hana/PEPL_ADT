@@ -7,15 +7,15 @@
 @ObjectModel.supportedCapabilities: [ #OUTPUT_FORM_DATA_PROVIDER ]
 define root view entity ZC_RECIPT_VOUCHER_HEAD
   as projection on ZI_RECIPT_VOUCHER_HEAD
-  association [0..*] to ZC_RECIPT_VOUCHER_ITEM as _item on  $projection.AccountingDocument = _item.AccountingDocument
+  association [0..*] to ZC_RECIPT_VOUCHER_ITEM as _item on  $projection.AccountingDocument = _item.ClearingJournalEntry
                                                         and $projection.CompanyCode        = _item.CompanyCode
                                                         and $projection.FiscalYear         = _item.FiscalYear
-                                                        and $projection.Ledger             = _item.Ledger
+                                                       // and $projection.Ledger             = _item.Ledger
 {
   key ZI_RECIPT_VOUCHER_HEAD.AccountingDocument,
   key ZI_RECIPT_VOUCHER_HEAD.CompanyCode,
   key ZI_RECIPT_VOUCHER_HEAD.FiscalYear,
-      ZI_RECIPT_VOUCHER_HEAD.Ledger,
+    ZI_RECIPT_VOUCHER_HEAD.Ledger,
       ZI_RECIPT_VOUCHER_HEAD.LedgerGLLineItem,
       ZI_RECIPT_VOUCHER_HEAD.AccountingDocumentItem,
       ZI_RECIPT_VOUCHER_HEAD.HouseBank,

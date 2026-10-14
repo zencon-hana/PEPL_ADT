@@ -270,19 +270,47 @@ CLASS zsc_mdoc_cret DEFINITION
         "! DebitCreditCode
         debit_credit_code          TYPE c LENGTH 1,
         "! Alternate Unit Quantity
-        yy1_erfmg_mmi              type p length 7 decimals 3,
+        yy1_erfmg_mmi              TYPE p LENGTH 7 DECIMALS 3,
         "! alternate unit quantity unit
-        yy1_erfmg_mmiu      type c length 3,
+        yy1_erfmg_mmiu             TYPE c LENGTH 3,
         "! gate entry number
-        yy1_gate_entry_no_mmi      type c length 10,
+        yy1_gate_entry_no_mmi      TYPE c LENGTH 10,
+        "! HSN Code
+        yy1_hsn_code1_mmi          TYPE c LENGTH 8,
+        "! SGST Amount
+        yy1_migo_sgst1_mmi         TYPE p LENGTH 8 DECIMALS 3,
+        "! SGST Amount unit
+        yy1_migo_sgst1_mmic        TYPE c LENGTH 5,
+        "! IGST Amount
+        yy1_migo_igst1_mmi         TYPE p LENGTH 8 DECIMALS 3,
+        "! IGST Unit
+        yy1_migo_igst1_mmic        TYPE c LENGTH 5,
+        "! CGST Amount
+        yy1_migo_cgst1_mmi         TYPE p LENGTH 8 DECIMALS 3,
+        "! CGST Unit
+        yy1_migo_cgst1_mmic        TYPE c LENGTH 5,
         "! delivery note quantity
-        yy1_del_note_qty_mmi       type p length 7 decimals 3,
+        yy1_del_note_qty_mmi       TYPE p LENGTH 7 DECIMALS 3,
         "! delivery note quantity unit
-        yy1_del_note_qty_mmiu      type c length 3,
+        yy1_del_note_qty_mmiu      TYPE c LENGTH 3,
+        "! Item Rate
+        yy1_item_rate1_mmi         TYPE p LENGTH 8 DECIMALS 3,
+        "! Item Rate Unit
+        yy1_item_rate1_mmic        TYPE c LENGTH 5,
         "! delivery note quantity unit
-        yy1_del_note_qty_mmit      type c length 3,
+        yy1_del_note_qty_mmit      TYPE c LENGTH 3,
         "! alternate unit quantity unit
-        yy1_erfmg_mmit      type c length 3,
+        yy1_erfmg_mmit             TYPE c LENGTH 3,
+        "! Item  quantity unit
+        yy1_item_rate1_mmit        TYPE c LENGTH 3,
+        " ! CGST Unit
+        yy1_migo_cgst1_mmit        TYPE c LENGTH 3,
+        " ! IGST Unit
+        yy1_migo_igst1_mmit        TYPE c LENGTH 3,
+        "! SGST unit
+        yy1_migo_sgst1_mmit        TYPE c LENGTH 3,
+
+
       END OF tys_a_material_document_item_t,
       "! <p class="shorttext synchronized">List of A_MaterialDocumentItemType</p>
       tyt_a_material_document_item_t TYPE STANDARD TABLE OF tys_a_material_document_item_t WITH DEFAULT KEY.
@@ -337,15 +365,15 @@ CLASS zsc_mdoc_cret DEFINITION
     CONSTANTS:
       "! <p class="shorttext synchronized">Internal Names of the bound functions</p>
       BEGIN OF gcs_bound_function,
-         "! Dummy field - Structure must not be empty
-         dummy TYPE int1 VALUE 0,
+        "! Dummy field - Structure must not be empty
+        dummy TYPE int1 VALUE 0,
       END OF gcs_bound_function.
 
     CONSTANTS:
       "! <p class="shorttext synchronized">Internal names for complex types</p>
       BEGIN OF gcs_complex_type,
-         "! Dummy field - Structure must not be empty
-         dummy TYPE int1 VALUE 0,
+        "! Dummy field - Structure must not be empty
+        dummy TYPE int1 VALUE 0,
       END OF gcs_complex_type.
 
     CONSTANTS:

@@ -66,6 +66,7 @@ define view entity zi_sales_auto_prep
       DriverName,
       DriverLicenceNo,
       PackingDetails,
+      NumberOfPackages,
       ForwadingAgent,
       GoodsMovementStatus,
 //      YY1_ablad_SDI,//commeneted by trupti
@@ -122,6 +123,7 @@ group by
   DriverName,
   DriverLicenceNo,
   PackingDetails,
+  NumberOfPackages,
   ForwadingAgent,
   GoodsMovementStatus,
   //YY1_ablad_SDI,//commented by trupti

@@ -28,6 +28,7 @@ define root view entity ZI_GATE_OUT
       quantity      as Quantity,
       unit          as Unit,
       net_amount    as NetAmount,
+      tax_amount    as TaxAmount,
       total_amount  as TotalAmount,
       cust_mat_code as CustMatCode,
       matdoc_no     as MatdocNo,

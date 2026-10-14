@@ -1,42 +1,43 @@
 @Metadata.allowExtensions: true
 @Metadata.ignorePropagatedAnnotations: true
-@Endusertext: {
-  Label: '###GENERATED Core Data Service Entity'
+@EndUserText: {
+  label: '###GENERATED Core Data Service Entity'
 }
-@Objectmodel: {
-  Sapobjectnodetype.Name: 'ZGRN_UPLD'
+@ObjectModel: {
+  sapObjectNodeType.name: 'ZGRN_UPLD'
 }
 @AccessControl.authorizationCheck: #MANDATORY
 define root view entity ZC_GRN_UPLD
-  provider contract TRANSACTIONAL_QUERY
+  provider contract transactional_query
   as projection on ZR_GRN_UPLD
   association [1..1] to ZR_GRN_UPLD as _BaseEntity on $projection.VBELN = _BaseEntity.VBELN and $projection.GRNNO = _BaseEntity.GRNNO
 {
   key Vbeln,
   key Grnno,
+  key matnr,
   Grndt,
   Mjahr,
   Grqty,
   Acqty,
   Rjqty,
   @Semantics: {
-    User.Createdby: true
+    user.createdBy: true
   }
   CreatedBy,
   @Semantics: {
-    Systemdatetime.Createdat: true
+    systemDateTime.createdAt: true
   }
   CreatedAt,
   @Semantics: {
-    User.Lastchangedby: true
+    user.lastChangedBy: true
   }
   LastChangedBy,
   @Semantics: {
-    Systemdatetime.Lastchangedat: true
+    systemDateTime.lastChangedAt: true
   }
   LastChangedAt,
   @Semantics: {
-    Systemdatetime.Localinstancelastchangedat: true
+    systemDateTime.localInstanceLastChangedAt: true
   }
   LocalLastChangedAt,
   _BaseEntity

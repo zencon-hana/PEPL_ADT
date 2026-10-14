@@ -189,7 +189,8 @@ define root view entity ZI_BILLING_DATA
       cast(' ' as abap.char(20))                                                                 as batch,
       cast('Domestic' as abap.char(20))                                                          as SalesType,                                                    
       cast(' ' as abap.char(10))                                                                 as ManufactureDate,
-      _i_bill.SoldToParty                                                                        as customer
+      _i_bill.SoldToParty                                                                        as customer,
+      YY1_Billing_document.Plant                                                                 as plant
 }
 where
       _I_BillingDocumentBasic.BillingDocumentType        = 'F2'

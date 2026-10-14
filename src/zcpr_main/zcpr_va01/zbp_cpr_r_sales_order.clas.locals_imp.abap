@@ -114,6 +114,7 @@ CLASS lhc_zcpr_r_sales_order IMPLEMENTATION.
                                                         organizationdivision  = ls_result-spart
                                                         soldtoparty           = ls_result-kunnr
                                                         PricingDate           = ls_result-newfr
+                                                        PurchaseOrderByCustomer = ls_result-bstnk
                                                         SDDocumentReason      = 205
 
 
@@ -147,6 +148,7 @@ IF  lt_debit_memo IS INITIAL.
                                                         organizationdivision  = ls_result-spart
                                                         soldtoparty           = ls_result-kunnr
                                                         PricingDate           = ls_result-newfr
+                                                        PurchaseOrderByCustomer = ls_result-bstnk
                                                         SDDocumentReason      = 205
 
 
@@ -187,6 +189,7 @@ IF  lt_debit_memo IS INITIAL.
                      distributionchannel
                      organizationdivision
                      soldtoparty
+                     PurchaseOrderByCustomer
                      PricingDate
                       )
         WITH lt_credit_memo
@@ -221,6 +224,7 @@ IF  lt_debit_memo IS INITIAL.
                      distributionchannel
                      organizationdivision
                      soldtoparty
+                     PurchaseOrderByCustomer
                      PricingDate
                      SDDocumentReason  )
         WITH lt_debit_memo

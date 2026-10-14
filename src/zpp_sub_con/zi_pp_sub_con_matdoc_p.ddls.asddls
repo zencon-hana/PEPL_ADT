@@ -9,11 +9,13 @@ define view entity ZI_PP_SUB_CON_MATDOC_P
   key MaterialDocument,
 //  key MaterialDocumentItem,
   key BOMComponent,
+  key Batch,
       GoodsMovementType,
       @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
       QuantityInBaseUnit,
       MaterialBaseUnit,
       PurchaseOrder,
+
 //      PurchaseOrderItem,
 //      Material,
 //      BillingDocument,

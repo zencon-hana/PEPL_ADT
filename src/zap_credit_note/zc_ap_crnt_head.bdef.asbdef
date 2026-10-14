@@ -6,4 +6,5 @@ define behavior for ZC_AP_CRNT_HEAD //alias <alias_name>
 
   use action zip;
   use action priview;
+  use action Remark;
 }

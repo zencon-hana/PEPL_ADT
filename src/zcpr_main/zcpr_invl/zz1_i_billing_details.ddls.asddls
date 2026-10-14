@@ -1,7 +1,12 @@
 @AbapCatalog.viewEnhancementCategory: [#NONE]
-@AccessControl.authorizationCheck: #NOT_REQUIRED
+@AccessControl.authorizationCheck: #NOT_ALLOWED
 @EndUserText.label: 'Billing Document Details'
 @Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED
+}
 define view entity ZZ1_I_BILLING_DETAILS
   as select from I_BillingDocumentItem
 {
@@ -10,7 +15,7 @@ define view entity ZZ1_I_BILLING_DETAILS
       SalesDocument,
       SalesDocumentItem,
       BillingDocumentItemText,
-      Product                              as material,
+      Product as material,
       Plant,
       BillingQuantityUnit,
       @Semantics.quantity.unitOfMeasure: 'BillingQuantityUnit'
@@ -21,6 +26,6 @@ define view entity ZZ1_I_BILLING_DETAILS
       _BillingDocument.AssignmentReference as AssignmentReference
 
 }
-where
-      _BillingDocument.CancelledBillingDocument   = ''
-  and _BillingDocument.BillingDocumentIsCancelled = ''
+where _BillingDocument.CancelledBillingDocument = ''
+and _BillingDocument.BillingDocumentIsCancelled = ''
+and BillingQuantity > 0

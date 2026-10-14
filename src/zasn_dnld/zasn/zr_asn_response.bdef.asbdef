@@ -11,8 +11,8 @@ lock master// total etag LastChangedAt
 authorization master( global )
 {
   field ( mandatory : create )
-   Vbeln,
-   Asnno;
+   Vbeln;
+//   Asnno;
 
   field ( readonly )
    Creteduser,
@@ -21,8 +21,8 @@ authorization master( global )
    LocalLastChangedAt;
 
   field ( readonly : update )
-   Vbeln,
-   Asnno;
+   Vbeln;
+//   Asnno;
 
 
   create;

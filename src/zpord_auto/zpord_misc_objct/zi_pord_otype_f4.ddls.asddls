@@ -21,6 +21,6 @@ where
        Language  = $session.system_language
   and(
        OrderType = 'SORD'
-    or OrderType = 'REWK'
+    or OrderType = 'SCRP'
     or OrderType = 'DISM'
   )

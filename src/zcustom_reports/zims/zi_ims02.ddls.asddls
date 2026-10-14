@@ -16,6 +16,9 @@ define root view entity ZI_IMS02
       Maxstock,
       xicon,
       Percentage,
+      cast(Currentstockvalue as abap.dec(13,2)) as Currentstockvalue,
+      cast(Maxstockvalue as abap.dec(13,2)) as Maxstockvalue,
+      BuyerName,
 
       case
                when Maxstock = 0 and CurrentStock > 0

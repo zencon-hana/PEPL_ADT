@@ -22,6 +22,7 @@ define root view entity ZC_AP_CRNT_HEAD
       Supplier,
       DocumentDate,
       Plant,
+      note,
       AuthorizationGroup,
       BusinessPartnerFormOfAddress,
       CompanyCodeCurrency,
@@ -46,10 +47,13 @@ define root view entity ZC_AP_CRNT_HEAD
       NetDueDate,
       Trasctype,
       TransactionCurrency,
+      Remarks,
+      
       priview,
       ZIP,
       pdf_url,
       status,
+      Remark,
       message,
       /*Association*/
       _item

@@ -48,12 +48,12 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
 
 
   METHOD print_doc.
-    DATA: lv_uuid TYPE sysuuid_x16,
+        DATA: lv_uuid TYPE sysuuid_x16,
           lv_url  TYPE string.
 
 
     IF keys IS NOT INITIAL.
-      SELECT *
+          SELECT *
          FROM zi_domestic_so_head
           FOR ALL ENTRIES IN @keys
         WHERE salesorder EQ @keys-salesorder
@@ -65,7 +65,7 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
             DATA(lo_fdp_util) = cl_fp_fdp_services=>get_instance( lo_form->get_fdp_name( ) ).
             DATA(lo_zip)  = NEW cl_abap_zip( ).
             DATA lv_pdf_binary TYPE xstring.
-            DATA ls_response TYPE zst_ap_crnt.
+            DATA ls_response TYPE zst_ap_dbnt.
             DATA output TYPE string.
             DATA(lv_layout) = lo_form->get_layout( ).
             DATA(lv_embed)  = lo_form->get_font_embed( ).
@@ -73,10 +73,11 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
             LOOP AT lt_invoices INTO DATA(ls_invoice).
 
               DATA(lt_keys) = lo_fdp_util->get_keys( ).
-              ASSIGN lt_keys[ name = 'SALESORDER' ] TO FIELD-SYMBOL(<fs_compcde>).
+            ASSIGN lt_keys[ name = 'SALESORDER' ] TO FIELD-SYMBOL(<fs_compcde>).
               IF <fs_compcde> IS ASSIGNED.
                 <fs_compcde>-value = ls_invoice-salesorder.
               ENDIF.
+
 
 
               TRY.
@@ -100,6 +101,7 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
                     ls_invoice-message = 'Pdf file generated successfully'.
                   ENDIF.
                 CATCH cx_fp_fdp_error cx_fp_ads_util INTO DATA(lx_loop_error).
+                  lx_loop_error->if_message~get_longtext( ).
 
               ENDTRY.
               MODIFY lt_invoices FROM ls_invoice TRANSPORTING pdf_url status message .
@@ -119,9 +121,12 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
             DATA lv_error TYPE abap_bool VALUE abap_false.
 
           CATCH cx_fp_fdp_error cx_fp_ads_util INTO DATA(lx_loop_error1).
+            lx_loop_error1->if_message~get_longtext( ).
             lv_error = abap_true.
 
-          CATCH cx_fp_form_reader.
+          CATCH cx_fp_form_reader INTO DATA(lx_form).
+
+            DATA(lv_msg) = lx_form->get_text( ).
             "handle exception
         ENDTRY.
       ENDIF.
@@ -130,16 +135,16 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
 
 
   METHOD priview1.
-
-    DATA: lv_uuid TYPE sysuuid_x16,
+  DATA: lv_uuid TYPE sysuuid_x16,
           lv_url  TYPE string.
     DATA ls_response TYPE zst_ap_crnt.
     DATA lv_error TYPE abap_bool VALUE abap_false.
     IF keys IS NOT INITIAL.
-      SELECT *
+
+              SELECT *
          FROM zi_domestic_so_head
           FOR ALL ENTRIES IN @keys
-        WHERE SalesOrder EQ @keys-SalesOrder
+        WHERE salesorder EQ @keys-salesorder
          INTO TABLE @DATA(lt_invoices).
 
       IF lt_invoices IS NOT INITIAL.
@@ -154,10 +159,11 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
             LOOP AT lt_invoices INTO DATA(ls_invoice).
 
               DATA(lt_keys) = lo_fdp_util->get_keys( ).
-              ASSIGN lt_keys[ name = 'SALESORDER' ] TO FIELD-SYMBOL(<fs_compcde>).
+            ASSIGN lt_keys[ name = 'SALESORDER' ] TO FIELD-SYMBOL(<fs_compcde>).
               IF <fs_compcde> IS ASSIGNED.
                 <fs_compcde>-value = ls_invoice-salesorder.
               ENDIF.
+
 
               TRY.
                   DATA(lv_xml) = lo_fdp_util->read_to_xml_v2( lt_keys ).
@@ -178,6 +184,7 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
 
 
                 CATCH cx_fp_fdp_error cx_fp_ads_util INTO DATA(lx_loop_error).
+                  lx_loop_error->if_message~get_longtext( ).
 
               ENDTRY.
 
@@ -197,19 +204,23 @@ CLASS ZCL_DOMESTIC_SO IMPLEMENTATION.
             ENDIF.
 
           CATCH cx_fp_fdp_error cx_fp_ads_util INTO DATA(lx_loop_error1).
+            lx_loop_error->if_message~get_longtext( ).
             lv_error = abap_true.
             ls_response-status  = 'ERROR'.
             ls_response-message = lx_loop_error1->get_text( ).
-          CATCH cx_fp_form_reader.
+          CATCH cx_fp_form_reader INTO DATA(lx_form).
+
+            DATA(lv_msg) = lx_form->get_text( ).
             "handle exception
         ENDTRY.
       ENDIF.
     ENDIF.
+
   ENDMETHOD.
 
 
   METHOD read.
-IF keys IS NOT INITIAL.
+    IF keys IS NOT INITIAL.
       SELECT *
       FROM zi_domestic_so_head
       FOR ALL ENTRIES IN @keys

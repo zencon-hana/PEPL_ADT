@@ -1,0 +1,13 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_BUSINESS_USER with
+{
+  @UI.lineItem: [{ position: 10 , label: 'First Name' }]
+  @UI.selectionField: [{ position: 10 }]
+  FirstName;
+  @UI.lineItem: [{ position: 20 , label: 'Last Name' }]
+  LastName;
+  @UI.lineItem: [{ position: 30 , label: 'User ID' }]
+  UserID;
+  @UI.lineItem: [{ position: 40 , label: 'Business User Price Category' }]
+  BusinessUserPriceCategory;
+}

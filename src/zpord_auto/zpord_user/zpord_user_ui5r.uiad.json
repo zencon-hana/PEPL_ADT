@@ -8,7 +8,7 @@
   "generalInformation": {
     "appType": "ui5",
     "catalogId": "SAP_TC_UI5_REPO_UIAD",
-    "targetMappingTitle": "Pord - Production Order Utility - User Authorization"
+    "targetMappingTitle": "Production Order Utility - User Authorization"
   },
   "ui5AppDetails": {
     "appId": "zporduser"
@@ -27,7 +27,7 @@
       "tileType": "static",
       "isDefault": true,
       "standard": {
-        "title": "Pord - Production Order Utility - User Authorization"
+        "title": "Production Order Utility - User Authorization"
       }
     }
   ]

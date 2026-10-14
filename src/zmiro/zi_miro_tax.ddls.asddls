@@ -94,7 +94,12 @@ define view entity zi_miro_tax
       @Semantics.amount.currencyCode: 'CompanyCodeCurrency'
       PurOrdAmountInCompanyCodeCrcy,
 //      @Semantics.amount.currencyCode: 'Currency'
-      cast(PurchaseOrderAmount as abap.dec(13,2)) as PurchaseOrderAmount,
+      cast(PurchaseOrderAmount as abap.dec(13,2)) as PurchaseOrderAmount,//commented by trupti
+      //added by trupti
+//      case
+//      when NetPriceQuantity > 0 
+//      then cast( get_numeric_value(PurchaseOrderAmount) / get_numeric_value( NetPriceQuantity) as abap.dec(13,3) ) else cast( (get_numeric_value(PurchaseOrderAmount)  /  1 ) as abap.dec(13,3) ) end  as PurchaseOrderAmount,
+      //end
       Currency,
       DebitCreditCode,
       PurchaseOrderQuantityUnit,
@@ -103,8 +108,12 @@ define view entity zi_miro_tax
       PurchaseOrderItemCategory,
       _POItemCategoryText.PurgDocItemCategoryName,
       PurchaseOrderItemText,
-      @Semantics.amount.currencyCode: 'Currency'
+//      @Semantics.amount.currencyCode: 'Currency'
+     @Semantics.amount.currencyCode: 'Currency'
       NetPriceAmount,
+//      case
+//      when NetPriceQuantity > 0 
+//      then cast( get_numeric_value(NetPriceAmount) / get_numeric_value( NetPriceQuantity) as abap.dec(13,3) ) else cast( (get_numeric_value(NetPriceAmount)  /  1 ) as abap.dec(13,3) ) end  as NetPriceAmount,
       NetPriceQuantity,
       AccountAssignmentCategory,
       ItemPurchaseOrderCategory,
@@ -173,6 +182,81 @@ define view entity zi_miro_tax
       _Rseg.SupplierInvoiceIDByInvcgParty,
       _Rseg.DocumentDate                                                                                                                                                    as SupplierInvDocumentDate,
       _UnitOfMeasure.UnitOfMeasure_E,
+
+
+
+//      case when NetPriceQuantity > 0 
+//           then cast( get_numeric_value(PurchaseOrderAmount) / get_numeric_value( NetPriceQuantity) as abap.dec(13,3) ) 
+//           else cast( (get_numeric_value(PurchaseOrderAmount)  /  1 ) as abap.dec(13,3) ) end  as PurchaseOrderAmount,
+//   cast( _tax_code1.cgst as abap.dec(13,2) )                                                                                                                             as cgst_rate,
+//   
+//    cast(
+//      division(
+//        case
+//          when NetPriceQuantity > 0
+//            then cast(
+//                   get_numeric_value( PurchaseOrderAmount ) /
+//                   get_numeric_value( NetPriceQuantity )
+//                   as abap.dec(13,3)
+//                 )
+//          else cast(
+//                 get_numeric_value( PurchaseOrderAmount ) / 1
+//                 as abap.dec(13,3)
+//               )
+//        end
+//        * fltp_to_dec( _tax_code1.cgst as abap.dec(12,2) ),
+//        100,
+//        2
+//      )
+//      as abap.dec(13,2)
+//    ) as cgst_value,
+//
+//  cast( _tax_code1.sgst as abap.dec(13,2) )                                                                                                                             as sgst_rate,
+//
+//    cast(
+//      division(
+//        case
+//          when NetPriceQuantity > 0
+//            then cast(
+//                   get_numeric_value( PurchaseOrderAmount ) /
+//                   get_numeric_value( NetPriceQuantity )
+//                   as abap.dec(13,3)
+//                 )
+//          else cast(
+//                 get_numeric_value( PurchaseOrderAmount ) / 1
+//                 as abap.dec(13,3)
+//               )
+//        end
+//        * fltp_to_dec( _tax_code1.sgst as abap.dec(12,2) ),
+//        100,
+//        2
+//      )
+//      as abap.dec(13,2)
+//    ) as sgst_value,
+//
+//      cast( _tax_code1.igst as abap.dec(13,2) )                                                                                                                             as igst_rate,
+//
+//    cast(
+//      division(
+//        case
+//          when NetPriceQuantity > 0
+//            then cast(
+//                   get_numeric_value( PurchaseOrderAmount ) /
+//                   get_numeric_value( NetPriceQuantity )
+//                   as abap.dec(13,3)
+//                 )
+//          else cast(
+//                 get_numeric_value( PurchaseOrderAmount ) / 1
+//                 as abap.dec(13,3)
+//               )
+//        end
+//        * fltp_to_dec( _tax_code1.igst as abap.dec(12,2) ),
+//        100,
+//        2
+//      )
+//      as abap.dec(13,2)
+//    ) as igst_value,
+
 
       cast( _tax_code1.cgst as abap.dec(13,2) )                                                                                                                             as cgst_rate,
 //      @Semantics.amount.currencyCode: 'Currency'

@@ -44,52 +44,6 @@ ENDCLASS.
 CLASS ZCL_EXCEL_PROCESS IMPLEMENTATION.
 
 
-  METHOD get_data.
-    IF iv_file IS NOT INITIAL.
-      TRY.
-** Read the Work-sheet
-          DATA(lo_worksheet) = xco_cp_xlsx=>document->for_file_content( iv_file
-                               )->read_access( )->get_workbook( )->worksheet->at_position( 1 ).
-
-** Get the Pattern
-          DATA(lo_selection) = xco_cp_xlsx_selection=>pattern_builder->simple_from_to(
-                                )->from_row( xco_cp_xlsx=>coordinate->for_numeric_value( 2 )
-                                )->get_pattern( ).
-
-** Get the excel data in the
-          lo_worksheet->select( lo_selection )->row_stream( )->operation->write_to( REF #( ct_excel_data ) )->execute( ).
-        CATCH cx_root INTO DATA(lx_obj).
-
-** if any error report it
-          add_message( iv_type   = 'E'
-                       iv_rows    = 'HDR'
-                       iv_message = lx_obj->get_text(  ) ).
-
-      ENDTRY.
-    ENDIF.
-  ENDMETHOD.
-
-
-  METHOD perform.
-** Start the process
-
-  ENDMETHOD.
-
-
-  METHOD add_message.
-** Add message
-    TRY.
-        APPEND VALUE #( id      = gs_excel_data-id
-                        child_id = cl_uuid_factory=>create_system_uuid(  )->create_uuid_x16(  )
-                        type     = iv_type
-                        row_no   = iv_rows
-                        message = CONV #( iv_message ) ) TO gt_logs.
-      CATCH cx_uuid_error.
-        "handle exception
-    ENDTRY.
-  ENDMETHOD.
-
-
   METHOD update_logs.
 
     TRY.
@@ -112,6 +66,20 @@ CLASS ZCL_EXCEL_PROCESS IMPLEMENTATION.
                      iv_rows    = 'HDR'
                      iv_message = lv_message ).
 
+    ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD add_message.
+** Add message
+    TRY.
+        APPEND VALUE #( id      = gs_excel_data-id
+                        child_id = cl_uuid_factory=>create_system_uuid(  )->create_uuid_x16(  )
+                        type     = iv_type
+                        row_no   = iv_rows
+                        message = CONV #( iv_message ) ) TO gt_logs.
+      CATCH cx_uuid_error.
+        "handle exception
     ENDTRY.
   ENDMETHOD.
 
@@ -144,5 +112,37 @@ CLASS ZCL_EXCEL_PROCESS IMPLEMENTATION.
                      iv_rows    = 'HDR'
                      iv_message = lx_obj->get_text(  ) ).
     ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD get_data.
+    IF iv_file IS NOT INITIAL.
+      TRY.
+** Read the Work-sheet
+          DATA(lo_worksheet) = xco_cp_xlsx=>document->for_file_content( iv_file
+                               )->read_access( )->get_workbook( )->worksheet->at_position( 1 ).
+
+** Get the Pattern
+          DATA(lo_selection) = xco_cp_xlsx_selection=>pattern_builder->simple_from_to(
+                                )->from_row( xco_cp_xlsx=>coordinate->for_numeric_value( 2 )
+                                )->get_pattern( ).
+
+** Get the excel data in the
+          lo_worksheet->select( lo_selection )->row_stream( )->operation->write_to( REF #( ct_excel_data ) )->execute( ).
+        CATCH cx_root INTO DATA(lx_obj).
+
+** if any error report it
+          add_message( iv_type   = 'E'
+                       iv_rows    = 'HDR'
+                       iv_message = lx_obj->get_text(  ) ).
+
+      ENDTRY.
+    ENDIF.
+  ENDMETHOD.
+
+
+  METHOD perform.
+** Start the process
+
   ENDMETHOD.
 ENDCLASS.

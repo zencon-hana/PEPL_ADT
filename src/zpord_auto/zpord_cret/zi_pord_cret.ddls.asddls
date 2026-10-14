@@ -26,8 +26,10 @@ define root view entity ZI_PORD_CRET
       _head.budat                    as Budat,
       _head.ernam                    as Ernam,
       _head.ezeit                    as Ezeit,
-      cast ( '' as abap.char( 3 ) )  as Mlver,
-      _head.mlcriticality            as mlcriticality,
+      _head.mlver                    as Mlver,
+      case when _head.mlver > '1' then 3
+           else 0
+       end             as mlcriticality,
       cast ( '' as abap.char( 3 ) )  as action,
       cast ( '' as abap.char( 3 ) )  as xicon,
       case when _head.prdor is initial then 'Ready to Post'

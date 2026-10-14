@@ -38,5 +38,6 @@ association [1..1] to I_ProductDescription as _text on I_ProductionOrderItem.Pro
 } where _head.CreationDate <= $session.system_date
   and ( ProductionOrderType = 'SORD' or 
         ProductionOrderType = 'ZJBW' or 
-        ProductionOrderType = 'REWK' or 
+        ProductionOrderType = 'SCRP' or 
         ProductionOrderType = 'DISM' )
+  and   IsMarkedForDeletion = ''

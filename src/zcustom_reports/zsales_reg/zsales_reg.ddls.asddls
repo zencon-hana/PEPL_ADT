@@ -13,20 +13,28 @@ define view entity ZSALES_REG
   key a.MaterialDocument,
       @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PlantStdVH', element: 'Plant' }}]
   key a.Plant,
-      //      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_PRODUCTVH', element: 'Product' }}]
   key a.material,
   key a.DocumentNumber,
   key a.GLAccount,
+      case a.BillingType
+      when 'S1'
+      then (-a.TaxableAmt)
+      when 'CBRE'
+      then (-a.TaxableAmt)
+      when 'G2'
+      then (-a.TaxableAmt)
+      else
+      a.TaxableAmt
+      end as TaxableAmt,
+//      a.TaxableAmt,
       a.FiscalYear,
       @UI.hidden: true
       a.BillingDocDate,
-      //      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZF4SLS_REG04', element: 'Division' }}]
       a.Division,
       a.ProfitCenter,
       a.Currency,
       a.ControllingArea,
       a.SalesOrganization,
-      //      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZF4SLS_REG03', element: 'DistributionChannel' }}]
       a.DistributionChannel,
       @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BillingDocumentTypeStdVH', element: 'BillingDocumentType' }}]
       a.BillingType,
@@ -56,7 +64,7 @@ define view entity ZSALES_REG
       then (-a.cgst_amount)
       else
       a.cgst_amount
-      end                              as cgst_amt,
+      end as cgst_amt,
       @UI.hidden: true
       a.CGST,
       a.sgst_per,
@@ -70,7 +78,7 @@ define view entity ZSALES_REG
       then (-a.sgst_amount)
       else
       a.sgst_amount
-      end                              as sgst_amt,
+      end as sgst_amt,
       @UI.hidden: true
       a.SGST,
       a.igst_per,
@@ -84,7 +92,7 @@ define view entity ZSALES_REG
       then (-a.igst_amount)
       else
       a.igst_amount
-      end                              as igst_amt,
+      end as igst_amt,
       @UI.hidden: true
       a.IGST,
       a.GRNNO,
@@ -94,7 +102,7 @@ define view entity ZSALES_REG
       then (-a.GRN_QTY)
       else
       a.GRN_QTY
-      end                              as GRN_Quantity,
+      end as GRN_Quantity,
       a.GRAcceptedQty,
       a.GRRejectedQty,
       a.MaterialType,
@@ -103,10 +111,8 @@ define view entity ZSALES_REG
       a.CustomerMateriaNumber,
       a.EDI,
       a.EwayBillNumber,
-//      a.EwayBillGenTime,
       a.IN_EDocEWbillCancRsnCode,
       a.EwayBillGenDate,
-      //      @Consumption.valueHelpDefinition: [{ entity: { name: 'ZF4SLS_REG05', element: 'InvoiceNumber' }}]
       a.InvoiceNumber,
       a.IRNNumber,
       a.ReasonCode,
@@ -127,18 +133,15 @@ define view entity ZSALES_REG
       then (-a.DeliveryQuantity)
       else
       a.DeliveryQuantity
-      end                              as DeliveryQty,
+      end as DeliveryQty,
       a.GSTIN,
       a.City,
-    //  a.UnloadingPont, // COMMENTED by AS on 29:05:2026
-    
       a.ShiptopartyGSTIN,
       a.PostalCode,
       a.Street,
       a.DistributionChannelDescription,
       a.ProductType,
       a.Make,
-      a.PackingDetails,
       a.Remark,
       a.DivisionDesc,
       a.StateCode,
@@ -156,7 +159,7 @@ define view entity ZSALES_REG
       then (-a.BasicValue)
       else
       a.BasicValue
-      end                              as BasicVal,
+      end as BasicVal,
       @Aggregation.default: #SUM
       case a.BillingType
       when 'S1'
@@ -167,7 +170,7 @@ define view entity ZSALES_REG
       then (-a.TCSAmount)
       else
       a.TCSAmount
-      end                              as TCSAmt,
+      end as TCSAmt,
       a.TCS_per,
       a.ExchngeRate,
       a.HSNCode,
@@ -194,7 +197,7 @@ define view entity ZSALES_REG
       then (-a.GrossAmtinINR)
       else
       a.GrossAmtinINR
-      end                              as GrossAmountinINR,
+      end as GrossAmountinINR,
       a.PlantName,
       a.PlantGSTIN,
       a.PlantSateCode,
@@ -203,7 +206,7 @@ define view entity ZSALES_REG
       when a.GSTIN is initial
       then 'Unregisered'
       else 'Registered'
-      end                              as GSTPartyType,
+      end as GSTPartyType,
 
       case
       when a.PlantSateCode = a.CustomerSateCode
@@ -211,14 +214,63 @@ define view entity ZSALES_REG
       when a.PlantSateCode <> a.CustomerSateCode
       then 'InterState'
       else ' '
-      end                              as SalesType,
+      end as SalesType,
 
       case
       when a.CustomerSateCode is initial
       then 'B2C'
       else 'B2B'
-      end                              as Section2,
+      end as Section2,
 
-      a.DeliveryQuantity * a.BasicRate as ItemAmt
-
+      case
+      when a.waers = 'USD'
+      then
+          cast(
+              a.GrossAmtinINR / a.ExchngeRate
+              as abap.dec(16,2)
+          )
+      else
+          cast(a.GrossAmtinINR as abap.dec(16,2))
+      end as ItemAmt,
+       @Aggregation.default: #SUM
+      a.Freight,
+       @Aggregation.default: #SUM
+      case
+      when a.waers = 'USD'
+      then
+          cast(
+              a.Freight / a.ExchngeRate
+              as abap.dec(16,2)
+          )
+      else
+          cast(0  as abap.dec(16,2))
+      end as freightffc,
+       @Aggregation.default: #SUM
+      a.Discount,
+       @Aggregation.default: #SUM
+      case
+      when a.waers = 'USD'
+      then
+          cast(
+              a.Discount / a.ExchngeRate
+              as abap.dec(16,2)
+          )
+      else
+//          cast(a.Discount  as abap.dec(16,2))
+          cast(0  as abap.dec(16,2))
+      end as disffc,
+       @Aggregation.default: #SUM
+      a.Packing,
+       @Aggregation.default: #SUM
+      case
+      when a.waers = 'USD'
+      then
+          cast(
+               a.Packing / a.ExchngeRate
+              as abap.dec(16,2)
+          )
+      else
+          cast( 0  as abap.dec(16,2))
+      end as packffc,
+      a.Itemleveldis
 }

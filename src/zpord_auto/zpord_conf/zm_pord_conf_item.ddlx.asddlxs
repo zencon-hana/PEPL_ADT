@@ -11,7 +11,7 @@ annotate entity ZC_PORD_CONF_ITEM with
   @UI.lineItem: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON }]
   @UI.identification: [{ position : 10, criticality: 'criticality', criticalityRepresentation: #ONLY_ICON, label :'ID' }]
   @EndUserText.label: 'ID'                
-  xicon;
+  Xicon;
   @UI.hidden: true
   @UI.lineItem: [{ position : 20 }]
   @UI.identification: [{ position : 20, label :'Message' }]
@@ -52,7 +52,8 @@ annotate entity ZC_PORD_CONF_ITEM with
   @UI.identification: [{ position : 100, label :'Str Loc' }]
   @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_STRLOC_F4', element: 'StorageLocation' },
                                           additionalBinding: [{ element: 'Product', localElement: 'Material' },
-                                                              { element: 'Plant', localElement: 'Plant' }] }] }
+                                                              { element: 'Plant', localElement: 'Plant' }],
+                                          useForValidation: true }]}
   @EndUserText.label: 'Str Loc' 
   Storagelocation;
   @UI.lineItem: [{ position : 110 }]

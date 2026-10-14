@@ -95,6 +95,8 @@ annotate entity ZPURCHASE with
   TaxCodeDesc;
   @UI.lineItem: [{ position: 330 , label: 'Taxable Amount' }]
   TaxAmount;
+  @UI.lineItem: [{ position: 330 , label: 'Assessable Value' }]
+  AssessableValue;
   @UI.lineItem: [{ position: 340 , label: 'Cgst%' }]
   Cgst;
   @UI.lineItem: [{ position: 350 , label: 'CGST Amount' }]

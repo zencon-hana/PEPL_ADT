@@ -9,7 +9,7 @@ define root view entity ZI_QLTY_SYNC
     association [0..1] to zdt_quality_info     as _idtqly on  $projection.Material          = _idtqly.material
                                                           and $projection.Qltyinprocmtintid = _idtqly.qltyinprocmtintid
                                                           and $projection.Supplier          = _idtqly.supplier
-
+                                                          and _idtqly.userid = $session.user
 {
   key cast( Material as matnr preserving type ) as Material,
   key QltyInProcmtIntID                           as Qltyinprocmtintid,

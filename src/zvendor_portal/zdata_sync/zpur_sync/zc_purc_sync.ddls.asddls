@@ -8,6 +8,7 @@ define root view entity ZC_PURC_SYNC
 {
   key ebeln,
   key ebelp,
+  //key sap_uuid ,
       bukrs,
       ernam,
       erdat,

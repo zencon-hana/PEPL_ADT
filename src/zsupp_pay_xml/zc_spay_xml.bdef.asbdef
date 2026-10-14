@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+with managed instance filter;
+
+define behavior for ZC_SPAY_XML //alias <alias_name>
+{
+  use action createBulkXml;
+  use action createBulkCSV;
+}

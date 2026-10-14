@@ -10,47 +10,43 @@ define abstract entity zsupdatehdparameter1
   }]
   packinglistno : zpackinglistno;
 
-  @Consumption.valueHelpDefinition: [{
-  entity        : {
-  name          : 'zvh_sales_document',
-  element       : 'SalesDocument'
-  },
-  additionalBinding: [
-  
-  {
-   localElement : 'buyerdate',
-   element      : 'CustomerPurchaseOrderDate'
-  }
-  ]
-  }]
-  salesdocument : vbeln_va;
-   @UI.multiLineText: true
-  buyorderno    : abap.char( 255 );
-  buyerdate     : zbuyerorddate;
+//  @Consumption.valueHelpDefinition: [{
+//  entity        : {
+//  name          : 'zvh_sales_document',
+//  element       : 'SalesDocument'
+//  }
+// 
+//  }]
+//  salesdocument : vbeln_va;
+   //@UI.multiLineText: true
+ // buyorderno    : abap.char( 255 );
+ // buyerdate     : zbuyerorddate;
 
-  @Consumption.valueHelpDefinition: [{
-    entity      : {
-      name      :    'I_Customer',
-      element   : 'Customer'
-    }
-  }]
-  @EndUserText.label: 'Sold To Party'
-  soldtoparty   : kunnr;
+//  @Consumption.valueHelpDefinition: [{
+//    entity      : {
+//      name      :    'I_Customer',
+//      element   : 'Customer'
+//    }
+//  }]
+//  @EndUserText.label: 'Sold To Party'
+//  soldtoparty   : kunnr;
+//
+//  @Consumption.valueHelpDefinition: [{
+//    entity      : {
+//      name      :    'I_Customer',
+//      element   : 'Customer'
+//    }
+//  }]
+//  @EndUserText.label: 'Ship To Party'
+//  shiptoparty   : lifnr;
 
-  @Consumption.valueHelpDefinition: [{
-    entity      : {
-      name      :    'I_Customer',
-      element   : 'Customer'
-    }
-  }]
-  @EndUserText.label: 'Ship To Party'
-  shiptoparty   : lifnr;
-
-  precarriageby : abap.char( 80 );
-  customsealno  : abap.char( 80 );
-  portsealno    : abap.char( 80 );
+//  precarriageby : abap.char( 80 );
+//  customsealno  : abap.char( 80 );
+//  portsealno    : abap.char( 80 );
   @UI.multiLineText: true
-  notifyto      : znotifyto;
+  notifyto      : abap.char( 1333 );
+  @UI.multiLineText: true
+  remark :abap.char( 1333 );
   //@Consumption.valueHelpDefinition: [{
  //   entity      : {
    //   name      :    'zvh_sales_document',
@@ -58,7 +54,7 @@ define abstract entity zsupdatehdparameter1
    // }
  // }]
   //portofloading : zportofloading;
-  containerno   : abap.char( 80 );
-  @EndUserText.label: 'No of Container'
-  noofcontainer : abap.char( 80 );
+//  containerno   : abap.char( 80 );
+//  @EndUserText.label: 'No of Container'
+//  noofcontainer : abap.char( 80 );
 }

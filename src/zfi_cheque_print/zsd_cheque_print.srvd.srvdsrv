@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination For Cheque Print'
+define service ZSD_CHEQUE_PRINT {
+  expose ZC_CHEQUE_PRINT_HEAD;
+}

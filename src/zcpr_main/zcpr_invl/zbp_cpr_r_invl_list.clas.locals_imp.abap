@@ -8,6 +8,10 @@ CLASS lhc_zcpr_r_invl_list DEFINITION INHERITING FROM cl_abap_behavior_handler.
       IMPORTING keys REQUEST requested_features FOR zcpr_r_invl_list RESULT result.
     METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
       IMPORTING keys REQUEST requested_authorizations FOR zcpr_r_invl_list RESULT result.
+    METHODS calcandshowtotal FOR MODIFY
+      IMPORTING keys FOR ACTION zcpr_r_invl_list~calcandshowtotal.
+*    METHODS calcandshowtotal FOR MODIFY
+*      IMPORTING keys FOR ACTION zcpr_r_invl_list~calcandshowtotal RESULT result.
 
 ENDCLASS.
 
@@ -95,4 +99,33 @@ CLASS lhc_zcpr_r_invl_list IMPLEMENTATION.
   METHOD get_instance_features.
 
   ENDMETHOD.
+*  METHOD CalcAndShowTotal.
+*
+*   DATA: lv_total    TYPE zcl_miro_utility=>tyv_amt,
+*          lv_currency TYPE zc_miro-Currency.
+*
+*        READ ENTITIES OF ZCPR_R_INVL_LIST IN LOCAL MODE
+*        ENTITY zcpr_r_invl_list
+*        ALL FIELDS WITH CORRESPONDING #( keys )
+*        RESULT DATA(lt_LIST).
+*
+*    LOOP AT lt_list ASSIGNING FIELD-SYMBOL(<ls_list>).
+*      lv_total += <ls_list>-fkimg .
+*      lv_currency = <ls_list>-Waers.
+*    ENDLOOP.
+**
+*    APPEND VALUE #( %key = keys[ 1 ]-%key
+*                           %msg = new_message(
+*                                     id       = 'ZCPR_MSG'
+*                                     number   = '001'           "Total amount for selected entries is &1 &2
+*                                     severity = if_abap_behv_message=>severity-information
+*                                     v1 = lv_total
+*                                     v2 = lv_currency ) ) TO reported-zcpr_r_invl_list.
+*  ENDMETHOD.
+
+  METHOD CalcAndShowTotal.
+
+
+  ENDMETHOD.
+
 ENDCLASS.

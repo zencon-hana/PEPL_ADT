@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for GRN O2P'
+define service ZSD_GRN_O2P {
+  expose ZI_GRN_O2P;
+}

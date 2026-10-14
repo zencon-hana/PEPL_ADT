@@ -66,7 +66,7 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
             tt_lips type standard table of ty_lips with default key.
 
     types : begin of ty_bdoc,
-                BillingDocument type vbeln,
+                invno type xblnr,
             end of ty_bdoc,
             tt_bdoc type standard table of ty_bdoc with default key.
 
@@ -104,7 +104,7 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
         split keys[ 1 ]-%param-billdoc at ',' into table lt_stab.
 
         loop at lt_stab into data(ls_stab).
-            ls_bdoc-billingdocument = ls_stab.
+            ls_bdoc-invno = ls_stab(12).
             append : ls_bdoc to lt_bdoc.
              clear : ls_bdoc, ls_stab.
         endloop.
@@ -112,7 +112,7 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
         select *
           from I_BillingDocument
            for all entries in @lt_bdoc
-         where BillingDocument eq @lt_bdoc-billingdocument
+         where DocumentReferenceID eq @lt_bdoc-invno
            and BillingDocumentIsCancelled eq ''
           into table @data(lt_vbrk).
 
@@ -128,6 +128,14 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
                for all entries in @lt_vbrk
              where BillingDocument eq @lt_vbrk-BillingDocument
               into table @data(lt_vbrp).
+
+            select Docno,
+                   Odn,
+                   Vehicle_Number
+              from zzeinv_cockpit
+               for all entries in @lt_vbrk
+             where Docno eq @lt_vbrk-BillingDocument
+              into table @data(lt_einv).
 
             if lt_vbrp is not initial.
                 delete lt_vbrp where Batch is not initial.
@@ -178,9 +186,9 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
                        DeliveryDocument,
                        DeliveryDocumentItem
                   from I_MaterialDocumentItemTP "#EC CI_FAE_LINES_ENSURED
-                   for all entries in @lt_vbrp_batch
-                 where DeliveryDocument eq @lt_vbrp_batch-ReferenceSDDocument
-                   and DeliveryDocumentItem eq @lt_vbrp_batch-ReferenceSDDocumentItem
+                   for all entries in @lt_vbrp
+                 where DeliveryDocument eq @lt_vbrp-ReferenceSDDocument
+*                   and DeliveryDocumentItem eq @lt_vbrp-ReferenceSDDocumentItem
                    and GoodsMovementType eq '601'
                   into table @data(lt_gmvt).
 
@@ -189,23 +197,24 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
 
         if lt_vbrp is not initial.
             loop at lt_vbrp into data(ls_vbrp).
-                if lt_vbrp_batch is not initial.
-                    loop at lt_vbrp_batch into data(ls_vbrp_batch) where BillingDocument = ls_vbrp-BillingDocument
-                                                                     and Product = ls_vbrp-Product.
-                        read table lt_vbrk into data(ls_vbrk) with key BillingDocument = ls_vbrp_batch-BillingDocument.
-                        read table lt_bill into data(ls_bill) with key Customer = ls_vbrk-SoldToParty.
-                        read table lt_ship into data(ls_ship) with key Customer = ls_vbrp_batch-ShipToParty.
-                        read table lt_desc into data(ls_desc) with key Product = ls_vbrp_batch-Product.
-                        read table lt_kdmt into data(ls_kdmt) with key SalesOrganization = ls_vbrp_batch-SalesOrganization
-                                                                       DistributionChannel = ls_vbrp_batch-DistributionChannel
-                                                                       Customer = ls_vbrp_batch-BillToParty
-                                                                       Product = ls_vbrp_batch-Product.
-                        read table lt_gmvt into data(ls_gmvt) with key DeliveryDocument = ls_vbrp_batch-ReferenceSDDocument
-                                                                       DeliveryDocumentItem = ls_vbrp_batch-ReferenceSDDocumentItem.
+                read table lt_vbrk into data(ls_vbrk) with key BillingDocument = ls_vbrp-BillingDocument.
+                read table lt_einv into data(ls_einv) with key Docno = ls_vbrk-BillingDocument.
+                read table lt_bill into data(ls_bill) with key Customer = ls_vbrk-SoldToParty.
+                read table lt_ship into data(ls_ship) with key Customer = ls_vbrp-ShipToParty.
+                read table lt_desc into data(ls_desc) with key Product = ls_vbrp-Product.
+                read table lt_kdmt into data(ls_kdmt) with key SalesOrganization = ls_vbrp-SalesOrganization
+                                                               DistributionChannel = ls_vbrp-DistributionChannel
+                                                               Customer = ls_vbrp-BillToParty
+                                                               Product = ls_vbrp-Product.
+                read table lt_gmvt into data(ls_gmvt) with key DeliveryDocument = ls_vbrp-ReferenceSDDocument.
+*                if lt_vbrp_batch is not initial.
+*                    loop at lt_vbrp_batch into data(ls_vbrp_batch) where BillingDocument = ls_vbrp-BillingDocument
+*                                                                     and Product = ls_vbrp-Product.
+
 
                         ls_data-sap_uuid            = zcl_gate_out=>get_uuid(  ).
-                        ls_data-billdoc_no          = ls_vbrp_batch-BillingDocument.
-                        ls_data-billdoc_item        = ls_vbrp_batch-BillingDocumentItem.
+                        ls_data-billdoc_no          = ls_vbrp-BillingDocument.
+                        ls_data-billdoc_item        = ls_vbrp-BillingDocumentItem.
                         ls_data-created_by          = cl_abap_context_info=>get_user_technical_name(  ).
                         ls_data-display_by          = cl_abap_context_info=>get_user_technical_name(  ).
                         ls_data-gate_cat            = 'OUT'.
@@ -219,68 +228,70 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
                         ls_data-comp_code           = ls_vbrk-CompanyCode.
                         ls_data-plant               = ls_vbrp-Plant.
                         ls_data-str_loc             = ls_vbrp-StorageLocation.
-                        ls_data-material            = ls_vbrp_batch-Product.
+                        ls_data-material            = ls_vbrp-Product.
                         ls_data-mat_text            = ls_desc-ProductDescription.
-                        ls_data-batch               = ls_vbrp_batch-Batch.
+                        ls_data-batch               = ls_vbrp-Batch.
                         ls_data-quantity            = ls_vbrp-BillingQuantity.
                         ls_data-unit                = ls_vbrp-BillingQuantityUnit.
                         ls_data-net_amount          = ls_vbrp-NetAmount.
-                        ls_data-total_amount        = ( ls_data-net_amount * ls_data-quantity ).
+                        ls_data-tax_amount          = ls_vbrp-TaxAmount.
+                        ls_data-total_amount        = ( ( ls_data-net_amount * ls_data-quantity ) + ls_data-tax_amount ).
                         ls_data-cust_mat_code       = ls_kdmt-MaterialByCustomer.
                         ls_data-matdoc_no           = ls_gmvt-MaterialDocument.
                         ls_data-matdoc_yr           = ls_gmvt-MaterialDocumentYear.
-                        ls_data-matdoc_item         = ls_gmvt-MaterialDocumentItem.
-                        ls_data-vehicle_no          = keys[ 1 ]-%param-vehno.
+                        ls_data-matdoc_item         = ''. "ls_gmvt-MaterialDocumentItem.
+                        ls_data-vehicle_no          = COND #( WHEN keys[ 1 ]-%param-vehno is initial THEN ls_einv-Vehicle_Number
+                                                              ELSE keys[ 1 ]-%param-vehno ).
                         GET TIME STAMP FIELD ls_data-created_at.
 
                         append : ls_data to lt_data.
-                         clear : ls_data, ls_vbrk, ls_bill, ls_ship, ls_desc, ls_kdmt, ls_gmvt, ls_vbrp_batch.
-                    endloop.
-                else.
-                    read table lt_vbrk into ls_vbrk with key BillingDocument = ls_vbrp-BillingDocument.
-                    read table lt_bill into ls_bill with key Customer = ls_vbrk-SoldToParty.
-                    read table lt_ship into ls_ship with key Customer = ls_vbrp-ShipToParty.
-                    read table lt_desc into ls_desc with key Product = ls_vbrp-Product.
-                    read table lt_kdmt into ls_kdmt with key SalesOrganization = ls_vbrp-SalesOrganization
-                                                                   DistributionChannel = ls_vbrp-DistributionChannel
-                                                                   Customer = ls_vbrp-BillToParty
-                                                                   Product = ls_vbrp-Product.
-                    read table lt_gmvt into ls_gmvt with key DeliveryDocument = ls_vbrp-ReferenceSDDocument
-                                                             DeliveryDocumentItem = ls_vbrp-ReferenceSDDocumentItem.
-
-                    ls_data-sap_uuid            = zcl_gate_out=>get_uuid(  ).
-                    ls_data-billdoc_no          = ls_vbrp-BillingDocument.
-                    ls_data-billdoc_item        = ls_vbrp-BillingDocumentItem.
-                    ls_data-created_by          = cl_abap_context_info=>get_user_technical_name(  ).
-                    ls_data-display_by          = cl_abap_context_info=>get_user_technical_name(  ).
-                    ls_data-gate_cat            = 'OUT'.
-                    ls_data-dir_ind             = '2'.
-                    ls_data-bill_inv_no         = ls_vbrk-DocumentReferenceID.
-                    ls_data-bill_dt             = ls_vbrk-BillingDocumentDate.
-                    ls_data-cust_no             = ls_vbrk-SoldToParty.
-                    ls_data-cust_name           = ls_bill-CustomerName.
-                    ls_data-shp_cust_no         = ls_vbrp-ShipToParty.
-                    ls_data-shp_cust_name       = ls_ship-CustomerName.
-                    ls_data-comp_code           = ls_vbrk-CompanyCode.
-                    ls_data-plant               = ls_vbrp-Plant.
-                    ls_data-str_loc             = ls_vbrp-StorageLocation.
-                    ls_data-material            = ls_vbrp-Product.
-                    ls_data-mat_text            = ls_desc-ProductDescription.
-                    ls_data-batch               = ls_vbrp-Batch.
-                    ls_data-quantity            = ls_vbrp-BillingQuantity.
-                    ls_data-unit                = ls_vbrp-BillingQuantityUnit.
-                    ls_data-net_amount          = ls_vbrp-NetAmount.
-                    ls_data-total_amount        = ( ls_data-net_amount * ls_data-quantity ).
-                    ls_data-cust_mat_code       = ls_kdmt-MaterialByCustomer.
-                    ls_data-matdoc_no           = ls_gmvt-MaterialDocument.
-                    ls_data-matdoc_yr           = ls_gmvt-MaterialDocumentYear.
-                    ls_data-matdoc_item         = ls_gmvt-MaterialDocumentItem.
-                    ls_data-vehicle_no          = keys[ 1 ]-%param-vehno.
-                    GET TIME STAMP FIELD ls_data-created_at.
-
-                    append : ls_data to lt_data.
-                     clear : ls_data, ls_vbrk, ls_bill, ls_ship, ls_desc, ls_kdmt, ls_gmvt.
-                endif.
+                         clear : ls_data, ls_vbrk, ls_bill, ls_ship, ls_desc, ls_kdmt, ls_gmvt. "ls_vbrp_batch.
+*                    endloop.
+*                else.
+*                    read table lt_vbrk into ls_vbrk with key BillingDocument = ls_vbrp-BillingDocument.
+*                    read table lt_bill into ls_bill with key Customer = ls_vbrk-SoldToParty.
+*                    read table lt_ship into ls_ship with key Customer = ls_vbrp-ShipToParty.
+*                    read table lt_desc into ls_desc with key Product = ls_vbrp-Product.
+*                    read table lt_kdmt into ls_kdmt with key SalesOrganization = ls_vbrp-SalesOrganization
+*                                                                   DistributionChannel = ls_vbrp-DistributionChannel
+*                                                                   Customer = ls_vbrp-BillToParty
+*                                                                   Product = ls_vbrp-Product.
+*                    read table lt_gmvt into ls_gmvt with key DeliveryDocument = ls_vbrp-ReferenceSDDocument
+*                                                             DeliveryDocumentItem = ls_vbrp-ReferenceSDDocumentItem.
+*
+*                    ls_data-sap_uuid            = zcl_gate_out=>get_uuid(  ).
+*                    ls_data-billdoc_no          = ls_vbrp-BillingDocument.
+*                    ls_data-billdoc_item        = ls_vbrp-BillingDocumentItem.
+*                    ls_data-created_by          = cl_abap_context_info=>get_user_technical_name(  ).
+*                    ls_data-display_by          = cl_abap_context_info=>get_user_technical_name(  ).
+*                    ls_data-gate_cat            = 'OUT'.
+*                    ls_data-dir_ind             = '2'.
+*                    ls_data-bill_inv_no         = ls_vbrk-DocumentReferenceID.
+*                    ls_data-bill_dt             = ls_vbrk-BillingDocumentDate.
+*                    ls_data-cust_no             = ls_vbrk-SoldToParty.
+*                    ls_data-cust_name           = ls_bill-CustomerName.
+*                    ls_data-shp_cust_no         = ls_vbrp-ShipToParty.
+*                    ls_data-shp_cust_name       = ls_ship-CustomerName.
+*                    ls_data-comp_code           = ls_vbrk-CompanyCode.
+*                    ls_data-plant               = ls_vbrp-Plant.
+*                    ls_data-str_loc             = ls_vbrp-StorageLocation.
+*                    ls_data-material            = ls_vbrp-Product.
+*                    ls_data-mat_text            = ls_desc-ProductDescription.
+*                    ls_data-batch               = ls_vbrp-Batch.
+*                    ls_data-quantity            = ls_vbrp-BillingQuantity.
+*                    ls_data-unit                = ls_vbrp-BillingQuantityUnit.
+*                    ls_data-net_amount          = ls_vbrp-NetAmount.
+*                    ls_data-total_amount        = ( ls_data-net_amount * ls_data-quantity ).
+*                    ls_data-cust_mat_code       = ls_kdmt-MaterialByCustomer.
+*                    ls_data-matdoc_no           = ls_gmvt-MaterialDocument.
+*                    ls_data-matdoc_yr           = ls_gmvt-MaterialDocumentYear.
+*                    ls_data-matdoc_item         = ls_gmvt-MaterialDocumentItem.
+*                    ls_data-vehicle_no          = keys[ 1 ]-%param-vehno.
+*                    GET TIME STAMP FIELD ls_data-created_at.
+*
+*                    append : ls_data to lt_data.
+*                     clear : ls_data, ls_vbrk, ls_bill, ls_ship, ls_desc, ls_kdmt, ls_gmvt.
+*                endif.
                 clear : ls_vbrp.
             endloop.
 
@@ -331,6 +342,8 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
                     ls_gate_entry-matdoc_yr         = ls_tabl-matdoc_yr.
                     ls_gate_entry-billdoc_no        = ls_tabl-billdoc_no.
                     ls_gate_entry-billdoc_item      = ls_tabl-billdoc_item.
+                    ls_gate_entry-vend_inv_no       = ls_tabl-bill_inv_no.
+                    ls_gate_entry-vend_inv_dt       = ls_tabl-bill_dt.
                     ls_gate_entry-cust_mat_code     = ls_tabl-cust_mat_code.
                     ls_gate_entry-cust_no           = ls_tabl-cust_no.
                     ls_gate_entry-cust_name         = ls_tabl-cust_name.
@@ -347,6 +360,13 @@ CLASS ZCL_GATE_OUT IMPLEMENTATION.
                 endif.
             endif.
         endif.
+        READ ENTITIES OF ZI_GATE_OUT
+        ENTITY zi_gate_out
+        ALL FIELDS WITH CORRESPONDING #( Keys )
+        RESULT DATA(lt_result).
+
+        result = VALUE #( for ls_result in lt_result ( %key = ls_result-%key
+                                                       %param = CORRESPONDING #( ls_result ) ) ).
      endif.
 
      free : lt_gate_entry, lt_tabl, lt_enty.

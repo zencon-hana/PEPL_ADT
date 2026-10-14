@@ -1,5 +1,5 @@
 @Metadata.layer: #CUSTOMER
-annotate entity za_pord_bom_add
+annotate entity ZA_PORD_BOM_ADD
     with 
 {
     @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_MAT_F4', element: 'Product' },
@@ -8,12 +8,14 @@ annotate entity za_pord_bom_add
     product;
     @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_BOM_PLNT_F4', element: 'Plant' },
                                             additionalBinding: [{ element: 'Product', localElement: 'product' },
-                                                                { element: 'StorageLocation', localElement: 'strloc' }] }] }
+                                                                { element: 'StorageLocation', localElement: 'strloc' } ],
+                                            useForValidation: true }] }
     @EndUserText.label: 'Plant'
     matplnt;
-    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_BOM_PLNT_F4', element: 'StorageLocation' },
+    @Consumption: { valueHelpDefinition: [{ entity: { name: 'ZI_PORD_STRLOC_F4', element: 'StorageLocation' },
                                             additionalBinding: [{ element: 'Product', localElement: 'product' },
-                                                                { element: 'Plant', localElement: 'matplnt' }] }] }
+                                                                { element: 'Plant', localElement: 'matplnt' }],
+                                            useForValidation: true }] }
     @EndUserText.label: 'Str Loc'
     strloc;
     @EndUserText.label: 'Quantity'

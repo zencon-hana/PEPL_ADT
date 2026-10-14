@@ -153,7 +153,10 @@ CLASS ZCL_PP_SUB_CON_UTILITY IMPLEMENTATION.
     DATA: lt_matdocitem       TYPE TABLE FOR CREATE i_materialdocumenttp\_materialdocumentitem,
           lv_itemno           TYPE I_MaterialDocumentItemTP-MaterialDocumentLine,
           lv_headertxt        TYPE string,
-          lt_zsubcon_mat_comp TYPE TABLE OF zsubcon_mat_comp.
+          lt_zsubcon_mat_comp TYPE TABLE OF zsubcon_mat_comp,
+          lv_pqty             type menge_d,
+          lv_rem_qty          type menge_d,
+          lv_grqty            TYPE menge_d.
 
     if mt_material_comp is not initial.
 *        select *             "#EC CI_ALL_FIELDS_NEEDED
@@ -183,7 +186,7 @@ CLASS ZCL_PP_SUB_CON_UTILITY IMPLEMENTATION.
               into table @data(lt_batch).
 
     endif.
-    sort lt_batch ASCENDING by product plant storageLocation Batch.
+    sort lt_batch ASCENDING by product plant storageLocation Batch .
 
 
 
@@ -198,10 +201,23 @@ CLASS ZCL_PP_SUB_CON_UTILITY IMPLEMENTATION.
 *      AND Material = is_sub_con_po-Material
       AND PostQuantity IS NOT INITIAL.
 
+        lv_pqty = <ls_material_comp>-PostQuantity.
+     loop at lt_batch into data(ls_batch) where Product          = <ls_material_comp>-BillOfMaterialComponent
+                                            and Plant            = <ls_material_comp>-Plant
+                                            and StorageLocation  = <ls_material_comp>-StorageLocation.
 
-      READ table lt_batch into data(ls_batch) with key Product          = <ls_material_comp>-BillOfMaterialComponent
-                                                       Plant            = <ls_material_comp>-Plant
-                                                       StorageLocation  = <ls_material_comp>-StorageLocation.
+      IF lv_pqty <= 0.
+        EXIT.
+      ENDIF.
+
+      IF ls_batch-MatlWrhsStkQtyInMatlBaseUnit >= lv_pqty.
+        lv_grqty = lv_pqty.
+        lv_pqty = 0.
+      ELSE.
+        lv_grqty = ls_batch-MatlWrhsStkQtyInMatlBaseUnit.
+        lv_pqty = lv_pqty - lv_grqty.
+      ENDIF.
+
       lv_itemno += 10.
       APPEND VALUE #(  %cid = lv_itemno
                                             materialdocumentline           = lv_itemno
@@ -210,7 +226,7 @@ CLASS ZCL_PP_SUB_CON_UTILITY IMPLEMENTATION.
                                             material                       = <ls_material_comp>-BillOfMaterialComponent
                                             GoodsMovementType              = '541'
                                             storagelocation                = <ls_material_comp>-StorageLocation
-                                            QuantityInEntryUnit            = <ls_material_comp>-PostQuantity
+                                            QuantityInEntryUnit            = lv_grqty "<ls_material_comp>-PostQuantity
                                             entryunit                      = <ls_material_comp>-PurchaseOrderQuantityUnit
                                             quantityinbaseunit             = <ls_material_comp>-PostQuantity
                                             materialbaseunit               = <ls_material_comp>-PurchaseOrderQuantityUnit
@@ -252,8 +268,11 @@ CLASS ZCL_PP_SUB_CON_UTILITY IMPLEMENTATION.
 *                      purchaseorderitem       =  <ls_material_comp>-PurchaseOrderItem
 *                      material                =  <ls_material_comp>-Material
                       billofmaterialcomponent =  <ls_material_comp>-BillOfMaterialComponent ) TO lt_zsubcon_mat_comp.
+
+
     clear : ls_batch.
     ENDLOOP.
+   endloop.
 
 
     MODIFY ENTITIES OF i_materialdocumenttp

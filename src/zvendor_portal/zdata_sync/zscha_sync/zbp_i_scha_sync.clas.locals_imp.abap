@@ -149,7 +149,7 @@ CLASS lsc_ZI_SCHA_SYNC IMPLEMENTATION.
 
     IF lhc_buffer=>mt_buff IS NOT INITIAL.
       CALL METHOD zcl_clear_table=>clean_scha_sync_dt( ).
-
+      CALL METHOD zcl_clear_table=>clean_schl_sync_dt(  ).
       LOOP AT lhc_buffer=>mt_buff INTO DATA(wa_buff).
         TRY.
             DATA(uuid_sa)    = getsa_uuid->create_uuid_x16( ).
@@ -159,6 +159,7 @@ CLASS lsc_ZI_SCHA_SYNC IMPLEMENTATION.
         ENDTRY.
         wa_tabl = CORRESPONDING #( wa_buff ).
         wa_tabl-sap_uuid = uuid_sa.
+        wa_tabl-userid = cl_abap_context_info=>get_user_technical_name(  ).
 
         APPEND : wa_tabl TO it_tabl.
         CLEAR : wa_buff, wa_tabl, uuid_sa.

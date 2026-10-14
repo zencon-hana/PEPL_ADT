@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_CHEQUE_PRINT_HEAD //alias <alias_name>
+{
+
+  use action zip;
+  use action priview;
+}
